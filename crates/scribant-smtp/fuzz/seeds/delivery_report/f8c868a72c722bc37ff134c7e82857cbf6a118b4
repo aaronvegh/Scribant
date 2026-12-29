@@ -1,0 +1,9 @@
+Reporting-MTA:From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=deãdnlivery-status; boundary="b"
+
+--b
+Content-Type: s; text/plx
+

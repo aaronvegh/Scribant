@@ -1,0 +1,15 @@
+From: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0004-70ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ to Sender
+MIME-Version: 1.0
+Content-TyŠš: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: textample dns;rt2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient:‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘‘e>
+SIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIubject: Your order
+--b--

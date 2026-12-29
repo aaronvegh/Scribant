@@ -1,0 +1,13 @@
+Froo: Mail Delivery System <MAILER-DAEMOmx.N@outside.example>
+er
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=d
+To: bounce+0192e4a0-0000-7000-8000-00utside.example
+Arrival-Date: Fri, 20 Nov 2026 10:00:00 +0лооР
+
+FinacR-liepient: rfc822; Gone@Outside.example
+Original-Recipient: rfc82л;gone@outside.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 5ubject: Your order
+--b--

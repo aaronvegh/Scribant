@@ -1,0 +1,34 @@
+# Fuzz targets for the file service (CLAUDE.md: every parser of network input is fuzzed,
+# decision 0031): image decoding for thumbnails, which reads what any member uploads, and
+# opening stored parts and wrapped keys, which object storage hands back. A workspace of its
+# own, built with cargo-fuzz on nightly. See `scripts/fuzz.sh`.
+[workspace]
+
+[package]
+name = "scribant-files-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+scribant-files = { path = ".." }
+libfuzzer-sys = "0.4"
+uuid = "1"
+
+[[bin]]
+name = "thumbnail"
+path = "fuzz_targets/thumbnail.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "open_part"
+path = "fuzz_targets/open_part.rs"
+test = false
+doc = false
+bench = false

@@ -1,0 +1,16 @@
+From: a@outside.example
+Subject: Hi
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary=b
+
+--b
+Content-Type: text/html
+
+<p onclick=x()>Hello <img src=cid:logo><img src=https://t.example/p.gif></p><script>x()</script>
+--b
+Content-Type: image/png
+Content-ID: <logo>
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgo=
+--b--

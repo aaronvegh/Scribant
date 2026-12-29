@@ -1,0 +1,26 @@
+Reporting-MTA: dns;rt4; a@x.et4; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Codec644; a@x.exxample
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Codec644; a@x.example
+ActiReporting-MTA: dns;rt2; a@x.example
+Action: faileлллллллллллллллллллллллллллллилллллллллллллллллллллллллd
+atuSts: 0.1.1
+Diagn!s: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rfc822; ax.example
+ActVUUUUUUled
+Status: 5
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rfc822; ax.example
+ActVUUUUUUled
+Status: 5.1.1
+Diagnostic-Code: on: failed
+Status: 5.1.1
+Diagnostic-Code: smt[p; 550 no

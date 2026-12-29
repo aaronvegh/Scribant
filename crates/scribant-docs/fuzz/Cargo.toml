@@ -1,0 +1,33 @@
+# Fuzz targets for collaborative documents (CLAUDE.md: every parser of network input is fuzzed,
+# decision 0107): the updates and state vectors any editor sends, read and applied. A workspace
+# of its own, built with cargo-fuzz on nightly. See `scripts/fuzz.sh`.
+[workspace]
+
+[package]
+name = "scribant-docs-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+scribant-docs = { path = ".." }
+libfuzzer-sys = "0.4"
+yrs = { path = "../../../third_party/yrs" }
+
+[[bin]]
+name = "update"
+path = "fuzz_targets/update.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "make_seeds"
+path = "src/make_seeds.rs"
+test = false
+doc = false
+bench = false

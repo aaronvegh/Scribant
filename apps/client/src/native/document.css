@@ -1,0 +1,70 @@
+/* A document's page in a native window (decision 0178): the words on the window's own paper,
+   with no card round them, under the document's title. Colours and fonts are the window's,
+   which it hands the page as the tokens' custom properties; the rest is layout. */
+
+html,
+body {
+  margin: 0;
+  background: var(--cl-workspace);
+  color: var(--cl-ink);
+}
+
+.cl-native-doc {
+  max-inline-size: 41rem;
+  margin: 0 auto;
+  padding: calc(var(--cl-gap) * 2.2) calc(var(--cl-gap) * 2.8) calc(var(--cl-gap) * 4);
+}
+
+.cl-native-doc-title {
+  margin: 0 0 calc(var(--cl-gap) * 0.6);
+  color: var(--cl-ink);
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-title-size) * 1.15);
+  font-weight: var(--cl-heading-weight);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.cl-native-doc-byline {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+  margin: 0 0 calc(var(--cl-gap) * 1.4);
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+}
+
+/* The page's card is the web app's; here the window is the paper. */
+.cl-native-doc .cl-doc-page {
+  max-inline-size: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* The words are set in the window's reading face; its other face is for the byline. */
+.cl-native-doc .cl-doc-text {
+  padding: 0;
+  font-family: var(--cl-heading-font);
+}
+
+/* A text file is shown as it is: in the face of one width, a line to a line, and an empty
+   line as tall as any other. */
+.cl-native-doc .cl-doc-page[data-format="plain"] .cl-doc-text {
+  font-family: var(--cl-mono-font);
+  font-size: var(--cl-body-size);
+}
+
+.cl-native-doc .cl-doc-page[data-format="plain"] .cl-doc-text p {
+  min-block-size: 1lh;
+  margin: 0;
+}
+
+/* The comment chosen: the same yellow as the others, stronger. The web app's mix with the
+   accent turns muddy on the window's paper. */
+.cl-native-doc .cl-doc-comment-active {
+  background: color-mix(in srgb, var(--cl-highlight-line) 48%, transparent);
+}

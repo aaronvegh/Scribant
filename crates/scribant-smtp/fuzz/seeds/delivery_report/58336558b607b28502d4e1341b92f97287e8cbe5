@@ -1,0 +1,10 @@
+Report2; a@x.From: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/repoRepfailed
+ 5.1.1
+Diagnostic-"
+
+--b
+ContCode: smtp; 55ent-Typ0 noFrom:e: text /plaMi

@@ -1,0 +1,95 @@
+/* A banner over mail from outside, or held back. */
+.cl-gateway-banner {
+  margin-block-end: calc(var(--cl-gap) * 0.8);
+}
+
+/* The warning in the compose window, between the lines and the words. */
+.cl-gateway-mixed {
+  padding: calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 1.2) 0;
+}
+
+.cl-gateway-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.4);
+  margin: 0 0 calc(var(--cl-gap) * 1.2);
+  padding: 0;
+  list-style: none;
+}
+
+/* Quarantined words: plain text, as they came. */
+.cl-gateway-text {
+  margin: calc(var(--cl-gap) * 0.8) 0;
+  color: var(--cl-ink);
+  white-space: pre-wrap;
+}
+
+.cl-gateway-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-gateway-file {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.4);
+  padding: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 0.7);
+  border: 1px dashed var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-gateway-file-icon {
+  inline-size: 1em;
+  block-size: 1em;
+  color: var(--cl-danger-text);
+}
+
+/* What became of mail sent outside: a banner for each address not reached, a line while trying. */
+/* One column, as wide as the pane and no wider: a long address breaks (WCAG 1.4.10). */
+.cl-gateway-delivery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--cl-gap) * 0.6);
+  margin-block-end: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-gateway-waiting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--cl-gap) * 0.3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-gateway-waiting li {
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-gateway-waiting-icon {
+  inline-size: 1em;
+  block-size: 1em;
+  flex: none;
+}
+
+/* Mail as its sender wrote it, in a shadow root: it inherits the reading pane's words and colour. */
+.cl-gateway-html {
+  /* Nothing the sender positions reaches past it, over the banner or the app. */
+  contain: layout paint;
+  position: relative;
+  overflow: hidden;
+  color: var(--cl-ink);
+  font: inherit;
+  overflow-wrap: anywhere;
+}

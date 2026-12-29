@@ -1,0 +1,59 @@
+# Fuzz targets for the server (decision 0003). Built with `cargo fuzz`, on nightly, outside the
+# product workspace. See `scripts/fuzz.sh`.
+[workspace]
+
+[package]
+name = "scribant-server-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+scribant-server = { path = "..", features = ["fuzzing"] }
+
+[[bin]]
+name = "rpc_connection"
+path = "fuzz_targets/rpc_connection.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "files_http"
+path = "fuzz_targets/files_http.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "preview_head"
+path = "fuzz_targets/preview_head.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "mail_records"
+path = "fuzz_targets/mail_records.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "releases_feed"
+path = "fuzz_targets/releases_feed.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "make_seeds"
+path = "src/bin/make_seeds.rs"
+test = false
+doc = false
+bench = false

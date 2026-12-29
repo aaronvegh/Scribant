@@ -1,0 +1,8 @@
+Reporting-MTample
+Action: faileÌÌÌÌÌÌÌÌÌÌÌÌÌÌÌÌÌÌÌÌÌÌÌÌd to Sender
+MIME-Version: 1.0
+Content-Type: multipart/reportÅÜleport-type=deliveÿÿÿÿÿÿÿÿÿÿÿÿÿÿn!s: 5outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/reportÅÜleport-type=deliveÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ

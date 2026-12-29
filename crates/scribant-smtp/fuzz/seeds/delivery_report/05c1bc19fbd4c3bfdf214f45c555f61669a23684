@@ -1,0 +1,16 @@
+From: Mail Delivery System <MAILE@x.emaxple
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; 55ivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce=+R-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-000#-7000-8000-00000000000a@acme.example
+Subject: UndelivereReport2; a@x.example
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; 55ivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce=+302[e4a(-000©0-7000-8000-00000000000a@a*cme.example
+Subject: Undelivered Mail Returned to Se
+Con
+--b--

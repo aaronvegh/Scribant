@@ -1,0 +1,110 @@
+/* Chat's sheets: a new channel, a new message, a channel's details. Every colour, font, radius
+   and spacing value is a token, or a multiple or mix of tokens; the rest is layout. */
+
+.cl-chat-form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 1.2);
+  min-inline-size: min(420px, 80vw);
+}
+
+/* The space, with "New space…" beside it, at the foot of the field. */
+.cl-chat-form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-chat-form-row > :first-child {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.cl-chat-form > p {
+  margin: 0;
+}
+
+.cl-chat-form-note {
+  margin: 0;
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+}
+
+.cl-chat-people {
+  /* Holds what is positioned inside it, such as hidden labels, so they scroll with it and
+     never stretch the column (a scroller that is not a containing block lets them out). */
+  position: relative;
+  max-block-size: 320px;
+  overflow-y: auto;
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  padding: calc(var(--cl-gap) * 0.4);
+  outline: none;
+}
+
+.cl-chat-people[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-chat-person {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.7);
+  min-block-size: var(--ui-control);
+  padding: 0 calc(var(--cl-gap) * 0.6);
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  outline: none;
+  cursor: default;
+}
+
+.cl-chat-person[data-hovered] {
+  background: var(--cl-chip);
+}
+
+.cl-chat-person[data-selected] {
+  background: var(--cl-accent-soft);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-chat-person[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-chat-person-name {
+  flex: 1;
+}
+
+.cl-chat-section-title {
+  margin: 0 0 calc(var(--cl-gap) * 0.4);
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: calc(var(--cl-small-size) * 0.85);
+  font-weight: var(--cl-strong-weight);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cl-chat-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-chat-members {
+  margin: 0 0 calc(var(--cl-gap) * 0.8);
+  padding: 0;
+  list-style: none;
+}
+
+.cl-chat-section-note {
+  margin: 0 0 calc(var(--cl-gap) * 0.5);
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+}

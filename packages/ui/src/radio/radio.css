@@ -1,0 +1,98 @@
+/* Radio: a ring with the accent dot when chosen, as in the Appearance mockup. Every colour, font,
+   radius and spacing value is a token, or a multiple or mix of tokens; the rest is layout. */
+
+.cl-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.7);
+  min-block-size: var(--ui-control);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+  line-height: 1.3;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A choice with a description: the ring sits beside the label's first line, not the middle of
+   the block. */
+.cl-radio[data-described] {
+  align-items: flex-start;
+  padding-block: calc(var(--cl-gap) * 0.3);
+}
+
+.cl-radio[data-described] .cl-radio-ring {
+  margin-block-start: 0.1em;
+}
+
+.cl-radio-text {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.2);
+}
+
+.cl-radio-description {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  line-height: 1.4;
+}
+
+.cl-radio-ring {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  border: 1px solid var(--cl-control-border);
+  border-radius: 50%;
+  background: var(--cl-tile);
+}
+
+.cl-radio-ring::after {
+  content: "";
+  inline-size: 55%;
+  block-size: 55%;
+  border-radius: 50%;
+  background: var(--cl-accent);
+  visibility: hidden;
+}
+
+.cl-radio[data-hovered] .cl-radio-ring {
+  border-color: color-mix(in srgb, var(--cl-control-border) 70%, var(--cl-ink));
+}
+
+.cl-radio[data-selected] .cl-radio-ring {
+  border-color: var(--cl-accent);
+}
+
+.cl-radio[data-selected] .cl-radio-ring::after {
+  visibility: visible;
+}
+
+.cl-radio[data-pressed] .cl-radio-ring {
+  background: color-mix(in srgb, var(--cl-accent) 12%, var(--cl-tile));
+}
+
+.cl-radio[data-focus-visible] .cl-radio-ring {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
+}
+
+.cl-radio[data-invalid] .cl-radio-ring {
+  border-color: var(--cl-danger-text);
+}
+
+.cl-radio[data-disabled] {
+  color: var(--cl-faint);
+}
+
+.cl-radio[data-disabled] .cl-radio-ring {
+  border-color: var(--cl-border);
+  background: var(--cl-chip);
+}
+
+.cl-radio[data-disabled] .cl-radio-ring::after {
+  background: var(--cl-faint);
+}

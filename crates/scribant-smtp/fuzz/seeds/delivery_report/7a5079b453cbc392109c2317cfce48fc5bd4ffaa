@@ -1,0 +1,26 @@
+Reportg-MTI: dn1;rt2; a@x.example
+IME-Version: 1.0
+Content-Type: ;multipart/report; 1
+Diagnosti@x.example
+IME-Version: 1.0
+Content-Type: ;multipart/report; 1
+Diagnosticstrtg-MTI: dn1;rt2; : 1.0
+Content-Type: ;
+Diagnosti@x.example
+IME-Version: 1.0
+Content-Type: ;multipart/report; 1
+Diagnosticstrtg-MTI: dn1;rt2; : 1.0
+Content-Type: ;multipart/report; 1
+Diagnosticstrtg-MTI: dn1;rt2; a@x.example
+IME-Vemultipart/report; 1
+Diagnosticstrtg-MTI: dn1;rt2
+IME-Version: 1.0
+Content-Type: ;multipart/report; 1
+Diagnosticstrtg-MTI: dn1;rt2; : 1.0
+Content-Type: ;multipart/report; 1
+Diagnosticstrtg-MTI: dn1;rt2; a@x.example
+IME-Vemultipart/report; 1
+Diagnosticstrtg-MTI: dn1;rt2; a@x.example
+IME-Ve: dn1;rt2; : 1.0
+Content-Type: ;multipart/report;ion: 1.0
+Coenntt-Type: mimtp; 558 no

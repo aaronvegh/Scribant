@@ -1,0 +1,33 @@
+# Fuzz targets for the preview converter's socket (CLAUDE.md: every parser of network input is
+# fuzzed, decision 0110): the requests the converter reads, and the replies the server reads
+# from it, which come from where hostile files are opened. A workspace of its own, built with
+# cargo-fuzz on nightly. See `scripts/fuzz.sh`.
+[workspace]
+
+[package]
+name = "scribant-converter-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+scribant-converter = { path = ".." }
+libfuzzer-sys = "0.4"
+
+[[bin]]
+name = "request"
+path = "fuzz_targets/request.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "reply"
+path = "fuzz_targets/reply.rs"
+test = false
+doc = false
+bench = false

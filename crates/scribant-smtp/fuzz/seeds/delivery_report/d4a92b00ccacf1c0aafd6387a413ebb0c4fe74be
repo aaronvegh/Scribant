@@ -1,0 +1,13 @@
+From: Eail Delivery System <MAILER-DAEReport2; a@x.example
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; 55ivery Syst%em <MAILER-DAEÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿme.example
+Subject:MON@mx.outside.example>
+To: bounce+5785e4a0-000#-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-stqtus; boundary="b"
+
+--b~Conten-tType: text/plain
+4a0-00orry to have to info r

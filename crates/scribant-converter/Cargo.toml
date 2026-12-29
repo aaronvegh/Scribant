@@ -1,0 +1,25 @@
+[package]
+name = "scribant-converter"
+description = "Scribant's preview converter: PDF, Office files and video made into a first-page picture and a PDF, in a sandbox with no network, one file at a time"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+thiserror.workspace = true
+tokio = { workspace = true, features = ["fs", "io-util", "net", "process", "rt", "signal", "time"] }
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+anyhow = "1"
+# Its safe `kill`, for ending every process of the job user.
+nix = { version = "0.31", default-features = false, features = ["signal", "user"] }
+
+[dev-dependencies]
+proptest.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "io-util", "net", "time"] }
+
+[lints]
+workspace = true

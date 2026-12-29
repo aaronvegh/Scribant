@@ -1,0 +1,20 @@
+From: Mary System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0096e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Unde
+Reporting-MTA: dns; mx.outside.example
+Arrival-Date: Fri, 20 Nov 2026 10:00:00 +0000
+
+Final-Recipient: rfc822; Gone@Outside.example
+Oridress
+ rejected: User unknown
+
+Final-Recipient: rfc822; slow@outside.example
+Action: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.example>
+Subject: Your order
+--b--

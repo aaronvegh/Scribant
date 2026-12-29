@@ -1,0 +1,70 @@
+#!/bin/sh
+# Pulls Scribant's backups from the server to this machine, keeps the newest $KEEP, and says
+# so on screen when the newest is old: a night that failed, here or on the server, is seen.
+# Runs nightly from launchd (app.scribant.pull-backups.plist), or by hand.
+#
+#   scribant-pull-backups scribant-pull@scribant.example.org ~/Scribant\ Backups
+#
+# Settings, from the environment:
+#   SCRIBANT_KEEP      how many backups to keep here (default: 30)
+#   SCRIBANT_SSH_KEY   the private key to connect with (default: ~/.ssh/scribant-backups)
+#   SCRIBANT_SSH       the whole ssh command, to set a port or another known_hosts
+set -eu
+
+from=${1:?give the server, as user@host}
+to=${2:?give the folder to keep backups in}
+keep=${SCRIBANT_KEEP:-30}
+key=${SCRIBANT_SSH_KEY:-$HOME/.ssh/scribant-backups}
+ssh=${SCRIBANT_SSH:-ssh -i "$key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes}
+
+case "$keep" in
+    "" | *[!0-9]* | 0) echo "scribant-pull-backups: SCRIBANT_KEEP must be a whole number above 0" >&2; exit 1 ;;
+esac
+
+say() {
+    echo "scribant-pull-backups: $1" >&2
+    if command -v osascript > /dev/null; then
+        osascript -e "display notification \"$1\" with title \"Scribant backups\"" || true
+    fi
+}
+
+mkdir -p "$to"
+chmod 0700 "$to"
+# The server gives this user only complete backups; one being copied in is hidden, and left.
+# --no-dirs: macOS's rsync (openrsync) otherwise asks the server for --dirs, which rrsync
+# refuses; -r still copies every folder.
+if ! rsync -rt --no-dirs --partial-dir=.partial -e "$ssh" \
+    "$from:" "$to/"; then
+    say "the pull from $from failed"
+    exit 1
+fi
+
+# Complete backups in $1, oldest first, under whatever name the product had: a backup
+# made under an earlier one keeps it (decisions 0164, 0196).
+complete() {
+    for dir in "$1"/*-backup-*; do
+        [ -e "$dir/manifest.seal" ] && echo "${dir##*-backup-} $dir"
+    done | sort | cut -d' ' -f2-
+}
+
+# Keeps the newest $keep complete backups.
+total=$(complete "$to" | wc -l | tr -d ' ')
+if [ "$total" -gt "$keep" ]; then
+    complete "$to" | head -n "$((total - keep))" | while read -r old; do
+        rm -rf -- "$old"
+    done
+fi
+
+newest=$(complete "$to" | tail -n 1)
+if [ -z "$newest" ]; then
+    say "no backup has been pulled yet"
+    exit 1
+fi
+# A complete backup is named for when it was made: scribant-backup-YYYYMMDDTHHMMSS…
+stamp=$(basename "$newest" | sed -E 's/^[a-z]+-backup-([0-9]{8}).*/\1/')
+two_days_ago=$(date -u -v-2d +%Y%m%d 2>/dev/null || date -u -d '2 days ago' +%Y%m%d)
+if [ "$stamp" -lt "$two_days_ago" ]; then
+    say "the newest backup, $(basename "$newest"), is more than two days old"
+    exit 1
+fi
+echo "scribant-pull-backups: holding $(complete "$to" | wc -l | tr -d ' ') backups; the newest is $(basename "$newest")"

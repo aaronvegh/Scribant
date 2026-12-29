@@ -1,0 +1,13 @@
+# Backs up the Scribant install nightly (scribant-backup.timer). Copy to /etc/systemd/system/
+# and set SCRIBANT_INSTALL to the install directory.
+[Unit]
+Description=Back up Scribant
+Wants=network-online.target docker.service
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+Environment=SCRIBANT_INSTALL=/srv/scribant
+ExecStart=/usr/local/sbin/scribant-backup
+Nice=10
+IOSchedulingClass=idle

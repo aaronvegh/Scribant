@@ -1,0 +1,34 @@
+/* The canvas behind every story: the theme's workspace, with body text as the app sets it. */
+
+body {
+  margin: 0;
+  background: var(--cl-workspace);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cl-story {
+  padding: calc(var(--cl-gap) * 2);
+}
+
+.cl-story-tile {
+  padding: var(--cl-gap);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  background: var(--cl-tile);
+  box-shadow: var(--cl-shadow);
+}
+
+.cl-story-window {
+  block-size: 100vh;
+}
+
+/* Two of a thing side by side, such as two people's editors on one document. */
+.cl-story-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--cl-gap);
+}

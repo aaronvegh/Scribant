@@ -1,0 +1,123 @@
+/* The iPhone's screens within an app. Every colour, font, radius and spacing value is a token,
+   or a multiple or mix of tokens; the rest is layout and movement. */
+
+.cl-stack {
+  --stack-time: 350ms;
+
+  position: relative;
+  block-size: 100%;
+  min-block-size: 0;
+  overflow: hidden;
+  /* Up and down is the browser's to scroll; across is ours, for the swipe back. */
+  touch-action: pan-y;
+  background: var(--cl-tile);
+}
+
+.cl-stack-screen {
+  --stack-dim: 0;
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  background: var(--cl-tile);
+  transform: translate3d(0, 0, 0);
+  /* The system's own curve for a screen coming in: quick away, long to settle. */
+  transition: transform var(--stack-time) cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform;
+}
+
+.cl-stack-screen > * {
+  flex: 1;
+  min-block-size: 0;
+}
+
+.cl-stack-screen > .cl-stack-bar {
+  flex: none;
+}
+
+/* The screen on top casts a shadow on the one it covers. */
+.cl-stack-screen[data-place="top"]:not(:first-child),
+.cl-stack-screen[data-place="coming"],
+.cl-stack-screen[data-place="leaving"] {
+  box-shadow: var(--cl-shadow);
+}
+
+.cl-stack-screen[data-place="coming"],
+.cl-stack-screen[data-place="leaving"] {
+  transform: translate3d(100%, 0, 0);
+}
+
+.cl-stack-screen[data-place="under"] {
+  --stack-dim: 1;
+
+  transform: translate3d(-30%, 0, 0);
+}
+
+.cl-stack-screen[data-place="below"] {
+  visibility: hidden;
+}
+
+[dir="rtl"] .cl-stack-screen[data-place="coming"],
+[dir="rtl"] .cl-stack-screen[data-place="leaving"] {
+  transform: translate3d(-100%, 0, 0);
+}
+
+[dir="rtl"] .cl-stack-screen[data-place="under"] {
+  transform: translate3d(30%, 0, 0);
+}
+
+/* The covered screen dims as it is covered, and clears as the one over it is drawn away. */
+.cl-stack-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cl-scrim);
+  opacity: calc(var(--stack-dim) * 0.35);
+  pointer-events: none;
+  transition: opacity var(--stack-time) cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.cl-stack-bar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.4);
+  min-block-size: 2.75em;
+  padding: calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.6);
+  border-block-end: 1px solid var(--cl-separator);
+}
+
+.cl-stack-bar[data-first] {
+  padding-inline-start: calc(var(--cl-gap) * 1.4);
+}
+
+.cl-stack-title {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--cl-ink);
+  font-family: var(--cl-heading-font);
+  font-size: var(--cl-body-size);
+  font-weight: var(--cl-heading-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-stack-bar[data-first] .cl-stack-title {
+  font-size: calc(var(--cl-body-size) * 1.25);
+}
+
+.cl-stack-buttons {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-stack-screen,
+  .cl-stack-screen::after {
+    transition: none;
+  }
+}

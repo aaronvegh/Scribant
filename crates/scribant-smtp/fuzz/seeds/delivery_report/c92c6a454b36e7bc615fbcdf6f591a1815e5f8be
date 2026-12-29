@@ -1,0 +1,14 @@
+From: Mail Delivery System <MAILESender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+Status: 4TA: dns;rt2; a@xDiagnostic-Code:.4.1
+--b
+Content-Type: text to have to inform you that your message cou: delayed
+Sta2-0000-7000-8000-00000000000a@acme.example>
+Subject: Your order
+--b--

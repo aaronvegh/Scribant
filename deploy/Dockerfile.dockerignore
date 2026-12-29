@@ -1,0 +1,19 @@
+# Only what the build needs: the Rust workspace, the entrypoint, the package's Compose file,
+# which the installer carries (decision 0188), and the key releases are signed with, which the
+# server checks their feed with (decision 0189).
+*
+!Cargo.toml
+!Cargo.lock
+!rust-toolchain.toml
+!crates/
+!third_party/
+!apps/client/src-tauri/Cargo.toml
+!apps/client/src-tauri/build.rs
+!apps/client/src-tauri/src/
+!deploy/entrypoint.sh
+!deploy/compose.yaml
+!deploy/cosign.pub
+crates/*/fuzz/target/
+crates/*/fuzz/corpus/
+crates/*/fuzz/artifacts/
+**/.DS_Store

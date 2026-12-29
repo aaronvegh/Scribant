@@ -1,0 +1,29 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.vered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform y4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000001615a@acme.example>
+Subject:nal-Recipient: rfc644; slow@outside.example
+Action: delayed
+Status: 5.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@mple
+Action: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.example>
+Subject: Your order
+--b--

@@ -1,0 +1,6 @@
+/* How far a device has got in getting an org: a bar across the workspace, under the app bar.
+   Every colour, font, radius and spacing value is a token, or a multiple of one. */
+
+.cl-org-progress {
+  padding: calc(var(--cl-gap) * 0.5) var(--cl-gap) 0;
+}

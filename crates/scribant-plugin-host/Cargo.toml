@@ -1,0 +1,36 @@
+[package]
+name = "scribant-plugin-host"
+description = "The host side of the Scribant SDK: runs apps against the store, within each user's permissions and each app's scopes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+scribant-authz.workspace = true
+scribant-model.workspace = true
+scribant-sdk.workspace = true
+scribant-store.workspace = true
+futures.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+scribant-chat.workspace = true
+scribant-issues.workspace = true
+scribant-docs-app.workspace = true
+scribant-mail.workspace = true
+scribant-test-app.workspace = true
+ring.workspace = true
+sqlx.workspace = true
+testcontainers.workspace = true
+testcontainers-modules.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

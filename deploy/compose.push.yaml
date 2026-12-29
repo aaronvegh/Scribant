@@ -1,0 +1,30 @@
+# The push relay (spec 5.10, decision 0143), on our instance alone: every Scribant server sends
+# its pushes through it, and it sends them on through Apple. Add this file to `COMPOSE_FILE` in
+# `.env`; README.md says how to set it up.
+#
+# It runs from the server's image, on the install's private network, where the server reaches
+# it at http://push:8080 and passes it what is sent to its host name ([push_front] in
+# server.toml). Its port is not published. Apple's push key is given to it alone.
+
+services:
+  push:
+    image: ${SCRIBANT_IMAGE:-ghcr.io/aaronvegh/scribant-server:latest}
+    restart: unless-stopped
+    command: ["push-relay"]
+    volumes:
+      - push-data:/var/lib/scribant-push
+      - ./config/push:/etc/scribant-push:ro
+    secrets:
+      - apns_key
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "5"
+
+volumes:
+  push-data:
+
+secrets:
+  apns_key:
+    file: ./secrets/apns_key.p8

@@ -1,0 +1,21 @@
+[package]
+name = "scribant-sdk"
+description = "The interface Scribant apps and plugins are written against: context, objects, links, grants, directory, annotations and settings"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+scribant-model.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+uuid.workspace = true
+
+[lints]
+workspace = true

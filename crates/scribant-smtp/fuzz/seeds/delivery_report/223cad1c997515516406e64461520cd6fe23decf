@@ -1,0 +1,19 @@
+Report2; a@x.example
+Action:  Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/re ro;tpòeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+Status: 4.4.1
+--bersion: 1.0
+Conten;-Type: multipart/re ro;tpòeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm e.example>
+Subject: You!r order=
+--0 no

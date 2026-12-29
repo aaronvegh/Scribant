@@ -1,0 +1,29 @@
+From: AILERAÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ00-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Vexample>
+To: bounce+0192e4MIME-Vexample>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--bersion: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Meskage-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.example>
+SIIIIIIIIIIIIIIIa0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--bersion: 1.0
+Cont:nd ail sD 

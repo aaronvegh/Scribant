@@ -1,0 +1,117 @@
+/* The date and time field and its calendar. Every colour, font, radius and spacing value is a
+   token, or a multiple or mix of tokens; the rest is layout. */
+
+.cl-date-box {
+  cursor: default;
+}
+
+.cl-date-input {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-date-segment {
+  padding: 0.1em 0.12em;
+  border-radius: calc(var(--cl-radius-small) * 0.5);
+  outline: none;
+  caret-color: transparent;
+}
+
+/* Each editable part is at least 24 px each way, WCAG 2.2's smallest target. */
+.cl-date-segment:not([data-type="literal"]) {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  box-sizing: border-box;
+}
+
+.cl-date-segment[data-type="literal"] {
+  padding-inline: 0;
+  color: var(--cl-muted);
+}
+
+.cl-date-segment[data-placeholder] {
+  color: var(--cl-faint);
+}
+
+.cl-date-segment[data-focused] {
+  background: var(--cl-accent);
+  color: var(--cl-accent-text);
+}
+
+.cl-calendar {
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  color: var(--cl-ink);
+}
+
+.cl-calendar-header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.4);
+  margin-block-end: calc(var(--cl-gap) * 0.5);
+}
+
+.cl-calendar-heading {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+  text-align: center;
+}
+
+.cl-calendar-grid {
+  border-collapse: collapse;
+}
+
+.cl-calendar-grid th {
+  padding-block-end: calc(var(--cl-gap) * 0.3);
+  color: var(--cl-muted);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-calendar-cell {
+  display: grid;
+  place-items: center;
+  inline-size: 2.2em;
+  block-size: 2.2em;
+  border-radius: var(--cl-radius-small);
+  outline: none;
+  cursor: default;
+}
+
+.cl-calendar-cell[data-outside-month] {
+  display: none;
+}
+
+.cl-calendar-cell[data-hovered] {
+  background: var(--cl-chip);
+}
+
+.cl-calendar-cell[data-selected] {
+  background: var(--cl-accent);
+  color: var(--cl-accent-text);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-calendar-cell[data-disabled],
+.cl-calendar-cell[data-unavailable] {
+  color: var(--cl-faint);
+}
+
+.cl-calendar-cell[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 1px;
+}
+
+/* Under touch, where seven days would not fit across the screen, as at Dynamic Type's largest
+   sizes, they get smaller, rather than running off it. */
+:root[data-idiom="touch"] .cl-calendar-cell {
+  inline-size: min(2.2em, calc((100vw - 4em) / 7));
+  block-size: min(2.2em, calc((100vw - 4em) / 7));
+}

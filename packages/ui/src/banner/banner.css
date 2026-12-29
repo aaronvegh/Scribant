@@ -1,0 +1,119 @@
+/* Banners. Each tone's text, icon and close button are in the tone's text colour, checked against
+   its fill by the token build. Every colour, font, radius and spacing value is a token, or a
+   multiple or mix of tokens; the rest is layout. */
+
+.cl-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 0.8);
+  box-sizing: border-box;
+  padding: calc(var(--cl-gap) * 0.8) calc(var(--cl-gap) * 1.2);
+  border-radius: var(--cl-radius-small);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  line-height: 1.45;
+}
+
+/* Info is on the chip, not the soft accent: in Paper the soft accent is close to the danger fill. */
+.cl-banner[data-tone="info"] {
+  background: var(--cl-chip);
+  color: var(--cl-ink);
+}
+
+.cl-banner[data-tone="info"] .cl-banner-icon {
+  color: var(--cl-accent);
+}
+
+.cl-banner[data-tone="outside"] {
+  background: var(--cl-outside);
+  color: var(--cl-outside-text);
+}
+
+.cl-banner[data-tone="success"] {
+  background: var(--cl-success);
+  color: var(--cl-success-text);
+}
+
+.cl-banner[data-tone="danger"] {
+  background: var(--cl-danger);
+  color: var(--cl-danger-text);
+}
+
+/* The icon and the text, on the text's first baseline: the icon stays on the first line however
+   many follow. */
+.cl-banner-body {
+  display: flex;
+  flex: 1 1 16em;
+  align-items: baseline;
+  gap: calc(var(--cl-gap) * 0.7);
+  min-inline-size: 0;
+}
+
+/* A line of text tall, with the icon centred in it; the empty text gives it a baseline. */
+.cl-banner-icon-box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  block-size: 1.45em;
+}
+
+.cl-banner-icon-box::before {
+  content: "\200b";
+}
+
+.cl-banner-icon {
+  inline-size: 1.15em;
+  block-size: 1.15em;
+}
+
+/* A long address breaks rather than running past the banner's edge, as at large text. */
+.cl-banner-text {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.cl-banner-title {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+}
+
+.cl-banner-dismiss {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--ui-control);
+  block-size: var(--ui-control);
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-banner-dismiss[data-hovered] {
+  background: color-mix(in srgb, var(--cl-ink) 8%, transparent);
+}
+
+.cl-banner-dismiss[data-focus-visible] {
+  outline: 2px solid currentcolor;
+  outline-offset: 0;
+}
+
+.cl-banner-dismiss-icon {
+  inline-size: 1.15em;
+  block-size: 1.15em;
+}

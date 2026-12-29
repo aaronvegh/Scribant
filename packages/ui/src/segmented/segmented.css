@@ -1,0 +1,82 @@
+/* Segmented control: a pill with the chosen option filled in ink, as in the Appearance mockup. Ink
+   on the tile is the same pair as body text, so it meets 4.5:1 in every theme. Every colour, font,
+   radius and spacing value is a token, or a multiple or mix of tokens; the rest is layout. */
+
+.cl-segmented {
+  display: inline-flex;
+  flex: none;
+  gap: calc(var(--cl-gap) * 0.2);
+  box-sizing: border-box;
+  min-block-size: var(--ui-control);
+  padding: calc(var(--cl-gap) * 0.25);
+  border: 1px solid var(--cl-control-border);
+  /* A pill at any height: a radius past half the height is drawn as half the height. */
+  border-radius: 10em;
+  background: var(--cl-tile);
+}
+
+.cl-segment {
+  padding: 0 calc(var(--cl-gap) * 1.1);
+  border: none;
+  border-radius: 10em;
+  background: transparent;
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+  line-height: 1.2;
+  white-space: nowrap;
+  outline: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-segment[data-hovered]:not([data-selected]) {
+  background: var(--cl-chip);
+  color: var(--cl-ink);
+}
+
+.cl-segment[data-selected] {
+  background: var(--cl-ink);
+  color: var(--cl-tile);
+}
+
+.cl-segment[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
+}
+
+.cl-segmented[data-disabled] {
+  border-color: var(--cl-border);
+}
+
+.cl-segmented[data-disabled] .cl-segment {
+  color: var(--cl-faint);
+}
+
+.cl-segmented[data-disabled] .cl-segment[data-selected] {
+  background: var(--cl-chip);
+}
+
+/* Under touch (decision 0132), as iOS draws a segmented control: every segment as wide as the
+   widest, and across the width where the control is given it. */
+:root[data-idiom="touch"] .cl-segmented {
+  display: inline-grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+}
+
+/* At large Dynamic Type the segments share the width they are given and their words wrap,
+   rather than the control running off the screen (WCAG 1.4.10). */
+:root[data-idiom="touch"] .cl-segmented {
+  grid-auto-columns: minmax(0, 1fr);
+  max-inline-size: 100%;
+}
+
+:root[data-idiom="touch"] .cl-segment {
+  min-inline-size: 0;
+  padding-block: calc(var(--cl-gap) * 0.3);
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-align: center;
+}

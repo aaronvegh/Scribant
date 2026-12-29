@@ -1,0 +1,26 @@
+Report2; a@x.example
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; 55ivery Syst%em <MAILER-DAEMON@mx.outside.e¼xample>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Versio.01: n
+Content-Type: multipart/repozt; òeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: ted
+Sary="b"
+
+--b
+Cvontent-Type: ted
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+age-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.example>
+Subject: Your order
+-50 nDAEMON@mx.outside.e¼xample>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Versio.01: n
+Content-Type: multipart/repozt; òeport-type=delivery-status; boundary="o

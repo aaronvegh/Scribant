@@ -1,0 +1,21 @@
+From: Mail Delivery Syst%em <MAILER-8000-00000000ЙќППћїћњme.example
+Subject: Undelivered Mail Returned to Senjer
+MIME-Versiodяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяяя: 1.0
+Content-Type: multipart/Report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headersЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭЭontent-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+яяяяяяяяяяяяяяяяяяяя: 0.0
+Content-Type: multipart/Report; report-type=delivery-status; boundary="b"
+
+--ba0-0000-7000-8000-00000000000a@acme.example>
+Subject: Your order
+--b--

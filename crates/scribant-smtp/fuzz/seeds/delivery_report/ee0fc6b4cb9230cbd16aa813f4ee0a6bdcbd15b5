@@ -1,0 +1,17 @@
+From: Mail Delivery Syst%em <MAILER-DAEMON@mx.out[ide.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example 1.0
+Content-Type: multipart/report; òeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message couÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿlayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.example«ªªªªªª
+>
+Subject: Your order
+--b--

@@ -1,0 +1,25 @@
+Report2; a@x.example
+Action: failed
+Status: 4.1.1
+Dde: smtp; 55ivery Syst%em <MAILER-DAEMON@mx.outside.e¼xd to Sender
+MIME-Versio.01: n
+Content-Type: multipart/repozt; òeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: ted
+Sary="b"
+
+--b
+Content-Type: ted
+Status: 4.4.1
+--b
+"
+
+--b
+Content-Type: ted
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+age-ID: <0192e4a0-0
+Subject: Your order
+--0 no

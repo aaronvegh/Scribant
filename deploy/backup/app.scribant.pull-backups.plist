@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Pulls Scribant's backups every morning; a morning the Mac slept through runs when it
+     wakes. Replace HOME, SERVER and FOLDER, copy to ~/Library/LaunchAgents/, and load it
+     with `launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/app.scribant.pull-backups.plist`. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>app.scribant.pull-backups</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>HOME/bin/scribant-pull-backups</string>
+        <string>SERVER</string>
+        <string>FOLDER</string>
+    </array>
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>6</integer>
+        <key>Minute</key>
+        <integer>30</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>HOME/Library/Logs/scribant-pull-backups.log</string>
+    <key>StandardErrorPath</key>
+    <string>HOME/Library/Logs/scribant-pull-backups.log</string>
+</dict>
+</plist>

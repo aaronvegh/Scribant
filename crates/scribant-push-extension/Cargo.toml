@@ -1,0 +1,25 @@
+[package]
+name = "scribant-push-extension"
+description = "The Rust side of Scribant's Notification Service Extension on iOS (spec 5.10, decision 0144): it signs in as the device, fetches what a push woke it for, and words the alert"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+# A static library the extension links, and a Rust library for the tests.
+crate-type = ["staticlib", "rlib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+scribant-client-core.workspace = true
+fluent-bundle = "0.16"
+serde.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["rt", "time"] }
+tracing.workspace = true
+unic-langid = "0.9"

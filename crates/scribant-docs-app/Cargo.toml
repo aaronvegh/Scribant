@@ -1,0 +1,20 @@
+[package]
+name = "scribant-docs-app"
+description = "Scribant's Docs app: comments on documents, their threads resolved, and named versions, on the SDK alone (spec 8.4, decision 0108)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+# Marks an app crate: `scripts/app-deps.mjs` allows it no workspace dependency but the SDK.
+[package.metadata.scribant]
+app = true
+
+[dependencies]
+scribant-sdk.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

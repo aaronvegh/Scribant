@@ -1,0 +1,1467 @@
+# The fixture org's script (decision 0071): a small software team building Harbor, a
+# scheduling and dispatch app for field-service companies. Everyone here is made up, except
+# the Owner and Claude, whose names come from the command line. See `plan.rs` for the format.
+
+groups = ["Engineering", "Design", "Product", "Support", "Finance", "Leadership"]
+
+[space]
+name = "Harbor"
+description = "Where the team builds Harbor"
+
+[owner]
+title = "Founder"
+groups = ["Leadership", "Product"]
+folders = ["Finance", "Hiring", "Vendors"]
+labels = ["Follow up", "Q4 planning", "Customers"]
+file_from = ["billing"]
+away_subject = "Away until next Monday"
+away_text = "Thanks for your mail. I'm away this week with patchy signal and back next Monday. For anything urgent about engineering, Maya can help; for money, Hannah."
+draft_subject = "Thoughts on the 2027 roadmap"
+draft_text = "Team,\n\nBefore we sit down to plan next year, a few things I keep coming back to:\n\n- Offline mode is the thing customers ask about most.\n- We should decide whether the route optimiser is a product or a feature.\n- "
+scheduled_subject = "Monday: the quarter in review"
+scheduled_text = "Morning all,\n\nA quick look back at the quarter before our planning day on Thursday. Please skim it before then; it will save us an hour."
+
+[[owner.templates]]
+name = "Interview follow-up"
+subject = "Next steps"
+text = "Thanks for making the time to talk with us. We enjoyed it. I'll be back in touch by the end of the week with next steps."
+
+[[owner.templates]]
+name = "Customer check-in"
+subject = "Checking in"
+text = "Hi,\n\nIt's been a few weeks since you started with Harbor, and I wanted to ask how it's going. Is there anything getting in your way?"
+
+[claude]
+title = "AI teammate"
+groups = ["Engineering"]
+
+[[people]]
+name = "Maya Okafor"
+title = "Head of Engineering"
+groups = ["Engineering", "Leadership"]
+
+[[people]]
+name = "Tomás Reyes"
+title = "Backend engineer"
+groups = ["Engineering"]
+
+[[people]]
+name = "Priya Raman"
+title = "Frontend engineer"
+groups = ["Engineering"]
+
+[[people]]
+name = "Jonah Feld"
+title = "Infrastructure engineer"
+groups = ["Engineering"]
+
+[[people]]
+name = "Aiko Tanaka"
+title = "Mobile engineer"
+groups = ["Engineering"]
+
+[[people]]
+name = "Dev Patel"
+title = "Release and QA engineer"
+groups = ["Engineering"]
+
+[[people]]
+name = "Lena Novak"
+title = "Lead product designer"
+groups = ["Design", "Product"]
+
+[[people]]
+name = "Sam Whitaker"
+title = "Product designer"
+groups = ["Design"]
+
+[[people]]
+name = "Grace Liu"
+title = "Product manager"
+groups = ["Product", "Leadership"]
+
+[[people]]
+name = "Rosa Martín"
+title = "Support lead"
+groups = ["Support"]
+
+[[people]]
+name = "Kwame Mensah"
+title = "Customer support"
+groups = ["Support"]
+
+[[people]]
+name = "Hannah Berg"
+title = "Finance and operations"
+groups = ["Finance", "Leadership"]
+
+[[people]]
+name = "Oliver Strand"
+title = "Customer success"
+groups = ["Support", "Product"]
+
+[[mailboxes]]
+address = "support"
+name = "Support"
+group = "Support"
+
+[[mailboxes]]
+address = "billing"
+name = "Billing"
+group = "Finance"
+
+[[channels]]
+name = "engineering"
+kind = "open"
+topic = "Building Harbor: code, reviews and questions"
+groups = ["Engineering", "Design", "Product"]
+by = "Maya Okafor"
+
+[[channels]]
+name = "design"
+kind = "open"
+topic = "Work in progress, critique welcome"
+groups = ["Design", "Product", "Engineering"]
+by = "Lena Novak"
+
+[[channels]]
+name = "product"
+kind = "open"
+topic = "What we build next, and why"
+groups = ["everyone"]
+by = "Grace Liu"
+
+[[channels]]
+name = "support"
+kind = "open"
+topic = "Customer questions and escalations"
+groups = ["Support", "Engineering", "Product"]
+by = "Rosa Martín"
+
+[[channels]]
+name = "releases"
+kind = "announcement"
+topic = "What shipped, and when"
+groups = ["everyone"]
+by = "Dev Patel"
+
+[[channels]]
+name = "incidents"
+kind = "open"
+topic = "Something is broken: say so here first"
+groups = ["Engineering", "Support"]
+by = "Jonah Feld"
+
+[[channels]]
+name = "random"
+kind = "open"
+topic = "Lunch, links and the office plant"
+groups = ["everyone"]
+by = "owner"
+
+[[channels]]
+name = "customer-feedback"
+kind = "open"
+topic = "What customers tell us, in their words"
+groups = ["everyone"]
+by = "Oliver Strand"
+
+[[channels]]
+name = "standup"
+kind = "open"
+topic = "Yesterday, today, blockers"
+groups = ["Engineering"]
+by = "Maya Okafor"
+
+[[channels]]
+name = "hiring"
+kind = "private"
+topic = "Open roles and candidates"
+groups = ["Leadership"]
+by = "owner"
+
+[[channels]]
+name = "leadership"
+kind = "private"
+topic = "Plans, numbers and hard calls"
+groups = ["Leadership"]
+by = "owner"
+
+[words]
+customer = ["Fairview Plumbing", "Brightline HVAC", "Cedar & Pine Landscaping", "Atlas Electric", "Summit Roofing", "Bluewater Pools", "Keystone Pest Control", "Harbourside Cleaning"]
+feature = ["the dispatch board", "recurring jobs", "the technician app", "invoicing", "the customer portal", "route planning", "job photos", "the calendar sync", "quotes", "the reports page"]
+part = ["the sync engine", "the job API", "the notification service", "the billing worker", "the search index", "the scheduler", "the import tool", "the auth service"]
+screen = ["job details", "the week view", "the invoice editor", "settings", "the technician list", "onboarding", "the map"]
+version = ["2.14", "2.15", "2.16", "2.17", "2.18", "2.19"]
+food = ["dumplings", "the Thai place", "tacos", "the new ramen bar", "sandwiches from the deli", "pizza"]
+weekday = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+number = ["two", "three", "four", "five", "a dozen"]
+percent = ["8%", "12%", "15%", "20%", "30%"]
+amount = ["$1,200", "$2,450", "$480", "$3,900", "$760", "$12,000"]
+vendor = ["Fastly", "Linear", "Figma", "the accountants", "the insurance broker", "AWS", "Postmark"]
+
+# --- Chat --------------------------------------------------------------------------------
+
+[[scenes]]
+where = "standup"
+weight = 6
+lines = [
+  "A: Yesterday: finished the retry logic in {part}. Today: tests, then review. No blockers.",
+  "B: Yesterday: paired with {A} on {feature}. Today: the empty states for {screen}. Blocked on copy from design.",
+  "C: Yesterday was mostly reviews. Today I'm on the flaky test in {part}, then the {version} release notes.",
+  "D: Out at the dentist this morning, back by noon.",
+]
+react = ["A 3 👍"]
+
+[[scenes]]
+where = "standup"
+weight = 5
+lines = [
+  "A: Today: chasing the memory growth in {part}. Could use a second pair of eyes after lunch, @B?",
+  "B> Sure, 2pm?",
+  "A> 👍",
+  "C: Yesterday: shipped the fix for {customer}'s duplicate invoices. Today: {feature} polish.",
+]
+
+[[scenes]]
+where = "engineering"
+weight = 4
+lines = [
+  "A: PR is up for the new pagination in {part}. It's bigger than I'd like, sorry. The interesting bit is the cursor encoding.",
+  "B> Looking now.",
+  "B> Left a few comments. The cursor should include the id as a tiebreak, otherwise two rows with the same timestamp can be skipped.",
+  "A> Good catch. Fixed and added a test with identical timestamps.",
+  "B> Approved 🚢",
+]
+react = ["C 0 👀"]
+
+[[scenes]]
+where = "engineering"
+weight = 3
+lines = [
+  "A: Does anyone know why {part} retries five times before giving up? Five seems arbitrary.",
+  "B> It was three, then {customer} had an outage on their side and we lost a batch of jobs. Five covered it. No science.",
+  "C> We should probably make it time-based instead: keep retrying for ten minutes with backoff.",
+  "A> I'll write that up as a ticket.",
+]
+
+[[scenes]]
+where = "engineering"
+weight = 3
+lines = [
+  "A: Heads up: I'm upgrading Postgres on staging tonight. Expect it to be down for about 20 minutes around 7.",
+  "B: Thanks for the warning. Anything we should hold off merging?",
+  "A> Migrations. Everything else is fine.",
+]
+react = ["* 0 👍"]
+pin = 0
+
+[[scenes]]
+where = "engineering"
+weight = 3
+lines = [
+  "A: @B I think the bug {customer} reported is in the timezone handling for recurring jobs. A job set for 8am drifts to 9am after the clocks change.",
+  "B> Ugh. We store the local time and the offset, and the offset is from the day it was created.",
+  "A> Right. We need the zone name, not the offset.",
+  "B> I'll take it. Want to pair on the migration?",
+  "A> Yes. Tomorrow morning?",
+]
+
+[[scenes]]
+where = "engineering"
+weight = 2
+lines = [
+  "A: Proposal: we drop support for iOS 17 in the technician app with {version}. Under 2% of active devices, and it would let us use the new background tasks API.",
+  "B> +1. Can we check which customers those devices belong to first? If it's all one company we should warn them.",
+  "C> I can pull that. Give me an hour.",
+  "C> Spread across 9 companies, no more than 2 devices each. I think we're fine with a warning in the release notes.",
+  "A> Great, I'll write the note.",
+]
+react = ["B 3 🙏"]
+
+[[scenes]]
+where = "engineering"
+weight = 2
+lines = [
+  "A: @B could you look at why the nightly build got slower? It went from 14 to 22 minutes last week.",
+  "B> Looked at the last 20 runs. The jump is from the day the image processing crate was added: it builds its C dependency from source every time because the cache key includes the target directory. Proposed a fix that caches it separately; the build is back to 15 minutes on the branch.",
+  "A> Nice. Merging.",
+]
+react = ["* 1 🎉"]
+fixed = { B = "claude" }
+
+[[scenes]]
+where = "engineering"
+weight = 3
+lines = [
+  "A: Is anyone else seeing the login test fail locally? It passes on CI.",
+  "B> Yes, if your machine is set to a 24-hour clock. It formats the time and compares strings.",
+  "A> Of course it does.",
+  "B> I'll fix it now.",
+]
+edit = [3, "I'll fix it now, and look for other tests that compare formatted dates."]
+
+[[scenes]]
+where = "engineering"
+weight = 2
+lines = [
+  "A: Reminder that code freeze for {version} is {weekday} at noon. If your change isn't merged by then, it goes in the next one.",
+  "B: Is the new {feature} going in?",
+  "A> Behind a flag, yes. We turn it on for {customer} first.",
+]
+pin = 0
+
+[[scenes]]
+where = "engineering"
+weight = 2
+lines = [
+  "A: I wrote up how {part} handles a job that is edited on two devices at once. Short version: last write wins per field, and we show the technician what changed. Comments welcome.",
+  "B> Read it. What happens when one edit is a delete?",
+  "A> The delete wins, and the other device sees the job as removed. We could do better, but it's rare.",
+  "C> Can we at least keep the edit somewhere, so support can recover it?",
+  "A> Yes, that's cheap. I'll add it.",
+]
+
+[[scenes]]
+where = "design"
+weight = 4
+lines = [
+  "A: New pass at {screen}. The main change: the actions move to the top, so the technician doesn't have to scroll on a phone.",
+  "B> Much better. The secondary actions feel a bit hidden in the menu though.",
+  "C> Agree with {B}. Could the two most used ones stay as buttons?",
+  "A> I'll try a version with Start and Complete visible and the rest in the menu.",
+]
+react = ["* 0 😍"]
+
+[[scenes]]
+where = "design"
+weight = 3
+lines = [
+  "A: Running a quick test with three dispatchers from {customer} this week on the new dispatch board. Anyone want to sit in?",
+  "B> Me, if it's not {weekday}.",
+  "C> I'd love to listen in on one.",
+  "A: Notes from the first session: they all tried to drag jobs onto a technician's name, not onto the timeline. We should support both.",
+]
+
+[[scenes]]
+where = "design"
+weight = 2
+lines = [
+  "A: Should overdue jobs be red? Red already means \"cancelled\" in the calendar, and dispatchers keep mixing them up.",
+  "B> What about orange for overdue, and cancelled jobs struck through and grey?",
+  "A> I like it. Struck through reads as cancelled without colour at all, which also helps colour-blind users.",
+]
+
+[[scenes]]
+where = "design"
+weight = 2
+lines = [
+  "A: The icon set update is in Figma. 40 new icons, mostly for job types: boiler, gutter, pest, pool and so on.",
+  "B> These are lovely. The pool one looks a bit like a bathtub.",
+  "A> It is a bit bathtubby. I'll redo it.",
+]
+react = ["B 0 ✨", "C 2 😂"]
+
+[[scenes]]
+where = "product"
+weight = 3
+lines = [
+  "A: Three customers asked about offline mode for the technician app this month alone. I think it's time we scoped it properly.",
+  "B> Agreed. It's the biggest thing we're missing against the competition.",
+  "C> It's also the biggest thing we could get wrong. Conflicts, photos taken offline, invoices created offline…",
+  "A> Let's do a one-week spike before we commit to anything. @C, would you lead it?",
+  "C> Happy to.",
+]
+pin = 0
+
+[[scenes]]
+where = "product"
+weight = 3
+lines = [
+  "A: Usage numbers for {feature} after a month: 41% of companies have tried it, 18% use it weekly. Better than I expected.",
+  "B> What do the 18% have in common?",
+  "A> Mostly larger teams, 10+ technicians. Smaller ones don't seem to need it.",
+  "C> Interesting. That's an argument for putting it in the bigger plan.",
+]
+
+[[scenes]]
+where = "product"
+weight = 2
+lines = [
+  "A: Draft of the Q4 priorities is in the shared doc. Top three: offline mode spike, faster invoicing, and the customer portal redesign.",
+  "B> Where does route planning land?",
+  "A> Fourth. It's important but nobody is blocked by it.",
+  "B> Fair. Can we at least fix the bug where it ignores lunch breaks?",
+  "A> Yes, that one's a bug, not a feature 🙂",
+]
+
+[[scenes]]
+where = "product"
+weight = 2
+lines = [
+  "A: {customer} wants to know if we can import their jobs from a spreadsheet. They have about 3,000 recurring jobs.",
+  "B> The import tool handles that already, as long as the columns match.",
+  "A> They'll need help matching them. Could support run it with them?",
+  "C> Yes, send them my way.",
+]
+
+[[scenes]]
+where = "support"
+weight = 5
+lines = [
+  "A: {customer} says their technicians can't see today's jobs in the app. Started about an hour ago.",
+  "B> Checking. Is it everyone or a few people?",
+  "A> Everyone at that company.",
+  "B> Found it: their account was moved to the new region and the app is still pointing at the old one. Fixed, they need to pull to refresh.",
+  "A> Thank you! Told them.",
+]
+react = ["A 3 🙏"]
+
+[[scenes]]
+where = "support"
+weight = 4
+lines = [
+  "A: Is there a way to merge two customer records? {customer} imported the same customer twice and now has two histories.",
+  "B> Not in the app. There's an admin script. Send me both ids and I'll merge them.",
+  "A> Sent in a DM.",
+]
+
+[[scenes]]
+where = "support"
+weight = 3
+lines = [
+  "A: Third ticket this week asking why the invoice PDF has the wrong logo. All three uploaded a new logo and the PDF still shows the old one.",
+  "B> The PDFs are cached for a day. We should clear the cache when the logo changes.",
+  "C> I'll open a ticket. Small fix.",
+  "A> Thanks. I'll tell them it's known and coming.",
+]
+
+[[scenes]]
+where = "support"
+weight = 3
+lines = [
+  "A: Quiet morning. Tickets are down to {number} open, all waiting on customers.",
+  "B: Nice work. Want to look at the docs for {feature} while it's quiet? Half our questions about it are answered by a missing paragraph.",
+  "A> On it.",
+]
+
+[[scenes]]
+where = "incidents"
+weight = 2
+lines = [
+  "A: Seeing a spike of 500s from {part}. Looking.",
+  "B> Same here. Started at the deploy 10 minutes ago?",
+  "A> Yes. Rolling back.",
+  "A> Rolled back, errors are back to normal. The new build expected a column that the migration hadn't added yet on one replica.",
+  "C> Write-up please, and let's make deploys wait for migrations on every replica.",
+  "A> Will do.",
+]
+pin = 0
+react = ["* 3 🙏"]
+
+[[scenes]]
+where = "incidents"
+weight = 2
+lines = [
+  "A: Notifications are delayed by about 15 minutes. The queue is backed up.",
+  "B> One of the workers is stuck on a job with a huge attachment. Killing it.",
+  "B> Queue is draining. Should be caught up in five minutes.",
+  "A> Confirmed, back to normal. Let's add a size limit on that job.",
+]
+
+[[scenes]]
+where = "incidents"
+weight = 1
+lines = [
+  "A: Status page shows a degraded email provider. Invoice emails may be slow for the next while.",
+  "B> Should we tell customers proactively?",
+  "C> Yes, a short banner in the app. I'll draft it.",
+]
+
+[[scenes]]
+where = "releases"
+weight = 3
+lines = [
+  "A: Harbor {version} is out 🎉\n\n- {feature}: faster to load, and remembers your filters\n- Fixed duplicate invoices when a job is completed twice\n- Fixed recurring jobs drifting after the clocks change\n\nThe technician app update is rolling out over the next two days.",
+]
+react = ["* 0 🎉", "* 0 🚀"]
+
+[[scenes]]
+where = "releases"
+weight = 1
+lines = [
+  "A: The technician app {version} is paused at 20% of devices while we look at a crash on older Android phones. More soon.",
+  "A: Fixed in {version}.1, rolling out again.",
+]
+react = ["* 1 👍"]
+
+[[scenes]]
+where = "random"
+weight = 4
+lines = [
+  "A: Anyone up for {food} at 12:30?",
+  "B: Yes!",
+  "C: Can't today, I'm on a call 😢",
+  "D: I'm in.",
+]
+react = ["B 0 🍜"]
+
+[[scenes]]
+where = "random"
+weight = 3
+lines = [
+  "A: The office plant has a new leaf. It survived the summer.",
+  "B: Who has been watering it? It certainly hasn't been me.",
+  "C: Me, every {weekday}. It likes to be talked to.",
+]
+react = ["* 0 🌱"]
+
+[[scenes]]
+where = "random"
+weight = 2
+lines = [
+  "A: Saw this and thought of all of us: a field-service company that still dispatches by fax. In 2026.",
+  "B: Is that a lead? 😄",
+  "A> I already sent it to {B} in sales. Kidding. Mostly.",
+]
+
+[[scenes]]
+where = "random"
+weight = 2
+lines = [
+  "A: Happy birthday @B! 🎂",
+  "C: Happy birthday! 🎉",
+  "D: Happy birthday {B}!",
+  "B: Thank you all ☺️",
+]
+react = ["* 0 🎂"]
+
+[[scenes]]
+where = "random"
+weight = 2
+lines = [
+  "A: Book club, such as it is, is reading \"The Design of Everyday Things\" this month. All welcome.",
+  "B: I have a copy to lend.",
+]
+
+[[scenes]]
+where = "customer-feedback"
+weight = 4
+lines = [
+  "A: From {customer}: \"The new dispatch board saves me about an hour every morning. I used to do this on a whiteboard.\"",
+  "B> Love this. Sharing with the team that built it.",
+]
+react = ["* 0 ❤️"]
+
+[[scenes]]
+where = "customer-feedback"
+weight = 3
+lines = [
+  "A: From {customer}: \"Our technicians keep forgetting to take photos before they start. Can the app remind them?\"",
+  "B> We could make photos required for certain job types. Some companies would love that, others would hate it.",
+  "C> Make it a setting per job type?",
+  "B> That's what I'd do.",
+]
+
+[[scenes]]
+where = "customer-feedback"
+weight = 3
+lines = [
+  "A: From {customer}, less happy: \"Invoices take too long to send. It's five clicks for something we do 40 times a day.\"",
+  "B> Fair. Bulk send is on the list for Q4.",
+  "A> I'll tell them it's coming.",
+]
+
+[[scenes]]
+where = "hiring"
+weight = 3
+lines = [
+  "A: We have three good candidates for the backend role. Can we do final interviews next week?",
+  "B> Yes. I'd like {C} on the panel too, they'd work together most.",
+  "A> Good idea. I'll send invites.",
+]
+
+[[scenes]]
+where = "hiring"
+weight = 2
+lines = [
+  "A: Feedback on today's candidate: strong on systems, a little quiet in the pairing exercise. I'd say yes.",
+  "B> Same. They asked the best question of anyone so far, about how we test sync.",
+  "C> Yes from me too. Let's make an offer.",
+]
+react = ["* 2 👍"]
+
+[[scenes]]
+where = "leadership"
+weight = 3
+lines = [
+  "A: Revenue for last month is in. Up {percent} on the month before, mostly from {customer} moving to the bigger plan.",
+  "B> Great. Churn?",
+  "A> Two small accounts, both going out of business, not to a competitor.",
+  "C> That's about as good as churn gets.",
+]
+
+[[scenes]]
+where = "leadership"
+weight = 2
+lines = [
+  "A: I'd like to talk about on-call. Engineering has been paged {number} times this month, mostly at night. It's wearing people down.",
+  "B> Agreed. Can we see which alerts are actually urgent?",
+  "A> I've started a list. About half could wait until morning.",
+  "C> Let's fix those first, then talk about rotation size.",
+]
+
+[[scenes]]
+where = "leadership"
+weight = 2
+lines = [
+  "A: Board update is due {weekday}. I'll draft it; please send me one paragraph each by Wednesday.",
+  "B> Will do.",
+  "C> 👍",
+]
+
+[[scenes]]
+where = "direct"
+weight = 6
+lines = [
+  "A: Got a minute to look at something with me?",
+  "B: Sure, give me five.",
+  "A: Thanks. It's the {screen} layout on small phones.",
+]
+
+[[scenes]]
+where = "direct"
+weight = 5
+lines = [
+  "A: Thanks for the help earlier, that was a nasty one.",
+  "B: Any time. It was fun, in a strange way.",
+]
+react = ["B 0 ❤️"]
+
+[[scenes]]
+where = "direct"
+weight = 4
+lines = [
+  "A: Are you around tomorrow? I'd like to talk through {feature} before I write the spec.",
+  "B: Yes, I'm free after 2.",
+  "A: Perfect, I'll send an invite.",
+]
+
+[[scenes]]
+where = "direct"
+weight = 3
+lines = [
+  "A: Quick one: did {customer} ever get back to you about the import?",
+  "B: Not yet. I'll nudge them on {weekday}.",
+]
+
+[[scenes]]
+where = "direct"
+weight = 3
+lines = [
+  "A: I'm going to be a bit late tomorrow, school run.",
+  "B: No problem, thanks for letting me know.",
+]
+
+[[scenes]]
+where = "direct"
+weight = 2
+lines = [
+  "A: Do you have the link to the doc about {part}? I can't find it.",
+  "B: It's pinned in #engineering.",
+  "A: Of course it is. Thanks!",
+]
+
+[[scenes]]
+where = "group-direct"
+weight = 3
+lines = [
+  "A: Can we three find 30 minutes this week for {feature}? There are a couple of decisions I don't want to make alone.",
+  "B: {weekday} morning works for me.",
+  "C: Same.",
+  "A: Booked.",
+]
+
+[[scenes]]
+where = "group-direct"
+weight = 2
+lines = [
+  "A: Lunch on me on Friday, to say thanks for getting {version} out.",
+  "B: 🎉",
+  "C: You don't have to, but I won't say no.",
+]
+
+# --- Mail ----------------------------------------------------------------------------------
+
+[[mail]]
+from = "Finance"
+to = ["owner"]
+subject = "Approval: {vendor} renewal"
+text = "Hi {owner},\n\nOur annual contract with {vendor} renews at the end of the month. The price goes up by {percent}, to {amount} a year. I've checked the alternatives and none is clearly better.\n\nCan you approve the renewal?\n\nThanks,\n{A}"
+approval = true
+respond_days = 5
+then = ["B approve", "B: Approved. Thanks for checking the alternatives first.", "A: Thanks, renewed."]
+weight = 3
+
+[[mail]]
+from = "Engineering"
+to = ["owner"]
+cc = ["Leadership"]
+subject = "Budget for a second staging environment"
+text = "Hi {owner},\n\nWe keep blocking each other on staging. A second environment would cost about {amount} a month. I think it pays for itself in saved time within weeks.\n\nCould you approve it?\n\n{A}"
+approval = true
+respond_days = 3
+importance = "high"
+then = ["B: A good case. One question: can we turn it off at night and at weekends to halve the cost?", "A: Yes, easily. I'll set that up.", "B approve"]
+weight = 2
+
+[[mail]]
+from = "anyone"
+to = ["owner"]
+bcc = ["Finance"]
+subject = "Time off in two weeks"
+text = "Hi {owner},\n\nI'd like to take a long weekend in two weeks: the Friday and the Monday. My work for the sprint will be done by then, and reviews are covered. (Copying Hannah quietly for the leave calendar.)\n\nIs that OK?\n\n{A}"
+approval = true
+respond_days = 4
+then = ["B approve", "B: Of course. Enjoy it."]
+weight = 3
+
+[[mail]]
+from = "Leadership"
+to = ["group:Leadership"]
+subject = "Agenda for Thursday's planning day"
+text = "Hi all,\n\nHere's what I'd like us to cover on Thursday:\n\n1. The quarter in numbers (Hannah)\n2. Offline mode: spike results\n3. Hiring plan for next year\n4. On-call\n\nAdd anything you're missing by Wednesday.\n\n{A}"
+then = ["B: Could we add 15 minutes on pricing? Two customers asked about a plan between Team and Business.", "A: Added."]
+weight = 2
+
+[[mail]]
+from = "Support"
+to = ["@support"]
+cc = ["owner"]
+subject = "Escalation: {customer} can't send invoices"
+text = "Team,\n\n{customer} has been unable to send invoices since this morning. They're getting \"Something went wrong\" on every send. They send about 60 a day, so this is urgent for them.\n\nAccount: {customer}\nStarted: around 9am\nAffects: everyone at the company\n\n{A}"
+importance = "high"
+respond_days = 1
+then = ["M claim", "M: I'm on it. It looks like their email domain's settings changed overnight. I've asked them to check with their IT person.", "A: Thanks. They've fixed it on their side and invoices are going out again.", "M done"]
+weight = 3
+
+[[mail]]
+from = "Product"
+to = ["@support"]
+subject = "Question from {customer} about {feature}"
+text = "Hi support,\n\n{customer} asked whether {feature} can be limited to certain technicians. I think the answer is no today, but can you confirm and reply to them?\n\nThanks,\n{A}"
+then = ["M claim", "M: Confirmed, not today. I've told them it's on our list and added their name to the request."]
+weight = 3
+
+[[mail]]
+from = "Engineering"
+to = ["@support"]
+subject = "Heads up: {feature} change in {version}"
+text = "Hi support,\n\nIn {version}, {feature} changes how it handles jobs that cross midnight. They'll now show on both days. Some customers may ask about it; the release notes have a paragraph you can link to.\n\n{A}"
+then = ["M: Thanks for the heads up. I'll add it to our saved replies."]
+weight = 2
+
+[[mail]]
+from = "Support"
+to = ["@billing"]
+subject = "Refund request from {customer}"
+text = "Hi billing,\n\n{customer} was charged twice for last month after updating their card. Could you refund the duplicate charge of {amount}?\n\n{A}"
+then = ["M claim", "M: Refunded. It should reach them in 5 to 10 working days. I've told them.", "M done"]
+weight = 3
+
+[[mail]]
+from = "Product"
+to = ["@billing"]
+subject = "Discount for {customer}'s annual plan"
+text = "Hi,\n\n{customer} is ready to move to an annual plan if we can do {percent} off the first year. They're one of our larger accounts. Can we?\n\n{A}"
+approval = true
+respond_days = 3
+then = ["M claim", "M: That's within what we've agreed for annual plans. Approved; I'll send them the new invoice."]
+weight = 2
+
+[[mail]]
+from = "Finance"
+to = ["group:Leadership"]
+subject = "Monthly numbers"
+text = "Hi all,\n\nLast month in short:\n\n- Revenue: up {percent}\n- New customers: {number}\n- Churned: two small accounts\n- Cash: about 19 months of runway\n\nThe full sheet is in the finance folder. Questions welcome.\n\n{A}"
+then = ["B: Thanks. Great month.", "C: What was the biggest new account?", "A: {customer}, on the Business plan."]
+weight = 2
+
+[[mail]]
+from = "owner"
+to = ["group:Engineering"]
+cc = ["group:Product"]
+subject = "Thank you for {version}"
+text = "Hi all,\n\nI wanted to say thank you for getting {version} out. It was a big one, and customers have noticed: three of them wrote to say so this week.\n\nPizza is on me on Friday.\n\n{owner}"
+then = ["B: Thanks {owner}! It was a team effort.", "C: 🍕"]
+weight = 2
+
+[[mail]]
+from = "owner"
+to = ["Leadership"]
+subject = "Can you own the on-call review?"
+text = "Hi {B},\n\nWould you own a review of on-call this month? I'd like to know which pages could wait until morning, and what it would take to get night pages under two a week.\n\nCould you have something by the end of the month?\n\n{owner}"
+respond_days = 7
+then = ["B: Yes, happy to. I'll start with the last three months of pages.", "B: First findings attached in the doc: half the night pages come from two alerts. Fixing those first."]
+weight = 2
+
+[[mail]]
+from = "owner"
+to = ["Engineering"]
+cc = ["Leadership"]
+subject = "Offline mode spike"
+text = "Hi {B},\n\nThanks for taking on the offline spike. What I'd most like to learn in a week:\n\n- how conflicts would show to a technician\n- what we'd do with photos taken offline\n- a rough size for the whole thing\n\nNo need for polish. A short write-up is plenty.\n\n{owner}"
+respond_days = 10
+then = ["B: Will do. I'll share the write-up next {weekday}.", "B: Write-up is done: about 10 weeks for a first version, conflicts shown per field, photos uploaded in the background when back online.", "A: Thank you. Let's discuss on Thursday."]
+weight = 2
+
+[[mail]]
+from = "owner"
+to = ["claude"]
+subject = "Summary of this week's support tickets"
+text = "Hi Claude,\n\nCould you read this week's support tickets and send me a short summary: the top three themes, and anything that looks like a bug rather than a question?\n\nThanks"
+respond_days = 2
+then = ["B: Here's the summary.\n\nTop themes:\n1. Invoice PDFs showing an old logo (5 tickets): a caching bug, already ticketed.\n2. Recurring jobs after the clocks changed (3 tickets): fixed in the next release.\n3. How to import customers from a spreadsheet (3 tickets): answered; the docs could be clearer.\n\nOne looks like a new bug: a technician at {customer} sees jobs from another branch. I've asked support for the account details."]
+weight = 2
+
+[[mail]]
+from = "Engineering"
+to = ["claude"]
+subject = "Review: the migration for recurring jobs"
+text = "Hi Claude,\n\nCould you review the migration that moves recurring jobs from offsets to time zone names? I'm worried about jobs created during the clock change itself.\n\n{A}"
+then = ["B: Reviewed. The migration is right for every case except jobs created in the repeated hour when clocks go back: they'd move by an hour. I've left a comment with a fix: use the job's created time to pick the earlier of the two."]
+weight = 2
+
+[[mail]]
+from = "Design"
+to = ["owner"]
+cc = ["Product"]
+subject = "New onboarding: ready for a look"
+text = "Hi {owner},\n\nThe new onboarding flow is ready for a look. It's down from nine steps to four, and a new company can be dispatching their first job in about five minutes.\n\nThe prototype is in Figma. Would love your thoughts by {weekday}.\n\n{A}"
+respond_days = 4
+then = ["B: This is so much better. One thought: can we ask for the company's working hours later, not up front?", "A: Yes, we can move it to the first time they schedule a job.", "C: Love it."]
+weight = 2
+
+[[mail]]
+from = "Product"
+to = ["owner"]
+subject = "{customer} asking about a custom contract"
+text = "Hi {owner},\n\n{customer} wants a custom contract: a data processing agreement and a 99.9% uptime commitment. I think we can do both, but I'd like you to agree before I say yes.\n\n{A}"
+approval = true
+respond_days = 3
+then = ["B: The DPA is fine. For uptime, let's say 99.9% with service credits, not more. Approved on that basis.", "B approve"]
+weight = 2
+
+[[mail]]
+from = "Leadership"
+to = ["owner"]
+subject = "Offer for the backend role"
+text = "Hi {owner},\n\nWe'd like to make an offer to the candidate we saw on {weekday}. Salary at the middle of the band, start in about six weeks.\n\nCan you approve it?\n\n{A}"
+approval = true
+respond_days = 2
+importance = "high"
+then = ["B approve", "B: Approved. Let's move quickly, they have another offer."]
+weight = 2
+
+[[mail]]
+from = "anyone"
+to = ["group:Leadership"]
+subject = "Idea: a support rotation for engineers"
+text = "Hi,\n\nAn idea: each engineer spends one day a month answering support tickets with Rosa's team. We'd hear about problems sooner, and support would get faster answers on technical questions.\n\nWorth trying for a quarter?\n\n{A}"
+then = ["B: I like it. Let's try it from next month.", "C: Support would love this."]
+weight = 1
+
+[[mail]]
+from = "Finance"
+to = ["anyone"]
+subject = "Your expenses for last month"
+text = "Hi {B},\n\nI'm missing receipts for two of last month's expenses: the train on the 4th and the dinner on the 12th. Could you send them when you have a moment?\n\nThanks,\n{A}"
+respond_days = 5
+then = ["B: Sorry! Sent both just now.", "A: Got them, thanks."]
+weight = 2
+
+[[mail]]
+from = "owner"
+to = ["group:everyone"]
+subject = "Office closed on Friday"
+text = "Hi everyone,\n\nA reminder that the office is closed this Friday for the building's electrical work. Please work from home. The VPN and everything else will be up as usual.\n\n{owner}"
+weight = 1
+
+[[mail]]
+from = "Support"
+to = ["Engineering"]
+cc = ["@support"]
+subject = "Bug: technician sees another branch's jobs"
+text = "Hi {B},\n\nA technician at {customer} sees jobs from another branch of the same company in their app. The web app shows them correctly. Screenshots are in the ticket.\n\nCould you take a look?\n\n{A}"
+importance = "high"
+respond_days = 2
+then = ["B: Reproduced. The app caches the branch filter and doesn't clear it when someone moves branch. Fix is in review.", "A: Thanks, I'll let them know.", "B: Fixed in the next app release."]
+weight = 2
+
+[[mail]]
+from = "Engineering"
+to = ["owner"]
+cc = ["Engineering"]
+subject = "Proposal: retire the old reports page"
+text = "Hi {owner},\n\nThe new reports page covers everything the old one does, and only {number} companies have opened the old one in the last month. I'd like to retire it with {version}, with a month's notice in the app.\n\nOK to go ahead?\n\n{A}"
+approval = true
+respond_days = 7
+then = ["B: Yes, as long as we email those companies directly too.", "B approve", "C: I'll find out who they are."]
+weight = 2
+
+[[mail]]
+from = "anyone"
+to = ["owner"]
+subject = "One-to-one"
+text = "Hi {owner},\n\nCould we move our one-to-one this week to {weekday}? I have a customer call at the usual time.\n\n{A}"
+then = ["B: Sure, same time on {weekday}."]
+weight = 3
+
+[[mail]]
+from = "owner"
+to = ["Finance"]
+subject = "Insurance renewal"
+text = "Hi {B},\n\nThe insurance broker wrote to say our cover renews next month. Could you look over the new quote and let me know if anything has changed that we should worry about?\n\n{owner}"
+respond_days = 10
+then = ["B: Read it. Same cover, {percent} more. The cyber policy now asks for proof of backups, which we have. I'd renew."]
+weight = 1
+
+[[mail]]
+from = "Product"
+to = ["group:Engineering", "group:Design"]
+subject = "Customer interviews: what we learned"
+text = "Hi all,\n\nWe spoke to {number} customers about invoicing last month. The short version:\n\n- Sending is too slow when there are many invoices.\n- Most want to send invoices automatically when a job is completed.\n- Nobody uses the invoice notes field.\n\nThe full notes are in the product folder.\n\n{A}"
+then = ["B: Automatic sending sounds simple but needs a review step for some companies, I bet.", "A: Yes, two of them said exactly that."]
+weight = 2
+
+[[mail]]
+from = "Engineering"
+to = ["Engineering"]
+subject = "Pairing on {part} next week"
+text = "Hi {B},\n\nWould you pair with me on {part} next week? I want to understand the retry logic before I change it, and you wrote most of it.\n\n{A}"
+then = ["B: Happy to. {weekday} morning?", "A: Perfect."]
+weight = 2
+
+[[mail]]
+from = "Leadership"
+to = ["owner"]
+bcc = ["Finance"]
+subject = "A hard conversation about {customer}"
+text = "Hi {owner},\n\n{customer} is three months behind on payments and has stopped answering. I think we need to talk about suspending their account. I've copied Hannah quietly so she has the numbers.\n\n{A}"
+respond_days = 3
+then = ["B: Let's give them one more week and a phone call from me first. If nothing, we suspend."]
+weight = 1
+
+[[mail]]
+from = "owner"
+to = ["Design"]
+subject = "Conference talk?"
+text = "Hi {B},\n\nThe field-service conference in the spring is looking for speakers. Would you be interested in talking about how we designed the dispatch board? I think it would be a great talk.\n\n{owner}"
+respond_days = 14
+then = ["B: I'd love to. Nervous, but yes."]
+weight = 1
+
+[[mail]]
+from = "anyone"
+to = ["claude"]
+cc = ["owner"]
+subject = "Draft of the help article on importing"
+text = "Hi Claude,\n\nCould you draft a help article on importing customers from a spreadsheet? Plain language, with the common mistakes we see in support.\n\n{A}"
+then = ["C: Here's a draft:\n\n**Importing customers from a spreadsheet**\n\n1. Download the template from Settings, then Import.\n2. Keep one customer per row. Put each address in the address columns, not in the notes.\n3. Save as CSV and upload it.\n\nCommon mistakes: dates written as text, phone numbers in the name column, and the same customer twice with different spellings.", "A: This is great, thank you. Publishing it today."]
+weight = 1
+
+# --- Issues ------------------------------------------------------------------------------
+
+[issues]
+name = "Harbor bugs"
+key = "HAR"
+description = "Bugs in Harbor, from the team and from customers through support. File it with what happened, what you expected, and how to make it happen again."
+by = "Maya Okafor"
+components = ["Dispatch board", "Technician app", "Scheduling", "Invoicing", "Customer portal", "Sync", "Notifications", "Import"]
+
+[[issues.milestones]]
+name = "Release 2.18"
+due_days = -32
+
+[[issues.milestones]]
+name = "Release 2.19"
+due_days = 9
+
+[[issues.milestones]]
+name = "Release 2.20"
+due_days = 40
+
+[[bugs]]
+from = "Support"
+title = "Dispatch board doesn't refresh when a job is reassigned"
+text = "{customer} reports that when a dispatcher drags a job to another technician, the other dispatchers' boards still show it on the old one until they reload.\n\n**Steps**\n\n1. Open the dispatch board in two browsers.\n2. Drag a job to another technician in one.\n3. The other still shows it where it was.\n\nExpected: both boards show the move within a few seconds."
+component = "Dispatch board"
+severity = "high"
+then = ["T triage", "B progress", "B: The board's subscription drops after a reconnect and never resubscribes. Fix is small.", "C: Good catch. Can we add a test that reconnects mid-session?", "B fixed", "A: Confirmed with {customer}, thanks!"]
+weight = 3
+
+[[bugs]]
+from = "Support"
+title = "Technician app logs out after the phone restarts"
+text = "Several technicians at {customer} have to sign in again every morning. It seems to happen whenever the phone restarts overnight.\n\nExpected: they stay signed in."
+component = "Technician app"
+severity = "high"
+then = ["T triage", "B: Reproduced on iOS. The token is in a keychain item that isn't available before first unlock.", "B progress", "B fixed"]
+weight = 3
+
+[[bugs]]
+from = "Support"
+title = "Invoice PDF cuts off long line items"
+text = "When a line item's description runs past two lines, the PDF cuts it off at the edge of the page. {customer} noticed it on a big job with many parts."
+component = "Invoicing"
+severity = "medium"
+then = ["T triage", "C: The PDF layout uses a fixed row height. We should let rows grow.", "B progress", "B fixed"]
+weight = 2
+
+[[bugs]]
+from = "Engineering"
+title = "Recurring jobs skip the last day of the month"
+text = "A job set to repeat on the 31st doesn't appear in months with 30 days. It should fall on the last day of the month instead.\n\nFound while testing {feature}."
+component = "Scheduling"
+severity = "high"
+then = ["T triage", "B progress", "B: The rule expander drops dates that don't exist instead of clamping them. Clamping now, with tests for February.", "B fixed"]
+weight = 2
+
+[[bugs]]
+from = "Support"
+title = "Customer portal shows the wrong time zone for appointments"
+text = "{customer}'s customers see appointment times an hour off. Their account is in Mountain time, but the portal shows times in UTC offset by daylight saving."
+component = "Customer portal"
+severity = "critical"
+then = ["T triage", "B progress", "C: This also affects the confirmation emails, I think.", "B: It does. Same fix covers both.", "B fixed", "A: Told {customer}. They're happy."]
+weight = 2
+
+[[bugs]]
+from = "Support"
+title = "Importing a spreadsheet with a header row of blanks fails silently"
+text = "A customer uploaded a CSV whose first row had empty cells. The import said it succeeded but nothing came in.\n\nExpected: an error that says which row is wrong."
+component = "Import"
+severity = "medium"
+then = ["T triage", "B progress"]
+weight = 2
+
+[[bugs]]
+from = "Engineering"
+title = "Sync retries forever after a 409 from the job API"
+text = "When {part} returns a conflict, the app retries the same change every few seconds forever. The battery drain is noticeable.\n\nIt should fetch the current job and rebase the change instead."
+component = "Sync"
+severity = "high"
+then = ["T triage", "B: Confirmed. We treat 409 like a network error.", "B progress"]
+weight = 2
+
+[[bugs]]
+from = "Design"
+title = "Week view's today marker is misaligned in dark mode"
+text = "In dark mode the red line for the current time sits about 4 points above where it should on the week view. Light mode is fine."
+component = "Scheduling"
+severity = "low"
+then = ["T triage", "B fixed"]
+weight = 2
+
+[[bugs]]
+from = "Support"
+title = "Push notifications arrive twice for job updates"
+text = "Technicians at {customer} get every job update notification twice, a second or two apart."
+component = "Notifications"
+severity = "medium"
+then = ["T triage", "B progress", "B: Two workers pick up the same notification job. Adding a lock.", "C: Could we make the send idempotent too, with the job id as the key?", "B: Yes, doing both.", "B fixed"]
+weight = 2
+
+[[bugs]]
+from = "Product"
+title = "Quotes can't be converted to jobs when a line item has no price"
+text = "If a quote has a line item with no price, Convert to Job is greyed out with no explanation. Customers often leave travel unpriced."
+component = "Invoicing"
+severity = "medium"
+then = ["T triage", "C: Is a missing price an error, or zero?", "A: Zero, I think. That's how customers use it.", "B progress", "B fixed"]
+weight = 2
+
+[[bugs]]
+from = "Support"
+title = "Map pins overlap for jobs at the same address"
+text = "When two jobs are at one address, only one pin shows on the map, so dispatchers miss the second job."
+component = "Dispatch board"
+severity = "medium"
+then = ["T triage"]
+weight = 2
+
+[[bugs]]
+from = "Engineering"
+title = "Calendar sync creates duplicate events after a time change"
+text = "After the clocks change, the calendar sync makes a second copy of every recurring job in Google Calendar."
+component = "Sync"
+severity = "high"
+then = ["T triage", "B progress", "B: The event id includes the local start time. Switching to the job's id.", "B fixed"]
+weight = 2
+
+[[bugs]]
+from = "Support"
+title = "Job photos upload sideways from some Android phones"
+text = "Photos from {customer}'s Samsung phones show up rotated 90 degrees in job details. iPhone photos are fine."
+component = "Technician app"
+severity = "low"
+then = ["T triage", "C: We ignore the EXIF orientation. Easy fix.", "B fixed"]
+weight = 2
+
+[[bugs]]
+from = "Support"
+title = "Reports page times out for accounts with many jobs"
+text = "{customer} has about 40,000 jobs, and the reports page never finishes loading for them."
+severity = "high"
+then = ["T triage", "B: The revenue query has no index on completed_at. Adding one and paging the results.", "B progress"]
+weight = 2
+
+[[bugs]]
+from = "Design"
+title = "Customer portal buttons have too little contrast"
+text = "The secondary buttons on the portal are light grey on white and fail the contrast check. Some customers said they couldn't see the Reschedule button."
+component = "Customer portal"
+severity = "medium"
+then = ["T triage", "B progress", "B fixed", "A: Looks right now. Thank you."]
+weight = 1
+
+[[bugs]]
+from = "Engineering"
+title = "Technician list sorts names with accents at the end"
+text = "Names like Ángela and Émile sort after Z in the technician list."
+component = "Dispatch board"
+severity = "low"
+then = ["T triage", "T wontfix", "T: The new technician picker replaces this list in 2.20, and it sorts correctly."]
+weight = 1
+
+[[bugs]]
+from = "Support"
+title = "Reminder texts go out for cancelled appointments"
+text = "{customer}'s customers are still getting the day-before reminder text after cancelling. Several have called, confused."
+component = "Notifications"
+severity = "critical"
+then = ["T triage", "B progress", "B: Cancelling doesn't remove the scheduled reminder. Fixing, and cleaning up the ones already queued.", "B fixed", "A: Confirmed, no more stray texts."]
+weight = 2
+
+[[bugs]]
+from = "Product"
+title = "Invoice totals round differently from the line items"
+text = "On an invoice with many small items, the total is a cent off the sum of the lines. {customer}'s accountant noticed."
+component = "Invoicing"
+severity = "medium"
+then = ["T triage", "B: We round each line and then the tax on the total. Rounding once, at the end, as the accountant expects."]
+weight = 1
+
+[[bugs]]
+from = "Support"
+title = "Import ignores the second address line"
+text = "When importing customers, Address 2 (unit numbers and so on) is dropped."
+component = "Import"
+severity = "low"
+then = []
+weight = 2
+
+[[bugs]]
+from = "Engineering"
+title = "The scheduler double-books when two dispatchers assign at once"
+text = "Two dispatchers can assign the same technician to overlapping jobs if they do it within a second of each other. There's no check on the server."
+component = "Scheduling"
+severity = "high"
+then = []
+weight = 1
+
+[[bugs]]
+from = "Support"
+title = "Search doesn't find customers by phone number with spaces"
+text = "Searching for \"555 0142\" finds nothing; \"5550142\" works."
+severity = "low"
+then = ["T triage"]
+weight = 1
+
+[[bugs]]
+from = "Engineering"
+assign = "claude"
+title = "Write the migration notes for the new sync protocol"
+text = "Before 2.20 we need notes for support on what changes for customers when the new sync protocol rolls out, and what to tell them if something looks wrong."
+component = "Sync"
+severity = "medium"
+then = ["T triage", "A: @B, the design doc is in #engineering, pinned."]
+weight = 1
+
+[[bugs]]
+from = "owner"
+title = "Onboarding asks for the company size twice"
+text = "Signing up a new account, I was asked for the number of technicians on the first screen and again on the third."
+component = "Customer portal"
+severity = "low"
+then = ["T triage", "B fixed"]
+weight = 1
+
+# Mail from outside (decisions 0098 to 0106). The org's mail domain, checked against the
+# fixture's own DNS; support@ makes tickets numbered HELP-1, HELP-2…
+[outside]
+domain = "harbor-app.example"
+support = { support = "HELP" }
+
+[[customers]]
+name = "Dana Whitfield"
+address = "dana@fairview-plumbing.example"
+company = "Fairview Plumbing"
+
+[[customers]]
+name = "Marcus Bell"
+address = "marcus.bell@brightline-hvac.example"
+company = "Brightline HVAC"
+
+[[customers]]
+name = "Ingrid Solberg"
+address = "ingrid@cedarandpine.example"
+company = "Cedar & Pine Landscaping"
+
+[[customers]]
+name = "Ray Okonkwo"
+address = "ray@atlas-electric.example"
+company = "Atlas Electric"
+
+[[customers]]
+name = "Sofia Marchetti"
+address = "office@summit-roofing.example"
+company = "Summit Roofing"
+
+[[customers]]
+name = "Luke Haddad"
+address = "luke@bluewater-pools.example"
+company = "Bluewater Pools"
+
+# Left the company: the answer to them bounces.
+[[customers]]
+name = "Pat Corrigan"
+address = "pat.corrigan@keystone-pest.example"
+company = "Keystone Pest Control"
+gone = true
+
+[[support]]
+subject = "Dispatch board not updating"
+text = "Hi,\n\nSince yesterday our dispatchers keep seeing jobs on the wrong technician. When Jen moves a job, Carlos's screen still shows it where it was until he refreshes. We nearly sent two people to the same house this morning.\n\nCan you help?\n\n{C}\n{company}"
+bug = "Dispatch board doesn't refresh when a job is reassigned"
+then = ["M claim", "M priority high", "M note: Same as the board bug engineering is on. Linking it.", "M link", "M reply: Hi {C},\n\nThanks for the detail, that helped. It's a bug on our side: the board stops listening for changes after the connection drops for a moment. Our engineers are fixing it now. Until then, a refresh brings the board up to date.\n\nI'll write as soon as the fix is out.\n\n{M}", "C: Thanks {M}. We'll keep refreshing for now.", "fixed", "M reply: Hi {C},\n\nThe fix is out: boards now catch up on their own after a dropped connection. If you see it again, write back and I'll look straight away.\n\n{M}", "M status solved"]
+weight = 2
+
+[[support]]
+subject = "Techs logged out every morning"
+text = "Hello,\n\nOur technicians are signed out of the app every morning and have to sign in again before their first job. It's mostly the iPhones. Is that a setting we can change?\n\nThanks,\n{C}"
+bug = "Technician app logs out after the phone restarts"
+then = ["M claim", "M note: Sounds like the keychain bug. Checking with Aiko.", "M link", "M reply: Hi {C},\n\nIt isn't a setting; it's a bug in the app when a phone restarts overnight. A fix is being tested. I'll let you know when it's in the App Store.\n\n{M}", "fixed", "M reply: Hi {C},\n\nThe update with the fix is out. Once your technicians update the app they'll stay signed in.\n\n{M}", "C: Updated everyone yesterday and nobody was logged out this morning. Thank you!", "M status solved"]
+weight = 2
+
+[[support]]
+subject = "Invoice cut off"
+text = "Hi there,\n\nOn big jobs the invoice PDF cuts off the part descriptions at the edge of the page. Customers have called asking what they paid for. Example attached to job 4471.\n\n{C}"
+bug = "Invoice PDF cuts off long line items"
+then = ["M claim", "M link", "M reply: Hi {C},\n\nThanks for the example. We've found the cause and it's on the list for the next release. In the meantime, a shorter description on the line item keeps it on the page.\n\n{M}", "M status waiting"]
+
+[[support]]
+subject = "How do I add a second dispatcher?"
+text = "Hi,\n\nWe've hired a second dispatcher. How do I give her access without sharing my login?\n\n{C}"
+then = ["M claim", "M reply: Hi {C},\n\nIn Settings, open Team and choose Invite. She'll get an email to set up her own login, and you can choose whether she can edit invoices.\n\n{M}", "C: Found it, she's in. Thanks!", "M status solved"]
+weight = 3
+
+[[support]]
+subject = "Can we change the reminder text?"
+text = "Hello,\n\nThe reminder text our customers get the day before says \"your technician\". We'd like it to say the technician's name. Possible?\n\n{C}"
+then = ["M claim", "M note: Not today. Adding to the feature requests board.", "M reply: Hi {C},\n\nNot yet, I'm afraid, but I've passed it on to our product team, and you're not the first to ask.\n\n{M}", "M status solved"]
+weight = 2
+
+[[support]]
+subject = "Export all our jobs?"
+text = "Hi,\n\nOur accountant wants every job from last year in a spreadsheet. Is there an export?\n\n{C}"
+then = ["M reply: Hi {C},\n\nYes: Reports, then Jobs, choose last year, then Export. It downloads as a CSV your accountant can open in Excel.\n\n{M}"]
+weight = 2
+
+[[support]]
+subject = "Calendar shows jobs twice"
+text = "Hi,\n\nSince the clocks changed, every job shows twice in my Google Calendar. Very confusing for the team.\n\n{C}"
+then = ["M claim", "M priority urgent", "M note: Second report of the duplicate events since the time change. Raising it with Tomás.", "M reply: Hi {C},\n\nThanks for telling us. It's a bug in the calendar sync after the time change and we're on it. Turning the sync off and on again removes the duplicates for now.\n\n{M}"]
+
+[[support]]
+customer = "Pat Corrigan"
+subject = "Cancel our trial"
+text = "Hi,\n\nWe've decided not to go ahead after the trial. Please cancel it so we're not charged.\n\nPat Corrigan\nKeystone Pest Control"
+then = ["M claim", "M reply: Hi Pat,\n\nDone: your trial is cancelled and you won't be charged. If anything changes, we'd be glad to have you back.\n\n{M}", "M status solved"]
+
+[[held]]
+name = "Account Security"
+address = "security@harbor-app-billing.example"
+subject = "Urgent: verify your Harbor account"
+text = "Your account will be suspended in 24 hours. Verify your payment details now at http://203.0.113.50/verify to avoid losing your data."
+
+[[held]]
+name = "Ray Okonkwo"
+address = "ray.okonkwo@atlas-electric-mail.example"
+subject = "Question about our invoice"
+text = "Hi, it's Ray from Atlas Electric, writing from my home address. Is the invoice for November paid? Our office manager can't find it. Thanks, Ray"
+release = true
+
+# Docs and Files (decisions 0107 to 0115): folders in the Harbor space.
+[[folders]]
+name = "Design"
+by = "Design"
+
+[[folders]]
+name = "Engineering"
+by = "Engineering"
+
+[[folders]]
+name = "Product"
+by = "Product"
+
+[[folders]]
+name = "Support"
+by = "Support"
+
+[[folders]]
+name = "Finance"
+by = "Finance"
+
+[[folders]]
+name = "Leadership"
+by = "Leadership"
+
+[[documents]]
+by = "Product"
+folder = "Product"
+cast = ["Product"]
+title = "Offline mode"
+text = "# Offline mode\n\n## The problem\n\nTechnicians lose signal in basements, crawl spaces and rural jobs. Today the app shows a spinner and they write notes on paper, then type them in later. Customers ask about offline mode more than anything else.\n\n## What we'll build\n\n- Today's jobs, with their notes, photos and forms, are kept on the phone.\n- Changes made offline are sent when the phone is back online.\n- A job changed by the office and the technician at once keeps both changes where it can, and asks where it can't.\n\n## Not in this release\n\n- Creating new customers offline.\n- Taking payments offline.\n\n## Open questions\n\n- How many days of jobs do we keep on the phone?\n- What does a technician see when a sync fails?"
+then = ["B# How many days of jobs: Three days covers almost every route. More than that and the first sync gets slow on older phones.", "A#: Agreed, three days. Let's note it in the spec.", "A resolve", "C+ We should measure the first sync on the oldest phone we support before we commit to three days.", "D~ asks where it can't.: The technician sees both versions side by side.", "A accept", "A version Ready for review", "B# Taking payments offline.: @A, a few customers asked for this one. Could it go in a later release?", "A#: Yes, it's the first thing after this release.", "C~- Creating new customers offline.", "A reject", "A version Approved"]
+
+[[documents]]
+by = "Engineering"
+folder = "Engineering"
+title = "Sync protocol v3"
+cast = ["Engineering"]
+text = "# Sync protocol v3\n\n## Why\n\nThe current protocol sends whole jobs on every change. On a busy day a dispatcher's board downloads the same job dozens of times.\n\n## How\n\nEach change is sent as a small patch with the job's version. The server applies patches in order and tells every board that holds the job.\n\n## Rollout\n\nBoth protocols run side by side for two releases. The apps switch when the server says it is ready."
+then = ["B# small patch: How big is small? Let's give a limit so a bad client can't send a huge patch.", "A#: 64 KiB per patch, and the server refuses anything bigger.", "C+ Migration notes for support are in the Engineering folder.", "B~ side by side for: at least", "A accept", "A version First draft"]
+
+[[documents]]
+by = "Support"
+folder = "Support"
+title = "Saved replies"
+cast = ["Support"]
+text = "# Saved replies\n\n## Resetting a technician's password\n\nIn Settings, open Team, choose the technician and then Reset password. They get an email with a link that works for a day.\n\n## Exporting jobs\n\nReports, then Jobs, choose the dates, then Export. It downloads as a CSV.\n\n## Adding a dispatcher\n\nIn Settings, open Team and choose Invite."
+then = ["B+ Calendar duplicates: turning the calendar sync off and on again removes the duplicate events.", "B# works for a day: Should we say 24 hours? Customers read a day as \"until tomorrow\".", "A#: Good point, changing it.", "A resolve"]
+
+[[documents]]
+by = "Maya Okafor"
+folder = "Templates"
+title = "Incident review"
+text = "# Incident review\n\n## What happened\n\nWhat customers saw, and for how long.\n\n## Timeline\n\nWhen it started, when we noticed, and when it was fixed.\n\n## Why it happened\n\n## What we'll change"
+
+[[documents]]
+by = "Engineering"
+folder = "Engineering"
+title = "Incident review: sync outage"
+template = "Incident review"
+cast = ["Engineering"]
+then = ["A+ Boards stopped updating for about 40 minutes after a deploy. Dispatchers had to refresh to see changes.", "B+ The sync service's new version dropped subscriptions after a restart and never resubscribed.", "C# Boards stopped updating: Do we know how many customers noticed? Support had four tickets.", "A#: Four tickets, and about 30 accounts were active at the time.", "A version Final"]
+
+[[documents]]
+by = "Leadership"
+folder = "Leadership"
+cast = ["Leadership"]
+title = "Planning day notes"
+template = "starter:meeting-notes"
+then = ["A+ Offline mode is the first thing we ship next year, then route planning.", "B+ Hiring: one more mobile engineer and one support person by March.", "C# Offline mode is the first thing: Let's share the dates with customers only once the beta starts."]
+
+[[files]]
+folder = "Design"
+name = "Dispatch board, light.png"
+by = "Design"
+versions = ["", ""]
+
+[[files]]
+folder = "Design"
+name = "Dispatch board, dark.png"
+by = "Design"
+versions = [""]
+
+[[files]]
+folder = "Design"
+name = "Technician app, job details.png"
+by = "Design"
+checked_out = true
+
+[[files]]
+folder = "Engineering"
+name = "Migration notes.md"
+by = "Engineering"
+text = "# Migration notes\n\nThe new sync protocol runs beside the old one for two releases.\n\n## For support\n\n- Nothing changes for customers.\n- If a board is slow after the switch, a refresh helps."
+versions = ["# Migration notes\n\nThe new sync protocol runs beside the old one for two releases, from 2.19.\n\n## For support\n\n- Nothing changes for customers.\n- If a board is slow after the switch, a refresh helps.\n- Boards on 2.17 or older keep the old protocol until they update."]
+
+[[files]]
+folder = "Engineering"
+name = "On-call rota.txt"
+by = "Engineering"
+text = "On-call rota\n\nWeek 1: Jonah\nWeek 2: Tomás\nWeek 3: Dev\nWeek 4: Aiko\n\nSwap with someone and tell #engineering."
+versions = ["On-call rota\n\nWeek 1: Jonah\nWeek 2: Dev\nWeek 3: Tomás\nWeek 4: Aiko\n\nSwap with someone and tell #engineering."]
+
+[[files]]
+folder = "Engineering"
+name = "Architecture overview.pdf"
+by = "Engineering"
+text = "# Harbor architecture overview\nHarbor is three services and two apps: the job API, the sync service and the billing worker, with the dispatch board on the web and the technician app on phones.\n# The job API\nEvery change to a job goes through the job API, which keeps the history and checks who may change what.\n# The sync service\nThe sync service tells every board and phone that holds a job when it changes. From release 2.19 it sends patches rather than whole jobs.\n# The billing worker\nThe billing worker makes invoices from finished jobs and sends them by email."
+
+[[files]]
+folder = "Product"
+name = "Pricing 2027.docx"
+by = "Product"
+text = "# Pricing for 2027\n\n## Plans\n\n- **Team**: up to 10 technicians, $29 a technician a month.\n- **Business**: up to 50 technicians, $25 a technician a month, with route planning.\n\n## What changes\n\nA plan between Team and Business, for companies of 10 to 20, which several customers asked for."
+versions = ["# Pricing for 2027\n\n## Plans\n\n- **Team**: up to 10 technicians, $29 a technician a month.\n- **Growth**: 10 to 20 technicians, $27 a technician a month.\n- **Business**: up to 50 technicians, $25 a technician a month, with route planning.\n\n## What changes\n\nThe new Growth plan, for companies of 10 to 20, which several customers asked for."]
+
+[[files]]
+folder = "Product"
+name = "Customer interviews.md"
+by = "Product"
+text = "# Customer interviews\n\n## Fairview Plumbing\n\nOffline mode, every time. Their technicians work in basements.\n\n## Summit Roofing\n\nWant photos on invoices.\n\n## Atlas Electric\n\nRoute planning would save them an hour a day."
+
+[[files]]
+folder = "Support"
+name = "Support handbook.pdf"
+by = "Support"
+text = "# Support handbook\nWe answer every ticket within one working day, and urgent ones within two hours.\n# Taking a ticket\nTake a ticket before you answer it, so that nobody else answers it too. Write an internal note for anything the customer shouldn't see.\n# Bugs\nIf a customer hits a bug, link the ticket to its issue. When the issue is fixed, the ticket says so: let the customer know."
+
+[[files]]
+folder = "Finance"
+name = "Q3 board report.pdf"
+by = "Finance"
+text = "# Q3 report\nRevenue grew 14% on the quarter, and 212 companies now use Harbor.\n# Costs\nHosting costs fell after the move to the new sync service.\n# Next quarter\nWe plan to hire a mobile engineer and a support person."
+checked_out = true
+
+[[files]]
+folder = "Finance"
+name = "Expenses policy.docx"
+by = "Finance"
+text = "# Expenses policy\n\nKeep the receipt for anything over $25. Travel is booked through Hannah.\n\n## What we pay for\n\n- Travel to customers.\n- A working lunch with a customer.\n- Books and courses, up to $500 a year."
+
+# The large org's other teams (decision 0167): each builds a product of its own, named from
+# this list in order, and its people's names are drawn from these by the seed.
+[large]
+products = [
+  "Beacon", "Lantern", "Quarry", "Meridian", "Orchard", "Tessera", "Juniper", "Cobalt",
+  "Halyard", "Ledger", "Pinnacle", "Wicket", "Saltmarsh", "Verity", "Driftwood", "Kestrel",
+  "Ambit", "Foundry", "Gable", "Sorrel", "Trellis", "Umber", "Wayfarer", "Yarrow",
+]
+first = [
+  "Ada", "Amara", "Anders", "Bea", "Bruno", "Carmen", "Chidi", "Clara", "Dara", "Diego",
+  "Elif", "Emeka", "Esme", "Farah", "Felix", "Gemma", "Hana", "Hugo", "Ines", "Isak",
+  "Jade", "Jun", "Kai", "Kalinda", "Leila", "Luca", "Mara", "Mateo", "Nadia", "Nils",
+  "Noor", "Omar", "Paz", "Quinn", "Rafael", "Ravi", "Rhea", "Sanne", "Selin", "Tariq",
+  "Thea", "Uma", "Viktor", "Wren", "Xiomara", "Yusuf", "Zara", "Zoltan",
+]
+last = [
+  "Abara", "Bergström", "Castillo", "Dimitrov", "Eriksen", "Fontaine", "Gallagher", "Haddad",
+  "Ivanova", "Jansen", "Kaur", "Lindqvist", "Moreau", "Nakamura", "Osei", "Petrovic",
+  "Quintero", "Rossi", "Sato", "Takahashi", "Underwood", "Varga", "Walsh", "Xu", "Yilmaz",
+  "Zielinski", "Adeyemi", "Bianchi", "Cho", "Delacroix", "Esposito", "Fischer", "Gonzaga",
+  "Holm", "Iyer", "Joshi", "Kowalski", "Lambert", "Mbeki", "Novak", "Okonkwo", "Park",
+]

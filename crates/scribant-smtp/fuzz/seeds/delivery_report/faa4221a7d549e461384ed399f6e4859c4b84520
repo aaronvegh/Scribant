@@ -1,0 +1,13 @@
+From: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-70ÿÿÿÿÿÿÿHÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ00-8000-000000000b00a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="bd
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.example>
+Subject: Your order
+--b--

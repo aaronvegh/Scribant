@@ -1,0 +1,11 @@
+Report2; a@x.example
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; 55ivery Syst%em <IAMLER-DAEMON@mx.outside.example>
+To: bounce=+018[e4a0-0000-7000-8000-00000
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; 55i~ery Syst%em <IAMLER-DAEMON@mx.outside.example>
+To: bounce=+018[e4a0-0000-7000-ide.example>
+To: bounce=+018[e4a0-0000-7000-800ey="bo

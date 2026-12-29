@@ -1,0 +1,19 @@
+Repo.1r
+Diagntnostic-Code: smtp; ªªexa6.ÿÿÿ1 a@x.example
+Ax.example
+Action.1
+Diagnostic-Cnde: smtp; ªªexampfailed
+ 6.1 a@x.example
+Action.1
+Diagnostic-Cod :semt* ªmpfaexample
+Subje[ct: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; =eporÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ00-8000-00000000000a@acme.example
+Subje[ct: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipt-type=delivery-status; bounda************************************ÿÿple
+Action.1
+Diagnostic-Cod :semt* ªmpfaexample
+Subje[ct: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; =eporÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿtipart/report; =eport-type=delivery-status; bounda****************************************xa6.1 a@x.***********er

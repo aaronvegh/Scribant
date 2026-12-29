@@ -1,0 +1,5 @@
+# A workspace with app crates that break the SDK-only rule, for `scripts/app-deps.mjs --self-test`.
+# It is never built; only `cargo metadata` reads it.
+[workspace]
+resolver = "3"
+members = ["scribant-model", "scribant-sdk", "scribant-store", "helper", "good-app", "bad-app", "sneaky-app"]

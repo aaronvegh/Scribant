@@ -1,0 +1,78 @@
+/* A message's actions under a long press. Every colour, font, radius and spacing value is a
+   token, or a multiple or mix of tokens; the rest is layout. */
+
+.cl-message-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 1.2);
+  font-family: var(--cl-body-font);
+}
+
+.cl-message-sheet-reactions {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-message-sheet-reaction {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-block-size: 3em;
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  background: var(--cl-chip);
+  color: var(--cl-ink);
+  font-size: calc(var(--cl-body-size) * 1.3);
+}
+
+.cl-message-sheet-reaction[aria-pressed="true"] {
+  border-color: var(--cl-accent);
+  background: color-mix(in srgb, var(--cl-accent) 14%, var(--cl-tile));
+}
+
+.cl-message-sheet-rows {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+}
+
+.cl-message-sheet-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 1.2);
+  min-block-size: 3em;
+  padding: 0 calc(var(--cl-gap) * 1.4);
+  border: none;
+  background: var(--cl-tile);
+  color: var(--cl-ink);
+  font-family: inherit;
+  font-size: var(--cl-body-size);
+  text-align: start;
+}
+
+.cl-message-sheet-row + .cl-message-sheet-row {
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-message-sheet-row[data-pressed],
+.cl-message-sheet-reaction[data-pressed] {
+  background: var(--cl-hover);
+}
+
+.cl-message-sheet-row[data-danger] {
+  color: var(--cl-danger-text);
+}
+
+.cl-message-sheet-row[data-focus-visible],
+.cl-message-sheet-reaction[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-message-sheet-icon {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+}

@@ -1,0 +1,9 @@
+Reporting-MTA: dns;rt2; a@x.example
+Action: fap; x
+
+Fi$al-Recipient: rstic-Code: smtp; 
+x
+Fa$il-Recipient: rfc822; a@x.example
+Action: failtdauS
+tes: 5.1.1
+Diagnostic-Code: smtp; 275 no

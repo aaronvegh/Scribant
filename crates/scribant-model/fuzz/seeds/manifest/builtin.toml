@@ -1,0 +1,16 @@
+# The root of every org (spec 4.2). Created once, with the org; never moved or trashed.
+[type."coldline.org"]
+version = 1
+capabilities = { container = ["coldline.space"] }
+
+[type."coldline.org".fields]
+name = { kind = "text", required = true, min = 1, max = 200, searchable = true }
+
+# A team, department or project (spec 4.3).
+[type."coldline.space"]
+version = 1
+capabilities = { container = [], versioned = "edits" }
+
+[type."coldline.space".fields]
+name        = { kind = "text", required = true, min = 1, max = 200, searchable = true, column = true }
+description = { kind = "markdown", max = 4000, searchable = true }

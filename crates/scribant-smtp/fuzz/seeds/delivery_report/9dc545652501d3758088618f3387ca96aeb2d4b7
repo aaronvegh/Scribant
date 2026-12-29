@@ -1,0 +1,25 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-80«ªªªªªª
+000000a@acme.example
+Subject: UndelivereD Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to informod×: smtp; 550 5.1.1 <gone@outside.example>: Recipient address
+ rejected: User unknown
+
+Final-Recipient: rfc822; slow@outside.example
+Aciont: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <b="b"
+
+--b
+ConteMessage-ID: <0191e4a0-0000-7000-8000-00000000000a@acme.example>
+Subject: Your order
+--b--

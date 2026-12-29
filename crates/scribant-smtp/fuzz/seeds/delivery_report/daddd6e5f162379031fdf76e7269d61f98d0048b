@@ -1,0 +1,17 @@
+Reporting-MTA: dns;rt2; a@x.example
+Action: failed
+Ssorry to have to inform you%that your message cou: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <tatus: 5.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Reiled
+Status: 5.1.1
+Diagnos:e
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smt[p; 550 no

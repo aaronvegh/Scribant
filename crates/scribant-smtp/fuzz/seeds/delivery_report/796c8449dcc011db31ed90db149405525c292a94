@@ -1,0 +1,27 @@
+Rpreot2; a@x.example
+Action:ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ failed
+Status: 5.1.1
+Diagnos: 5.1.1From: Mail Delivery System <M: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that that your message cou: delayed
+Status: 7.4.1
+--b
+Content-Type: text//rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8your message could not be delivered.
+--b
+Content)Type: message
+Diagnost/deRepoicsTic-Code: smtp; rting-MTA:nd s;rt2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Fin550 nal-o
+Re

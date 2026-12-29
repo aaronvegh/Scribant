@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Scribant can be self-hosted on the office network: macOS asks before the app reaches
+	     it (decision 0013, finding 6). -->
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Scribant connects to your organisation's server, which may be on your local network.</string>
+	<!-- An invitation's link, scribant://enrol?…, opens the app to join the org it names
+	     (decision 0136). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.innoveghtive.Coldline.enrol</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>scribant</string>
+				<string>coldline</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

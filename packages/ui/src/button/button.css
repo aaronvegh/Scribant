@@ -1,0 +1,122 @@
+/* Button. Every colour, font, radius and spacing value is a token from @scribant/tokens, or a
+   multiple or mix of tokens; the rest is layout. */
+
+.cl-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--cl-gap) * 0.5);
+  min-block-size: var(--ui-control);
+  padding: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 1.2);
+  border: 1px solid transparent;
+  border-radius: var(--cl-radius-small);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: default;
+  outline: none;
+  transition: background-color 120ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Under touch a button is never wider than where it is: at Dynamic Type's largest sizes its
+   words wrap, as iOS's buttons' do (WCAG 1.4.10). */
+:root[data-idiom="touch"] .cl-button {
+  max-inline-size: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.cl-button[data-icon-only] {
+  min-inline-size: var(--ui-control);
+  padding-inline: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-button-icon {
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  flex: none;
+}
+
+.cl-button[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
+}
+
+/* Primary */
+
+.cl-button[data-variant="primary"] {
+  background: var(--cl-accent);
+  color: var(--cl-accent-text);
+}
+
+.cl-button[data-variant="primary"][data-hovered] {
+  background: color-mix(in srgb, var(--cl-accent) 88%, var(--cl-ink));
+}
+
+.cl-button[data-variant="primary"][data-pressed] {
+  background: color-mix(in srgb, var(--cl-accent) 76%, var(--cl-ink));
+}
+
+/* Secondary */
+
+.cl-button[data-variant="secondary"] {
+  background: var(--cl-chip);
+  border-color: var(--cl-border);
+  color: var(--cl-ink);
+}
+
+.cl-button[data-variant="secondary"][data-hovered] {
+  background: color-mix(in srgb, var(--cl-chip) 92%, var(--cl-ink));
+}
+
+.cl-button[data-variant="secondary"][data-pressed] {
+  background: color-mix(in srgb, var(--cl-chip) 84%, var(--cl-ink));
+}
+
+/* Quiet */
+
+.cl-button[data-variant="quiet"] {
+  background: transparent;
+  color: var(--cl-ink);
+}
+
+.cl-button[data-variant="quiet"][data-hovered] {
+  background: var(--cl-chip);
+}
+
+.cl-button[data-variant="quiet"][data-pressed] {
+  background: color-mix(in srgb, var(--cl-chip) 88%, var(--cl-ink));
+}
+
+/* Danger */
+
+.cl-button[data-variant="danger"] {
+  background: var(--cl-danger);
+  color: var(--cl-danger-text);
+}
+
+.cl-button[data-variant="danger"][data-hovered] {
+  background: color-mix(in srgb, var(--cl-danger) 90%, var(--cl-danger-text));
+}
+
+.cl-button[data-variant="danger"][data-pressed] {
+  background: color-mix(in srgb, var(--cl-danger) 82%, var(--cl-danger-text));
+}
+
+/* Disabled: no fill to suggest it can be pressed. WCAG does not ask disabled controls for
+   contrast, but faint text on the chip fill still meets it in every theme. */
+
+.cl-button[data-disabled] {
+  background: var(--cl-chip);
+  border-color: transparent;
+  color: var(--cl-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-button {
+    transition: none;
+  }
+}

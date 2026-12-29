@@ -1,0 +1,21 @@
+[package]
+name = "scribant-chat"
+description = "Scribant's Chat app: channels, direct conversations, threads, reactions and pins, on the SDK alone (spec 8.2)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+# Marks an app crate: `scripts/app-deps.mjs` allows it no workspace dependency but the SDK.
+[package.metadata.scribant]
+app = true
+
+[dependencies]
+scribant-sdk.workspace = true
+time.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

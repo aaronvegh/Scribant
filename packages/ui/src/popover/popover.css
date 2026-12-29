@@ -1,0 +1,28 @@
+/* Popovers: the floating surface, with room for content. The two classes outrank the surface's
+   own padding whichever stylesheet loads first. Every colour, font, radius and spacing
+   value is a token, or a multiple or mix of tokens; the rest is layout. */
+
+.cl-floating.cl-popover {
+  min-inline-size: min(14em, calc(100vw - 2em));
+  max-inline-size: min(26em, calc(100vw - 2em));
+  max-block-size: min(var(--visual-viewport-height, 100vh) * 0.7, 36em);
+  overflow: auto;
+  padding: calc(var(--cl-gap) * 1.1) calc(var(--cl-gap) * 1.2);
+  color: var(--cl-ink);
+  font-size: var(--cl-small-size);
+  line-height: 1.45;
+}
+
+.cl-popover-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.8);
+  outline: none;
+}
+
+.cl-popover-title {
+  margin: 0;
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}

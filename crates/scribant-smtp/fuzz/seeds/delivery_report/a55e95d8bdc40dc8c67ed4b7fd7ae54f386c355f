@@ -1,0 +1,8 @@
+Report2; a@x.example
+Action* failed
+ 5.1.1
+Diagnostic-Code: smtp; 550 noFrom: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.ex]ample
+Subject: Undelivered Maiom: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-0000000000a0a@cme.ex]ample
+Subje th::

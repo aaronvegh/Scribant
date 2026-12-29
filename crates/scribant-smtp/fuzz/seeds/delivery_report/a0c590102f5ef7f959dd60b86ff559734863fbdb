@@ -1,0 +1,21 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: mtoutside.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 5.1.From: Mail Delivery System <MAILER-DAEMON@mx.outside.exam1 <gone@outside.examfc80-00000000000a@acme.example
+Subject: Undeliverle
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 5.1.From: Mail Delivery System <MAILER-DAEMON@mx.outside.e8am1 <gone@outside.examfc80-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Final-Recipient: rfutsiŸe.example
+Original-Recipient: rfc822;gone@outside.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 5ubject: Your order
+--b--

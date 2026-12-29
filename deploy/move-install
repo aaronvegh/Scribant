@@ -1,0 +1,186 @@
+#!/bin/sh
+# Moves a Compose install made under an earlier name into a new Scribant install beside it
+# (decisions 0164, 0196). Run it once, as root, in a new directory that holds this release's
+# compose.yaml (and compose.push.yaml or compose.help.yaml, if the old install runs them),
+# giving it the old install's directory:
+#
+#   sudo ./move-install /home/aaron/old-install
+#
+# It reads the earlier name from the old install's compose.yaml. It backs the old install up,
+# stops it, and copies its settings, secrets, backups and volumes into this one, renaming as it
+# goes: the service and paths, the settings' variables, the images, and the database and its
+# role. Then it starts this install. It never changes or deletes anything of the old install's,
+# so going back is:
+#
+#   docker compose down            # here
+#   docker compose up -d           # in the old directory
+#
+# For tests, MOVE_OLD_PROJECT and MOVE_NEW_PROJECT name the Compose projects in place of the
+# names their compose.yaml gives.
+set -eu
+
+say() { echo "move-install: $*"; }
+fail() { echo "move-install: $*" >&2; exit 1; }
+
+old=${1:?give the old install directory, where its compose.yaml is}
+old=$(cd "$old" && pwd)
+new=$(pwd)
+
+[ "$(id -u)" = 0 ] || fail "run it as root: it copies files only their owners may read"
+[ "$old" != "$new" ] || fail "run it in a new directory, not in the old install"
+[ -f "$old/compose.yaml" ] || fail "no compose.yaml in $old"
+[ -f "$old/config/server.toml" ] || fail "no config/server.toml in $old"
+[ -f "$new/compose.yaml" ] || fail "put this release's compose.yaml in $new first"
+grep -q '^name: scribant$' "$new/compose.yaml" || fail "$new/compose.yaml is not this release's"
+for f in .env config secrets backups compose.override.yaml; do
+    [ ! -e "$new/$f" ] || fail "$new already holds $f: start from a directory holding only the release's files"
+done
+
+# The name the old install was made under: its server's service, the first in its compose.yaml.
+was=$(sed -n '/^services:/,$s/^  \([a-z][a-z]*\):$/\1/p' "$old/compose.yaml" | head -n 1)
+[ -n "$was" ] || fail "cannot read the server's service in $old/compose.yaml"
+[ "$was" != scribant ] || fail "$old is named scribant already"
+WAS=$(echo "$was" | tr '[:lower:]' '[:upper:]')
+
+# The projects' names, as Compose gives them, and so their volumes' prefixes.
+project() { (cd "$1" && docker compose config 2>/dev/null | sed -n 's/^name: //p' | head -n 1); }
+old_project=${MOVE_OLD_PROJECT:-$(project "$old")}
+[ -n "$old_project" ] || fail "Compose cannot read the install in $old"
+old_compose() { (cd "$old" && docker compose --project-name "$old_project" "$@"); }
+
+# The database and role the old server uses, from its database URL.
+url=$(sed -n 's/^database_url *= *"\(.*\)"$/\1/p' "$old/config/server.toml")
+old_role=$(echo "$url" | sed -n 's|^postgres://\([^:@/]*\)[:@].*|\1|p')
+old_database=$(echo "$url" | sed -n 's|^postgres://.*/\([^/?]*\)\(?.*\)\{0,1\}$|\1|p')
+[ -n "$old_role" ] && [ -n "$old_database" ] || fail "cannot read the database URL in $old/config/server.toml"
+case "$url" in
+    *@postgres:5432/* | *@postgres/*) ;;
+    *) fail "the server's database is not the install's own PostgreSQL; move it by hand" ;;
+esac
+
+# Each file in COMPOSE_FILE: the release's own must be here, the rest are copied.
+files=$(sed -n 's/^COMPOSE_FILE=//p' "$old/.env" 2>/dev/null || true)
+for f in $(echo "$files" | tr ':' ' '); do
+    case "$f" in
+        compose.yaml | compose.push.yaml | compose.help.yaml)
+            [ -f "$new/$f" ] || fail "copy this release's $f into $new first" ;;
+        *) [ -f "$old/$f" ] || fail "$f, named in $old/.env, is missing" ;;
+    esac
+done
+
+# The old .env in this release's names. An image named by its digest is of the old name alone,
+# so such a line cannot be carried over.
+renamed_env() { sed "s/^${WAS}_/SCRIBANT_/; s|/${was}-server|/scribant-server|; s|/${was}-converter|/scribant-converter|" "$old/.env"; }
+settings=$(mktemp)
+trap 'rm -f "$settings"' EXIT
+if [ -f "$old/.env" ]; then
+    if grep -q "^${WAS}_.*IMAGE=.*@sha256:" "$old/.env"; then
+        fail "$old/.env names an image by its digest: give it a tag there, such as :main, then run this again"
+    fi
+    renamed_env > "$settings"
+fi
+
+# This release's images, here before anything stops. Root pulls only what is missing, and
+# only images anyone may pull: the login for a private registry is in the Docker settings of
+# whoever ran `docker pull`, not root's.
+images=$(cd "$new" && docker compose --env-file "$settings" --file compose.yaml config --images 2>/dev/null) || fail "Compose cannot read $new/compose.yaml"
+image=$(echo "$images" | grep -m 1 'scribant-server') || fail "no Scribant server image in $new/compose.yaml"
+for i in $images; do
+    docker image inspect "$i" > /dev/null 2>&1 && continue
+    say "pulling $i"
+    docker pull --quiet "$i" > /dev/null 2>&1 \
+        || fail "the image $i is not here; run docker pull $i as yourself, not as root, first"
+done
+
+# 1. A backup, made and checked by the old server before anything changes.
+say "backing up the old install"
+old_compose run --rm -T "$was" backup --to /backups
+
+# 2. The old install stops. Its volumes stay.
+say "stopping the old install"
+old_compose down
+
+# 3. Its settings, secrets and backups, renamed as they go. Owners and modes are kept.
+cd "$new"
+say "copying settings, secrets and backups"
+cp -a "$old/config" "$old/secrets" "$new/"
+if [ -d "$old/backups" ]; then cp -a "$old/backups" "$new/"; else mkdir -m 0700 backups; fi
+rename_paths="s#\(/var/lib/\|/etc/\|/run/\)$was#\1scribant#g"
+for f in config/server.toml config/push/relay.toml config/help/help.toml; do
+    [ -f "$f" ] && sed -i "$rename_paths" "$f"
+done
+if [ "$old_role" = "$was" ]; then
+    sed -i "s|^\(database_url *= *\"postgres://\)$was\([:@]\)|\1scribant\2|" config/server.toml
+fi
+if [ "$old_database" = "$was" ]; then
+    sed -i "s|^\(database_url *= *\"postgres://.*/\)$was\(\(?[^\"]*\)\{0,1\}\"\)\$|\1scribant\2|" config/server.toml
+fi
+role=$(sed -n 's|^database_url *= *"postgres://\([^:@/]*\)[:@].*|\1|p' config/server.toml)
+password=$(sed -n 's|^database_url *= *"postgres://[^:@/]*:\([^@]*\)@.*|\1|p' config/server.toml)
+database=$(sed -n 's|^database_url *= *"postgres://.*/\([^/?"]*\)\(?[^"]*\)\{0,1\}"$|\1|p' config/server.toml)
+
+# The overrides `init`, `init-mail` and `init-mailgun` wrote, or a person did, with the service,
+# its paths, its volumes and its variables renamed. The release's own files are this release's,
+# already here.
+for f in "$old"/compose.*.yaml; do
+    [ -f "$f" ] || continue
+    name=$(basename "$f")
+    case "$name" in compose.yaml | compose.push.yaml | compose.help.yaml) continue ;; esac
+    sed "s/^  $was:\$/  scribant:/; $rename_paths; s/$was-\(data\|push\)/scribant-\1/g; s/${WAS}_/SCRIBANT_/g" "$f" > "$name"
+    chown --reference="$f" "$name"
+    chmod --reference="$f" "$name"
+done
+if [ -f "$old/.env" ]; then
+    cat "$settings" > .env
+    chown --reference="$old/.env" .env
+    chmod --reference="$old/.env" .env
+fi
+if [ -f "$old/upgrade" ]; then
+    sed "s/${WAS}_/SCRIBANT_/g; s|/$was-server|/scribant-server|g" "$old/upgrade" > upgrade
+    chown --reference="$old/upgrade" upgrade
+    chmod --reference="$old/upgrade" upgrade
+fi
+new_project=${MOVE_NEW_PROJECT:-$(project "$new")}
+[ -n "$new_project" ] || fail "Compose cannot read the new install"
+new_compose() { docker compose --project-name "$new_project" "$@"; }
+
+# 4. The volumes, copied into this install's, made by Compose so that they are its own. The
+# converter's hold nothing between runs.
+say "copying volumes from $old_project to $new_project"
+for volume in $(docker volume ls -q --filter "label=com.docker.compose.project=$old_project"); do
+    short=${volume#"${old_project}_"}
+    case "$short" in converter-socket | converter-work) continue ;; esac
+    renamed=$(echo "$short" | sed "s/$was/scribant/g")
+    target="${new_project}_$renamed"
+    docker volume inspect "$target" > /dev/null 2>&1 || docker volume create \
+        --label "com.docker.compose.project=$new_project" \
+        --label "com.docker.compose.volume=$renamed" \
+        "$target" > /dev/null
+    if [ -n "$(docker run --rm -v "$target:/to:ro" --entrypoint ls "$image" -A /to)" ]; then
+        fail "the volume $target is not empty; remove it, or start from a new directory"
+    fi
+    say "  $volume to $target"
+    docker run --rm --network none -v "$volume:/from:ro" -v "$target:/to" \
+        --entrypoint cp "$image" -a /from/. /to/
+done
+
+# 5. The database and its role, renamed in the copy. PostgreSQL clears a password stored as
+# MD5 when its role is renamed, so the role's password is set again from the URL.
+say "renaming the database $old_database to $database and the role $old_role to $role"
+new_compose up --detach --wait postgres
+{
+    [ "$old_database" = "$database" ] || echo "ALTER DATABASE \"$old_database\" RENAME TO \"$database\";"
+    [ "$old_role" = "$role" ] || echo "ALTER ROLE \"$old_role\" RENAME TO \"$role\";"
+    echo "ALTER ROLE \"$role\" PASSWORD :'password';"
+} | new_compose exec -T postgres psql --quiet --username=postgres --dbname=postgres \
+    --set=ON_ERROR_STOP=1 --set=password="$password"
+
+# 6. This install starts.
+say "starting the new install"
+new_compose up --detach --wait --wait-timeout 600
+revision=$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' \
+    "$(new_compose ps -q scribant)")
+say "done: Scribant is running from $new, at revision $revision."
+say "To go back: docker compose down here, then docker compose up -d in $old."
+say "Once this install has run for a week with good backups, the old one can be removed:"
+say "  cd $old && docker compose down --volumes"

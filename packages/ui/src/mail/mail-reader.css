@@ -1,0 +1,207 @@
+/* The reading pane. Every colour, font, radius and spacing value is a token, or a multiple or
+   mix of tokens; the rest is layout. */
+
+.cl-mail-reader-pane {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+}
+
+.cl-mail-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+  padding: calc(var(--cl-gap) * 0.8) calc(var(--cl-gap) * 1.2);
+  border-block-end: 1px solid var(--cl-separator);
+}
+
+.cl-mail-toolbar-gap {
+  flex: 1;
+}
+
+/* In a message window, the toolbar is the title bar (MailReader's `titleBar`), as a compose
+   window's is. */
+.cl-mail-toolbar[data-title-bar] {
+  min-block-size: calc(var(--ui-control) * 1.75);
+  padding-block: calc(var(--cl-gap) * 0.4);
+  background: var(--cl-workspace);
+}
+
+/* Room for the Mac's window controls, beside which the toolbar starts. */
+.cl-mail-window-controls {
+  flex: none;
+  inline-size: 68px;
+  align-self: stretch;
+}
+
+.cl-mail-reader-scroll {
+  /* Holds what is positioned inside it, such as hidden labels, so they scroll with it and
+     never stretch the column (a scroller that is not a containing block lets them out). */
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  padding: calc(var(--cl-gap) * 1.4) calc(var(--cl-gap) * 1.6);
+  outline: none;
+}
+
+/* The message takes focus, so a keyboard can scroll a long one (WCAG 2.1.1). */
+.cl-mail-reader-scroll:focus-visible {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+/* A draft's note, above its subject (MailDraftPreview). */
+.cl-mail-draft-note {
+  margin-block-end: calc(var(--cl-gap) * 1.2);
+}
+
+.cl-mail-subject {
+  margin: 0 0 calc(var(--cl-gap) * 0.8);
+  font-family: var(--cl-heading-font);
+  font-size: var(--cl-title-size);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+}
+
+.cl-mail-labels,
+.cl-mail-item-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.3);
+  margin-block-end: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-mail-banner {
+  margin-block-end: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-mail-claim {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+  margin-block-end: calc(var(--cl-gap) * 0.8);
+  padding: calc(var(--cl-gap) * 0.5) calc(var(--cl-gap) * 0.8);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-chip);
+  font-size: var(--cl-small-size);
+}
+
+.cl-mail-claim[data-pending] .cl-mail-claim-text {
+  color: var(--cl-muted);
+}
+
+.cl-mail-claim-text {
+  flex: 1;
+}
+
+.cl-mail-folded {
+  display: block;
+  inline-size: 100%;
+  margin-block-end: calc(var(--cl-gap) * 0.8);
+  padding: calc(var(--cl-gap) * 0.5) 0;
+  border: none;
+  border-block: 1px solid var(--cl-separator);
+  background: none;
+  color: var(--cl-muted);
+  font: inherit;
+  font-size: var(--cl-small-size);
+  text-align: start;
+  outline: none;
+  cursor: default;
+}
+
+.cl-mail-folded[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
+}
+
+.cl-mail-item + .cl-mail-item {
+  margin-block-start: calc(var(--cl-gap) * 1.2);
+  padding-block-start: calc(var(--cl-gap) * 1.2);
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-mail-item[data-pending] .cl-mail-item-body {
+  color: var(--cl-muted);
+}
+
+.cl-mail-item-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: calc(var(--cl-gap) * 0.8);
+  margin-block-end: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-mail-item-who {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-mail-item-from {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-mail-item-by {
+  margin-inline-start: calc(var(--cl-gap) * 0.5);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-weight: normal;
+}
+
+.cl-mail-item-to,
+.cl-mail-item-time,
+.cl-mail-item-receipts,
+.cl-mail-item-notes {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-mail-item-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-mail-item-notes {
+  margin: calc(var(--cl-gap) * 0.6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-mail-item-receipts {
+  margin: calc(var(--cl-gap) * 0.6) 0 0;
+}
+
+.cl-mail-item-refused {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+  margin-block-start: calc(var(--cl-gap) * 0.6);
+  color: var(--cl-danger-text);
+  font-size: var(--cl-small-size);
+}
+
+.cl-mail-reply {
+  padding: calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 1.6) calc(var(--cl-gap) * 1.2);
+}
+
+/* An Outside badge after the sender's name. */
+.cl-mail-item-from > .cl-badge {
+  margin-inline-start: calc(var(--cl-gap) * 0.5);
+  vertical-align: 0.1em;
+}
+
+/* Under touch (decision 0132), the mail starts at the layout margin, where the system's bar
+   titles start. */
+:root[data-idiom="touch"] .cl-mail-reader-scroll {
+  padding: calc(var(--cl-gap) * 1.2) var(--cl-margin);
+}

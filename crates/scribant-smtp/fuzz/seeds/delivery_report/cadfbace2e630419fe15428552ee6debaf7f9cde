@@ -1,0 +1,9 @@
+From: Mail DeliveReport2; a@x.example
+Action* failed
+ 5.1.1
+Diagnostic-Code: ÿÿÿ-smtp; 550 noFrom: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.exampa0-0000-7000-8000-00000000000a@acme.ex]ample
+Subject: Undeliverelivered Mail Returned to Sender
+MIEM-Version: 1.0
+Content-Type: multipart
+/report; report-typde.example>status; boundarry ample
+Subject: Undelivered Mail Returned to Seny="b"de

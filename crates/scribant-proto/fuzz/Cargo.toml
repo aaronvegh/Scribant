@@ -1,0 +1,48 @@
+# Fuzz targets for the protocol's parsers (decision 0003). Built with `cargo fuzz`, on nightly,
+# outside the product workspace. See `scripts/fuzz.sh`.
+[workspace]
+
+[package]
+name = "scribant-proto-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+capnp = "0.27"
+capnp-rpc = "0.27"
+libfuzzer-sys = "0.4"
+scribant-model = { path = "../../scribant-model" }
+scribant-proto = { path = ".." }
+
+[[bin]]
+name = "decode_frame"
+path = "fuzz_targets/decode_frame.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "read_object"
+path = "fuzz_targets/read_object.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "read_annotation"
+path = "fuzz_targets/read_annotation.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "range_header"
+path = "fuzz_targets/range_header.rs"
+test = false
+doc = false
+bench = false

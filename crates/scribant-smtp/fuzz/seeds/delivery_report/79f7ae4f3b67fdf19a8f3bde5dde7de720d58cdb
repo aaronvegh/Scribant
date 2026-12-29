@@ -1,0 +1,6 @@
+Reporting-MTA: dn1;rt2; a@x.example
+IME-Version: 1.0
+Content-Type: multipart/report; 1
+Diagnosticstic-Code: smtp; x
+
+Fimtp; 550 no

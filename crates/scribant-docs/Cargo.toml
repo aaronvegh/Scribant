@@ -1,0 +1,21 @@
+[package]
+name = "scribant-docs"
+description = "Scribant's collaborative documents: Yjs state in yrs, checked and merged the same way on the server and in the client core (spec 5.8, decision 0013)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+serde_json.workspace = true
+thiserror.workspace = true
+yrs.workspace = true
+
+[dev-dependencies]
+scribant-model.workspace = true
+proptest.workspace = true
+
+[lints]
+workspace = true

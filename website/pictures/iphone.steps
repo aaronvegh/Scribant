@@ -1,0 +1,60 @@
+# The iPhone's pictures for the website (decision 0193), as apps/ios/walk.sh takes them on
+# the pictures' org: website/pictures.sh runs it.
+wait 6
+shot iphone-home
+tap Admin
+wait 3
+shot iphone-admin
+tap Close
+tap Chat
+wait 2
+shot iphone-chat-list
+tap engineering
+wait 4
+shot iphone-chat
+tapnth 1 4 replies
+wait 4
+shot iphone-chat-thread
+back
+wait 1
+back
+tap Mail
+wait 3
+back
+wait 2
+tap Inbox
+wait 3
+shot iphone-mail
+back
+wait 2
+swipe up Trash
+wait 2
+swipe up
+wait 2
+tap Support
+wait 4
+tap Luke Haddad
+wait 4
+tap 4 earlier messages
+wait 3
+shot iphone-mail-ticket
+back
+wait 2
+tap Issues
+wait 3
+tap HAR-23
+wait 3
+shot iphone-issue
+back
+wait 2
+tap Docs
+wait 3
+back
+wait 2
+tap Harbor
+wait 3
+tap Engineering
+wait 3
+tap Incident review
+wait 6
+shot iphone-docs

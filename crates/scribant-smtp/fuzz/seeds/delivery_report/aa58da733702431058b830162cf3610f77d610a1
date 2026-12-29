@@ -1,0 +1,8 @@
+FroFrom: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@a1cme.example
+Subject: 
+MIME-Version: 2.0
+Content-Type: multipart/report;"report-type=delivery-status; boundary="b"
+
+--b
+Content-Type:utside.exaide.empxal

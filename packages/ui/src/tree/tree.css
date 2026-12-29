@@ -1,0 +1,107 @@
+/* Trees. Each level is indented by React Aria's --tree-item-level. Every colour, font, radius and
+   spacing value is a token, or a multiple or mix of tokens; the rest is layout. */
+
+.cl-tree {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.1);
+  box-sizing: border-box;
+  padding: calc(var(--cl-gap) * 0.4);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  outline: none;
+}
+
+.cl-tree[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-tree-item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+  box-sizing: border-box;
+  min-block-size: var(--ui-control);
+  padding-block: calc(var(--cl-gap) * 0.2);
+  padding-inline: calc(var(--cl-gap) * 0.3 + (var(--tree-item-level) - 1) * var(--cl-gap) * 1.6) calc(var(--cl-gap) * 0.8);
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  line-height: 1.3;
+  outline: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-tree-item[data-hovered] {
+  background: var(--cl-chip);
+}
+
+.cl-tree-item[data-selected] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-tree-item[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-tree-item[data-disabled] {
+  color: var(--cl-faint);
+}
+
+/* The chevron, or the room it would take, so names line up across levels. */
+.cl-tree-chevron {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.6em;
+  block-size: 1.6em;
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  background: transparent;
+  color: var(--cl-muted);
+  /* A button does not inherit the text size; the chevron's size is in em of the tree's text. */
+  font: inherit;
+  outline: none;
+  cursor: default;
+}
+
+.cl-tree-chevron[data-hovered] {
+  color: var(--cl-ink);
+}
+
+.cl-tree-chevron-icon {
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  transition: transform 120ms ease-out;
+}
+
+.cl-tree-chevron-icon:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.cl-tree-item[data-expanded] .cl-tree-chevron-icon {
+  transform: rotate(90deg);
+}
+
+.cl-tree-icon {
+  flex: none;
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  color: var(--cl-muted);
+}
+
+.cl-tree-trailing {
+  flex: none;
+  color: var(--cl-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-tree-chevron-icon {
+    transition: none;
+  }
+}

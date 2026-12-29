@@ -1,0 +1,41 @@
+[package]
+name = "scribant-files"
+description = "Scribant's file service: encrypted, content-addressed blobs, resumable uploads, ranged downloads and thumbnails"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+bytes = "1"
+scribant-converter.workspace = true
+scribant-docs.workspace = true
+scribant-formats.workspace = true
+scribant-model.workspace = true
+scribant-store.workspace = true
+futures.workspace = true
+getrandom = "0.4"
+image = { workspace = true, features = ["png", "jpeg", "gif", "webp"] }
+object_store = { version = "0.14", default-features = false, features = ["fs"] }
+ring.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio = { workspace = true, features = ["sync", "rt"] }
+tracing.workspace = true
+uuid.workspace = true
+zeroize = "1.8"
+
+[dev-dependencies]
+p256.workspace = true
+proptest.workspace = true
+sqlx.workspace = true
+testcontainers.workspace = true
+testcontainers-modules.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "net", "io-util"] }
+
+[lints]
+workspace = true

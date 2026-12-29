@@ -1,0 +1,35 @@
+/* Mail's mailboxes: Chat's navigation (conversation-nav.css), with Write at the top. Every
+   colour, font, radius and spacing value is a token, or a multiple or mix of tokens; the rest is
+   layout. */
+
+.cl-mail-nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.6);
+  padding: calc(var(--cl-gap) * 0.8);
+}
+
+/* Holds the lists, so a drag of conversations can be followed over them (./drag.tsx). */
+.cl-mail-nav-lists {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.cl-mail-nav-title {
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-body-size) * 1.3);
+  font-weight: var(--cl-heading-weight);
+}
+
+/* The user's own lists need no heading on screen; one is still read. */
+.cl-mail-nav-unheaded {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,120 @@
+/* A message's rich text. Every colour, font, radius and spacing value is a token, or a multiple
+   or mix of tokens; the rest is layout. */
+
+.cl-rich-text {
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.cl-rich-text > :first-child {
+  margin-block-start: 0;
+}
+
+.cl-rich-text > :last-child {
+  margin-block-end: 0;
+}
+
+.cl-rich-text p,
+.cl-rich-text ul,
+.cl-rich-text ol,
+.cl-rich-text blockquote,
+.cl-rich-text pre {
+  margin-block: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-rich-text ul,
+.cl-rich-text ol {
+  padding-inline-start: calc(var(--cl-gap) * 2);
+}
+
+.cl-rich-text h3,
+.cl-rich-text h4,
+.cl-rich-text h5 {
+  margin-block: calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 0.3);
+  font-family: var(--cl-heading-font);
+  font-weight: var(--cl-heading-weight);
+  font-size: var(--cl-body-size);
+}
+
+.cl-rich-text blockquote {
+  margin-inline: 0;
+  padding-inline-start: calc(var(--cl-gap) * 0.8);
+  border-inline-start: 3px solid var(--cl-separator);
+  color: var(--cl-muted);
+}
+
+.cl-rich-text code {
+  padding: 0.05em 0.3em;
+  border-radius: calc(var(--cl-radius-small) * 0.5);
+  background: var(--cl-chip);
+  font-family: var(--cl-mono-font);
+  font-size: 0.9em;
+}
+
+.cl-rich-text pre {
+  padding: calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 0.8);
+  overflow-x: auto;
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-chip);
+}
+
+.cl-rich-text pre:focus-visible {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 1px;
+}
+
+.cl-rich-text pre code {
+  padding: 0;
+  background: none;
+}
+
+.cl-rich-text a {
+  color: var(--cl-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.cl-rich-text hr {
+  border: none;
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-rich-table {
+  overflow-x: auto;
+}
+
+.cl-rich-text table {
+  border-collapse: collapse;
+  font-size: var(--cl-small-size);
+}
+
+.cl-rich-text th,
+.cl-rich-text td {
+  padding: calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.6);
+  border: 1px solid var(--cl-separator);
+  text-align: start;
+  vertical-align: top;
+}
+
+.cl-rich-mention {
+  color: var(--cl-accent);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-rich-mention[data-mine] {
+  padding-inline: 0.15em;
+  border-radius: calc(var(--cl-radius-small) * 0.5);
+  background: var(--cl-accent-soft);
+}
+
+.cl-rich-image {
+  display: block;
+  max-inline-size: min(100%, 360px);
+  max-block-size: 280px;
+  margin-block: calc(var(--cl-gap) * 0.4);
+  border-radius: var(--cl-radius-small);
+  object-fit: contain;
+}

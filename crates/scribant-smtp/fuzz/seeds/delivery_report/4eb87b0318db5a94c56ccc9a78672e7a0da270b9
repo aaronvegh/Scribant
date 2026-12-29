@@ -1,0 +1,16 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+: Undelivered Mail ery-status; boundary="b"
+
+--b
+Content-Type:1text/plain
+
+I'm sorry to have to —‘™‰rm you that ymx.outside.examul>
+To: bounce+0192e4a0-0000-7000-80r0-00000000000a@acme.example
+Subject: Unate: Fri, 20 Nov 2026 10:00:00 þÿÿÿÿÿÿÿ+0000
+
+Final-Recipient: rfc822; Gone@Outside.example
+Original-Recipient: rfc822;gone@outside.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smop; 5ubject: Your order
+--b--

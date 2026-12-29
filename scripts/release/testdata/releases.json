@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "releases": [
+    {
+      "version": "0.4.1",
+      "published": "2027-01-05",
+      "summary": "A fix.",
+      "changes": [
+        "Backups to a bucket are tidied."
+      ],
+      "notes": "https://scribant.app/releases/0.4.1",
+      "server": "ghcr.io/aaronvegh/scribant-server@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "converter": "ghcr.io/aaronvegh/scribant-converter@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "version": "0.4.0",
+      "published": "2026-12-24",
+      "summary": "A server that is set up, upgraded and backed up with one command each.",
+      "changes": [
+        "`scribant install` sets a server up and enrols its first Owner.",
+        "`./upgrade` backs up, checks the backup, and starts the new release.",
+        "Backups are taken on a schedule, and each is checked."
+      ],
+      "notes": "https://scribant.app/releases/0.4.0",
+      "apps": "0.3.0",
+      "server": "ghcr.io/aaronvegh/scribant-server@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "converter": "ghcr.io/aaronvegh/scribant-converter@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+Report2; a@x.example
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; 55ivery Syst%em <MAILER-DAEMON@mx.outside.e¼xample>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Versio.01: n
+Content-Type: multipart/repozt; òeSubject: Undelivered Mail Returned to Sender
+MIME-Versio.01: n
+Content-Type: multipart/repozt; òeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm port-type=delivery-status; boundary="b"
+
+--ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿb
+Content-Type: text/plain
+
+I'm sorry to have to inform you tha
+MIME-Versio.02: n
+Content-Type: multipart/repozt; òeSubject: Undelivered Mail Returned to Sender
+MIME-example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.example>
+Subject: Your order
+--0 no

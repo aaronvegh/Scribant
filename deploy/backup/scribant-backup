@@ -1,0 +1,66 @@
+#!/bin/sh
+# Backs up a Compose install of Scribant, and hands complete backups to the user an
+# off-site machine pulls them as. Run by root, nightly, from scribant-backup.timer.
+#
+# A backup is sealed: nothing in it opens without the master key's passphrase, which is never
+# in it (decision 0039). The pull user may only read the backups (setup-pull-user).
+#
+# Settings, from the environment:
+#   SCRIBANT_INSTALL     the install directory, where compose.yaml is (required)
+#   SCRIBANT_PULL_USER   the user the off-site machine pulls as (default: scribant-pull)
+#   SCRIBANT_KEEP        how many complete backups to keep here (default: 7)
+set -eu
+
+install=${SCRIBANT_INSTALL:?set SCRIBANT_INSTALL to the install directory}
+pull_user=${SCRIBANT_PULL_USER:-scribant-pull}
+keep=${SCRIBANT_KEEP:-7}
+
+case "$keep" in
+    "" | *[!0-9]* | 0) echo "scribant-backup: SCRIBANT_KEEP must be a whole number above 0" >&2; exit 1 ;;
+esac
+pull_home=$(getent passwd "$pull_user" | cut -d: -f6)
+if [ -z "$pull_home" ]; then
+    echo "scribant-backup: there is no user $pull_user; run setup-pull-user first" >&2
+    exit 1
+fi
+outbox="$pull_home/backups"
+
+# Complete backups in $1, oldest first, under whatever name the product had: a backup
+# made under an earlier one keeps it (decisions 0164, 0196).
+complete() {
+    for dir in "$1"/*-backup-*; do
+        [ -e "$dir/manifest.seal" ] && echo "${dir##*-backup-} $dir"
+    done | sort | cut -d' ' -f2-
+}
+
+cd "$install"
+docker compose run --rm -T scribant backup --to /backups
+
+# A backup is complete once manifest.seal is written, which is last. One that is not, and is
+# more than a day old, is from a run that failed.
+find backups -mindepth 1 -maxdepth 1 -type d -name '*-backup-*' -mtime +0 \
+    ! -exec test -e '{}/manifest.seal' ';' -exec rm -rf -- '{}' +
+
+# Each complete backup the pull user lacks is copied to it whole, then renamed into place,
+# so that a pull never sees part of one.
+install -d -o "$pull_user" -g "$pull_user" -m 0700 "$outbox"
+complete backups | while read -r dir; do
+    name=$(basename "$dir")
+    [ -e "$outbox/$name" ] && continue
+    rm -rf -- "$outbox/.$name"
+    cp -a -- "$dir" "$outbox/.$name"
+    chown -R "$pull_user:$pull_user" "$outbox/.$name"
+    mv -- "$outbox/.$name" "$outbox/$name"
+done
+
+# Keeps the newest $keep complete backups in each place.
+prune() {
+    complete "$1" | head -n -"$keep" | while read -r old; do
+        rm -rf -- "$old"
+    done
+}
+prune backups
+prune "$outbox"
+
+newest=$(complete "$outbox" | tail -n 1)
+echo "scribant-backup: done; the newest is $(basename "$newest")"

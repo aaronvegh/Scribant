@@ -1,0 +1,33 @@
+From: Mail: User unknown
+
+Final-R Rec1
+Diagnos: 5.1.1
+Diagnostie: smtp; ipient address
+ r550 noejec
+ted: User unknown
+ject: Unde
+Reporting-MTA: dns;
+Final-Recipient: rfc822; slow@outside.example
+Action: delayed
+Status: 4.4.1
+--b
+Conten System <MAILER-DAEMON@mReporting-MTA:nd s;rt2; a@x.example
+Action:] fªªªªªªªailed
+Status: 5.1.x.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Unde
+Reporting-MTA: dns; mx.outs
+ted: User unknown
+
+Final-R Rec1
+Diagnos: 5.1.1
+Diagnostie: smtp; ipient address
+ r550 noejec
+ted: User unknown
+
+Final-Recipient: rfc822; slow@outside.example
+Action: delayed
+Status: 4.4.1
+--b
+Content-Type:rder
+--b--

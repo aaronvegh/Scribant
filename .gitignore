@@ -1,0 +1,36 @@
+target/
+node_modules/
+dist/
+dist-document/
+storybook-static/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+# Tauri
+apps/client/src-tauri/target
+apps/client/src-tauri/gen/*
+
+# Xcode per-user state
+xcuserdata/
+
+# Fuzzing (scripts/fuzz.sh): build output, the growing corpus and crash artifacts
+crates/*/fuzz/target/
+crates/*/fuzz/corpus/
+crates/*/fuzz/artifacts/
+
+# The provisioning profile scripts/mac-app.sh copies in to sign the Mac app; personal to each
+# developer, never committed.
+apps/client/src-tauri/embedded.provisionprofile
+
+# scripts/dev-server.sh: a local server, its database password, keys and certificates.
+.dev/
+
+# scripts/test-visual.sh: actual and diff images from failed screenshot comparisons.
+packages/ui/.vitest/
+
+# The native apps' join tests (apps/mac/join-test.sh, apps/ios/join-test.sh): their servers
+# and logs
+.join-test/
+.ios-join-test/

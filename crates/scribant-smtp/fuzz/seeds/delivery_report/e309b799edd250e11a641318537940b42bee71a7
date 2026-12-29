@@ -1,0 +1,24 @@
+Report2; a@xÿÿÿÿÿÿÿÿÿÿÿÿÿ00-8000-000000000b00a@acme.example
+siod: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="bÿ"
+
+--b
+Content-Type: te.xt/plain
+
+I'm sorry to have to inform you that your message cou: delayetus: 4.4.1
+--b
+Content-Typ.example
+Action: failed
+S$atus: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-CodSubject: Undelivered Mail Returned to Sender§
+MIME-Version: 1.0
+Content-Type: multipart/report; òeport-type=delivery-status; boundary="b"to inform you that your message cou: delayed
+Status: 8.4.1
+--b
+Content-Typ.example
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-CodSubjeOject: Your order
+--0 no

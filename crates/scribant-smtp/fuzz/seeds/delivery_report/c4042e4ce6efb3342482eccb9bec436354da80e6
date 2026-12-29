@@ -1,0 +1,12 @@
+From: Mail Delivery Snder
+MIME-Version∆ 1.0
+Content-Type: multipart/rerp;to report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+S
+
+--
+--b--

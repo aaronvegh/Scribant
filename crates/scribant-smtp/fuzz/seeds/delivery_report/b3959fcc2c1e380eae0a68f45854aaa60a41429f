@@ -1,0 +1,26 @@
+Reporting-MTA: 2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnojtic-Codeออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออออ: smtpsmtp; x
+
+Final-Recipient: rfc822; a@x.example
+Action: fail๚d
+Status: 5.1.1
+Diagnostic-Codeticstic-Code: smtp; x
+
+Final-Recipient: rfc822; a@x.example
+Action: fออ: smtpsmtp; x
+
+Final-Recipient: rfc822; a@x.example
+Action: fail๚d
+Status: 5.1.1
+Diagnostic-Codeticstic-Code: Asmtp; x
+
+Final-Recipient: rfc822; a@x.example
+Action: failed
+Status: 5: smtp; p; x
+
+Final-Recipient: rfc822; a@x.example
+Action: fail๚d
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 no

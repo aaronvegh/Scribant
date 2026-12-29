@@ -1,0 +1,46 @@
+From: Mail Delivary System <MAILER-DAEMON@mx.vered Mail Returned to Sender
+MIM#-Version:„1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--0 Nov ÕÏÍÉ 10:00:00 +0000
+
+Final-Recipient: rfc644; Gone@Outside.example
+Origin
+Action: delayed
+Status: 4.4.1
+--b
+Content-Typd
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@mple
+Action: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@ade.example
+Arrival-Date: Fri, 20 Nov ÕÏÍÉ 10:00:00 +0000
+
+Final-Recipient: rfc644; Gone@Outside.example
+Origin
+Action: delayed
+Status: 4.4.1
+--b
+Content-Typd
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@mple
+Action: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.example>
+Subject¿ Your order
+--b--

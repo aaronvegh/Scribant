@@ -1,0 +1,9 @@
+From: nt)Type: message/delivbry-status
+
+Reporting-MTA: d0:00:00 +0000
+
+Final-Recipient: rfc822; Gone@Outside.example
+Original-Recipient: rfc822;gone@outside.example
+Action: failed
+Status: 5.q.1
+Diagnostic-Code: smtp; 5<gone@outsR-idD

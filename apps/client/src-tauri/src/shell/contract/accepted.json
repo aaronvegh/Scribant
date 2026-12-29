@@ -1,0 +1,1000 @@
+[
+  {
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "home",
+          "title": "Home",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "chat",
+          "title": "Chat",
+          "symbol": "bubble.left.and.bubble.right.fill",
+          "count": 5
+        },
+        {
+          "id": "mail",
+          "title": "Mail",
+          "symbol": "envelope.fill",
+          "count": 2
+        },
+        {
+          "id": "docs",
+          "title": "Docs",
+          "symbol": "doc.text.fill",
+          "count": 0
+        },
+        {
+          "id": "issues",
+          "title": "Issues",
+          "symbol": "ladybug.fill",
+          "count": null
+        }
+      ],
+      "front": "home"
+    }
+  },
+  {
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "home",
+          "title": "Home",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "chat",
+          "title": "Chat",
+          "symbol": "bubble.left.and.bubble.right.fill",
+          "count": 5
+        }
+      ],
+      "front": null
+    }
+  },
+  {
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [],
+      "front": null
+    }
+  },
+  {
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "chat",
+          "title": "Чат · 聊天 · محادثة",
+          "symbol": "bubble.left.and.bubble.right.fill",
+          "count": 999999
+        }
+      ],
+      "front": "chat"
+    }
+  },
+  {
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "#platform-dev",
+          "subtitle": "",
+          "items": [
+            {
+              "id": "ask",
+              "title": "Ask",
+              "symbol": "sparkles",
+              "placement": "trailing",
+              "group": "end",
+              "priority": "standard",
+              "pinned": true,
+              "enabled": true
+            },
+            {
+              "id": "account",
+              "title": "Sam Ortiz",
+              "symbol": "person.crop.circle",
+              "group": "account",
+              "priority": "low",
+              "pinned": true,
+              "enabled": true,
+              "placement": "trailing"
+            }
+          ],
+          "overflow": [
+            {
+              "id": "mute",
+              "title": "Mute",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "leave",
+              "title": "Leave",
+              "enabled": false,
+              "checked": false,
+              "items": []
+            }
+          ],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "command": "set_stack",
+    "arguments": {
+      "tab": "home",
+      "levels": [
+        {
+          "id": "list",
+          "title": "",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": true
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "command": "set_stack",
+    "arguments": {
+      "tab": "mail",
+      "levels": [
+        {
+          "id": "places",
+          "title": "Mailboxes",
+          "subtitle": "",
+          "items": [
+            {
+              "id": "ask",
+              "title": "Ask",
+              "symbol": "sparkles",
+              "placement": "trailing",
+              "group": "end",
+              "priority": "standard",
+              "pinned": true,
+              "enabled": true
+            }
+          ],
+          "overflow": [],
+          "task": false
+        },
+        {
+          "id": "list.inbox",
+          "title": "Inbox",
+          "subtitle": "",
+          "items": [
+            {
+              "id": "ask",
+              "title": "Ask",
+              "symbol": "sparkles",
+              "placement": "trailing",
+              "group": "end",
+              "priority": "standard",
+              "pinned": true,
+              "enabled": true
+            }
+          ],
+          "overflow": [],
+          "task": false
+        },
+        {
+          "id": "item.0193a7c2-5b1e-7c3a-9f00-1d2e3f405162",
+          "title": "Release notes for 0.3",
+          "subtitle": "",
+          "items": [],
+          "overflow": [
+            {
+              "id": "archive",
+              "title": "Archive",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "move",
+              "title": "Move To",
+              "enabled": true,
+              "checked": false,
+              "items": [
+                {
+                  "id": "folder.inbox",
+                  "title": "Inbox",
+                  "enabled": false,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "folder.0193a7c2-5b1e-7c3a-9f00-1d2e3f405199",
+                  "title": "Contracts",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                }
+              ]
+            }
+          ],
+          "task": true
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "command": "cover",
+    "arguments": {
+      "tab": "mail"
+    }
+  },
+  {
+    "command": "set_tint",
+    "arguments": {
+      "accent": "#0f766e",
+      "ground": "#ffffff",
+      "sidebar": "#d7e3e8",
+      "dark": true
+    }
+  },
+  {
+    "command": "set_tint",
+    "arguments": {
+      "accent": "#FFFFFF",
+      "ground": "#ffffff",
+      "sidebar": "#d7e3e8",
+      "dark": false
+    }
+  },
+  {
+    "command": "watch",
+    "arguments": {
+      "events": "__CHANNEL__:7"
+    }
+  },
+  {
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "#platform-dev",
+          "subtitle": "",
+          "items": [
+            {
+              "id": "ask",
+              "title": "Ask",
+              "symbol": "sparkles",
+              "placement": "trailing",
+              "group": "end",
+              "priority": "standard",
+              "pinned": true,
+              "enabled": true
+            },
+            {
+              "id": "account",
+              "title": "Sam Ortiz",
+              "symbol": "person.crop.circle",
+              "group": "account",
+              "priority": "low",
+              "pinned": true,
+              "enabled": true,
+              "placement": "trailing"
+            }
+          ],
+          "overflow": [
+            {
+              "id": "mute",
+              "title": "Mute",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "leave",
+              "title": "Leave",
+              "enabled": false,
+              "checked": false,
+              "items": []
+            }
+          ],
+          "task": false
+        }
+      ],
+      "detail": 1,
+      "nothing": "No conversation chosen",
+      "chosen": 3,
+      "sidebar": "Show Sidebar"
+    }
+  },
+  {
+    "window": "detail",
+    "command": "detail_watch",
+    "arguments": {
+      "events": "__CHANNEL__:9"
+    }
+  },
+  {
+    "window": "detail",
+    "command": "detail_cover",
+    "arguments": {
+      "tab": "mail"
+    }
+  },
+  {
+    "window": "detail",
+    "command": "detail_drawn",
+    "arguments": {
+      "tab": "mail",
+      "levels": [
+        "mail_item.0196a1e0"
+      ]
+    }
+  },
+  {
+    "window": "detail",
+    "command": "detail_drawn",
+    "arguments": {
+      "tab": "mail",
+      "levels": []
+    }
+  },
+  {
+    "why": "a message's menu, with the quick reactions across its top",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Edit",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "an empty menu takes it away",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      },
+      "strip": [],
+      "items": []
+    }
+  },
+  {
+    "why": "a mail's row in the detail column",
+    "window": "detail",
+    "command": "detail_menu",
+    "arguments": {
+      "at": {
+        "x": 12,
+        "y": -20,
+        "width": 300,
+        "height": 72
+      },
+      "strip": [],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Reply",
+          "symbol": "arrowshape.turn.up.left",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Move to",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m2",
+              "title": "Inbox",
+              "symbol": "tray",
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m3",
+              "title": "Receipts",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m4",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": false,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "the iPad's menu bar: Scribant's Settings in the app menu, the focused app's commands and the orgs in File, and Mail's and the apps' menus of their own",
+    "command": "main_menu",
+    "arguments": {
+      "parts": [
+        {
+          "place": "app",
+          "title": "",
+          "items": [
+            {
+              "id": "settings",
+              "title": "Scribant Settings…",
+              "shortcut": null,
+              "group": "",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": []
+            }
+          ]
+        },
+        {
+          "place": "file",
+          "title": "",
+          "items": [
+            {
+              "id": "cmd:new-message",
+              "title": "New Message",
+              "shortcut": "Meta+N",
+              "group": "",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": []
+            },
+            {
+              "id": "add-org",
+              "title": "Add an Org…",
+              "shortcut": null,
+              "group": "orgs",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": []
+            },
+            {
+              "id": "orgs",
+              "title": "Orgs",
+              "shortcut": null,
+              "group": "orgs",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": [
+                {
+                  "id": "org:3f2a6c1e-0d6b-4e57-9a51-6c2b9f0e1d22",
+                  "title": "Aniline Applications",
+                  "shortcut": "Control+Meta+1",
+                  "group": "",
+                  "enabled": true,
+                  "checked": true,
+                  "inList": false,
+                  "items": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "place": "own",
+          "title": "Message",
+          "items": [
+            {
+              "id": "cmd:reply",
+              "title": "Reply",
+              "shortcut": "Meta+R",
+              "group": "",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": []
+            },
+            {
+              "id": "cmd:archive",
+              "title": "Archive",
+              "shortcut": "Control+Meta+A",
+              "group": "",
+              "enabled": false,
+              "checked": false,
+              "inList": false,
+              "items": []
+            }
+          ]
+        },
+        {
+          "place": "own",
+          "title": "Apps",
+          "items": [
+            {
+              "id": "go-to",
+              "title": "Go To…",
+              "shortcut": "Meta+K",
+              "group": "",
+              "enabled": true,
+              "checked": false,
+              "inList": true,
+              "items": []
+            },
+            {
+              "id": "app:home",
+              "title": "Home",
+              "shortcut": "Meta+1",
+              "group": "apps",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": []
+            },
+            {
+              "id": "app:chat",
+              "title": "Chat",
+              "shortcut": "Meta+2",
+              "group": "apps",
+              "enabled": true,
+              "checked": true,
+              "inList": false,
+              "items": []
+            },
+            {
+              "id": "previous-app",
+              "title": "Previous App",
+              "shortcut": "Shift+Meta+[",
+              "group": "step",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": []
+            },
+            {
+              "id": "next-app",
+              "title": "Next App",
+              "shortcut": "Shift+Meta+]",
+              "group": "step",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "why": "no menus of the page's own: the system's alone",
+    "command": "main_menu",
+    "arguments": {
+      "parts": []
+    }
+  },
+  {
+    "why": "Go To as the person types, with matches still on their way",
+    "command": "go_to",
+    "arguments": {
+      "open": true,
+      "text": "pla",
+      "label": "Go to or search",
+      "placeholder": "Go to a conversation, person or search",
+      "sections": [
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "container:c1",
+              "title": "#platform-dev",
+              "detail": "Engineering",
+              "symbol": "number"
+            },
+            {
+              "id": "person:p2",
+              "title": "Platon Ivanov",
+              "detail": "",
+              "symbol": "person.crop.circle"
+            },
+            {
+              "id": "object:m3",
+              "title": "Platform plan",
+              "detail": "Design",
+              "symbol": "doc"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "search-all",
+              "title": "Search everything for “pla”",
+              "detail": "",
+              "symbol": "magnifyingglass"
+            }
+          ]
+        }
+      ],
+      "defaultRow": "container:c1",
+      "finding": true
+    }
+  },
+  {
+    "why": "Go To with nothing typed: the recent searches, then Open Search",
+    "command": "go_to",
+    "arguments": {
+      "open": true,
+      "text": "",
+      "label": "Go to or search",
+      "placeholder": "Go to a conversation, person or search",
+      "sections": [
+        {
+          "title": "Recent searches",
+          "rows": [
+            {
+              "id": "recent:0",
+              "title": "launch in #platform-dev",
+              "detail": "",
+              "symbol": "clock.arrow.circlepath"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "search-all",
+              "title": "Open Search",
+              "detail": "",
+              "symbol": "magnifyingglass"
+            }
+          ]
+        }
+      ],
+      "defaultRow": "recent:0",
+      "finding": false
+    }
+  },
+  {
+    "why": "Go To closed",
+    "command": "go_to",
+    "arguments": {
+      "open": false,
+      "text": "",
+      "label": "Go to or search",
+      "placeholder": "",
+      "sections": [],
+      "defaultRow": "",
+      "finding": false
+    }
+  },
+  {
+    "why": "the camera, to scan another device's code",
+    "command": "scan",
+    "arguments": {
+      "title": "Scan a code",
+      "hint": "Hold your phone up to the code on your other device.",
+      "byHand": "Enter the details by hand"
+    }
+  },
+  {
+    "why": "Settings, Devices, and the code for the next device, pushed in the sheet",
+    "window": "settings",
+    "command": "sheet_stack",
+    "arguments": {
+      "levels": [
+        {
+          "id": "settings",
+          "title": "Settings"
+        },
+        {
+          "id": "devices",
+          "title": "Devices"
+        },
+        {
+          "id": "devices.add",
+          "title": "Add a device"
+        }
+      ]
+    }
+  },
+  {
+    "why": "a picture of the sheet's page before it draws another screen",
+    "window": "settings",
+    "command": "sheet_cover",
+    "arguments": {}
+  },
+  {
+    "why": "the Settings sheet's page hears of going back",
+    "window": "settings",
+    "command": "sheet_watch",
+    "arguments": {
+      "events": "__CHANNEL__:11"
+    }
+  },
+  {
+    "why": "the photo picker, for photos and videos to attach to a message",
+    "command": "pick_photos",
+    "arguments": {
+      "limit": 20
+    }
+  },
+  {
+    "why": "the photo picker, from the detail column's composer",
+    "window": "detail",
+    "command": "pick_photos",
+    "arguments": {
+      "limit": 3
+    }
+  },
+  {
+    "why": "the camera, for a photo to attach",
+    "command": "take_photo",
+    "arguments": {
+      "name": "Photo"
+    }
+  },
+  {
+    "why": "the camera, from the detail column's composer",
+    "window": "detail",
+    "command": "take_photo",
+    "arguments": {
+      "name": "Photo 29 Nov 2026 at 10.02"
+    }
+  },
+  {
+    "why": "push, once the first sync is done (decision 0144)",
+    "command": "register_push",
+    "arguments": {}
+  },
+  {
+    "why": "a touch on a mailbox's row, which swipes (decision 0146)",
+    "command": "hold_swipe",
+    "arguments": {
+      "held": true
+    }
+  },
+  {
+    "why": "a touch anywhere else",
+    "command": "hold_swipe",
+    "arguments": {
+      "held": false
+    }
+  },
+  {
+    "why": "a document being suggested in: its subtitle says so, and Suggest Changes is checked (decision 0149)",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "docs",
+      "levels": [
+        {
+          "id": "places",
+          "title": "Docs",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        },
+        {
+          "id": "item.0193a7c2-5b1e-7c3a-9f00-1d2e3f405199",
+          "title": "Release plan",
+          "subtitle": "Suggesting",
+          "items": [],
+          "overflow": [
+            {
+              "id": "suggest",
+              "title": "Suggest Changes",
+              "enabled": true,
+              "checked": true,
+              "items": []
+            },
+            {
+              "id": "rename",
+              "title": "Rename",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            }
+          ],
+          "task": true
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "the main page can undo and not redo",
+    "command": "set_undo",
+    "arguments": {
+      "canUndo": true,
+      "canRedo": false,
+      "undo": "Undo",
+      "redo": "Redo",
+      "cancel": "Cancel"
+    }
+  },
+  {
+    "why": "the detail column's page has nothing to undo or redo",
+    "window": "detail",
+    "command": "detail_set_undo",
+    "arguments": {
+      "canUndo": false,
+      "canRedo": false,
+      "undo": "Undo",
+      "redo": "Redo",
+      "cancel": "Cancel"
+    }
+  },
+  {
+    "why": "a file's plain copy shared from the viewer's Open In button",
+    "command": "share_file",
+    "arguments": {
+      "id": "0193a7c2-5b1e-7c3a-9f00-1d2e3f405162",
+      "at": {
+        "x": 16.0,
+        "y": 300.0,
+        "width": 120.0,
+        "height": 44.0
+      }
+    }
+  },
+  {
+    "why": "a file's plain copy shared from the detail column's viewer",
+    "window": "detail",
+    "command": "detail_share_file",
+    "arguments": {
+      "id": "0193a7c2-5b1e-7c3a-9f00-1d2e3f405162",
+      "at": {
+        "x": 16.0,
+        "y": 300.0,
+        "width": 120.0,
+        "height": 44.0
+      }
+    }
+  }
+]

@@ -1,0 +1,19 @@
+R`epost2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code:  failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rfc822; a@x.example
+Action: failed
+Status: 5.1.1ÿ00-8000-00000000000a@acme.example
+Subje[ct: Undelivered Mail Returned to elayed
+Status: 4.4.1
+-
+Diagnostic-Code: smtpsmtp; x
+
+Final-Recipient: rfc822; a@x.example
+Action: failtdeinog

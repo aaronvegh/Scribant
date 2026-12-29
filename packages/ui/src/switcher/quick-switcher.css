@@ -1,0 +1,102 @@
+/* The quick switcher. Every colour, font, radius and spacing value is a token, or a multiple or
+   mix of tokens; the rest is layout. */
+
+.cl-switcher-popover {
+  inline-size: min(34em, calc(100vw - var(--cl-gap) * 2));
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  padding: calc(var(--cl-gap) * 0.6);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  box-shadow: var(--cl-shadow);
+}
+
+.cl-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.5);
+  outline: none;
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+}
+
+.cl-switcher-list {
+  /* Holds what is positioned inside it, so it scrolls with it (see .cl-nav-list). */
+  position: relative;
+  max-block-size: min(26em, 60vh);
+  overflow-y: auto;
+  outline: none;
+}
+
+.cl-switcher-section + .cl-switcher-section {
+  margin-block-start: calc(var(--cl-gap) * 0.3);
+  padding-block-start: calc(var(--cl-gap) * 0.3);
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-switcher-heading {
+  padding: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 0.6);
+  color: var(--cl-muted);
+  font-size: calc(var(--cl-small-size) * 0.85);
+  font-weight: var(--cl-strong-weight);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cl-switcher-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.7);
+  min-block-size: calc(var(--ui-control) * 0.95);
+  padding: 0 calc(var(--cl-gap) * 0.6);
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  outline: none;
+  cursor: default;
+}
+
+.cl-switcher-row[data-hovered] {
+  background: color-mix(in srgb, var(--cl-chip) 55%, transparent);
+}
+
+/* The row Return opens: focus stays in the field, so the row is marked, not focused. Until the
+   arrows mark one, it is the default, the first. */
+.cl-switcher-row[data-focused],
+.cl-switcher-row[data-focus-visible],
+.cl-switcher-list:not(:has(.cl-switcher-row[data-focused])) .cl-switcher-row[data-default] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-switcher-icon {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  color: var(--cl-muted);
+}
+
+.cl-switcher-name {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-switcher-place {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  margin-inline-start: auto;
+  overflow: hidden;
+  color: var(--cl-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-switcher-all .cl-switcher-name {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-switcher-all .cl-spinner {
+  margin-inline-start: auto;
+}

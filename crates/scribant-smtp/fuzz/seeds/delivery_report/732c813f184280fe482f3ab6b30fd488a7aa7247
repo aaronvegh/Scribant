@@ -1,0 +1,31 @@
+Report2; a@xÿÿÿÿÿÿÿÿÿÿÿÿÿ00-8000-000000000b00a@acme.example
+Subject: Undelivered Mail Returned to Sendered Mail Returned to Sender§
+MIME-Version: 1.0
+Content-Type: multipart/report; òeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: teb
+Content-Type: text/plain
+MIME-Versiod: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+2; a@xÿÿÿÿÿÿÿÿÿÿÿÿÿ00-8000-000000000b00a@acme.example
+Subject: Undelivered Mail Returned to Sendered Mail Returned to Sender§
+MIME-Version: 1.0
+Content-Type: multipart/report; òeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: teb
+Content-Type: text/plain
+MIME-Versiod: 1.0
+Content-Type: multipart/report; report-typeype=delivery-status; boundary="b"
+
+--b
+Content-Type: teb
+Content-Type: text/plain
+MIME-Versiod: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+2; a@xÿÿÿÿÿÿÿÿÿÿÿÿÿ00-8000-000000000b00a@acme.example
+Subjerder
+--0 no

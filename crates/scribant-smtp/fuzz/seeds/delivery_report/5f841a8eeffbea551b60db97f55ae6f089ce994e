@@ -1,0 +1,6 @@
+From: Mail Delivert S=ystem <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Versn o.1:i0
+Content-Type: multipart/report; report-type=.elivery-status; boundary="b"
+

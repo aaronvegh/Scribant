@@ -1,0 +1,15 @@
+Repo.1r
+Diagnt2; a@x.iled
+ 6.1 a@x.example
+Ax.example
+Action.1
+Diagnostic-Code: smtp; ªªexa6.1 a@x.example
+Ax.example
+Action.1
+Diagnostic-Code: smtp; ªªexampfailed
+ 6.1 a@x.example
+Action.1
+Diagnostic-Code: smt* ªmpfailed
+ 6.1 a@x.example
+Action.1
+Diagnostic-Code: smt* ªªªªªªª550 no

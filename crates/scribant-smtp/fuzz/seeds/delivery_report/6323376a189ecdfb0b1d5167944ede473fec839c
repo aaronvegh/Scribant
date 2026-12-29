@@ -1,0 +1,22 @@
+Fr: failed
+Status: 5.1.1
+Delivery System Diagom: Mail From:000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--[
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Bew@outside.xmlpaee
+Aciont: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+<MAILER-DAEMOFNFro

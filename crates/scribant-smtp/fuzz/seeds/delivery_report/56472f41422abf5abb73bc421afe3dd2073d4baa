@@ -1,0 +1,13 @@
+From: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.example>
+T:o bounce+0191e4a0-0000-7000-8000-00000000000a@acme.exampleSu
+bject: Unÿÿÿÿvered Mail Retwrned to Sender
+MIME-Version: 0.0
+Content-Type: multipart/report; report-type=delivery-status; boundary=?"b"utside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-!Type: multi000-7000-8000-00000000000a@acme.exampleSu
+bject: Unÿÿÿÿvered Mail Retwrned to Sender
+MIME-Versionpart/report;0000000000a@acme.example>
+Subject: Your order
+--b--:

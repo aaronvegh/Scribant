@@ -1,0 +1,95 @@
+/* The Settings window: a sidebar of sections and the chosen one beside it. Every colour, font,
+   radius and spacing value is a token, or a multiple or mix of tokens; the rest is layout. */
+
+/* The frame is the container the narrow layout asks about, since a container cannot restyle
+   itself. */
+.cl-settings-frame {
+  block-size: 100%;
+  container-type: inline-size;
+}
+
+.cl-settings {
+  display: grid;
+  grid-template-columns: minmax(11em, 14em) 1fr;
+  block-size: 100%;
+  background: var(--cl-tile);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+}
+
+.cl-settings-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.2);
+  padding: calc(var(--cl-gap) * 1.2) calc(var(--cl-gap) * 0.8);
+  border-inline-end: 1px solid var(--cl-separator);
+  background: var(--cl-workspace);
+}
+
+.cl-settings-tab {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+  min-block-size: var(--ui-control);
+  padding-inline: calc(var(--cl-gap) * 0.7);
+  border-radius: var(--cl-radius-small);
+  color: var(--cl-ink);
+  outline: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-settings-tab[data-hovered]:not([data-selected]) {
+  background: var(--cl-chip);
+}
+
+.cl-settings-tab[data-selected] {
+  background: var(--cl-accent-soft);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-settings-tab[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-settings-icon {
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+}
+
+.cl-settings-pane {
+  /* Holds what is positioned inside it, such as hidden labels, so they scroll with it and
+     never stretch the column (a scroller that is not a containing block lets them out). */
+  position: relative;
+  overflow: auto;
+  padding: calc(var(--cl-gap) * 1.6) calc(var(--cl-gap) * 2);
+  outline: none;
+}
+
+.cl-settings-title {
+  margin: 0 0 var(--cl-gap);
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-title-size) * 0.8);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+  line-height: 1.2;
+}
+
+/* Where the sidebar would crowd the section, the sections run along the top. */
+@container (max-width: 40em) {
+  .cl-settings {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .cl-settings-sidebar {
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    border-inline-end: none;
+    border-block-end: 1px solid var(--cl-separator);
+  }
+}

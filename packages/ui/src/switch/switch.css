@@ -1,0 +1,81 @@
+/* Switch: its label first and the switch after it, as a settings row reads. Off, the track is
+   outlined; on, it fills with the accent. Every colour, font, radius and spacing value is a token,
+   or a multiple or mix of tokens; the rest is layout. */
+
+.cl-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 1.2);
+  min-block-size: var(--ui-control);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+  line-height: 1.3;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-switch-track {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  box-sizing: border-box;
+  inline-size: 2.2em;
+  block-size: 1.3em;
+  padding: 0.15em;
+  border: 1px solid var(--cl-control-border);
+  border-radius: 1em;
+  background: var(--cl-tile);
+  transition: background-color 120ms ease-out;
+}
+
+.cl-switch-thumb {
+  inline-size: 0.85em;
+  block-size: 0.85em;
+  border-radius: 50%;
+  background: var(--cl-control-border);
+  transition: transform 120ms ease-out;
+}
+
+.cl-switch[data-hovered] .cl-switch-track {
+  border-color: color-mix(in srgb, var(--cl-control-border) 70%, var(--cl-ink));
+}
+
+.cl-switch[data-selected] .cl-switch-track {
+  border-color: var(--cl-accent);
+  background: var(--cl-accent);
+}
+
+.cl-switch[data-selected] .cl-switch-thumb {
+  background: var(--cl-accent-text);
+  transform: translateX(0.9em);
+}
+
+.cl-switch[data-selected]:dir(rtl) .cl-switch-thumb {
+  transform: translateX(-0.9em);
+}
+
+.cl-switch[data-focus-visible] .cl-switch-track {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
+}
+
+.cl-switch[data-disabled] {
+  color: var(--cl-faint);
+}
+
+.cl-switch[data-disabled] .cl-switch-track {
+  border-color: var(--cl-border);
+  background: var(--cl-chip);
+}
+
+.cl-switch[data-disabled] .cl-switch-thumb {
+  background: var(--cl-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-switch-track,
+  .cl-switch-thumb {
+    transition: none;
+  }
+}

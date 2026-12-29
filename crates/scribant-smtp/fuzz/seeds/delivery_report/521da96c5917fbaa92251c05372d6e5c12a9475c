@@ -1,0 +1,49 @@
+Reporting-MTample
+Action: faileлллллллллллллллллллллллллллллллллллллллллллллллллллллллd
+atuSx
+
+Final-Recipient: rfc822; ax.exampleллллллллллллллллллллллd
+atuSx
+
+Final-Recipient: rfc822; ax.example
+A╪tion: fail.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rf-Code: on: failed
+Status: 5.1.1
+Diagnostic-Code: smt[p;550 no
+Action: failed
+Status: 5.1.1
+ts: 0.1.1
+Diagn!s: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rfc822; ax.ex 0.1.1
+Diagn!s: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rfc822; ax.exed
+Status: 5.1.1
+ts: 0.1.1
+Diagn!s: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rf-Code: on: failed
+Status: 5.1.1
+Diagnostic-Code: smt[p;550 no
+Action: failed
+Status: 5.1.1
+ts: 0.1.1
+Diagn!s: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rfc822; ax.ex 0.1.1
+Diagn!s: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rfc822; ax.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: on: fa÷⌠ed
+Status: 5.1.1
+Diagnostic-Code: smt[p; 550 no

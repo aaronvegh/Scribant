@@ -1,0 +1,22 @@
+Repo.1r
+Diagntnostic-Code: smtp; ªªexa6.ÿÿÿ1 a@x.example
+Ax.example
+Action.1
+Diagnostic-Code: smtp; ªªexampfailed
+ 6.1 a@x.example
+Action.1
+Diagnostic-Cod :semt* ªmpfailed
+ xample
+Ax.example
+Action.1
+Diagnostic-Code: smtp; ªªexa6.1 a@x.example
+Ax.example
+Action.1
+Diagnostic-Code: smtp; ªªexampfailed
+ 6.1 a@x.example
+Action.1
+Diagnostic-Code: smt* ªmpfailed
+ 6.1 a@x.example
+Ample
+Action.2
+Diagnostic-Cod* ªªªªªªª550 no

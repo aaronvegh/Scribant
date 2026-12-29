@@ -1,0 +1,99 @@
+/* The emoji picker. Every colour, font, radius and spacing value is a token, or a multiple or
+   mix of tokens; the rest is layout. */
+
+.cl-emoji-picker {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.6);
+  /* In ems, so it fits its popover (at most 26em, less its padding) at any text size. Ten
+     columns of 2.2em. */
+  inline-size: min(22em, calc(100vw - 4em));
+}
+
+.cl-emoji-grid {
+  block-size: 260px;
+  overflow-y: auto;
+  outline: none;
+}
+
+.cl-emoji-grid[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.2em, 1fr));
+  align-content: start;
+}
+
+.cl-emoji-groups {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cl-emoji-group {
+  display: grid;
+  place-items: center;
+  min-inline-size: 24px;
+  inline-size: calc(var(--ui-control) * 0.85);
+  block-size: calc(var(--ui-control) * 0.85);
+  border: none;
+  border-radius: var(--cl-radius-small);
+  background: none;
+  color: var(--cl-muted);
+  outline: none;
+  cursor: default;
+}
+
+.cl-emoji-group[data-hovered] {
+  background: var(--cl-chip);
+}
+
+.cl-emoji-group[data-selected] {
+  background: var(--cl-accent-soft);
+  color: var(--cl-ink);
+}
+
+.cl-emoji-group[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-emoji-heading {
+  margin: 0;
+  padding: 0 calc(var(--cl-gap) * 0.2);
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-emoji-item {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--cl-radius-small);
+  font-size: 1.35em;
+  line-height: 1;
+  outline: none;
+  cursor: default;
+}
+
+.cl-emoji-item[data-hovered] {
+  background: var(--cl-chip);
+}
+
+.cl-emoji-item[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-emoji-note {
+  margin: 0;
+  padding: calc(var(--cl-gap) * 1.2) 0;
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  text-align: center;
+}

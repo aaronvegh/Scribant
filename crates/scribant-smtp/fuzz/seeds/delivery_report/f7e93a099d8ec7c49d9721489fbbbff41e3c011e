@@ -1,0 +1,27 @@
+From: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.example>
+T:o bounce+0191e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: UndeliverFrom: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message could not be delivered.
+--b
+Ced Mail Returned to Sender
+MIME-Version: 0.0
+Content-Type: multipart/report; report-type=delivery-status; boundary=?"b"
+
+--b
+Content-Type: text/plain
+
+I'm0000000000a@acme.examplm
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-ontent-Type: message/delivery-status
+
+Reporting-MTA: dns; mx.outside.example
+Arrival-Datetype=d: Fri, 20 elN

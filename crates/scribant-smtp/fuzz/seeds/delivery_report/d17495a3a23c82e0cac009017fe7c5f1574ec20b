@@ -1,0 +1,27 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-80«ªªªªªª
+000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="×b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message could not be delivered.
+--b
+Content)Type: message/deReporting-MTA:nd s;rt2; a@x.examessage/deReporting-MTA:nd s;rt2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+FinaRel-Recipient: rfc82ple
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+FinaRel-Recipient: rfc822; aíx.example
+Actpe>
+To: bion: ounce

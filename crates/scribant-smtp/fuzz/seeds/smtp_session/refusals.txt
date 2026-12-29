@@ -1,0 +1,9 @@
+HELO c
+MAIL FROM:<>
+RCPT TO:<nobody@acme.example>
+RCPT TO:<x@elsewhere.example>
+RSET
+VRFY ada
+NOOP
+STARTTLS
+QUIT

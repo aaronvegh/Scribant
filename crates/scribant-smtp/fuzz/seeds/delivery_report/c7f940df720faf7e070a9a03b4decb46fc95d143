@@ -1,0 +1,14 @@
+Report2; a@x.example
+Action* failed
+ 5.1.1
+Diagnostic-Code: smtp; 550 noFrom: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart
+/report; report-typde.example>status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that

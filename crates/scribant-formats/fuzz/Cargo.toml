@@ -1,0 +1,33 @@
+# Fuzz targets for the importers (CLAUDE.md: every parser of untrusted input is fuzzed,
+# decision 0111): Markdown and DOCX files as people bring them. A workspace of its own, built
+# with cargo-fuzz on nightly. See `scripts/fuzz.sh`.
+[workspace]
+
+[package]
+name = "scribant-formats-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+scribant-formats = { path = ".." }
+scribant-model = { path = "../../scribant-model" }
+libfuzzer-sys = "0.4"
+
+[[bin]]
+name = "markdown"
+path = "fuzz_targets/markdown.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "docx"
+path = "fuzz_targets/docx.rs"
+test = false
+doc = false
+bench = false

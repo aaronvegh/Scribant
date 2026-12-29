@@ -1,0 +1,97 @@
+/* Checkbox, and the layout every choice group shares (checkboxes, radios). Every colour, font,
+   radius and spacing value is a token, or a multiple or mix of tokens; the rest is layout. */
+
+.cl-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.7);
+  min-block-size: var(--ui-control);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+  line-height: 1.3;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-checkbox-box {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  border: 1px solid var(--cl-control-border);
+  border-radius: calc(var(--cl-radius-small) * 0.5);
+  background: var(--cl-tile);
+  color: var(--cl-accent-text);
+}
+
+.cl-checkbox-mark {
+  inline-size: 0.85em;
+  block-size: 0.85em;
+  stroke-width: 3;
+  visibility: hidden;
+}
+
+.cl-checkbox[data-hovered] .cl-checkbox-box {
+  border-color: color-mix(in srgb, var(--cl-control-border) 70%, var(--cl-ink));
+}
+
+.cl-checkbox[data-selected] .cl-checkbox-box,
+.cl-checkbox[data-indeterminate] .cl-checkbox-box {
+  border-color: var(--cl-accent);
+  background: var(--cl-accent);
+}
+
+.cl-checkbox[data-selected] .cl-checkbox-mark,
+.cl-checkbox[data-indeterminate] .cl-checkbox-mark {
+  visibility: visible;
+}
+
+.cl-checkbox[data-pressed] .cl-checkbox-box {
+  background: color-mix(in srgb, var(--cl-accent) 12%, var(--cl-tile));
+}
+
+.cl-checkbox[data-selected][data-pressed] .cl-checkbox-box {
+  background: color-mix(in srgb, var(--cl-accent) 80%, var(--cl-ink));
+}
+
+.cl-checkbox[data-focus-visible] .cl-checkbox-box {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
+}
+
+.cl-checkbox[data-invalid] .cl-checkbox-box {
+  border-color: var(--cl-danger-text);
+}
+
+.cl-checkbox[data-disabled] {
+  color: var(--cl-faint);
+}
+
+.cl-checkbox[data-disabled] .cl-checkbox-box {
+  border-color: var(--cl-border);
+  background: var(--cl-chip);
+  color: var(--cl-faint);
+}
+
+/* A group: label, then its choices in a column (or a row), then help. */
+
+.cl-choice-items {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Choices with descriptions are blocks of text, so they are spaced apart as paragraphs are. */
+.cl-choice-items:has(> [data-described]) {
+  row-gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-choice-group[data-orientation="horizontal"] .cl-choice-items {
+  flex-direction: row;
+  flex-wrap: wrap;
+  column-gap: calc(var(--cl-gap) * 1.6);
+}

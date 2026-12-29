@@ -1,0 +1,103 @@
+# The iPad's pictures for the website (decision 0193), on its side, as apps/ios/walk.sh takes
+# them on the pictures' org: website/pictures.sh runs it. Docs comes last, since an open
+# document fills the window.
+wait 6
+rotate left
+wait 3
+tap Home
+wait 2
+shot ipad-home
+tap Chat
+wait 3
+tap customer-feedback
+wait 4
+shot ipad-chat-feedback
+tap engineering
+wait 4
+shot ipad-chat
+tapnth 1 4 replies
+wait 4
+shot ipad-chat-thread
+tap Mail
+wait 4
+tap Inbox
+wait 3
+tap Oliver Strand
+wait 3
+shot ipad-mail
+swipe up Hiring
+wait 2
+swipe up Follow up
+wait 2
+tap Support
+wait 4
+tap Luke Haddad
+wait 4
+tap 4 earlier messages
+wait 3
+shot ipad-mail-note
+tap Support, 5 messages
+wait 4
+tap 4 earlier messages
+wait 3
+shot ipad-mail-ticket
+tap Issues
+wait 3
+tap Board
+wait 4
+shot ipad-issues-board
+tap List
+wait 3
+tap HAR-23
+wait 3
+shot ipad-issues
+tap Search
+wait 3
+tap Clear Recent Searches
+wait 1
+tap Search everything
+wait 2
+type sync\n
+wait 6
+shot ipad-search
+tap Admin
+wait 3
+tap People
+wait 3
+shot ipad-admin-people
+tap Mailboxes
+wait 3
+shot ipad-admin-mailboxes
+tap Devices
+wait 3
+shot ipad-admin-devices
+tap Spaces
+wait 3
+shot ipad-admin-spaces
+tap Policies
+wait 3
+shot ipad-admin-policies
+tap Audit
+wait 3
+shot ipad-admin-audit
+tap Health
+wait 3
+shot ipad-admin-health
+tap Docs
+wait 3
+tap Harbor
+wait 3
+tap Product
+wait 3
+tap Pricing 2027
+wait 4
+shot ipad-docs-file
+tap Engineering
+wait 3
+shot ipad-docs-folder
+tap Incident review
+wait 6
+shot ipad-docs
+tap Comments
+wait 3
+shot ipad-docs-comments

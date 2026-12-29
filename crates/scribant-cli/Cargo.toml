@@ -1,0 +1,52 @@
+[package]
+name = "scribant-cli"
+description = "Setup commands: the master key, an org and its first Owner"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+scribant-client-core.workspace = true
+scribant-docs.workspace = true
+scribant-formats.workspace = true
+scribant-model.workspace = true
+scribant-server.workspace = true
+scribant-smtp.workspace = true
+scribant-store.workspace = true
+futures.workspace = true
+hickory-proto.workspace = true
+image = { workspace = true, features = ["png"] }
+mail-builder.workspace = true
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+rustls-pki-types = "1"
+rmcp = { workspace = true, features = ["server", "macros", "transport-io"] }
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+toml.workspace = true
+tokio = { workspace = true, features = ["net", "rt", "rt-multi-thread", "signal", "sync", "time"] }
+tracing.workspace = true
+yrs.workspace = true
+
+[dev-dependencies]
+base64.workspace = true
+p256 = { workspace = true, features = ["pkcs8", "pem"] }
+rmcp = { workspace = true, features = ["client", "transport-child-process"] }
+tempfile = "3"
+sqlx.workspace = true
+testcontainers.workspace = true
+testcontainers-modules.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+uuid.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "scribant"
+path = "src/main.rs"

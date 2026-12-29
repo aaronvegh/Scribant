@@ -1,0 +1,11 @@
+From: Mail DeliveReport2; a@x.example
+Action* failed
+ 5.1.1
+Diagnostic-Code: smtp; 550 noFrom: Mail Delivery Syst%em <MAl Returned to Sender
+MIEM-Version: 0.0
+Content-Type: multipart
+/report; x]ample
+Subject: Undelivered Mail Returned to Sender
+MIEM-Version: 0.0
+Content-Type: multipart
+/report; report-typde.example>status; boundarry ampSubject: Undelivered Mail Returned to Seny="b"de

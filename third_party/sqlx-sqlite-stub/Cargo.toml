@@ -1,0 +1,35 @@
+# Stands in for `sqlx-sqlite`, which Scribant never builds, so that Cargo's resolver lets the
+# client use a patched SQLCipher (decision 0017).
+#
+# Cargo puts optional dependencies named by weak features (`sqlx-sqlite?/json`) into the
+# lockfile even when nothing turns them on, and checks their `links` there. `sqlx-sqlite` 0.9
+# needs `libsqlite3-sys` below 0.38, whose SQLCipher is open to RUSTSEC-2026-0459, so without
+# this the client could not move to the fixed release. Remove this once sqlx allows
+# `libsqlite3-sys` 0.40 or later.
+#
+# The features are the ones `sqlx` and `sqlx-macros-core` 0.9.0 name. Building this crate fails
+# on purpose: only `scribant-store` talks to a database through sqlx, and only to PostgreSQL.
+[package]
+name = "sqlx-sqlite"
+version = "0.9.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[features]
+_unstable-docs = []
+any = []
+bundled = []
+chrono = []
+deserialize = []
+json = []
+load-extension = []
+migrate = []
+offline = []
+preupdate-hook = []
+regexp = []
+sqlx-toml = []
+time = []
+unbundled = []
+unlock-notify = []
+uuid = []

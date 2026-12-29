@@ -1,0 +1,12 @@
+[package]
+name = "sneaky-app"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata.scribant]
+app = true
+
+[dependencies]
+scribant-sdk = { path = "../scribant-sdk" }
+helper = { path = "../helper" }

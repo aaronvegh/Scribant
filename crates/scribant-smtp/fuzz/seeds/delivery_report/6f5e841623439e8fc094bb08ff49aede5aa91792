@@ -1,0 +1,47 @@
+Reporting-MTA: dns;rt2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnos: 5.ple
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticste
+Action: failed
+Status: 5.1.1
+Dite
+Action: failed
+Status: 5Report2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnosti&c-Code:
+ smtp; 550 n1.1
+Diagnosticste
+Action: failed
+Statusple
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticste
+Action: failed
+Status: 5.1.1
+Dite
+Action: failed
+Status: 5Report2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code:
+ smtp; 550 n1.1
+Diagnosticste
+Action: failed
+Status: 5.1.1
+Dite
+Action: failed
+Status: 5Report2; a@x.example
+Action: faile: 5.1.1
+Dite
+Action: failed
+Status: 5Report2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code:
+ smtp; 550 no

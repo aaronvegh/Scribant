@@ -1,0 +1,51 @@
+#!/bin/sh
+# Restores the newest backup into a throwaway install beside the real one, to show that it
+# restores, then removes it. Run by root on the server, now and then:
+#
+#   sudo ./restore-test /srv/scribant
+#
+# The throwaway install is its own Compose project, with its own volumes and no ports, so the
+# real install is never touched. A restore checks the backup against the passphrase, copies
+# every file part back against the manifest, restores the database, and finishes by opening
+# every org's signing key (decision 0039).
+set -eu
+
+install=${1:?give the install directory, where compose.yaml is}
+project=scribant-restore-test
+install=$(cd "$install" && pwd)
+[ -f "$install/compose.yaml" ] || { echo "restore-test: no compose.yaml in $install" >&2; exit 1; }
+
+# By when it was made, whatever name the product had then (decisions 0164, 0196).
+newest=$(for dir in "$install"/backups/*-backup-*; do
+    [ -e "$dir/manifest.seal" ] && echo "${dir##*-backup-} $(basename "$dir")"
+done | sort | tail -n 1 | cut -d' ' -f2-)
+[ -n "$newest" ] || { echo "restore-test: $install/backups holds no complete backup" >&2; exit 1; }
+
+work=$(mktemp -d /tmp/scribant-restore-test.XXXXXX)
+compose() {
+    docker compose --project-name "$project" --project-directory "$work" -f "$work/compose.yaml" "$@"
+}
+cleanup() {
+    status=$?
+    # Only the throwaway project's containers and volumes: --project-name is fixed above.
+    compose down --volumes --remove-orphans > /dev/null 2>&1 || true
+    rm -rf -- "$work"
+    if [ "$status" -eq 0 ]; then
+        echo "restore-test: $newest restores"
+    else
+        echo "restore-test: FAILED; $newest did not restore" >&2
+    fi
+}
+trap cleanup EXIT
+
+# The same package and image as the real install, named apart from it.
+sed 's/^name: .*/name: scribant-restore-test/' "$install/compose.yaml" > "$work/compose.yaml"
+[ -f "$install/.env" ] && cp "$install/.env" "$work/.env"
+
+install -m 0600 "$install/secrets/master_key_passphrase" "$work/passphrase.txt"
+compose run --rm -T setup init --domain restore-test.invalid --tls http01 --port 1 \
+    --http-bind 127.0.0.1:1 --restore-passphrase-file passphrase.txt > /dev/null
+rm -f -- "$work/passphrase.txt" "$work/compose.override.yaml"
+
+compose run --rm -T --volume "$install/backups:/from:ro" scribant \
+    restore --from /from --name "$newest"

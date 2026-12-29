@@ -1,0 +1,1 @@
+scribant://enrol?address=scribant.example.com:8444&fingerprint=3f9a62c108d47be5a1c055f29e37d4b83f9a62c108d47be5a1c055f29e37d4b8&code=7K3QD-M0XWE-4RT9B-HZ2NV

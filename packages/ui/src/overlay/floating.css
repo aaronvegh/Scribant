@@ -1,0 +1,13 @@
+/* The surface of everything that floats over the page: menus, the lists of Select and ComboBox,
+   popovers and tooltips. Every colour, font, radius and spacing value is a token, or a multiple
+   or mix of tokens; the rest is layout. */
+
+.cl-floating {
+  box-sizing: border-box;
+  padding: calc(var(--cl-gap) * 0.4);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  box-shadow: var(--cl-shadow);
+  font-family: var(--cl-body-font);
+}

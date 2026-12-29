@@ -1,0 +1,31 @@
+[package]
+name = "scribant-search"
+description = "Scribant's search: one Tantivy index per org, following the event log, and queries filtered by what each person can view"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+scribant-model.workspace = true
+scribant-store.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tantivy.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio = { workspace = true, features = ["sync", "rt", "time"] }
+tracing.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+sqlx.workspace = true
+tempfile = "3"
+testcontainers.workspace = true
+testcontainers-modules.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
+
+[lints]
+workspace = true

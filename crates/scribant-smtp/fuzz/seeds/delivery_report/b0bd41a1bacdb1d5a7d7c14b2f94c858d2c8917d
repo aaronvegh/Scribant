@@ -1,0 +1,13 @@
+From: Main: failed
+Status: 2.1.1
+Diagnostic-Code:
+ smtp; 550 no
+aa0Report2; a@x.example
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp;a@acme.il Delivery .example
+Actide:
+ smtb--/plain1
+
+I'm sorr 

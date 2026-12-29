@@ -1,0 +1,145 @@
+/* Menus. Every colour, font, radius and spacing value is a token, or a multiple or mix of tokens;
+   the rest is layout. */
+
+/* Never wider than the screen, however large the text: then its items' words wrap. */
+.cl-menu-popover {
+  min-inline-size: min(max(var(--trigger-width, 0px), 14em), 90vw);
+  max-inline-size: min(28em, 90vw);
+  max-block-size: min(var(--visual-viewport-height, 100vh) * 0.7, 30em);
+  overflow: auto;
+}
+
+.cl-menu {
+  display: flex;
+  flex-direction: column;
+  outline: none;
+}
+
+.cl-menu-item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.7);
+  min-block-size: var(--ui-control);
+  padding: calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.7);
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  color: var(--cl-ink);
+  font-size: var(--cl-small-size);
+  line-height: 1.3;
+  outline: none;
+  cursor: default;
+}
+
+.cl-menu-item[data-focused],
+.cl-menu-item[data-open] {
+  background: var(--cl-chip);
+}
+
+.cl-menu-item[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-menu-item[data-variant="danger"] {
+  color: var(--cl-danger-text);
+}
+
+.cl-menu-item[data-disabled] {
+  color: var(--cl-faint);
+}
+
+.cl-menu-icon,
+.cl-menu-check,
+.cl-menu-chevron {
+  flex: none;
+  inline-size: 1.2em;
+  block-size: 1.2em;
+}
+
+.cl-menu-icon {
+  color: var(--cl-muted);
+}
+
+.cl-menu-swatch {
+  flex: none;
+  inline-size: 0.75em;
+  block-size: 0.75em;
+  margin-inline: 0.225em;
+  border-radius: 50%;
+}
+
+.cl-menu-item[data-variant="danger"] .cl-menu-icon {
+  color: inherit;
+}
+
+.cl-menu-check {
+  color: var(--cl-accent);
+  visibility: hidden;
+}
+
+.cl-menu-item[data-selected] .cl-menu-check {
+  visibility: visible;
+}
+
+.cl-menu-chevron {
+  margin-inline-start: auto;
+  color: var(--cl-muted);
+}
+
+.cl-menu-chevron:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.cl-menu-shortcut {
+  flex: none;
+  margin-inline-start: auto;
+  padding-inline-start: calc(var(--cl-gap) * 1.2);
+  color: var(--cl-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-menu-shortcut::before {
+  content: attr(data-shortcut);
+}
+
+.cl-menu-section + .cl-menu-section,
+.cl-menu-item + .cl-menu-section,
+.cl-menu-section + .cl-menu-item {
+  margin-block-start: calc(var(--cl-gap) * 0.4);
+  padding-block-start: calc(var(--cl-gap) * 0.4);
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-menu-header {
+  padding: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 0.7) calc(var(--cl-gap) * 0.2);
+  color: var(--cl-muted);
+  font-size: calc(var(--cl-small-size) * 0.85);
+  font-weight: var(--cl-strong-weight);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cl-menu-separator {
+  block-size: 1px;
+  margin: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * -0.4);
+  border: none;
+  background: var(--cl-separator);
+}
+
+/* Where a right-click menu opens: a point at the pointer, which the menu is placed against. */
+.cl-context-anchor {
+  position: fixed;
+  inline-size: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+
+.cl-menu-item .cl-item-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Under touch an item's words wrap rather than being cut short, as at large text. */
+:root[data-idiom="touch"] .cl-menu-item .cl-item-label,
+:root[data-idiom="touch"] .cl-menu-item .cl-item-description {
+  white-space: normal;
+}

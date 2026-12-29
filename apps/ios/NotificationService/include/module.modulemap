@@ -1,0 +1,4 @@
+module ScribantPush {
+    header "ScribantPush.h"
+    export *
+}

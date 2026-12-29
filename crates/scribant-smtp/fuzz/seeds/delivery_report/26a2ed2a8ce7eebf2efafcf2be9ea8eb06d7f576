@@ -1,0 +1,22 @@
+Report2; a@x.example
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; 55ivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000ªªªªªªªa@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; òeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/pl""""""""""""""""""""""""""""ain
+
+I'm sorry to have to inform you that your message cou: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.example>
+Subject: Your order
+--0 no

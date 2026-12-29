@@ -1,0 +1,247 @@
+/* Attachments: chips, image tiles and the larger view. Every colour, font, radius and spacing
+   value is a token, or a multiple or mix of tokens; the rest is layout. */
+
+.cl-attachments {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.4);
+  margin-block: calc(var(--cl-gap) * 0.3);
+}
+
+.cl-attachments[data-variant="composer"] {
+  margin-block: 0;
+  padding-inline: calc(var(--cl-gap) * 0.3);
+}
+
+.cl-attachment-chips,
+.cl-attachment-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-attachment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.2);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  padding: calc(var(--cl-gap) * 0.25);
+  padding-inline-end: calc(var(--cl-gap) * 0.3);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  overflow: hidden;
+}
+
+.cl-attachment[data-restricted] {
+  border-style: dashed;
+  color: var(--cl-muted);
+}
+
+.cl-attachment[data-failed] {
+  border-color: var(--cl-danger);
+}
+
+.cl-attachment-main {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+  min-inline-size: 0;
+  padding: calc(var(--cl-gap) * 0.1) calc(var(--cl-gap) * 0.2);
+  border: none;
+  border-radius: var(--cl-radius-small);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: default;
+  outline: none;
+}
+
+.cl-attachment-main[data-hovered]:not([data-disabled]) {
+  background: var(--cl-chip);
+}
+
+.cl-attachment-main[data-focus-visible],
+.cl-attachment-button[data-focus-visible],
+.cl-attachment-retry[data-focus-visible],
+.cl-attachment-image-button[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 1px;
+}
+
+.cl-attachment-icon {
+  flex: none;
+  inline-size: calc(var(--cl-gap) * 1.6);
+  block-size: calc(var(--cl-gap) * 1.6);
+  color: var(--cl-accent);
+}
+
+.cl-attachment[data-restricted] .cl-attachment-icon {
+  color: var(--cl-muted);
+}
+
+.cl-attachment-thumb {
+  flex: none;
+  inline-size: calc(var(--cl-gap) * 1.8);
+  block-size: calc(var(--cl-gap) * 1.8);
+  border-radius: calc(var(--cl-radius-small) * 0.6);
+  object-fit: cover;
+}
+
+.cl-attachment-text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-attachment-name {
+  overflow: hidden;
+  max-inline-size: calc(var(--cl-gap) * 18);
+  font-weight: var(--cl-strong-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-attachment-detail {
+  color: var(--cl-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-attachment[data-failed] .cl-attachment-detail {
+  color: var(--cl-danger-text);
+}
+
+.cl-attachment-progress {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 2px;
+  background: var(--cl-separator);
+}
+
+.cl-attachment-progress-fill {
+  display: block;
+  block-size: 100%;
+  background: var(--cl-accent);
+}
+
+.cl-attachment-button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  /* Large enough to touch, as the message actions are. */
+  inline-size: calc(var(--ui-control) * 0.85);
+  block-size: calc(var(--ui-control) * 0.85);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cl-muted);
+  outline: none;
+}
+
+.cl-attachment-button[data-hovered],
+.cl-attachment-button[data-pressed] {
+  background: var(--cl-chip);
+  color: var(--cl-ink);
+}
+
+.cl-attachment-button-icon {
+  inline-size: 0.95em;
+  block-size: 0.95em;
+}
+
+.cl-attachment-retry {
+  flex: none;
+  padding: calc(var(--cl-gap) * 0.1) calc(var(--cl-gap) * 0.4);
+  border: none;
+  border-radius: var(--cl-radius-small);
+  background: transparent;
+  color: var(--cl-accent);
+  font: inherit;
+  font-weight: var(--cl-strong-weight);
+  outline: none;
+}
+
+.cl-attachment-retry[data-hovered] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-attachment-image {
+  position: relative;
+  display: inline-block;
+  max-inline-size: 100%;
+  border-radius: var(--cl-radius-small);
+}
+
+.cl-attachment-image[data-uploading] .cl-attachment-image-img {
+  opacity: 0.6;
+}
+
+.cl-attachment-image-button {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  overflow: hidden;
+  cursor: default;
+  outline: none;
+}
+
+/* Thumbnails share one height, as in Messages; each is as wide as its picture, up to the
+   column's width. */
+.cl-attachment-image-img {
+  display: block;
+  block-size: calc(var(--cl-gap) * 12);
+  inline-size: auto;
+  max-inline-size: 100%;
+  object-fit: cover;
+}
+
+.cl-attachment-image-more {
+  position: absolute;
+  inset-block-start: calc(var(--cl-gap) * 0.3);
+  inset-inline-end: calc(var(--cl-gap) * 0.3);
+  background: var(--cl-tile);
+  box-shadow: var(--cl-shadow);
+  opacity: 0;
+}
+
+.cl-attachment-image:hover .cl-attachment-image-more,
+.cl-attachment-image:focus-within .cl-attachment-image-more,
+.cl-attachment-image-more[aria-expanded="true"] {
+  opacity: 1;
+}
+
+.cl-attachment-image-retry {
+  position: absolute;
+  inset-block-end: calc(var(--cl-gap) * 0.3);
+  inset-inline-start: calc(var(--cl-gap) * 0.3);
+  background: var(--cl-tile);
+  box-shadow: var(--cl-shadow);
+}
+
+.cl-attachment-preview {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 70vh;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+/* Under touch a file that stopped uploading has its name on a line of its own and Try Again under
+   it, so that at large text neither squeezes the other to nothing. */
+:root[data-idiom="touch"] .cl-attachment[data-failed] {
+  flex-wrap: wrap;
+}
+
+:root[data-idiom="touch"] .cl-attachment[data-failed] .cl-attachment-main {
+  flex-basis: 100%;
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- For iOS (decision 0126); it means nothing on the Mac.
+         viewport-fit=cover: the page fills the screen behind the system's bars, and keeps clear
+         of them itself by the safe areas.
+         maximum-scale and user-scalable: the page is an app's and is not zoomed. Without them
+         iOS zooms in on a field as it takes the keyboard and stays zoomed, with the app scrolled
+         partly off the screen under the system's bars. Text grows by Dynamic Type instead, which
+         is a later part of the plan's step 5. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Scribant</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

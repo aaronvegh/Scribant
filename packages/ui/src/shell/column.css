@@ -1,0 +1,159 @@
+/* A workspace column (spec 9.6). */
+
+.cl-column {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+  background: var(--cl-tile);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  box-shadow: var(--cl-shadow);
+  color: var(--cl-ink);
+}
+
+/* The focus ring is the accent border and a box-shadow ring around it, --cl-ring wide in all. A
+   shadow follows the border radius exactly, where an outline draws its own curve. The workspace
+   keeps --cl-ring of room around the columns so the ring is never clipped. */
+.cl-column[data-focused] {
+  border-color: var(--cl-accent);
+  box-shadow: 0 0 0 calc(var(--cl-ring) - 1px) var(--cl-accent), var(--cl-shadow);
+}
+
+/* One slim line: the glyph, "Chat  #product", where it came from, and close. */
+.cl-column-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+  padding: calc(var(--cl-gap) * 0.35) calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 0.35) calc(var(--cl-gap) * 0.9);
+  border-bottom: 1px solid var(--cl-separator);
+}
+
+.cl-column-heading {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  gap: calc(var(--cl-gap) * 0.5);
+  min-inline-size: 0;
+}
+
+.cl-column-app {
+  flex: none;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-column-title {
+  display: flex;
+  max-inline-size: 100%;
+  margin: 0;
+  font: inherit;
+}
+
+.cl-column-navigate {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.4);
+  min-inline-size: 0;
+  padding: 0;
+  border: none;
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  background: transparent;
+  color: var(--cl-ink);
+  outline: none;
+}
+
+.cl-column-navigate[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
+}
+
+.cl-column-title-text {
+  overflow: hidden;
+  color: var(--cl-ink);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-column-title-chevron {
+  flex: none;
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  color: var(--cl-muted);
+}
+
+.cl-column-from {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.35);
+  color: var(--cl-muted);
+  font-size: calc(var(--cl-small-size) * 0.92);
+}
+
+.cl-column-from-icon {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.cl-column-close {
+  display: inline-flex;
+  flex: none;
+  padding: calc(var(--cl-gap) * 0.4);
+  border: none;
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  background: transparent;
+  color: var(--cl-muted);
+  outline: none;
+}
+
+.cl-column-close[data-hovered] {
+  background: var(--cl-chip);
+  color: var(--cl-ink);
+}
+
+.cl-column-close[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
+}
+
+.cl-column-close-icon {
+  inline-size: calc(var(--cl-small-size) * 1.2);
+  block-size: calc(var(--cl-small-size) * 1.2);
+}
+
+.cl-column-body {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+}
+
+/* The navigator's panel covers the column body, inset so the column shows around it. */
+.cl-column-navigator-backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--cl-workspace) 75%, transparent);
+}
+
+.cl-column-navigator {
+  position: absolute;
+  inset: calc(var(--cl-gap) * 0.8);
+  overflow: auto;
+  background: var(--cl-tile);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  box-shadow: var(--cl-shadow);
+  outline: none;
+}
+
+/* On the iPhone an app with its own bar has no header here (decision 0120). */
+.cl-column-header[hidden] {
+  display: none;
+}

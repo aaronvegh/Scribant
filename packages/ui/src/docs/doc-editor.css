@@ -1,0 +1,153 @@
+/* A document's page. Every colour, font, radius and spacing value is a token, or a multiple or mix
+   of tokens; the rest is layout. */
+
+.cl-doc-page {
+  max-inline-size: 46rem;
+  margin: calc(var(--cl-gap) * 1.2) auto calc(var(--cl-gap) * 2);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  box-shadow: var(--cl-shadow);
+}
+
+.cl-doc-text {
+  min-block-size: 100%;
+  padding: calc(var(--cl-gap) * 2) calc(var(--cl-gap) * 3) calc(var(--cl-gap) * 4);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: calc(var(--cl-body-size) * 1.08);
+  line-height: 1.6;
+  outline: none;
+}
+
+.cl-doc-text h1,
+.cl-doc-text h2,
+.cl-doc-text h3 {
+  color: var(--cl-ink);
+  font-family: var(--cl-heading-font);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+  line-height: 1.2;
+}
+
+.cl-doc-text h1 {
+  margin: 0 0 calc(var(--cl-gap) * 0.8);
+  font-size: var(--cl-title-size);
+}
+
+.cl-doc-text h2 {
+  margin: calc(var(--cl-gap) * 1.6) 0 calc(var(--cl-gap) * 0.5);
+  font-size: calc(var(--cl-title-size) * 0.7);
+}
+
+.cl-doc-text p {
+  margin: 0 0 calc(var(--cl-gap) * 0.7);
+}
+
+.cl-doc-text ul,
+.cl-doc-text ol {
+  margin: 0 0 calc(var(--cl-gap) * 0.7);
+  padding-inline-start: calc(var(--cl-gap) * 1.5);
+}
+
+.cl-doc-text li p {
+  margin: 0;
+}
+
+.cl-doc-text table {
+  inline-size: 100%;
+  margin: calc(var(--cl-gap) * 0.5) 0 var(--cl-gap);
+  border-collapse: collapse;
+}
+
+.cl-doc-text th,
+.cl-doc-text td {
+  padding: calc(var(--cl-gap) * 0.35) calc(var(--cl-gap) * 0.6);
+  border: 1px solid var(--cl-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.cl-doc-text th {
+  background: var(--cl-chip);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-doc-text th p,
+.cl-doc-text td p {
+  margin: 0;
+}
+
+/* A comment's text, and the one chosen. */
+.cl-doc-comment {
+  border-block-end: 2px solid var(--cl-highlight-line);
+  background: var(--cl-highlight);
+}
+
+.cl-doc-comment-active {
+  background: color-mix(in srgb, var(--cl-highlight) 70%, var(--cl-accent));
+}
+
+/* Suggestion mode: what is added, and what is taken away. */
+.cl-doc-insertion {
+  color: var(--cl-success-text);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.cl-doc-deletion {
+  color: var(--cl-danger-text);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+/* The others in the document: a caret with their name, and their selection. */
+.cl-doc-selection {
+  background: color-mix(in srgb, var(--cl-cursor) 22%, transparent);
+}
+
+.cl-doc-cursor {
+  position: relative;
+  border-inline-start: 2px solid var(--cl-cursor);
+  pointer-events: none;
+}
+
+.cl-doc-cursor-name {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: -2px;
+  padding: 0 calc(var(--cl-gap) * 0.3);
+  border-radius: var(--cl-radius-small) var(--cl-radius-small) var(--cl-radius-small) 0;
+  background: var(--cl-cursor);
+  color: var(--cl-glyph-text);
+  font-family: var(--cl-body-font);
+  font-size: calc(var(--cl-small-size) * 0.9);
+  font-weight: var(--cl-strong-weight);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* A mention in the words (decision 0114). */
+.cl-doc-text .cl-mention {
+  padding: 0 0.2em;
+  border-radius: calc(var(--cl-radius-small) * 0.5);
+  background: var(--cl-accent-soft);
+  font-weight: var(--cl-strong-weight);
+}
+
+/* Under touch in a compact width (decision 0132), as Apple's Notes has it: the page is the screen,
+   from edge to edge, its words at the layout margin; there is no room for paper round it. From
+   the width where the margin grows, as on an iPad, the page keeps its paper. */
+@media (width < 700px) {
+  :root[data-idiom="touch"] .cl-doc-page {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  :root[data-idiom="touch"] .cl-doc-text {
+    padding: calc(var(--cl-gap) * 1.2) var(--cl-margin) calc(var(--cl-gap) * 3);
+  }
+}

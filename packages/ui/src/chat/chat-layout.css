@@ -1,0 +1,92 @@
+/* Chat's screen. Every colour, font, radius and spacing value is a token, or a multiple or mix
+   of tokens; the rest is layout. */
+
+.cl-chat {
+  display: grid;
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+  block-size: 100%;
+  min-block-size: 0;
+  background: var(--cl-tile);
+}
+
+.cl-chat[data-thread] {
+  grid-template-columns: minmax(220px, 260px) minmax(0, 1fr) minmax(300px, 360px);
+}
+
+.cl-chat-narrow {
+  display: flex;
+  flex-direction: column;
+}
+
+.cl-chat-nav,
+.cl-chat-main,
+.cl-chat-thread {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.cl-chat-nav {
+  border-inline-end: 1px solid var(--cl-separator);
+}
+
+.cl-chat-thread {
+  border-inline-start: 1px solid var(--cl-separator);
+}
+
+.cl-conversation {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+/* No room above the composer: the timeline scrolls right up to it. The list's own padding
+   keeps the newest message clear of it once scrolled to the end. */
+.cl-conversation-foot {
+  padding: 0 calc(var(--cl-gap) * 1.6) calc(var(--cl-gap) * 0.4);
+}
+
+.cl-posting-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--cl-gap) * 0.8);
+  padding: calc(var(--cl-gap) * 0.9) calc(var(--cl-gap) * 1.2);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  background: var(--cl-chip);
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  text-align: center;
+}
+
+.cl-chat-placeholder {
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  padding: calc(var(--cl-gap) * 2);
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  text-align: center;
+}
+
+.cl-typing {
+  min-block-size: 1.4em;
+  padding-block-start: calc(var(--cl-gap) * 0.2);
+  padding-inline: calc(var(--cl-gap) * 0.4);
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: calc(var(--cl-small-size) * 0.92);
+}
+
+/* Under touch (decision 0132), the composer keeps the layout margin. */
+:root[data-idiom="touch"] .cl-conversation-foot {
+  padding: calc(var(--cl-gap) * 0.4) var(--cl-margin) calc(var(--cl-gap) * 0.5);
+}
+
+:root[data-idiom="touch"] .cl-typing {
+  padding-inline: calc(var(--cl-margin) * 0.5);
+}

@@ -1,0 +1,31 @@
+/* The name and second line shared by options, menu items, list rows and tree items. */
+
+.cl-item-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-item-label,
+.cl-item-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-item-label[data-emphasized] {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-item-description {
+  color: var(--cl-muted);
+}
+
+/* The note shown when a collection has nothing in it. */
+.cl-collection-empty {
+  padding: calc(var(--cl-gap) * 1.2);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  text-align: center;
+}

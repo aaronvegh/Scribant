@@ -1,0 +1,16 @@
+{
+  "name": "@scribant/bridge",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "description": "Typed bindings between the React UI and the Tauri commands of the client core. Generated from apps/client/src-tauri by scripts/gen-bridge.sh, not hand-written (decision 0017).",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.12.4"
+  }
+}

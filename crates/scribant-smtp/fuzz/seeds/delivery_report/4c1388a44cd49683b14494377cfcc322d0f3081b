@@ -1,0 +1,29 @@
+FromTting-MTA: dns;rt2; a@.aexxmple
+e: smtp;ailed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp;ÿÿÿÿÿ00-8000-00000000000a@acme.example
+Subject: Undelivered Mail ntRÿeured to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; repor00a@acme.example
+Subject: Undeliver.0
+Content-ype: ina”Ò­šœed Mail Reÿturned to Sender
+MIME-Version: 1.0
+Content-ype: ina”Ò­šœ–livered Mail ntRÿeured to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; r: 1.0
+Content-Type: multipart/report; repor00a@acme.example
+Subject: Undeliver.0
+Content-ype: ina”Ò­šœed Mail Reÿturned to Sender
+MIME-Version: 1.0
+Content-ype: ina”Ò­šœ–livered Mail ntRÿeured to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; repor00a@acme.example
+Subject: Undelivered Mail Reÿturned to Sender
+MIME-Version: 1.0
+Content-ype: ina”Ò­šœ–ß—@x.exampl0e
+Action: failed
+Status: 5.1.1
+Drting-MTA: dns; merrt; report-type=deo 
+Subject: Your order
+--b--

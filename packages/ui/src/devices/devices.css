@@ -1,0 +1,484 @@
+/* A person's devices, adding one, and a new device joining. Every colour, font, radius and
+   spacing value is a token, or a multiple or mix of tokens; the rest is layout.
+
+   With a pointer, as on the Mac, Devices is a part of the Settings window: the devices in a
+   bordered list and the code beside them. Under touch (decision 0132) each is a screen of its own
+   in the system's sheet or under its bars, kept clear of them by the safe areas the system names
+   (`--cl-system-*`): the devices as iOS's grouped list, and the code over its words. */
+
+/* Each screen keeps clear of the system's bars by the safe areas iOS's shell names, or the
+   device's own where it names none. */
+.cl-devices-group,
+.cl-devices-offer,
+.cl-join,
+.cl-join-form,
+.cl-scan {
+  --cl-devices-top: var(--cl-system-top, env(safe-area-inset-top));
+  --cl-devices-bottom: var(--cl-system-bottom, env(safe-area-inset-bottom));
+}
+
+.cl-qr {
+  inline-size: 13em;
+  block-size: 13em;
+  flex: none;
+  border-radius: var(--cl-radius-small);
+}
+
+/* The same in every theme: a camera reads dark on light. */
+.cl-qr-plate {
+  fill: var(--cl-glyph-text);
+}
+
+.cl-qr-modules {
+  fill: var(--cl-mark-edge);
+}
+
+.cl-devices {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 2);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+}
+
+.cl-devices-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.8);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+}
+
+.cl-devices-list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  list-style: none;
+}
+
+.cl-devices-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 1.2);
+  padding: calc(var(--cl-gap) * 1) calc(var(--cl-gap) * 1.4);
+}
+
+.cl-devices-row + .cl-devices-row {
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-devices-icon {
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  flex: none;
+  color: var(--cl-muted);
+}
+
+.cl-devices-about {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-devices-name {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-devices-used,
+.cl-devices-muted,
+.cl-devices-note {
+  margin: 0;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-devices-offer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 2.4);
+  padding: calc(var(--cl-gap) * 2);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  background: var(--cl-chip);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+}
+
+.cl-devices-how {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 1);
+  min-inline-size: 16em;
+}
+
+.cl-devices-lead {
+  margin: 0;
+}
+
+.cl-devices-heading {
+  margin: 0;
+  font-family: var(--cl-heading-font);
+  font-size: var(--cl-title-size);
+  font-weight: var(--cl-heading-weight);
+}
+
+.cl-devices-subheading {
+  margin: calc(var(--cl-gap) * 0.6) 0 0;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-devices-words {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 1.4);
+  margin: 0;
+  font-size: var(--cl-small-size);
+}
+
+/* Each term beside its words: the grid lays out the pairs. */
+.cl-devices-word {
+  display: contents;
+}
+
+.cl-devices-word dt {
+  color: var(--cl-muted);
+}
+
+.cl-devices-word dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.cl-devices-code,
+.cl-devices-fingerprint {
+  font-family: var(--cl-mono-font);
+}
+
+.cl-devices-fingerprint {
+  margin: 0;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+/* ---- Under touch: Devices and the code, screens of the system's sheet ---------------------- */
+
+/* iOS's grouped list: the rows on the tile, inset by the layout margin, on the workspace. */
+:root[data-idiom="touch"] .cl-devices-group {
+  gap: 0;
+  min-block-size: 100%;
+  box-sizing: border-box;
+  padding: calc(var(--cl-devices-top) + var(--cl-gap) * 1.2) var(--cl-margin) calc(var(--cl-devices-bottom) + var(--cl-gap) * 2);
+  background: var(--cl-workspace);
+}
+
+:root[data-idiom="touch"] .cl-devices-list,
+:root[data-idiom="touch"] .cl-devices-add {
+  border: none;
+  border-radius: calc(var(--cl-radius) + var(--cl-gap) * 0.4);
+  background: var(--cl-tile);
+}
+
+:root[data-idiom="touch"] .cl-devices-row {
+  min-block-size: var(--ui-control);
+  padding: calc(var(--cl-gap) * 0.8) var(--cl-margin);
+}
+
+/* The separator starts where the words do, as iOS's does. */
+:root[data-idiom="touch"] .cl-devices-row + .cl-devices-row {
+  border-block-start: none;
+  box-shadow: inset 0 1px 0 var(--cl-separator);
+  background-clip: padding-box;
+}
+
+:root[data-idiom="touch"] .cl-devices-add {
+  margin-block-start: calc(var(--cl-gap) * 2.4);
+  overflow: hidden;
+}
+
+:root[data-idiom="touch"] .cl-devices-add .cl-button {
+  justify-content: flex-start;
+  inline-size: 100%;
+  min-block-size: var(--ui-control);
+  padding-inline: var(--cl-margin);
+  border-radius: 0;
+  color: var(--cl-accent);
+  font-size: var(--cl-body-size);
+}
+
+:root[data-idiom="touch"] .cl-devices-note {
+  padding: calc(var(--cl-gap) * 0.6) var(--cl-margin) 0;
+}
+
+/* The code: in the middle of the screen, as large as the width allows, over its words. */
+:root[data-idiom="touch"] .cl-devices-offer {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 1.6);
+  min-block-size: 100%;
+  box-sizing: border-box;
+  padding: calc(var(--cl-devices-top) + var(--cl-gap) * 1.6) var(--cl-margin) calc(var(--cl-devices-bottom) + var(--cl-gap) * 2);
+  border: none;
+  border-radius: 0;
+  background: var(--cl-workspace);
+  text-align: center;
+}
+
+:root[data-idiom="touch"] .cl-devices-offer .cl-qr {
+  inline-size: min(70%, 17em);
+  block-size: auto;
+  aspect-ratio: 1;
+  border-radius: calc(var(--cl-radius) + var(--cl-gap) * 0.4);
+  box-shadow: var(--cl-shadow);
+}
+
+:root[data-idiom="touch"] .cl-devices-how {
+  align-items: stretch;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* The sheet's bar names the screen: the heading is for assistive technology alone. */
+:root[data-idiom="touch"] .cl-devices-heading {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:root[data-idiom="touch"] .cl-devices-subheading {
+  margin-block-start: calc(var(--cl-gap) * 1.2);
+  padding-inline: var(--cl-margin);
+  text-align: start;
+}
+
+:root[data-idiom="touch"] .cl-devices-words {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: calc(var(--cl-radius) + var(--cl-gap) * 0.4);
+  background: var(--cl-tile);
+  font-size: var(--cl-body-size);
+  text-align: start;
+}
+
+:root[data-idiom="touch"] .cl-devices-word {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.2);
+  padding: calc(var(--cl-gap) * 0.8) var(--cl-margin);
+}
+
+:root[data-idiom="touch"] .cl-devices-word + .cl-devices-word {
+  box-shadow: inset 0 1px 0 var(--cl-separator);
+}
+
+:root[data-idiom="touch"] .cl-devices-word dt {
+  font-size: var(--cl-small-size);
+}
+
+/* ---- Joining: a new device's first screens ------------------------------------------------- */
+
+.cl-join,
+.cl-join-form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 2);
+  min-block-size: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  padding: calc(var(--cl-devices-top) + var(--cl-gap) * 3) var(--cl-margin) calc(var(--cl-devices-bottom) + var(--cl-gap) * 2);
+  background: var(--cl-workspace);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+}
+
+.cl-join-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 1);
+  text-align: center;
+}
+
+/* The screen's ground at its whole width; what is on it in a column a person reads at a glance,
+   in the middle of an iPad's wider screen. */
+.cl-join > *,
+.cl-join-form > * {
+  inline-size: min(100%, 34em);
+  box-sizing: border-box;
+}
+
+/* Scribant's mark (decision 0165), above the title. */
+.cl-join-intro > .cl-join-mark {
+  inline-size: 4.5em;
+  block-size: 4.5em;
+}
+
+.cl-join-title {
+  margin: 0;
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-body-size) * 1.65);
+  font-weight: var(--cl-heading-weight);
+}
+
+.cl-join-lead,
+.cl-join-key-lead {
+  margin: 0;
+  color: var(--cl-muted);
+}
+
+.cl-join-ways {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 1);
+  margin: 0;
+  padding: calc(var(--cl-gap) * 1.2) var(--cl-margin) calc(var(--cl-gap) * 1.2) calc(var(--cl-margin) * 2.4);
+  border-radius: calc(var(--cl-radius) + var(--cl-gap) * 0.4);
+  background: var(--cl-tile);
+}
+
+.cl-join-ways li::marker {
+  color: var(--cl-muted);
+  font-weight: var(--cl-strong-weight);
+}
+
+/* The actions at the foot of the screen, under the thumb, each as wide as the screen allows. */
+.cl-join-actions {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.6);
+  margin-block-start: auto;
+}
+
+.cl-join-actions .cl-button {
+  justify-content: center;
+  min-block-size: calc(var(--ui-control) * 1.15);
+  border-radius: 10em;
+  font-size: var(--cl-body-size);
+}
+
+.cl-join-fields {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 1.2);
+  padding: calc(var(--cl-gap) * 1.2) var(--cl-margin);
+  border-radius: calc(var(--cl-radius) + var(--cl-gap) * 0.4);
+  background: var(--cl-tile);
+}
+
+.cl-join-key {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.8);
+  padding: calc(var(--cl-gap) * 1.2) var(--cl-margin);
+  border-radius: calc(var(--cl-radius) + var(--cl-gap) * 0.4);
+  background: var(--cl-tile);
+}
+
+.cl-join-verified {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+  margin: 0;
+}
+
+.cl-join-check {
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  flex: none;
+  padding: calc(var(--cl-gap) * 0.15);
+  border-radius: 50%;
+  background: var(--cl-success);
+  color: var(--cl-success-text);
+}
+
+/* ---- Scanning: the camera at the whole screen, what to do over its foot ------------------- */
+
+.cl-scan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  overflow: hidden;
+  background: var(--cl-mark-edge);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+}
+
+.cl-scan-view {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+}
+
+.cl-scan-camera {
+  inline-size: 3em;
+  block-size: 3em;
+  color: var(--cl-glyph-text);
+  opacity: 0.5;
+}
+
+/* Where to hold the code: a square in the middle of what the camera sees. */
+.cl-scan-frame {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: min(64%, 16em);
+  aspect-ratio: 1;
+  border: calc(var(--cl-ring) * 1.5) solid var(--cl-glyph-text);
+  border-radius: calc(var(--cl-radius) + var(--cl-gap) * 0.8);
+  opacity: 0.9;
+  transform: translate(-50%, -50%);
+}
+
+.cl-scan-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.8);
+  padding: calc(var(--cl-gap) * 1.6) var(--cl-margin) calc(var(--cl-devices-bottom) + var(--cl-gap) * 1.2);
+  border-start-start-radius: calc(var(--cl-radius) + var(--cl-gap) * 1.2);
+  border-start-end-radius: calc(var(--cl-radius) + var(--cl-gap) * 1.2);
+  background: var(--cl-workspace);
+  text-align: center;
+}
+
+.cl-scan-title {
+  margin: 0;
+  font-family: var(--cl-heading-font);
+  font-size: var(--cl-title-size);
+  font-weight: var(--cl-heading-weight);
+}
+
+.cl-scan-lead {
+  max-inline-size: 24em;
+  margin: 0;
+  color: var(--cl-muted);
+}
+
+/* What went wrong on a joining screen, in the danger colour, over its buttons. */
+.cl-join-failure {
+  margin: 0;
+  color: var(--cl-danger-text);
+  text-align: center;
+}
+
+.cl-devices-org {
+  margin-block-end: var(--cl-gap);
+}

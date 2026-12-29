@@ -1,0 +1,9 @@
+Reporting-MTA: dns;rt2; a@x.example
+Action: faileлллллллллллллллллллллллллллллллллллллллллллллллллллллллd
+atuSts: 0.1.1
+Diagn!s: 5.1.1
+Diagnosticstic-Code: smtp; x
+Final-Recipient: rfc822; ax.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: 0smtp; 550 no

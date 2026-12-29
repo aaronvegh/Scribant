@@ -1,0 +1,130 @@
+/* Who mail goes to. Every colour, font, radius and spacing value is a token, or a multiple or
+   mix of tokens; the rest is layout. */
+
+.cl-recipient-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-recipient-tags {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.3);
+}
+
+.cl-recipient-tags-label {
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-recipient-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.3);
+}
+
+.cl-recipient {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.3);
+  padding: calc(var(--cl-gap) * 0.15) calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.15) calc(var(--cl-gap) * 0.5);
+  border-radius: 10em;
+  background: var(--cl-chip);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  outline: none;
+  /* Never wider than the field: a long address breaks, as at large text. */
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.cl-recipient > svg,
+.cl-recipient-remove {
+  flex: none;
+}
+
+.cl-recipient[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 1px;
+}
+
+.cl-recipient-icon {
+  inline-size: 0.95em;
+  block-size: 0.95em;
+  color: var(--cl-muted);
+}
+
+.cl-recipient-remove {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.4em;
+  block-size: 1.4em;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--cl-muted);
+  outline: none;
+  cursor: default;
+}
+
+.cl-recipient-remove svg {
+  inline-size: 0.9em;
+  block-size: 0.9em;
+}
+
+.cl-recipient-remove[data-hovered],
+.cl-recipient-remove[data-focus-visible] {
+  background: var(--cl-border);
+  color: var(--cl-ink);
+}
+
+/* One line of a compose window: "To:", the chosen, then what is typed, all unframed. */
+.cl-recipient-field[data-variant="row"] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.5);
+}
+
+.cl-recipient-field[data-variant="row"] .cl-recipient-tags {
+  display: contents;
+}
+
+/* The tags are named by the row's label already. */
+.cl-recipient-field[data-variant="row"] .cl-recipient-tags-label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cl-recipient-field[data-variant="row"] .cl-field {
+  flex: 1;
+  min-inline-size: 8em;
+}
+
+.cl-recipient-row-label {
+  flex: none;
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+}
+
+/* As in Mac mail, a row is typed into: the list opens as a name is typed, with no button. */
+.cl-recipient-field[data-variant="row"] .cl-input-button {
+  display: none;
+}
+
+/* Someone outside the team: amber, as everything from or to outside is (spec 9.7). */
+.cl-recipient[data-outside] {
+  background: var(--cl-outside);
+  color: var(--cl-outside-text);
+}

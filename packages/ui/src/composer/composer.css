@@ -1,0 +1,440 @@
+/* The composer (decision 0049): a bordered box holding the formatting bar, the text and the row
+   beneath. Every colour, font, radius and spacing value is a token, or a multiple or mix of
+   tokens; the rest is layout. */
+
+.cl-composer {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.4);
+  padding: calc(var(--cl-gap) * 0.6);
+  border: 1px solid var(--cl-control-border);
+  border-radius: var(--cl-radius);
+  background: var(--cl-tile);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+}
+
+.cl-composer:focus-within {
+  border-color: var(--cl-accent);
+  box-shadow: 0 0 0 1px var(--cl-accent);
+}
+
+.cl-composer[data-disabled] {
+  background: var(--cl-chip);
+  color: var(--cl-faint);
+}
+
+/* The formatting bar */
+
+.cl-composer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.6);
+  padding-block-end: calc(var(--cl-gap) * 0.4);
+  border-block-end: 1px solid var(--cl-separator);
+}
+
+.cl-composer-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.2);
+}
+
+.cl-composer-group + .cl-composer-group {
+  padding-inline-start: calc(var(--cl-gap) * 0.6);
+  border-inline-start: 1px solid var(--cl-separator);
+}
+
+.cl-format-button {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--ui-control);
+  min-block-size: var(--ui-control);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--cl-radius-small);
+  background: transparent;
+  color: var(--cl-muted);
+  outline: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-format-button[data-hovered] {
+  background: var(--cl-chip);
+  color: var(--cl-ink);
+}
+
+.cl-format-button[data-selected] {
+  background: var(--cl-accent-soft);
+  color: var(--cl-ink);
+}
+
+.cl-format-button[data-disabled] {
+  color: var(--cl-faint);
+}
+
+.cl-format-button[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-format-icon {
+  inline-size: 1.15em;
+  block-size: 1.15em;
+}
+
+/* The floating bar on a selection */
+
+.cl-composer-bubble {
+  display: flex;
+  gap: calc(var(--cl-gap) * 0.2);
+  padding: calc(var(--cl-gap) * 0.2);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  box-shadow: var(--cl-shadow);
+}
+
+/* The link row */
+
+.cl-composer-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: calc(var(--cl-gap) * 0.6);
+  padding-block-end: calc(var(--cl-gap) * 0.6);
+  border-block-end: 1px solid var(--cl-separator);
+}
+
+.cl-composer-link .cl-field {
+  flex: 1 1 16em;
+}
+
+.cl-composer-link-actions {
+  display: flex;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+/* The text */
+
+.cl-composer-body {
+  max-block-size: 40vh;
+  overflow-y: auto;
+}
+
+.cl-composer-text {
+  min-block-size: 1.5em;
+  padding: calc(var(--cl-gap) * 0.2) calc(var(--cl-gap) * 0.3);
+  outline: none;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.cl-composer-text > * + * {
+  margin-block-start: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-composer-text p {
+  margin: 0;
+}
+
+.cl-composer-text p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: inline-start;
+  block-size: 0;
+  color: var(--cl-faint);
+  pointer-events: none;
+}
+
+.cl-composer-text :is(h1, h2, h3) {
+  margin-block-end: 0;
+  font-family: var(--cl-heading-font);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+  line-height: 1.25;
+}
+
+.cl-composer-text h1 {
+  font-size: 1.5em;
+}
+
+.cl-composer-text h2 {
+  font-size: 1.25em;
+}
+
+.cl-composer-text h3 {
+  font-size: 1.1em;
+}
+
+.cl-composer-text :is(ul, ol) {
+  margin-block: 0;
+  padding-inline-start: 1.5em;
+}
+
+.cl-composer-text blockquote {
+  margin-inline: 0;
+  padding-inline-start: calc(var(--cl-gap) * 0.9);
+  border-inline-start: 3px solid var(--cl-border);
+  color: var(--cl-muted);
+}
+
+.cl-composer-text code {
+  padding: 0.1em 0.3em;
+  border-radius: calc(var(--cl-radius-small) * 0.5);
+  background: var(--cl-chip);
+  font-family: var(--cl-mono-font);
+  font-size: 0.9em;
+}
+
+.cl-composer-text pre {
+  margin-inline: 0;
+  padding: calc(var(--cl-gap) * 0.8);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-chip);
+  overflow-x: auto;
+}
+
+.cl-composer-text pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.cl-composer-text hr {
+  border: none;
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-composer-text a {
+  color: var(--cl-accent);
+  text-decoration: underline;
+}
+
+.cl-composer-text table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  inline-size: 100%;
+}
+
+.cl-composer-text :is(td, th) {
+  padding: calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.5);
+  border: 1px solid var(--cl-border);
+  vertical-align: top;
+  text-align: start;
+}
+
+.cl-composer-text th {
+  background: var(--cl-chip);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-composer-text :is(td, th) > p {
+  margin: 0;
+}
+
+.cl-composer-text .selectedCell {
+  background: var(--cl-accent-soft);
+}
+
+.cl-composer-text .cl-mention {
+  padding: 0 0.2em;
+  border-radius: calc(var(--cl-radius-small) * 0.5);
+  background: var(--cl-accent-soft);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-composer-text .cl-image {
+  max-inline-size: 100%;
+  max-block-size: 16em;
+  border-radius: var(--cl-radius-small);
+  vertical-align: bottom;
+}
+
+.cl-composer-text .ProseMirror-selectednode {
+  outline: 2px solid var(--cl-accent);
+}
+
+/* The row beneath */
+
+.cl-composer-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-composer-actions {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.2);
+}
+
+.cl-composer-count {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-composer-count[data-over] {
+  color: var(--cl-danger-text);
+  font-weight: var(--cl-strong-weight);
+}
+
+/* The mention list, placed at the caret */
+
+.cl-mention-list {
+  position: fixed;
+  z-index: 10;
+  min-inline-size: 14em;
+  max-inline-size: 22em;
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.cl-mention-option {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 0.7);
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  cursor: default;
+}
+
+.cl-mention-option[aria-selected="true"] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-mention-name {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-mention-detail {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+/* Send, with a control joined to its end when the caller gives one. */
+.cl-composer-send {
+  display: flex;
+  gap: calc(var(--cl-gap) * 0.1);
+}
+
+.cl-composer-send > .cl-button:not(:only-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.cl-composer-send > :last-child:not(:only-child) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+/* The words alone, filling a window: no frame, and they scroll within the window's height. */
+/* Files dragged over it, to be attached when let go. */
+.cl-composer[data-dropping] {
+  border-color: var(--cl-accent);
+  box-shadow: 0 0 0 3px var(--cl-accent-soft);
+}
+
+.cl-composer[data-variant="document"] {
+  flex: 1;
+  min-block-size: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.cl-composer[data-variant="document"]:focus-within {
+  box-shadow: none;
+}
+
+.cl-composer[data-variant="document"] .cl-composer-toolbar {
+  padding-inline: calc(var(--cl-gap) * 1.2);
+}
+
+.cl-composer[data-variant="document"] .cl-composer-body {
+  flex: 1;
+  max-block-size: none;
+}
+
+.cl-composer[data-variant="document"] .cl-composer-text {
+  min-block-size: 100%;
+  padding: calc(var(--cl-gap) * 1) calc(var(--cl-gap) * 1.6);
+}
+
+.cl-composer[data-variant="document"] .cl-composer-count {
+  padding: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 1.6);
+}
+
+/* A note only the team sees: the note's fill. */
+.cl-composer[data-tone="note"] {
+  background: var(--cl-highlight);
+}
+
+/* Under touch (decision 0132), as iOS's Messages: a pill, with what is done to the words before
+   them and the round arrow after them, on the words' line. Whatever else the composer holds,
+   files above or the formatting bar, takes the whole width above it. The grid packs the buttons
+   into the words' row. A mail's words, written as a document, keep the page's whole width.
+   Its corners are those of a one-line pill, so that as it grows, with lines or files, it rounds
+   only its corners, as Messages' does, and holds what it holds within them. Half a one-line
+   pill's height is at most about 1.6 times the words' size; a curve larger than half the height
+   is drawn as half the height, so one line is still a whole pill. */
+:root[data-idiom="touch"] .cl-composer:not([data-variant="document"]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-auto-flow: row dense;
+  align-items: end;
+  gap: calc(var(--cl-gap) * 0.3);
+  padding: calc(var(--cl-gap) * 0.25);
+  border-radius: 1.6em;
+}
+
+:root[data-idiom="touch"] .cl-composer:not([data-variant="document"]) > * {
+  grid-column: 1 / -1;
+}
+
+/* What sits above the words, files or the formatting bar, is held clear of the corners' curve:
+   a square corner stays inside a curve of radius R when set in from both edges by R × (1 − 1/√2),
+   about 0.3 of it: 0.48em of the 1.6em curve, whatever the composer's padding. */
+:root[data-idiom="touch"] .cl-composer:not([data-variant="document"]) > :not(.cl-composer-body, .cl-composer-row, .cl-composer-bubble) {
+  margin-inline: 0.48em;
+}
+
+:root[data-idiom="touch"] .cl-composer:not([data-variant="document"]) > :first-child:not(.cl-composer-body) {
+  margin-block-start: 0.48em;
+}
+
+:root[data-idiom="touch"] .cl-composer:not([data-variant="document"]) > .cl-composer-body {
+  grid-column: 2;
+  align-self: center;
+}
+
+:root[data-idiom="touch"] .cl-composer:not([data-variant="document"]) .cl-composer-row {
+  display: contents;
+}
+
+:root[data-idiom="touch"] .cl-composer:not([data-variant="document"]) .cl-composer-actions {
+  grid-column: 1;
+  gap: 0;
+}
+
+:root[data-idiom="touch"] .cl-composer:not([data-variant="document"]) .cl-composer-send {
+  grid-column: 3;
+}
+
+:root[data-idiom="touch"] .cl-composer:not([data-variant="document"]) .cl-composer-row > .cl-composer-count {
+  grid-column: 1 / -1;
+}
+
+:root[data-idiom="touch"] .cl-composer:not([data-variant="document"]) .cl-composer-actions .cl-format-button,
+:root[data-idiom="touch"] .cl-composer:not([data-variant="document"]) .cl-composer-send .cl-button[data-icon-only] {
+  inline-size: calc(var(--ui-control) * 0.82);
+  min-inline-size: 0;
+  block-size: calc(var(--ui-control) * 0.82);
+  min-block-size: 0;
+  padding: 0;
+  border-radius: 50%;
+}
+

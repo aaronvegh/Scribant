@@ -1,0 +1,29 @@
+# The website's help form (decision 0194), on our instance alone: a person asks a question on
+# the public website, and it arrives in our support mailbox as mail, where it is a ticket.
+# Add this file to `COMPOSE_FILE` in `.env`; README.md says how to set it up.
+#
+# It runs from the server's image, as a service of its own. The site's web server passes the
+# form's address on to it at 127.0.0.1:8091, and it hands its mail to the server's gateway
+# on the install's private network, as any server on the internet hands mail to it: the
+# server takes nothing else from it, and nothing at all from the website.
+
+services:
+  help:
+    image: ${SCRIBANT_IMAGE:-ghcr.io/aaronvegh/scribant-server:latest}
+    restart: unless-stopped
+    command: ["help-form"]
+    ports:
+      - "127.0.0.1:8091:8080"
+    volumes:
+      - ./config/help:/etc/scribant-help:ro
+    secrets:
+      - help_dkim_key
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "5"
+
+secrets:
+  help_dkim_key:
+    file: ./secrets/help_dkim_key.pem

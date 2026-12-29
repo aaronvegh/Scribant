@@ -1,0 +1,10 @@
+FroFrom: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undeleirved Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report;"report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/1plain
+
+I'm sorry to have to infor 550 5.1.1 <gone@outside.examON@mx.outside.exaide.empxal

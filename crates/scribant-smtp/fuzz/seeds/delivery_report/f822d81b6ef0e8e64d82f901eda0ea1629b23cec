@@ -1,0 +1,27 @@
+From: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-70ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ00-8000-00000000000a@acme.example
+Subje[ct: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; repoge cou: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc8rt-type=delivery-status; boundary="b"ed to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+S
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headerwn@acme.example>
+nder
+MIME-Version: 1.0
+Content-Type: multipart/rmport; report-type=delivery-status; bob--

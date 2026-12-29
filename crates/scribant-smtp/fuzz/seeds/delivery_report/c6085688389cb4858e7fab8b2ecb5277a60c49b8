@@ -1,0 +1,16 @@
+From: Mail DeliÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÎÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+FrBen <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000001615a@acom: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000001615a@acme.example>
+Subject: Your order
+--b--

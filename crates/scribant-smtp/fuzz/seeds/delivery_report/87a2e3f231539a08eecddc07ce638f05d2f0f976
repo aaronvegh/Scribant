@@ -1,0 +1,24 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.exŸ’Œe>
+To: bounce+0192e4a0-0000-7000-8000-73709at your mesFrom: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Versn o.1:i0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type:                  $                                     unknown
+
+Final-Recipient: rfc822; slow@outside.exsage cou: delayed
+Status: 4TA: dns;rt2; a@-x.example
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagn@acmample
+Aciofnt: delayed
+Statÿ/: 4.4.1
+-ipient: rfc822; a@x.example
+Actie.example>on: failed
+Status: 5.1.1
+Diagnose@outside.exam
+Subject: Your order
+----bp-l

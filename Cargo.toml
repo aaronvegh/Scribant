@@ -1,0 +1,154 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/client/src-tauri"]
+exclude = ["third_party/sqlx-sqlite-stub", "third_party/yrs"]
+
+[workspace.package]
+version = "0.5.1"
+edition = "2024"
+rust-version = "1.98"
+license = "AGPL-3.0-or-later"
+repository = "https://github.com/aaronvegh/Scribant"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
+# Cap'n Proto's server traits are implemented with `async fn` throughout; a method that happens
+# not to await is written the same way as its neighbours, not as `fn` returning a ready future.
+unused_async_trait_impl = "allow"
+
+[workspace.dependencies]
+# Claude's client (decision 0063): the MCP server in the CLI, and Markdown to and from rich text.
+pulldown-cmark = { version = "0.13", default-features = false }
+quick-xml = "0.42"
+rmcp = { version = "3.10", default-features = false }
+# Shared dependency versions go here, added as each step needs them.
+# The QR code a device shows for the next to scan (decision 0136).
+qrcodegen = "1.8"
+# Collaborative documents (decision 0013): the Rust port of Yjs, on the server and in the client core.
+yrs = { path = "third_party/yrs" }
+# The SMTP gateway (decision 0098): checking signatures, SPF and DMARC; reading MIME; sanitising HTML.
+ammonia = "4.2"
+mail-auth = "0.15"
+mail-builder = { version = "2.0", default-features = false }
+# A DNS server of its own: the fixture org's outside world (decision 0071), and the tests'.
+hickory-proto = { version = "0.26", default-features = false, features = ["std"] }
+mail-parser = "1.0"
+# Pasted attachments cross from the web view in base64 (decision 0076).
+base64 = "0.22"
+capnp = "0.27"
+capnp-rpc = "0.27"
+scribant-authz = { path = "crates/scribant-authz" }
+scribant-bridge = { path = "crates/scribant-bridge" }
+scribant-client-core = { path = "crates/scribant-client-core" }
+scribant-docs = { path = "crates/scribant-docs" }
+scribant-events = { path = "crates/scribant-events" }
+scribant-files = { path = "crates/scribant-files" }
+scribant-help = { path = "crates/scribant-help" }
+scribant-model = { path = "crates/scribant-model" }
+scribant-plugin-host = { path = "crates/scribant-plugin-host" }
+scribant-smtp = { path = "crates/scribant-smtp" }
+scribant-proto = { path = "crates/scribant-proto" }
+scribant-push = { path = "crates/scribant-push" }
+scribant-push-extension = { path = "crates/scribant-push-extension" }
+scribant-sdk = { path = "crates/scribant-sdk" }
+scribant-search = { path = "crates/scribant-search" }
+scribant-server = { path = "crates/scribant-server" }
+scribant-store = { path = "crates/scribant-store" }
+scribant-chat = { path = "crates/scribant-chat" }
+scribant-issues = { path = "crates/scribant-issues" }
+scribant-converter = { path = "crates/scribant-converter" }
+scribant-formats = { path = "crates/scribant-formats" }
+scribant-docs-app = { path = "crates/scribant-docs-app" }
+scribant-mail = { path = "crates/scribant-mail" }
+scribant-test-app = { path = "crates/scribant-test-app" }
+futures = "0.3"
+# Image decoding for thumbnails, with only the formats asked for (decision 0031).
+image = { version = "0.25", default-features = false }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+p256 = { version = "0.14", features = ["ecdsa"] }
+proptest = "1.12"
+regex = "1.13"
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "logging"] }
+# SQLCipher, built from source; on Apple platforms it uses CommonCrypto (decision 0017).
+rusqlite = { version = "=0.42.0", features = ["bundled-sqlcipher"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.11"
+# TCP keepalive on the server's connections (decision 0081).
+socket2 = "0.6"
+# Search indexes, with memory-mapped files and LZ4 only (decision 0035).
+tantivy = { version = "0.27", default-features = false, features = ["mmap", "lz4-compression"] }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "tls-rustls-ring-native-roots", "postgres", "uuid", "time", "json", "migrate", "macros"] }
+testcontainers = "0.27"
+testcontainers-modules = { version = "0.15", features = ["postgres"] }
+thiserror = "2.0"
+time = { version = "0.3", features = ["parsing", "formatting", "macros", "serde"] }
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "logging"] }
+toml = "1.2"
+tracing = "0.1"
+# TypeScript types for the bridge to the UI, generated from Rust (decision 0017).
+ts-rs = { version = "12.0", features = ["serde-json-impl"] }
+uuid = { version = "1.29", features = ["v7", "serde"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+# Argon2id unlocks the master key at every start (decision 0036); unoptimised, it takes seconds,
+# which every test that starts a server would pay.
+# Debug builds keep line tables, so panics and backtraces still name files and lines, but not
+# the full debug info a debugger reads; dependencies keep none. Full debug info made each test
+# binary hundreds of megabytes, and the target directory hundreds of gigabytes. For a debugger
+# session, build with `CARGO_PROFILE_DEV_DEBUG=full`.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3
+
+# Making a mail domain's RSA key (spec 6.8) takes seconds unoptimised.
+[profile.dev.package.rsa]
+opt-level = 3
+
+[profile.dev.package.crypto-bigint]
+opt-level = 3
+
+[profile.dev.package.crypto-primes]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+# The load test's build (scripts/ci/load-test.sh): optimised as the release is, so that it times
+# the server the Image ships, but without link-time optimisation, which adds minutes to each build.
+[profile.load]
+inherits = "release"
+lto = false
+codegen-units = 16
+
+# Proc macros and build scripts are not stripped. The `strip` in macOS 27.2's command line tools
+# writes their dylibs with a broken LINKEDIT string pool, which rustc then cannot load
+# ("can't find crate"). They never ship, so stripping them gains nothing (decision 0050).
+[profile.release.build-override]
+strip = false
+
+# Lets the client use the SQLCipher that fixes RUSTSEC-2026-0459; sqlx's SQLite driver is never
+# built (decision 0017).
+[patch.crates-io]
+sqlx-sqlite = { path = "third_party/sqlx-sqlite-stub" }

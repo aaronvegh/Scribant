@@ -1,0 +1,3 @@
+doc-valid-idents = ["PostgreSQL", "WebSocket", "OpenTelemetry", "LiveKit", "SQLCipher", "macOS", "iOS", "iPadOS", "ProseMirror", "..", "ClamAV", "LibreOffice", "MuPDF", "FFmpeg"]
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true

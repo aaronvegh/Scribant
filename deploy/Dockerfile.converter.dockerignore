@@ -1,0 +1,14 @@
+# Only what the build needs: the Rust workspace.
+*
+!Cargo.toml
+!Cargo.lock
+!rust-toolchain.toml
+!crates/
+!third_party/
+!apps/client/src-tauri/Cargo.toml
+!apps/client/src-tauri/build.rs
+!apps/client/src-tauri/src/
+crates/*/fuzz/target/
+crates/*/fuzz/corpus/
+crates/*/fuzz/artifacts/
+**/.DS_Store

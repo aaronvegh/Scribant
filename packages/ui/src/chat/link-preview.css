@@ -1,0 +1,84 @@
+/* A link's preview. Every colour, font, radius and spacing value is a token, or a multiple or
+   mix of tokens; the rest is layout. */
+
+.cl-link-preview {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.7);
+  max-inline-size: min(100%, 520px);
+  margin-block-start: calc(var(--cl-gap) * 0.5);
+  padding: calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 0.8);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  text-align: start;
+  outline: none;
+  cursor: default;
+}
+
+.cl-link-preview[data-hovered] {
+  background: var(--cl-chip);
+}
+
+.cl-link-preview[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 1px;
+}
+
+.cl-link-preview-object {
+  inline-size: fit-content;
+}
+
+.cl-link-preview-icon {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  color: var(--cl-accent);
+}
+
+.cl-link-preview-title {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-link-preview-place,
+.cl-link-preview-site,
+.cl-link-preview-description {
+  color: var(--cl-muted);
+}
+
+.cl-link-preview-external {
+  align-items: stretch;
+  border-inline-start: 3px solid var(--cl-accent);
+}
+
+.cl-link-preview-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.25);
+  min-inline-size: 0;
+}
+
+.cl-link-preview-site {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.35);
+}
+
+.cl-link-preview-description {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cl-link-preview-image {
+  flex: none;
+  inline-size: 84px;
+  block-size: 84px;
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  object-fit: cover;
+}

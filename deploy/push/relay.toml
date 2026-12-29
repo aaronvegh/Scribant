@@ -1,0 +1,17 @@
+# The push relay's settings (decision 0143), for our instance. Copy this to `config/push/` in the
+# install, and fill in the key's id and the team's from Apple's developer site.
+
+# Plain HTTP on the install's private network: the server is its front, with the TLS.
+listen = "0.0.0.0:8080"
+# The registered servers' keys.
+data_dir = "/var/lib/scribant-push"
+# The server adds the address each request came from.
+forwarded_for = true
+
+[apns]
+# The .p8 file Apple gives for the push key, as a Docker secret.
+key_file = "/run/secrets/apns_key"
+key_id = "ABCDE12345"
+team_id = "FGHIJ67890"
+# The app's bundle identifier.
+topic = "com.innoveghtive.Coldline"

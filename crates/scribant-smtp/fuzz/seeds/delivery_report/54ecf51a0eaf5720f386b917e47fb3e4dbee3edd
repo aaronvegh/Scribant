@@ -1,0 +1,29 @@
+From: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.example>
+Tcme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/repoRt; report-type=delivery-status; boundary="b"
+
+--b
+Conteyed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <be000-00000000000a@acme.example>
+SIIIIIIIIIIIIIIIIIIIIIIIIIe>
+Tcme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/repoRt; report-type=delivery-status; bo$ndary="b"
+
+--b
+Conteyed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <be000-00000000000a@acme.example>
+SII真真真真真真真真真真真真真IIIIIIIIIII2e4a0-0000-7000-8000-00000000000a@acme.example>
+SIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIubject: Your order
+--b--

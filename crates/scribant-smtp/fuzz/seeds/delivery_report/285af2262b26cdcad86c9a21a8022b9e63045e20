@@ -1,0 +1,12 @@
+Reporting-MTA: dns;rt2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticste
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 noReport2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code:
+ smtp; 550 no

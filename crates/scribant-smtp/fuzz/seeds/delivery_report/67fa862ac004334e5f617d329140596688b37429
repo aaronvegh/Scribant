@@ -1,0 +1,17 @@
+From: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subd Mail Returnedt n Sender
+MIME-Version: 1.0
+Content-Type: mu																																																																																															ltipart/report; re[port-tipart/report; report-typde.example>status; boundary="b"
+
+--b
+Content-T:nd s;rt2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rfc822; a@x.example
+Action: failed
+Status: our order
+--b--

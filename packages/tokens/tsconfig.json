@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Node runs these files directly, stripping the types (Node 22.18 and later), so imports
+    // name the .ts file and only syntax Node can erase is allowed.
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "types": ["node"]
+  },
+  "include": [
+    "src",
+    "scripts"
+  ]
+}

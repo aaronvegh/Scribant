@@ -1,0 +1,70 @@
+[package]
+name = "scribant-push"
+description = "Scribant's push relay (spec 5.10): what a server sends it, signed, and the relay itself, which sends a content-free wake-up through Apple's push service"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[features]
+# The relay service and its connection to Apple. A server needs only the request and its
+# signature, and the client that sends it.
+relay = [
+  "dep:axum",
+  "dep:p256",
+  "dep:toml",
+  "dep:tracing-subscriber",
+  "dep:anyhow",
+  "tokio/fs",
+  "tokio/net",
+  "tokio/signal",
+  "tokio/macros",
+  "tokio/rt-multi-thread",
+  "hyper/http2",
+  "hyper-util/http2",
+  "hyper-rustls/http2",
+]
+
+[[bin]]
+name = "scribant-push"
+path = "src/main.rs"
+required-features = ["relay"]
+
+[dependencies]
+base64.workspace = true
+bytes = "1"
+http = "1"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-rustls = { version = "0.27", default-features = false, features = ["http1", "tls12", "logging"] }
+hyper-util = { version = "0.1", features = ["tokio", "client-legacy", "http1"] }
+ring.workspace = true
+rustls.workspace = true
+rustls-native-certs = "0.8"
+rustls-pki-types = "1"
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "time"] }
+tracing.workspace = true
+uuid.workspace = true
+# The relay's.
+anyhow = { version = "1", optional = true }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"], optional = true }
+p256 = { workspace = true, features = ["pkcs8", "pem"], optional = true }
+toml = { workspace = true, optional = true }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"], optional = true }
+
+[dev-dependencies]
+proptest.workspace = true
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "net", "time", "fs"] }
+tokio-rustls.workspace = true
+hyper = { version = "1", features = ["server", "http2"] }
+hyper-util = { version = "0.1", features = ["tokio", "server", "http2"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,26 @@
+Reporting-MTA: dns;rt2; a@x.example
+Actiojªªªªªªª: fail´d
+Stng-MTA: dns;rt2; a@x.example
+Actiojªªªªªp; x
+
+Final-Recipient: òfc82»; ax.example
+Actÿÿÿÿÿÿÿlectioj: fail´d
+S‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹ˆ‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹ªª: fail´d
+Status: 5.1.1
+Diagnode: smtp; x
+
+Final-Recipient: òfc82»; ax.example
+Actÿÿÿÿÿÿÿlectioj: fail´d
+S‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹tÿÿÿÿÿÿÿlectioj: fail´d
+S‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹ˆ‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹ªª: fail´d
+Status: 5.1.1
+Diagnode: smtp; x
+
+Final-Recipient: òfc82»; ax.example
+Actÿÿÿÿÿÿÿlectioj: fail´d
+S‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹atus: 5.1.1
+Diagnode: smtp; x
+
+Final-Recipient: òfc82»; ax.example
+Actÿÿÿÿÿÿÿlectioj: fail´d
+S‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹ˆ‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹‹tatugnostic-Code: smtp; 549 no

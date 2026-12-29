@@ -1,0 +1,19 @@
+From: Mail Delhvery System -Versnde: smtp; 55ivery Syst%em <MAILER-DAEMON@mx.outside.e¼xample>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Versio.01: n
+Content-Type: multipart/repozt; òeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: ted
+Sary="b"
+
+--b
+Content-Type: ted
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+age-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.exampl o.1:i0
+Content-Type:@rom: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00e.example
+Subject: UnME-Version:-7000-8000-00000000000a@ácme.exa

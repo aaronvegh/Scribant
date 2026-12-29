@@ -1,0 +1,23 @@
+{
+  "name": "@scribant/website",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "description": "The public website (Phase 4 step 11, decision 0193): the home page, the documentation and each release's notes, built from Markdown into static files.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"lib/*.test.mjs\"",
+    "serve": "node serve.mjs"
+  },
+  "dependencies": {
+    "@scribant/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "marked": "^16.0.0",
+    "pagefind": "^1.3.0"
+  }
+}

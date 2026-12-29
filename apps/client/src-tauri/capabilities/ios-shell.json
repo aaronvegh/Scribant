@@ -1,0 +1,39 @@
+{
+  "$schema": "../gen/schemas/mobile-schema.json",
+  "identifier": "ios-shell",
+  "description": "The main window tells iOS's own tab bar, navigation stacks and split view what to show, and the detail column's page says what it has drawn (decisions 0126 to 0128); each page gives the system's context menu what is under the finger (decision 0133); the main window asks for the system's camera to scan another device's code (decision 0136); either column's page asks for the system's photo picker or camera, to attach what they give (decision 0142); the Settings sheet's page tells the sheet its screens (decision 0137); the main window asks iOS to register for push (decision 0144), and says when a touch is on a row that swipes (decision 0146); either column's page says whether it has something to undo (decision 0149). Each command passes the gate in src/shell.rs, which also holds each to its own window, before it reaches the system's side.",
+  "windows": [
+    "main",
+    "detail",
+    "settings"
+  ],
+  "platforms": [
+    "iOS"
+  ],
+  "permissions": [
+    "scribant-shell:allow-set-tabs",
+    "scribant-shell:allow-set-stack",
+    "scribant-shell:allow-cover",
+    "scribant-shell:allow-set-tint",
+    "scribant-shell:allow-watch",
+    "scribant-shell:allow-menu",
+    "scribant-shell:allow-detail-watch",
+    "scribant-shell:allow-detail-cover",
+    "scribant-shell:allow-detail-drawn",
+    "scribant-shell:allow-detail-menu",
+    "scribant-shell:allow-main-menu",
+    "scribant-shell:allow-go-to",
+    "scribant-shell:allow-scan",
+    "scribant-shell:allow-sheet-watch",
+    "scribant-shell:allow-sheet-stack",
+    "scribant-shell:allow-sheet-cover",
+    "scribant-shell:allow-pick-photos",
+    "scribant-shell:allow-take-photo",
+    "scribant-shell:allow-register-push",
+    "scribant-shell:allow-hold-swipe",
+    "scribant-shell:allow-set-undo",
+    "scribant-shell:allow-detail-set-undo",
+    "scribant-shell:allow-share-file",
+    "scribant-shell:allow-detail-share-file"
+  ]
+}

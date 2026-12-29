@@ -1,0 +1,27 @@
+From: Mail Delivery Syst%em <MAIunce+0192e4a0-0000-70ÿÿÿÿÿÿÿHÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿAÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ00,8000-000000000b00a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-VeˆŒ–›ÅßÎ.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: tex: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822ssage cou: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+Frt/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822ssage cou: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@``````````acme.example>
+Message-IYour order
+--b--

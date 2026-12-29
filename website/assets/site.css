@@ -1,0 +1,1373 @@
+/* The public website's look, in the brand of decision 0195: cream on plum at the head of every
+   page, and below it a quiet page, by day or by night. The build puts the colours, for both,
+   and the typefaces above this, from lib/brand.mjs. */
+
+:root {
+  --gap: 0.875rem;
+  --small: 0.875rem;
+  --title: 2.125rem;
+  --radius: 6px;
+  --radius-small: 4px;
+  --strong: 600;
+  --column: 1120px;
+  --gutter: clamp(1rem, 4vw, 2.25rem);
+  --soft: color-mix(in srgb, var(--text) 75%, var(--ground));
+  --edge: color-mix(in srgb, var(--text) 25%, transparent);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-block-start: calc(var(--gap) * 2);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+.site {
+  min-block-size: 100vh;
+  background: var(--ground);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.site a {
+  color: var(--link);
+}
+
+.site :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.site code,
+.site kbd {
+  font-family: var(--mono-font);
+  font-size: 0.9em;
+}
+
+.site kbd {
+  padding: 0.05em 0.4em;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-small);
+  background: var(--band);
+  white-space: nowrap;
+}
+
+.site-skip {
+  position: absolute;
+  inset-inline-start: var(--gap);
+  inset-block-start: -4rem;
+  padding: calc(var(--gap) * 0.5) var(--gap);
+  border-radius: var(--radius-small);
+  background: var(--gold);
+  font-weight: var(--strong);
+}
+
+.site .site-skip {
+  color: var(--ink);
+}
+
+.site-skip:focus {
+  inset-block-start: var(--gap);
+  z-index: 2;
+}
+
+/* The header, in the plum that the apps' sidebars and the icon have. */
+.site-header {
+  background: var(--top);
+}
+
+.site-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--gap) * 0.6) var(--gap);
+  max-inline-size: calc(var(--column) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding: var(--gap) var(--gutter);
+}
+
+/* The documentation is wider than the other pages, and its header with it. */
+.site:has(.site-docs) {
+  --column: 1260px;
+}
+
+.site-brand {
+  display: flex;
+}
+
+.site-wordmark {
+  block-size: 34px;
+  inline-size: auto;
+}
+
+.site-wordmark-small {
+  block-size: 26px;
+  inline-size: auto;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--gap) * 0.5) calc(var(--gap) * 1.6);
+}
+
+.site .site-nav-link {
+  color: var(--cream);
+  text-decoration: none;
+  text-underline-offset: 6px;
+}
+
+.site .site-nav-link:hover {
+  text-decoration: underline;
+}
+
+.site .site-nav-link[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 3px;
+}
+
+.site .site-header :focus-visible,
+.site .site-hero :focus-visible,
+.site .site-footer :focus-visible,
+.site .site-viewer :focus-visible {
+  outline-color: var(--gold);
+}
+
+/* A round button with an icon: night mode, pausing the tour, and the larger picture's. */
+.site .site-round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cream) 14%, transparent);
+  color: var(--cream);
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.site .site-round:hover {
+  background: color-mix(in srgb, var(--cream) 26%, transparent);
+}
+
+.site .site-round[hidden] {
+  display: none;
+}
+
+[aria-pressed="false"] > .site-sun,
+[aria-pressed="true"] > .site-moon,
+.site-tour[data-playing] .site-play,
+.site-tour:not([data-playing]) .site-pause {
+  display: none;
+}
+
+/* What shows by day alone, and by night alone. */
+.only-night {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="day"]) .only-day {
+    display: none;
+  }
+
+  :root:not([data-theme="day"]) .only-night {
+    display: contents;
+  }
+}
+
+:root[data-theme="night"] .only-day {
+  display: none;
+}
+
+:root[data-theme="night"] .only-night {
+  display: contents;
+}
+
+.site-inline-icon {
+  flex: none;
+  inline-size: 1.1em;
+  block-size: 1.1em;
+}
+
+.site .site-button {
+  display: inline-flex;
+  align-items: center;
+  padding: calc(var(--gap) * 0.55) calc(var(--gap) * 1.2);
+  border: 2px solid var(--text);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: var(--strong);
+  text-decoration: none;
+}
+
+.site .site-button:hover {
+  background: color-mix(in srgb, currentcolor 12%, transparent);
+}
+
+.site .site-button[data-variant="primary"] {
+  border-color: var(--button);
+  background: var(--button);
+  color: var(--cream);
+}
+
+.site .site-button[data-variant="primary"]:hover {
+  border-color: var(--button-pressed);
+  background: var(--button-pressed);
+}
+
+/* On the plum of the header and the home page's opening. */
+.site .site-button[data-variant="light"] {
+  border-color: color-mix(in srgb, var(--cream) 45%, transparent);
+  color: var(--cream);
+}
+
+.site .site-button[data-variant="gold"] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.site .site-button[data-variant="gold"]:hover {
+  border-color: var(--cream);
+  background: var(--cream);
+}
+
+.site-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--gap) * 0.8);
+}
+
+.site-small {
+  margin: 0;
+  color: var(--soft);
+  font-size: var(--small);
+}
+
+.site-lead {
+  margin: 0;
+  font-size: 1.15em;
+}
+
+/* The home page: what it is, a tour of it, the apps, why to run it, and how to start. The plum
+   ends behind the tour's picture, which stands half on it and half on the page. */
+.site-hero {
+  padding: clamp(2rem, 5vw, 4.5rem) var(--gutter) 0;
+  background: linear-gradient(var(--top), var(--foot)) no-repeat top / 100% calc(100% - 15rem);
+}
+
+.site-hero > * {
+  max-inline-size: var(--column);
+  margin-inline: auto;
+}
+
+.site-hero-text {
+  color: var(--cream);
+}
+
+.site-hero-title {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+  font-weight: var(--heading-weight);
+  letter-spacing: -0.015em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.site-hero-lead {
+  max-inline-size: 46rem;
+  margin: calc(var(--gap) * 1.6) 0 calc(var(--gap) * 2);
+  font-size: 1.2rem;
+}
+
+.site-hero-small {
+  padding-block-start: calc(var(--gap) * 1.4);
+  color: var(--soft);
+  font-size: var(--small);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.site-tour {
+  padding-block-start: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.site-tour-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  min-block-size: 56px;
+  margin-block-end: calc(var(--gap) * 0.8);
+}
+
+.site-tabs {
+  position: relative;
+  display: flex;
+  margin-inline-start: calc(var(--gap) * -0.9);
+  gap: calc(var(--gap) * 0.4);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.site-tabs[hidden] {
+  display: none;
+}
+
+.site .site-tab {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--gap) * 0.6);
+  padding: calc(var(--gap) * 0.7) calc(var(--gap) * 0.9);
+  border: 0;
+  background: none;
+  color: color-mix(in srgb, var(--cream) 78%, transparent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.site .site-tab:hover,
+.site .site-tab[aria-selected="true"] {
+  color: var(--cream);
+}
+
+.site .site-tab[aria-selected="true"] {
+  font-weight: var(--strong);
+}
+
+.site .site-tab:focus-visible {
+  outline-offset: -3px;
+}
+
+/* The line under the chosen tab. While the tour plays it is the time that is left. */
+.site-tab::after {
+  content: "";
+  position: absolute;
+  inset-inline: calc(var(--gap) * 0.9);
+  inset-block-end: 0;
+  block-size: 3px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.site-tab[aria-selected="true"]::after {
+  transform: none;
+}
+
+.site-tour[data-playing] .site-tab[aria-selected="true"]::after {
+  animation: site-tour-clock 6s linear;
+}
+
+.site-tour[data-away] .site-tab::after,
+.site-tour:hover .site-tab::after,
+.site-tour:has(:focus-visible) .site-tab::after {
+  animation-play-state: paused !important;
+}
+
+@keyframes site-tour-clock {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* An app's icon on its colour, as the apps' own sidebars show it. */
+.site-glyph {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1.75em;
+  block-size: 1.75em;
+  border-radius: 0.42em;
+  background: #2a5a94;
+  color: var(--cream);
+}
+
+.site-glyph[data-tone="home"] {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.site-glyph[data-tone="mail"] {
+  background: #1f7a4d;
+}
+
+.site-glyph[data-tone="docs"] {
+  background: #5b4a8a;
+}
+
+.site-glyph[data-tone="admin"] {
+  background: #86580f;
+}
+
+.site-glyph[data-tone="issues"] {
+  background: #c93a2b;
+}
+
+.site-tour-stage {
+  display: grid;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ground);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--cream) 22%, transparent),
+    0 0 0 1px var(--edge),
+    0 24px 60px rgb(20 8 26 / 35%);
+}
+
+.site-tour-panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.45s,
+    visibility 0s 0.45s;
+}
+
+.site-tour-panel[data-current] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.45s;
+}
+
+.site-tour-panel img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.site-section {
+  padding: clamp(3rem, 7vw, 5.5rem) max(var(--gutter), calc((100% - var(--column)) / 2));
+}
+
+.site-section[data-band] {
+  background: var(--band);
+}
+
+.site-section-title {
+  margin: 0 0 calc(var(--gap) * 2.2);
+  font-family: var(--heading-font);
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  font-weight: var(--heading-weight);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.site-section h3 {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 1.4rem;
+  font-weight: var(--heading-weight);
+  line-height: 1.3;
+}
+
+.site-section li > p {
+  margin: calc(var(--gap) * 0.5) 0 0;
+}
+
+.site-apps,
+.site-reasons,
+.site-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-apps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--gap) * 4) calc(var(--gap) * 3);
+}
+
+/* A part of an app's picture, drawn larger than its frame. */
+.site-app-picture {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  margin-block-end: calc(var(--gap) * 1.3);
+  border-radius: 12px;
+  background: var(--band);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+
+.site-app-picture img {
+  display: block;
+  inline-size: calc(var(--scale) * 100%);
+  max-inline-size: none;
+  block-size: auto;
+  transform: translate(calc(var(--x) * -1%), calc(var(--y) * -1%));
+}
+
+.site-larger {
+  position: absolute;
+  inset-block-start: calc(var(--gap) * 0.8);
+  inset-inline-end: calc(var(--gap) * 0.8);
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+  background: var(--button);
+  color: var(--cream);
+}
+
+.site-app-picture:hover > .site-larger {
+  background: var(--button-pressed);
+}
+
+.site .site-app-title {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--gap) * 0.7);
+}
+
+.site-app-title > .site-glyph {
+  font-size: 1.05rem;
+}
+
+.site .site-app-title a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site .site-app-title a:hover {
+  text-decoration: underline;
+}
+
+.site-reasons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(var(--gap) * 2) calc(var(--gap) * 3);
+}
+
+.site-start {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: calc(var(--gap) * 2) calc(var(--gap) * 4);
+}
+
+.site-steps {
+  display: grid;
+  gap: calc(var(--gap) * 1.8);
+  counter-reset: step;
+}
+
+.site-steps > li {
+  position: relative;
+  padding-inline-start: 2.6rem;
+  counter-increment: step;
+}
+
+.site-steps > li::before {
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: 0;
+  color: var(--link);
+  font-family: var(--heading-font);
+  font-size: 1.4rem;
+  font-weight: var(--heading-weight);
+  line-height: 1.3;
+}
+
+.site-start-command {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--gap) * 1.4);
+}
+
+.site-start-command > .site-code {
+  inline-size: 100%;
+  padding: calc(var(--gap) * 1.6);
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+/* A picture, larger: over the page, as wide as the window lets it be. On a narrow window it
+   keeps a size at which it can be read, and scrolls. */
+.site-viewer {
+  inline-size: min(96vw, calc((100dvh - 7rem) * 4 / 3), 1376px);
+  max-inline-size: none;
+  max-block-size: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 14px;
+  background: #241029;
+  color: var(--cream);
+}
+
+.site-viewer::backdrop {
+  background: rgb(16 8 20 / 80%);
+}
+
+.site-viewer-picture {
+  overflow: auto;
+  max-block-size: calc(100dvh - 7rem);
+}
+
+.site-viewer-picture > img {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 860px;
+  block-size: auto;
+}
+
+.site-viewer-bar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--gap) * 0.6);
+  padding: calc(var(--gap) * 0.7) var(--gap);
+}
+
+.site-viewer-bar > p {
+  flex: 1;
+  margin: 0;
+  font-size: var(--small);
+}
+
+.site-footer {
+  background: var(--foot);
+  color: var(--cream);
+}
+
+.site-footer-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--gap) * 2);
+  padding: calc(var(--gap) * 3.5) max(var(--gutter), calc((100% - var(--column)) / 2));
+  font-size: var(--small);
+}
+
+.site-footer-about {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--gap) * 0.8);
+  max-inline-size: 420px;
+}
+
+.site-footer-about > p {
+  margin: 0;
+}
+
+.site-footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site .site-footer-links a {
+  color: var(--cream);
+  text-decoration: none;
+}
+
+.site .site-footer-links a:hover {
+  text-decoration: underline;
+}
+
+.site-footer-heading {
+  color: var(--gold);
+  font-weight: var(--strong);
+}
+
+/* A page of the documentation: its sections down the side, the page, and what is on it. */
+.site-docs {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 720px) 220px;
+  justify-content: center;
+  align-items: start;
+  gap: calc(var(--gap) * 2.5);
+  padding: calc(var(--gap) * 1.5) calc(var(--gap) * 2.5) calc(var(--gap) * 3);
+}
+
+.site-docs-nav,
+.site-toc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  font-size: var(--small);
+}
+
+.site-toc {
+  position: sticky;
+  inset-block-start: calc(var(--gap) * 1.5);
+}
+
+.site-docs-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.site-docs-groups[hidden] {
+  display: none;
+}
+
+.site-docs-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.3);
+}
+
+.site-docs-group-title {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 1rem;
+  font-weight: var(--heading-weight);
+}
+
+.site-docs-pages {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.15);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site .site-docs-page {
+  display: block;
+  padding: calc(var(--gap) * 0.2) calc(var(--gap) * 0.5);
+  border-inline-start: 3px solid transparent;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site .site-docs-page:hover {
+  text-decoration: underline;
+}
+
+.site .site-docs-page[aria-current="page"] {
+  border-inline-start-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 16%, var(--ground));
+  font-weight: var(--strong);
+}
+
+.site .site-docs-toggle {
+  display: none;
+  align-items: center;
+  gap: calc(var(--gap) * 0.4);
+  padding: calc(var(--gap) * 0.5) calc(var(--gap) * 0.7);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: var(--strong);
+}
+
+.site-article {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.9);
+  min-inline-size: 0;
+}
+
+.site-article > h2 {
+  margin: calc(var(--gap) * 0.8) 0 0;
+  font-family: var(--heading-font);
+  font-size: 1.45rem;
+  line-height: 1.25;
+}
+
+.site-article > h3 {
+  margin: calc(var(--gap) * 0.4) 0 0;
+  font-family: var(--heading-font);
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.site-article > p,
+.site-article > ul,
+.site-article > ol,
+.site-article > blockquote {
+  margin: 0;
+}
+
+.site-article li + li,
+.site-article li > ul,
+.site-article li > ol {
+  margin-block-start: calc(var(--gap) * 0.3);
+}
+
+.site-article li > p {
+  margin: 0;
+}
+
+.site-article li > p + p,
+.site-article li > .site-code,
+.site-article li > p + .site-code {
+  margin-block-start: calc(var(--gap) * 0.5);
+}
+
+.site-article > blockquote {
+  padding-inline-start: var(--gap);
+  border-inline-start: 4px solid var(--edge);
+}
+
+.site-crumb {
+  margin: 0;
+  color: var(--link);
+  font-size: var(--small);
+  font-weight: var(--strong);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.site .site-crumb a {
+  text-decoration: none;
+}
+
+.site-article-title {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: calc(var(--title) * 1.1);
+  font-weight: var(--heading-weight);
+  line-height: 1.15;
+}
+
+.site-code {
+  margin: 0;
+  padding: var(--gap);
+  overflow-x: auto;
+  border-radius: var(--radius-small);
+  background: var(--code);
+  box-shadow: 0 0 0 1px var(--edge);
+  color: var(--cream);
+  white-space: pre;
+}
+
+.site .site-code:focus-visible {
+  outline-color: var(--gold);
+}
+
+.site-callout {
+  display: flex;
+  gap: calc(var(--gap) * 0.7);
+  margin: 0;
+  padding: calc(var(--gap) * 0.8) var(--gap);
+  border-inline-start: 4px solid var(--gold);
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--gold) var(--wash), var(--ground));
+}
+
+.site-callout[data-tone="note"] {
+  border-inline-start-color: var(--blue);
+  background: color-mix(in srgb, var(--ground) 88%, var(--blue));
+}
+
+.site-callout[data-tone="good"] {
+  border-inline-start-color: var(--green);
+  background: color-mix(in srgb, var(--ground) 85%, var(--green));
+}
+
+.site-callout p {
+  margin: 0;
+}
+
+.site-callout p + p {
+  margin-block-start: calc(var(--gap) * 0.5);
+}
+
+.site-callout-icon {
+  flex: none;
+  inline-size: 1.3em;
+  block-size: 1.3em;
+  margin-block-start: 0.1em;
+}
+
+.site-figure {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.4);
+  margin: 0;
+}
+
+.site-figure img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  border: 1px solid color-mix(in srgb, var(--text) 20%, transparent);
+  border-radius: var(--radius-small);
+}
+
+/* A phone's picture is drawn at a phone's width, not the column's. */
+.site-figure[data-device="iphone"] img {
+  inline-size: 300px;
+  border-radius: calc(var(--radius) * 3);
+}
+
+.site-figure > figcaption {
+  color: var(--soft);
+  font-size: var(--small);
+}
+
+.site-table {
+  overflow-x: auto;
+}
+
+.site-table > table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--small);
+}
+
+.site-table th,
+.site-table td {
+  padding: calc(var(--gap) * 0.5) calc(var(--gap) * 0.7);
+  border-block-end: 1px solid var(--edge);
+  text-align: start;
+  vertical-align: top;
+}
+
+.site-table th {
+  font-family: var(--heading-font);
+}
+
+.site-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gap);
+  margin-block-start: var(--gap);
+}
+
+.site .site-pager-link {
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--gap) * 0.6) var(--gap);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-small);
+  color: var(--text);
+  font-weight: var(--strong);
+  text-decoration: none;
+}
+
+.site .site-pager-link:hover {
+  border-color: var(--text);
+}
+
+.site-pager-link[data-next] {
+  align-items: flex-end;
+  text-align: end;
+}
+
+.site-contents {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-contents > li {
+  display: flex;
+  flex-direction: column;
+}
+
+.site .site-contents a {
+  font-weight: var(--strong);
+}
+
+/* The search of the documentation: what it finds, under its field. */
+.site-search {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.5);
+}
+
+.site-input {
+  inline-size: 100%;
+  padding: calc(var(--gap) * 0.5) calc(var(--gap) * 0.7);
+  border: 1px solid color-mix(in srgb, var(--text) 45%, transparent);
+  border-radius: var(--radius-small);
+  background: var(--ground);
+  color: var(--text);
+  font: inherit;
+}
+
+.site-search-results {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.6);
+}
+
+.site-search-results[hidden] {
+  display: none;
+}
+
+.site-search-results > p {
+  margin: 0;
+  color: var(--soft);
+}
+
+.site .site-search-result {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.1);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-search-result > strong {
+  color: var(--link);
+}
+
+.site-search-result:hover > strong {
+  text-decoration: underline;
+}
+
+.site-search-result mark {
+  background: color-mix(in srgb, var(--gold) 45%, var(--ground));
+  color: inherit;
+}
+
+/* A page that stands alone: the releases, and one release's notes. */
+.site-plain {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.9);
+  max-inline-size: calc(720px + var(--gap) * 5);
+  margin-inline: auto;
+  padding: calc(var(--gap) * 1.5) calc(var(--gap) * 2.5) calc(var(--gap) * 3);
+}
+
+.site-header + .site-plain {
+  max-inline-size: none;
+  padding-inline: max(calc(var(--gap) * 2.5), calc((100% - 720px) / 2));
+}
+
+.site-releases {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site .site-release {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.2);
+  padding: var(--gap);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-small);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site .site-release:hover {
+  border-color: var(--text);
+}
+
+.site-release > strong {
+  font-family: var(--heading-font);
+  font-size: 1.15rem;
+}
+
+/* The Help page: the form, and beside it what to do before asking. */
+.site-help {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: calc(var(--gap) * 4);
+  padding: calc(var(--gap) * 2.5) max(var(--gutter), calc((100% - var(--column)) / 2)) calc(var(--gap) * 4);
+}
+
+.site-help-main,
+.site-form,
+.site-form-sent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+}
+
+.site-form[hidden],
+.site-form-sent[hidden],
+.site-form-status[hidden] {
+  display: none;
+}
+
+.site-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.site-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.35);
+}
+
+.site-field > label {
+  font-weight: var(--strong);
+}
+
+.site-field-hint {
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.site-field > textarea {
+  min-block-size: 9em;
+  resize: vertical;
+}
+
+/* A menu, drawn as the fields beside it are, with its own arrow. */
+.site-select {
+  position: relative;
+  display: block;
+}
+
+.site-select > select {
+  appearance: none;
+  padding-inline-end: calc(var(--gap) * 2.2);
+  line-height: inherit;
+}
+
+.site-select::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(50% - 0.15em);
+  inset-inline-end: var(--gap);
+  border: 0.32em solid transparent;
+  border-block-start-color: var(--text);
+  pointer-events: none;
+}
+
+.site .site-input[aria-invalid="true"] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 1px var(--red);
+}
+
+/* The field that no person fills in: off the page for everyone, and out of the tab order. */
+.site-form-trap {
+  position: absolute;
+  inset-inline-start: -200vw;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+}
+
+.site-form-status {
+  margin: 0;
+  padding: calc(var(--gap) * 0.6) var(--gap);
+  border-inline-start: 4px solid var(--blue);
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--ground) 88%, var(--blue));
+}
+
+.site-form-status[data-tone="warning"] {
+  border-inline-start-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) var(--wash), var(--ground));
+}
+
+.site .site-button:disabled {
+  opacity: 0.55;
+}
+
+.site button.site-button:not(:disabled) {
+  cursor: pointer;
+}
+
+.site-form-sent {
+  padding: var(--gap) calc(var(--gap) * 1.2);
+  border-inline-start: 4px solid var(--green);
+  border-radius: var(--radius-small);
+  background: color-mix(in srgb, var(--ground) 85%, var(--green));
+}
+
+.site-form-sent > h2 {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 1.3rem;
+}
+
+.site-form-sent > p {
+  margin: 0;
+}
+
+.site-help-aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding-block-start: calc(var(--gap) * 0.6);
+  font-size: var(--small);
+}
+
+.site-help-aside > h2:not(:first-child) {
+  margin-block-start: calc(var(--gap) * 0.6);
+}
+
+.site-help-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--gap) * 0.5);
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+.site-help-list code {
+  overflow-wrap: anywhere;
+}
+
+/* A narrow window: one column, the list of pages behind its button. */
+@media (max-width: 1100px) {
+  .site-docs {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .site-toc {
+    display: none;
+  }
+
+  .site-help {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: calc(var(--gap) * 2);
+  }
+}
+
+@media (max-width: 760px) {
+  .site-apps,
+  .site-reasons,
+  .site-start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-apps {
+    gap: calc(var(--gap) * 3);
+  }
+
+  /* The tour shows the iPhone, at an iPhone's width. */
+  .site-tour-stage {
+    max-inline-size: 330px;
+    margin-inline: auto;
+    border-radius: 34px;
+  }
+
+  .site-tabs {
+    flex: 1;
+    margin-inline-start: 0;
+    gap: 0;
+  }
+
+  .site .site-tab {
+    flex: 1;
+    flex-direction: column;
+    gap: calc(var(--gap) * 0.3);
+    padding-inline: 0;
+    font-size: 0.8rem;
+  }
+
+  .site-tab > .site-glyph {
+    font-size: 1.05rem;
+  }
+
+  .site-tab::after {
+    inset-inline: 22%;
+  }
+
+  /* The home page's own button is just below, and the documentation begins with it. */
+  .site .site-nav .site-button {
+    display: none;
+  }
+
+  .site-footer-columns,
+  .site-docs,
+  .site-help {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--gap);
+  }
+
+  .site-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-header + .site-plain {
+    padding-inline: var(--gap);
+  }
+
+  .site .site-docs-toggle:not([hidden]) {
+    display: inline-flex;
+    align-self: flex-start;
+  }
+
+  .site-docs-nav[data-closed] .site-docs-groups {
+    display: none;
+  }
+
+  .site-nav {
+    gap: calc(var(--gap) * 0.4) var(--gap);
+    font-size: 0.95rem;
+  }
+
+  .site-article-title {
+    font-size: var(--title);
+  }
+
+  .site-figure[data-device="iphone"] img {
+    inline-size: min(300px, 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-tour-panel,
+  .site-tour-panel[data-current] {
+    transition: none;
+  }
+}
+
+@media print {
+  .site-header,
+  .site-footer,
+  .site-docs-nav,
+  .site-toc,
+  .site-pager,
+  .site-skip {
+    display: none;
+  }
+
+  .site-docs {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+
+  .site-code {
+    border: 1px solid var(--text);
+    background: transparent;
+    color: var(--text);
+    white-space: pre-wrap;
+  }
+}

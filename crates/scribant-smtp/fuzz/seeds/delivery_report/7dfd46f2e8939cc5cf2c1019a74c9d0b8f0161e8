@@ -1,0 +1,26 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Uvdelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; bondelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+Is'mrroy  to have to inform you that-your message could not be delivered.
+--b
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns; mx.oexamplen: failed
+StatMTA: dns; x
+
+Final-Recipie-Code: smtp; 550 nfaileÿÿÿÿÿÿÿÿA: dns; x
+
+Final-ER-DAEMON@mx.outside.eReporªªªªªªªample
+Action: ion: failed
+StatMAction: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 5ubject: Your order
+--b-->

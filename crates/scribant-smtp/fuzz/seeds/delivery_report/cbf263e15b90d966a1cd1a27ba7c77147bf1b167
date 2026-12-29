@@ -1,0 +1,137 @@
+Report2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnostect: Undelivered:Mail Returned to Sender
+MIME-Version: 1.0?
+Content-Type: multipart/report;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ òeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+csti00000a@acme.example
+Subject: Undeld:Mail Returned to Sender
+MIME-Version: 1.0?
+Content-Type: mu2ltturned to Sender
+MIME-Version: 1.0?
+Content-Type: multipart/report;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ òeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+csti00000a@acme.example
+Subject: Undelivered:Mail Returned to Sender
+MIME-Version: 1.0?
+Content-Type: multipart/report;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ òeport-type=delivery-status; bounI'm sorry to have to inform you that your message cou: delayed
+Sc-Code: smtp; 313 no†

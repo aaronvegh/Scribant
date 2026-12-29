@@ -1,0 +1,73 @@
+/* The list Select and ComboBox open. Every colour, font, radius and spacing value is a token, or a
+   multiple or mix of tokens; the rest is layout. */
+
+/* Never wider than the screen, however large the text: then its options' words wrap. */
+.cl-option-popover {
+  min-inline-size: min(var(--trigger-width), 90vw);
+  max-inline-size: 90vw;
+  max-block-size: min(var(--visual-viewport-height, 100vh) * 0.5, 22em);
+  overflow: auto;
+}
+
+.cl-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.1);
+  outline: none;
+}
+
+.cl-option {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.7);
+  min-block-size: var(--ui-control);
+  padding: calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.7);
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  color: var(--cl-ink);
+  font-size: var(--cl-small-size);
+  line-height: 1.3;
+  outline: none;
+  cursor: default;
+}
+
+.cl-option[data-focused],
+.cl-option[data-hovered] {
+  background: var(--cl-chip);
+}
+
+.cl-option[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-option[data-disabled] {
+  color: var(--cl-faint);
+}
+
+.cl-option-leading {
+  display: inline-flex;
+  flex: none;
+}
+
+.cl-option[data-selected] .cl-item-label {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-option-check {
+  flex: none;
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  color: var(--cl-accent);
+  visibility: hidden;
+}
+
+.cl-option[data-selected] .cl-option-check {
+  visibility: visible;
+}
+
+/* Under touch an option's words wrap rather than being cut short, as at large text. */
+:root[data-idiom="touch"] .cl-option .cl-item-label,
+:root[data-idiom="touch"] .cl-option .cl-item-description {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

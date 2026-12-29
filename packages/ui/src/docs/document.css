@@ -1,0 +1,638 @@
+/* A document open in Docs, around its page. Every colour, font, radius and spacing value is a token,
+   or a multiple or mix of tokens; the rest is layout. */
+
+.cl-doc {
+  display: flex;
+  block-size: 100%;
+  min-block-size: 0;
+  background: var(--cl-tile);
+  font-family: var(--cl-body-font);
+}
+
+/* Docs' navigator, beside the document. */
+.cl-doc-nav {
+  flex: 0 0 240px;
+  min-inline-size: 0;
+  min-block-size: 0;
+  border-inline-end: 1px solid var(--cl-separator);
+}
+
+.cl-doc-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.cl-doc-header-start {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.7);
+  min-inline-size: 0;
+}
+
+.cl-doc-path-button {
+  padding: 0;
+  border: none;
+  border-radius: var(--cl-radius-small);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.cl-doc-path-button[data-hovered] {
+  color: var(--cl-ink);
+  text-decoration: underline;
+}
+
+.cl-doc-path-button[data-focus-visible] {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: 1px;
+}
+
+.cl-doc-title-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.2);
+  min-inline-size: 0;
+}
+
+/* Its width, in its own ems, says when its text is large for it (below). */
+.cl-doc-header {
+  container: doc-header / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.6) var(--cl-gap);
+  padding: calc(var(--cl-gap) * 0.8) calc(var(--cl-gap) * 1.2) calc(var(--cl-gap) * 0.6);
+}
+
+.cl-doc-heading {
+  min-inline-size: 0;
+}
+
+/* Where the header is narrow for its words, as at Dynamic Type's largest sizes, its buttons wrap
+   rather than run off the screen. */
+@container doc-header (max-width: 16em) {
+  .cl-doc-header-end {
+    flex-wrap: wrap;
+  }
+}
+
+/* The path wraps rather than widen the page, as with large text. */
+.cl-doc-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-inline-size: 0;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-doc-path-step {
+  display: inline-flex;
+  align-items: center;
+}
+
+.cl-doc-path-sep {
+  inline-size: 0.9em;
+  block-size: 0.9em;
+  margin-inline: calc(var(--cl-gap) * 0.15);
+}
+
+.cl-doc-title {
+  margin: 0;
+  overflow: hidden;
+  color: var(--cl-ink);
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-title-size) * 0.7);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-doc-header-end {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+/* Who else is here: their avatars, overlapping; someone only reading is faded. */
+.cl-doc-presence {
+  display: flex;
+  margin: 0 calc(var(--cl-gap) * 0.4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-doc-presence-person {
+  margin-inline-start: calc(var(--cl-gap) * -0.3);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--cl-tile);
+}
+
+.cl-doc-presence-person:first-child {
+  margin-inline-start: 0;
+}
+
+.cl-doc-presence-person[data-viewing] {
+  opacity: 0.6;
+}
+
+.cl-doc-panel-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.3);
+  min-block-size: 2rem;
+  padding: 0 calc(var(--cl-gap) * 0.5);
+  border: 1px solid var(--cl-control-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  color: var(--cl-ink);
+  font: inherit;
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+  cursor: default;
+}
+
+.cl-doc-panel-toggle[data-selected] {
+  border-color: var(--cl-control-selected);
+  background: var(--cl-control-selected);
+  color: var(--cl-control-selected-text);
+}
+
+.cl-doc-panel-toggle[data-focus-visible] {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: 2px;
+}
+
+.cl-doc-panel-toggle-icon {
+  inline-size: 1.1em;
+  block-size: 1.1em;
+}
+
+/* In iOS's stack the system's bar holds the title and what acts on the document (decision
+   0130): the header keeps who else is here and how the person is changing it, at its end. */
+.cl-doc-header[data-stacked] {
+  justify-content: flex-end;
+  padding-block: calc(var(--cl-gap) * 0.5);
+}
+
+/* The formatting bar. */
+.cl-doc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+  padding: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 1.2);
+  border-block: 1px solid var(--cl-separator);
+}
+
+.cl-doc-style {
+  inline-size: 9rem;
+}
+
+/* In iOS's stack the bar is one row, which scrolls sideways where it is short of room,
+   as the formatting bars of Apple's apps do, rather than wrapping onto a second (decision
+   0130). */
+.cl-doc-toolbar[data-stacked] {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.cl-doc-toolbar[data-stacked] > * {
+  flex-shrink: 0;
+}
+
+/* Under touch, the paragraph's style is a button that opens the styles in a row under the
+   bar, which never takes the text's focus, so the selection and the keyboard stay (decision
+   0149). */
+.cl-doc-style-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.3);
+  inline-size: 100%;
+  min-block-size: var(--ui-control);
+  padding-inline: calc(var(--cl-gap) * 0.6);
+  border: 1px solid transparent;
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-chip);
+  color: var(--cl-ink);
+  font: inherit;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-doc-style-button[aria-expanded="true"] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-doc-style-button[data-focus-visible] {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: 2px;
+}
+
+.cl-doc-style-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-doc-style-chevron {
+  inline-size: 1em;
+  block-size: 1em;
+  flex-shrink: 0;
+  color: var(--cl-muted);
+}
+
+.cl-doc-style-row {
+  display: flex;
+  gap: calc(var(--cl-gap) * 0.4);
+  padding: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 1.2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-block-end: 1px solid var(--cl-separator);
+}
+
+.cl-doc-style-choice {
+  flex-shrink: 0;
+  min-block-size: var(--ui-control);
+  padding-inline: calc(var(--cl-gap) * 0.8);
+  border: 1px solid var(--cl-control-border);
+  border-radius: var(--cl-radius-small);
+  background: transparent;
+  color: var(--cl-ink);
+  font: inherit;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-doc-style-choice[data-block="h1"] {
+  font-weight: var(--cl-heading-weight);
+}
+
+.cl-doc-style-choice[data-block="h2"],
+.cl-doc-style-choice[data-block="h3"] {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-doc-style-choice[data-selected] {
+  background: var(--cl-accent-soft);
+  border-color: var(--cl-accent);
+}
+
+.cl-doc-style-choice[data-focus-visible] {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: 2px;
+}
+
+.cl-doc-toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.15);
+  padding-inline-start: calc(var(--cl-gap) * 0.6);
+  border-inline-start: 1px solid var(--cl-separator);
+}
+
+/* Undo and Redo lead the bar under touch, with nothing before them to be set apart from. */
+.cl-doc-toolbar-group:first-child {
+  padding-inline-start: 0;
+  border-inline-start: none;
+}
+
+.cl-doc-compare {
+  padding: calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 1.2);
+  border-block: 1px solid var(--cl-separator);
+}
+
+/* The page, and the panel beside it. */
+.cl-doc-body {
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+}
+
+.cl-doc-scroll {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: auto;
+  background: var(--cl-workspace);
+}
+
+/* Never wider than where it is, as at large text. */
+.cl-doc-panel {
+  display: flex;
+  flex-direction: column;
+  inline-size: min(19rem, 100%);
+  flex-shrink: 0;
+  min-block-size: 0;
+  border-inline-start: 1px solid var(--cl-separator);
+}
+
+/* On a phone in iOS's stack there is no room beside the page: the panel takes the width
+   until it is closed (decision 0130). */
+@media (max-width: 40rem) {
+  .cl-doc[data-stacked] .cl-doc-panel {
+    inline-size: 100%;
+    border-inline-start: none;
+  }
+}
+
+.cl-doc-panel-pane {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  block-size: 100%;
+}
+
+.cl-doc-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--cl-gap) * 0.5) calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 0.5) var(--cl-gap);
+}
+
+.cl-doc-panel-title {
+  margin: 0;
+  color: var(--cl-ink);
+  font-size: var(--cl-body-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+/* Comments and suggestions, as cards. */
+.cl-doc-cards {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.6);
+  margin: 0;
+  padding: 0 calc(var(--cl-gap) * 0.8) var(--cl-gap);
+  overflow: auto;
+  list-style: none;
+}
+
+.cl-doc-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.5);
+  padding: calc(var(--cl-gap) * 0.7);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  background: var(--cl-tile);
+}
+
+.cl-doc-card[data-active] {
+  border-color: var(--cl-accent);
+  box-shadow: var(--cl-shadow);
+}
+
+.cl-doc-card-quote {
+  padding: 0 0 0 calc(var(--cl-gap) * 0.5);
+  border: none;
+  border-inline-start: 3px solid var(--cl-highlight-line);
+  background: none;
+  color: var(--cl-muted);
+  font: inherit;
+  font-size: var(--cl-small-size);
+  text-align: start;
+  cursor: default;
+}
+
+.cl-doc-card-quote:focus-visible {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: 2px;
+}
+
+.cl-doc-who {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.4);
+  font-size: var(--cl-small-size);
+}
+
+.cl-doc-who-name {
+  color: var(--cl-ink);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-doc-who-time {
+  color: var(--cl-muted);
+}
+
+.cl-doc-message {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.25);
+}
+
+.cl-doc-message-body,
+.cl-doc-suggestion {
+  margin: 0;
+  color: var(--cl-ink);
+  line-height: 1.45;
+}
+
+.cl-doc-card-reply {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-doc-card-reply > .cl-field {
+  align-self: stretch;
+}
+
+.cl-doc-card-actions {
+  display: flex;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+/* Versions. */
+.cl-doc-versions-name {
+  padding: 0 var(--cl-gap) calc(var(--cl-gap) * 0.6);
+}
+
+.cl-doc-versions {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.15);
+  padding: 0 calc(var(--cl-gap) * 0.6) var(--cl-gap);
+  overflow: auto;
+  outline: none;
+}
+
+.cl-doc-version {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.15);
+  padding: calc(var(--cl-gap) * 0.5) calc(var(--cl-gap) * 0.6);
+  border-radius: var(--cl-radius-small);
+  color: var(--cl-ink);
+  cursor: default;
+  outline: none;
+}
+
+.cl-doc-version[data-hovered] {
+  background: var(--cl-chip);
+}
+
+.cl-doc-version[data-selected] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-doc-version[data-focus-visible] {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: -2px;
+}
+
+.cl-doc-version-title {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-doc-version:not([data-named]) .cl-doc-version-title {
+  font-weight: normal;
+}
+
+.cl-doc-version-when {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-doc-version-when:empty {
+  display: none;
+}
+
+.cl-doc-version-by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--cl-gap) * 0.6);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-doc-version-person {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.25);
+}
+
+.cl-doc-version-dot {
+  inline-size: 0.55em;
+  block-size: 0.55em;
+  border-radius: 50%;
+}
+
+/* For someone who can't edit: what they can do, in place of Editing and Suggesting. */
+.cl-doc-access {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+/* While suggesting, formatting is held back: the bar says why. */
+.cl-doc-toolbar-note {
+  flex: 1;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-doc-panel-option {
+  padding: 0 var(--cl-gap) calc(var(--cl-gap) * 0.5);
+}
+
+.cl-doc-panel-empty {
+  margin: 0;
+  padding: var(--cl-gap);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+/* A comment whose words are all deleted: its quote as it was, struck through. */
+.cl-doc-card-quote[data-orphaned] {
+  text-decoration: line-through;
+}
+
+/* A comment's box: a text field whose words may hold mentions (decision 0114). */
+.cl-doc-comment-field .cl-input-box {
+  padding-block: calc(var(--cl-gap) * 0.35);
+}
+
+.cl-doc-comment-text {
+  outline: none;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cl-doc-comment-text p {
+  margin: 0;
+}
+
+.cl-doc-comment-text p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: inline-start;
+  block-size: 0;
+  color: var(--cl-muted);
+  pointer-events: none;
+}
+
+.cl-doc-comment-text .cl-mention {
+  padding: 0 0.2em;
+  border-radius: calc(var(--cl-radius-small) * 0.5);
+  background: var(--cl-accent-soft);
+  font-weight: var(--cl-strong-weight);
+}
+
+/* A text or Markdown file edited as a document (decision 0115): what it is, beside its name,
+   and whether it is saved. */
+.cl-text-file-kind {
+  padding: 0.1em 0.55em;
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-chip);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  white-space: nowrap;
+}
+
+.cl-text-file-status {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  white-space: nowrap;
+}
+
+.cl-text-file-banner {
+  padding: calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 1.2) 0;
+}
+
+/* Under touch in iOS's stack (decision 0132; the plan's row for the editor under touch), the
+   formatting bar is docked at the foot of the page, which ends at the keyboard while words are
+   written (decision 0131), as the formatting bars of Apple's Pages and Notes are, at the layout
+   margin. */
+:root[data-idiom="touch"] .cl-doc-toolbar[data-stacked] {
+  order: 2;
+  padding-inline: var(--cl-margin);
+  border-block-end: none;
+  background: var(--cl-tile);
+}
+
+/* The rows the bar opens, the styles and a link's address, stand on it, over the keyboard,
+   where the finger that opened them is (decision 0149). */
+:root[data-idiom="touch"] .cl-doc[data-stacked] .cl-doc-style-row,
+:root[data-idiom="touch"] .cl-doc[data-stacked] .cl-doc-main > .cl-composer-link {
+  order: 1;
+  padding-inline: var(--cl-margin);
+  border-block-start: 1px solid var(--cl-separator);
+  border-block-end: none;
+  background: var(--cl-tile);
+}
+
+:root[data-idiom="touch"] .cl-doc[data-stacked] .cl-doc-main > .cl-composer-link {
+  padding-block-start: calc(var(--cl-gap) * 0.6);
+}

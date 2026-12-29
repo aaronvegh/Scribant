@@ -1,0 +1,38 @@
+Report2; a@xÿÿÿÿÿÿÿÿÿÿÿÿÿ00-8000-000000000b00a@acme.example
+Subject: Undelivered Mail Returned to Sendered Mail Returned to Sender§
+MIME-Version: 1.0
+Content-Type: multipart/report; òeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: teb
+Content-Type: text/plain
+MIME-Versiod: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+Status: 4.4.1
+--b
+Content-Typ.example
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-CodSubject: Undelivered Mail Returned to Sender§
+MIME-Version: 1.0
+Content-Type: multipart/report; òeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: teb
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+Status: 4.4.1
+--b
+Content-Typ.example
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-CodSubjebject: Your order
+--0 no

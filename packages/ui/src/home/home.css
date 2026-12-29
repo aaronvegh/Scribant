@@ -1,0 +1,163 @@
+/* Home. Every colour, font, radius and spacing value is a token, or a multiple or mix of tokens;
+   the rest is layout. */
+
+.cl-home {
+  container-type: inline-size;
+  block-size: 100%;
+  min-block-size: 0;
+  overflow-y: auto;
+  background: var(--cl-tile);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+}
+
+.cl-home-page {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 2);
+  box-sizing: border-box;
+  max-inline-size: calc(var(--cl-gap) * 104);
+  margin-inline: auto;
+  padding: calc(var(--cl-gap) * 2.4) calc(var(--cl-gap) * 1.6);
+}
+
+.cl-home-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--cl-gap);
+}
+
+.cl-home-title {
+  margin: 0;
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-title-size) * 1.6);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+  line-height: 1.15;
+}
+
+/* In a narrow column or on a phone, the greeting is a title's size, not a page's. */
+@container (max-width: 520px) {
+  .cl-home-title {
+    font-size: calc(var(--cl-title-size) * 1.15);
+  }
+}
+
+.cl-home-summary {
+  margin: calc(var(--cl-gap) * 0.4) 0 0;
+  color: var(--cl-muted);
+  font-size: var(--cl-body-size);
+}
+
+.cl-home-section {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.5);
+  min-inline-size: 0;
+}
+
+.cl-home-heading {
+  margin: 0;
+  padding-block-end: calc(var(--cl-gap) * 0.5);
+  border-block-end: 1px solid var(--cl-separator);
+  font-size: var(--cl-body-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+/* The cards: three abreast where there is room, one under another in a narrow column. */
+.cl-home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--cl-gap) * 15), 1fr));
+  gap: var(--cl-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-home-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--cl-gap) * 0.6);
+  padding: calc(var(--cl-gap) * 1.1);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  background: var(--cl-tile);
+}
+
+.cl-home-card-title {
+  margin: 0;
+  font-size: calc(var(--cl-body-size) * 1.15);
+  font-weight: var(--cl-strong-weight);
+  line-height: 1.3;
+}
+
+.cl-home-card-detail {
+  flex: 1;
+  margin: 0;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  line-height: 1.45;
+}
+
+.cl-home-card-action {
+  margin-block-start: calc(var(--cl-gap) * 0.4);
+}
+
+/* The lists: two abreast where there is room. */
+.cl-home-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(calc(var(--cl-gap) * 20), 1fr));
+  gap: calc(var(--cl-gap) * 1.6) calc(var(--cl-gap) * 2);
+}
+
+.cl-home-leading {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.35);
+}
+
+.cl-home-swatch {
+  inline-size: calc(var(--cl-gap) * 0.75);
+  block-size: calc(var(--cl-gap) * 0.75);
+  border-radius: 50%;
+}
+
+/* With the person's picture at its end, the heading stays on one line. */
+.cl-home-head[data-account] {
+  flex-wrap: nowrap;
+}
+
+.cl-home-head[data-account] .cl-home-greeting {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.cl-home-account {
+  flex: none;
+}
+
+/* Under touch (decision 0132): at the layout margin, under the system's large title, which names
+   Home; the greeting is the page's own heading, a size down from the Mac's, where it is the only
+   title. */
+:root[data-idiom="touch"] .cl-home-page {
+  gap: calc(var(--cl-gap) * 1.6);
+  padding: calc(var(--cl-gap) * 0.4) var(--cl-margin) calc(var(--cl-gap) * 2.4);
+}
+
+/* Under touch a card and a list are never narrower than a number of their words' size, so that
+   large text (Dynamic Type) puts them one under another rather than a word to a line (plan,
+   phase 3 step 14). At the default size the columns are as many as with a pointer. */
+:root[data-idiom="touch"] .cl-home-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(calc(var(--cl-gap) * 15), calc(var(--cl-body-size) * 7))), 1fr));
+}
+
+:root[data-idiom="touch"] .cl-home-lists {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(calc(var(--cl-gap) * 20), calc(var(--cl-body-size) * 8))), 1fr));
+}
+
+:root[data-idiom="touch"] .cl-home-title {
+  font-size: var(--cl-title-size);
+}

@@ -1,0 +1,12 @@
+From: Mail Deliver< System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8ndelivered o Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--bþ¼ontent-Type: text/plain
+
+I'm Content-Type: text/rfc822-headers
+
+/From: Ben <ben@acmb.example>
+]essage-ID: <0192e4a0-0000-7000-8000-00400000000a@acme.example>ubject: Your order
+--b--

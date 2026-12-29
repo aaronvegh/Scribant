@@ -1,0 +1,7 @@
+Reporting-.example
+Action: failed
+StatMTA: dns; x
+
+Final-Rection: failed
+Status: 0.1.1
+Diagnostic-Code: smtp; 550 no

@@ -1,0 +1,26 @@
+From: Mail Delivery S
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message coual-Recipient: rfc822; Gone@Outside.example
+Original-Recipient: rfc822;gone@outside.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 5ple>: Recipientd adress
+ rejected: User unknown
+
+Final-Reciipetn: rfc822; slow@outside.example
+Aciont: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfcSubject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multi822-headers
+
+From: Be@nvered Mail Returnedt o Sender
+MIME-Version: 1.0
+Content-Type: mu									.example>
+Subject: Your ordre--
+b--

@@ -1,0 +1,105 @@
+[
+  {
+    "kind": "tab",
+    "id": "mail"
+  },
+  {
+    "kind": "item",
+    "id": "ask"
+  },
+  {
+    "kind": "geometry",
+    "geometry": {
+      "width": 466,
+      "height": 678,
+      "safeTop": 0,
+      "safeRight": 84,
+      "safeBottom": 21,
+      "safeLeft": 0,
+      "barEdge": "trailing",
+      "horizontal": "compact",
+      "vertical": "regular",
+      "regions": [
+        {
+          "kind": "occlusion",
+          "active": true,
+          "frame": {
+            "x": 382,
+            "y": 0,
+            "width": 84,
+            "height": 96
+          }
+        },
+        {
+          "kind": "division",
+          "active": false,
+          "frame": {
+            "x": 0,
+            "y": 319,
+            "width": 466,
+            "height": 40
+          }
+        }
+      ],
+      "device": "phone",
+      "columns": 1
+    }
+  },
+  {
+    "kind": "geometry",
+    "geometry": {
+      "width": 402,
+      "height": 874,
+      "safeTop": 116.5,
+      "safeRight": 0,
+      "safeBottom": 83,
+      "safeLeft": 0,
+      "barEdge": "none",
+      "horizontal": "compact",
+      "vertical": "regular",
+      "regions": [],
+      "device": "phone",
+      "columns": 1
+    }
+  },
+  {
+    "kind": "back",
+    "tab": "chat",
+    "depth": 1
+  },
+  {
+    "kind": "peek",
+    "tab": "mail",
+    "depth": 1
+  },
+  {
+    "kind": "peek",
+    "tab": "mail",
+    "depth": null
+  },
+  {
+    "kind": "menu",
+    "id": "m7"
+  },
+  {
+    "kind": "command",
+    "id": "app:chat"
+  },
+  {
+    "kind": "goToText",
+    "text": "pla"
+  },
+  {
+    "kind": "goToChosen",
+    "id": "container:c1"
+  },
+  {
+    "kind": "goToClosed"
+  },
+  {
+    "kind": "undo"
+  },
+  {
+    "kind": "redo"
+  }
+]

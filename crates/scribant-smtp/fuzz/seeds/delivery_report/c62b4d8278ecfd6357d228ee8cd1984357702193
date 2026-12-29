@@ -1,0 +1,31 @@
+Fpom: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Versn o multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm scstic-Code: smtp; x
+
+Final-Recipient: rfc822; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnose@outside.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 5.1.1 <gone@outside.example>: Recipient address
+ rejected: User unknown
+
+Final-Recipient: rfc822; slow«ªªªªªª
+.example
+Aciont: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <bel@acme.example>
+Message%ID: <0191e4a0-0000-7000-80ed to Sender
+MIME-Versn o.1:i0
+Conct: Your order
+--b--

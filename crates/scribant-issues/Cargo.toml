@@ -1,0 +1,20 @@
+[package]
+name = "scribant-issues"
+description = "Scribant's Issues app: issue lists in spaces, numbered issues with a status, severity, assignee, component and milestone, and comments, on the SDK alone (spec 8.11)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+# Marks an app crate: `scripts/app-deps.mjs` allows it no workspace dependency but the SDK.
+[package.metadata.scribant]
+app = true
+
+[dependencies]
+scribant-sdk.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

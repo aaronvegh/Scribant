@@ -1,0 +1,11 @@
+[type."acme.ticket"]
+version = 1
+verbs = ["ticket.assign"]
+capabilities = { author_grant = false }
+
+[role."acme.agent"]
+verbs = ["view", "comment", "edit", "ticket.assign"]
+types = ["acme.ticket"]
+
+[role."acme.watcher"]
+verbs = ["view"]

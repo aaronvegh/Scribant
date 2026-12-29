@@ -1,0 +1,78 @@
+[package]
+name = "scribant-client-core"
+description = "The client's sync engine, local store, outbox and device keys"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+base64.workspace = true
+capnp.workspace = true
+capnp-rpc.workspace = true
+scribant-docs.workspace = true
+scribant-formats.workspace = true
+scribant-model.workspace = true
+scribant-proto.workspace = true
+futures.workspace = true
+getrandom = "0.4"
+http-body-util = "0.1"
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+p256.workspace = true
+qrcodegen.workspace = true
+ring.workspace = true
+rusqlite.workspace = true
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "logging"] }
+rustls-pki-types = "1"
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio = { workspace = true, features = ["net", "time", "sync", "rt"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "logging"] }
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+tracing.workspace = true
+ts-rs.workspace = true
+uuid.workspace = true
+zeroize = "1.8"
+
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
+core-foundation = "0.10"
+security-framework = { version = "3.7", features = ["OSX_10_15"] }
+security-framework-sys = { version = "2.17", features = ["OSX_10_15"] }
+
+[dev-dependencies]
+# Signs a releases feed with a key of the test's own, and writes its public half (decision 0189).
+p256 = { workspace = true, features = ["pkcs8", "pem"] }
+scribant-converter.workspace = true
+# The push relay's request and signature, for a stand-in relay (decision 0144).
+scribant-push.workspace = true
+scribant-files.workspace = true
+scribant-server.workspace = true
+hickory-proto.workspace = true
+image = { workspace = true, features = ["png"] }
+proptest.workspace = true
+scribant-store.workspace = true
+# Reads the QR code a device offers, as the next one's camera would (decision 0136).
+rqrr = { version = "0.11", default-features = false }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+sqlx.workspace = true
+tempfile = "3"
+testcontainers.workspace = true
+testcontainers-modules.workspace = true
+yrs.workspace = true
+
+[lints]
+workspace = true
+
+# iOS gives an app no list of trusted authorities to read: the system judges a certificate
+# itself (decision 0121).
+[target.'cfg(not(target_os = "ios"))'.dependencies]
+rustls-native-certs = "0.8"
+
+[target.'cfg(target_os = "ios")'.dependencies]
+rustls-platform-verifier = "0.7"

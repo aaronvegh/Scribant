@@ -1,0 +1,55 @@
+# Fuzz targets for scribant-model's parsers of network input (CLAUDE.md: every parser of network
+# input is fuzzed). A workspace of its own, built with cargo-fuzz on nightly:
+#
+#     cd crates/scribant-model/fuzz && cargo +nightly fuzz run manifest
+[workspace]
+
+[package]
+name = "scribant-model-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+scribant-model = { path = ".." }
+libfuzzer-sys = "0.4"
+serde_json = "1.0"
+
+[[bin]]
+name = "manifest"
+path = "fuzz_targets/manifest.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "body"
+path = "fuzz_targets/body.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "rich_text"
+path = "fuzz_targets/rich_text.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "email_address"
+path = "fuzz_targets/email_address.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "enrolment_link"
+path = "fuzz_targets/enrolment_link.rs"
+test = false
+doc = false
+bench = false

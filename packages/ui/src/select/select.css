@@ -1,0 +1,39 @@
+/* Select: the field's box is a button showing the chosen option. */
+
+.cl-select-button {
+  justify-content: space-between;
+  inline-size: 100%;
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  text-align: start;
+  outline: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-select-value {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-select-value[data-placeholder] {
+  color: var(--cl-muted);
+}
+
+/* Inside the box, the chosen option shows its name only. */
+.cl-select-value .cl-option-leading,
+.cl-select-value .cl-item-text > :not(.cl-item-label),
+.cl-select-value .cl-option-check {
+  display: none;
+}
+
+.cl-select-value .cl-item-text {
+  display: inline;
+}
+
+.cl-select-value .cl-item-label {
+  font-weight: normal;
+}

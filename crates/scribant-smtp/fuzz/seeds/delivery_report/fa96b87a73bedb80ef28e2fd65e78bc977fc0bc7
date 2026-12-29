@@ -1,0 +1,9 @@
+From: Mail Delivery Syst%em<MAILER-DAEMON@mx.outside.example>
+To: bounce+0146e4a0-part/report; report-type=delivery-status; boundary="b"
+
+-ou: delayed
+Status: 4.4.1
+--b
+Contenacme-b
+Content-Type: text/.example>
+S--

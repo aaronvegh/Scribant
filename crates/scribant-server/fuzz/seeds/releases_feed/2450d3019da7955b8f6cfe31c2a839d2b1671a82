@@ -1,0 +1,1 @@
+{"format": 1, "releases": [{"version": "1.s/1.4.0", "server": "ghcr.io/aaronvegh/scribant-server@5as02:h6123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef", "converter": "ghcr.io/aaronvegh/scribant-converter@sha256.io/aaronvegh/scribant-converter@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"}]}

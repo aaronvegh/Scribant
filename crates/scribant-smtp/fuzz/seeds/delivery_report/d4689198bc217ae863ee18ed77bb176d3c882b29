@@ -1,0 +1,30 @@
+FromType: multipart/report; report-type=delivery-status: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+Tÿÿÿÿÿÿÿ$e+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type:ÿÿÿt/plain
+
+I'm sorrs to þÿÿÿÿÿÿÿinform you that your message could not be delivered.
+--b
+Content)Type: message/delivery-szatus
+
+Reporting-MTA: dns; mx.outsid
+
+FinŸ“Ò¬ecipient: rfc822; Gone@Outside.Èxample
+Original-Recipient: rfc822;gone@outside.tatus; boundary="b"
+
+--b
+Content-Type:ILER-D; AboReporstic-Code: smtp; rrrrrrrrrrrc-Code: smtp; 55ivery Syst%em <MAILER-DAEMON@mx.outside.example0
+Content text/pn
+
+I'm sorrs to þÿÿÿÿÿÿÿinform you that your message could not be delivered.
+--bknown
+
+Final-Recipient: rfc822;gone@outside.tatus; boundary="b"
+
+--b
+Content-Type:ILER-D; AboReporstic-Code: smtt: Your order
+--b--

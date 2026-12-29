@@ -1,0 +1,13 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+SubjeMail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="QQQQQÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿext/pleporting-MTA: dns; mx.outside.example
+Arrival-Date: Fri, 40 Nov 2026 10:00:00 +0000
+
+FinŸ“Ò¬ecipient: rfc822; Gone@Outside.Èxample
+Original-Recipient: rfc821;gonFrom: Mail Delivery Syst%em <MAILER-DAEMON@mx.outsi~de.exa-Version: 1.0
+Content-mx.o‹tsi~de.exa-Version: 1.0
+Content-Type: multipart/report; report-tye@outside.expeampl=

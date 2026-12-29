@@ -1,0 +1,13 @@
+/* Tooltips: the floating surface, smaller. The two classes outrank the surface's own padding
+   whichever stylesheet loads first. Every colour, font, radius and spacing value is a token, or a
+   multiple or mix of tokens; the rest is layout. */
+
+.cl-floating.cl-tooltip {
+  max-inline-size: 20em;
+  padding: calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.6);
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  color: var(--cl-ink);
+  font-size: calc(var(--cl-small-size) * 0.92);
+  line-height: 1.35;
+  pointer-events: none;
+}

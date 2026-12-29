@@ -1,0 +1,1223 @@
+/* The Docs file browser, after `focus-docs-file-manager.png`. Every colour, font, radius and spacing
+   value is a token, or a multiple or mix of tokens; the rest is layout. */
+
+.cl-files {
+  display: grid;
+  block-size: 100%;
+  min-block-size: 0;
+  background: var(--cl-tile);
+  font-family: var(--cl-body-font);
+}
+
+.cl-files-narrow {
+  display: flex;
+  flex-direction: column;
+}
+
+.cl-files-nav,
+.cl-files-list,
+.cl-files-detail {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.cl-files-nav,
+.cl-files-list {
+  border-inline-end: 1px solid var(--cl-separator);
+}
+
+.cl-files-nav-pane {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+.cl-files-nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--cl-gap) * 0.8);
+}
+
+/* With its title left to the system's bar, the menu keeps to the end. */
+.cl-files-nav-top > :last-child {
+  margin-inline-start: auto;
+}
+
+.cl-files-nav-title {
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-body-size) * 1.3);
+  font-weight: var(--cl-heading-weight);
+}
+
+.cl-files-lists {
+  display: flex;
+  flex-direction: column;
+}
+
+.cl-files-tree {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  padding: 0 calc(var(--cl-gap) * 0.4);
+}
+
+.cl-files-storage {
+  padding: calc(var(--cl-gap) * 0.8);
+}
+
+/* The folder: its path and name, search, upload and filters, over its items. */
+.cl-files-list-pane {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+.cl-files-list-top {
+  /* The height the heading's tools share: the view switch's. */
+  --files-tool: calc(1.75rem + var(--cl-gap) * 0.3 + 2px);
+
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.7);
+  min-inline-size: 0;
+  padding: var(--cl-gap) calc(var(--cl-gap) * 1.2) calc(var(--cl-gap) * 0.7);
+  /* Its width decides whether the search field shows whole, below. */
+  container: files-top / inline-size;
+}
+
+/* The title, then its tools, always on one line. */
+.cl-files-list-heading {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.8);
+  min-inline-size: 0;
+}
+
+.cl-files-list-upload {
+  flex: none;
+}
+
+/* Upload by its icon alone, in the narrowest pane. */
+.cl-files-list-upload-small {
+  display: none;
+  flex: none;
+}
+
+.cl-files-list-heading .cl-files-views {
+  flex: none;
+}
+
+/* Under touch, where the tools do not fit beside each other, as at Dynamic Type's largest
+   sizes, they go to the next line rather than off the screen. */
+:root[data-idiom="touch"] .cl-files-list-heading {
+  flex-wrap: wrap;
+}
+
+/* The button the search field becomes in a narrow pane. */
+.cl-files-list-search-open {
+  display: none;
+  flex: none;
+  margin-inline-start: auto;
+}
+
+/* Too narrow for the title, the field and the tools on one line: the field is a button. Pressed,
+   or holding something, the field takes the tools' place until it is empty and left. */
+@container files-top (max-width: 34rem) {
+  .cl-files-list-heading:not([data-searching]) .cl-files-list-search {
+    display: none;
+  }
+
+  .cl-files-list-heading:not([data-searching]) .cl-files-list-search-open {
+    display: block;
+  }
+
+  .cl-files-list-heading[data-searching] .cl-files-views,
+  .cl-files-list-heading[data-searching] .cl-files-list-upload {
+    display: none;
+  }
+
+  .cl-files-list-heading[data-searching] .cl-files-list-search {
+    max-inline-size: none;
+  }
+}
+
+/* Narrower still, the title would be squeezed to a letter: Upload gives up its word. */
+@container files-top (max-width: 26rem) {
+  .cl-files-list-upload {
+    display: none;
+  }
+
+  .cl-files-list-heading:not([data-searching]) .cl-files-list-upload-small {
+    display: block;
+  }
+}
+
+.cl-files-list-heading .cl-input-box,
+.cl-files-list-heading .cl-button {
+  box-sizing: border-box;
+  block-size: var(--files-tool);
+  min-block-size: 0;
+}
+
+/* The folders above, on one line: the outer ones give way first. */
+.cl-files-path {
+  display: flex;
+  min-inline-size: 0;
+  margin-block-end: calc(var(--cl-gap) * -0.4);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  white-space: nowrap;
+}
+
+.cl-files-path-part {
+  display: inline-flex;
+  flex: 0 1 auto;
+  gap: 0.35em;
+  min-inline-size: 1.5em;
+  margin-inline-end: 0.35em;
+  overflow: hidden;
+}
+
+.cl-files-path-part:last-child {
+  flex-shrink: 0;
+}
+
+.cl-files-list-title {
+  margin: 0;
+  color: var(--cl-ink);
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-title-size) * 0.75);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-files-list-search {
+  flex: 1 1 10rem;
+  min-inline-size: 8rem;
+  max-inline-size: 16rem;
+  margin-inline-start: auto;
+}
+
+.cl-files-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-files-list-body {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  padding: 0 calc(var(--cl-gap) * 0.6) var(--cl-gap);
+}
+
+.cl-files-name-cell {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-files-icon {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-chip);
+  color: var(--cl-muted);
+}
+
+.cl-files-icon[data-kind="doc"] {
+  color: var(--cl-accent);
+}
+
+.cl-files-icon > svg {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+}
+
+.cl-files-name-text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-files-name {
+  color: var(--cl-ink);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-files-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.25);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-files-sub[data-busy] {
+  color: var(--cl-outside-text);
+}
+
+.cl-files-sub-icon {
+  inline-size: 0.9em;
+  block-size: 0.9em;
+}
+
+.cl-files-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-files-access {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.3);
+  color: var(--cl-muted);
+}
+
+.cl-files-access-icon {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+/* The item chosen. */
+.cl-files-detail-pane {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+.cl-files-detail-scroll {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  padding: var(--cl-gap) calc(var(--cl-gap) * 1.1);
+}
+
+/* A thumbnail from the preview converter: pages stand as a sheet, pictures fill their box. */
+.cl-files-thumb {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-chip);
+  color: var(--cl-muted);
+}
+
+.cl-files-thumb[data-size="large"] {
+  block-size: 9rem;
+  padding: calc(var(--cl-gap) * 0.6);
+  border-radius: var(--cl-radius);
+}
+
+.cl-files-thumb[data-size="tile"] {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  padding: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-files-thumb-image {
+  max-inline-size: 100%;
+  max-block-size: 100%;
+  border-radius: calc(var(--cl-radius-small) * 0.5);
+  object-fit: contain;
+}
+
+.cl-files-thumb:not([data-paged]) .cl-files-thumb-image {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.cl-files-thumb[data-paged] .cl-files-thumb-image {
+  box-shadow: var(--cl-shadow);
+}
+
+.cl-files-thumb:not([data-paged]):has(.cl-files-thumb-image) {
+  padding: 0;
+}
+
+.cl-files-thumb-icon {
+  inline-size: 40%;
+  max-inline-size: 3rem;
+  block-size: auto;
+  stroke-width: 1.25;
+}
+
+.cl-files-thumb-play,
+.cl-files-thumb-lock {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cl-ink) 70%, transparent);
+  color: var(--cl-tile);
+}
+
+.cl-files-thumb-play {
+  inset: 50% auto auto 50%;
+  inline-size: 2.2rem;
+  block-size: 2.2rem;
+  transform: translate(-50%, -50%);
+}
+
+.cl-files-thumb-lock {
+  inset: auto calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.3) auto;
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+  background: var(--cl-outside);
+  color: var(--cl-ink);
+}
+
+.cl-files-thumb-play > svg {
+  inline-size: 45%;
+  block-size: 45%;
+  fill: currentcolor;
+}
+
+.cl-files-thumb-lock > svg {
+  inline-size: 60%;
+  block-size: 60%;
+}
+
+.cl-files-detail-title {
+  margin: calc(var(--cl-gap) * 0.8) 0 calc(var(--cl-gap) * 0.15);
+  color: var(--cl-ink);
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-title-size) * 0.6);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+  overflow-wrap: anywhere;
+}
+
+.cl-files-detail-where {
+  margin: 0;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-files-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.4);
+  margin-block: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-files-notice {
+  margin-block-end: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-files-checkout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--cl-gap) * 0.4);
+  margin-block-end: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-files-note {
+  margin: 0;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  line-height: 1.4;
+}
+
+.cl-files-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--cl-gap) * 0.6) var(--cl-gap);
+  margin: calc(var(--cl-gap) * 0.8) 0 0;
+  padding-block: calc(var(--cl-gap) * 0.8);
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-files-facts dt {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-files-facts dd {
+  margin: 0;
+  color: var(--cl-ink);
+}
+
+.cl-files-section-heading {
+  margin: calc(var(--cl-gap) * 0.8) 0 calc(var(--cl-gap) * 0.4);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cl-files-versions,
+.cl-files-who,
+.cl-files-share-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-files-versions {
+  gap: calc(var(--cl-gap) * 0.2);
+}
+
+.cl-files-version {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+  padding-block: calc(var(--cl-gap) * 0.25);
+}
+
+.cl-files-version-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-files-version-name {
+  color: var(--cl-ink);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-files-version-line {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-files-who {
+  gap: calc(var(--cl-gap) * 0.5);
+}
+
+.cl-files-who-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+}
+
+.cl-files-who-name {
+  flex: 1;
+  min-inline-size: 0;
+  color: var(--cl-ink);
+}
+
+.cl-files-who-role {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  white-space: nowrap;
+}
+
+.cl-files-group {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  background: var(--cl-chip);
+  color: var(--cl-muted);
+}
+
+.cl-files-group-icon {
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+}
+
+.cl-files-detail-foot {
+  padding: calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 1.1) var(--cl-gap);
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+/* The sharing sheet. */
+.cl-files-share {
+  display: flex;
+  flex-direction: column;
+  /* As wide as the sheet allows, which in a column of iOS's two is the column, not the screen
+     (decision 0130). */
+  min-inline-size: min(34rem, 100%);
+}
+
+/* Who to add, their role, and Add: on one line, or where the sheet is narrow, on two. */
+.cl-files-share-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: calc(var(--cl-gap) * 0.5);
+}
+
+.cl-files-share-who {
+  flex: 1 1 14rem;
+}
+
+.cl-files-share-role {
+  inline-size: 9rem;
+}
+
+.cl-files-share-list {
+  gap: calc(var(--cl-gap) * 0.7);
+}
+
+.cl-files-share-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-files-share-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-files-share-members {
+  margin-inline-start: calc(var(--cl-gap) * 0.4);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-files-share-source {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-files-share-controls {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.2);
+  inline-size: 10.5rem;
+}
+
+.cl-files-share-controls > .cl-field {
+  flex: 1;
+}
+
+.cl-files-share-inherit {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.4);
+  margin-block-start: var(--cl-gap);
+  padding-block-start: var(--cl-gap);
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-files[data-detail] {
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) minmax(300px, 340px);
+}
+
+.cl-files:not([data-detail]) {
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+}
+
+/* Two panes, on an iPhone wide enough for them: the folder and the item chosen (decision 0123). */
+.cl-files-pair[data-detail] {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 340px);
+}
+
+.cl-files-pair:not([data-detail]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cl-files-quiet {
+  color: var(--cl-muted);
+  white-space: nowrap;
+}
+
+:root[data-idiom="touch"] .cl-files-viewer-title .cl-files-quiet {
+  white-space: normal;
+}
+
+/* List, Icons or Columns. */
+.cl-files-views {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--files-tool, auto);
+  padding: calc(var(--cl-gap) * 0.15);
+  border: 1px solid var(--cl-control-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+}
+
+.cl-files-view {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 1.75rem;
+  border: none;
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  background: none;
+  color: var(--cl-muted);
+  cursor: default;
+}
+
+.cl-files-view[data-selected] {
+  background: var(--cl-chip);
+  color: var(--cl-ink);
+}
+
+.cl-files-view[data-focus-visible] {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: 1px;
+}
+
+.cl-files-view-icon {
+  inline-size: 1.05rem;
+  block-size: 1.05rem;
+}
+
+/* The Icons view. */
+.cl-files-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: var(--cl-gap) calc(var(--cl-gap) * 0.6);
+  padding: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 0.6);
+  outline: none;
+}
+
+.cl-files-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.3);
+  padding: calc(var(--cl-gap) * 0.4);
+  border-radius: var(--cl-radius);
+  text-align: center;
+  cursor: default;
+  outline: none;
+}
+
+.cl-files-tile[data-selected] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-files-tile[data-focus-visible] {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: -2px;
+}
+
+.cl-files-tile-name {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--cl-ink);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cl-files-tile .cl-files-sub {
+  justify-content: center;
+}
+
+/* The Columns view. */
+.cl-files-list-body[data-view="columns"] {
+  display: flex;
+  padding: 0;
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-files-columns {
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.cl-files-column {
+  flex: 0 0 13.5rem;
+  min-block-size: 0;
+  overflow: auto;
+  padding: calc(var(--cl-gap) * 0.4);
+  border-inline-end: 1px solid var(--cl-separator);
+  outline: none;
+}
+
+.cl-files-column-row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.45);
+  padding: calc(var(--cl-gap) * 0.25) calc(var(--cl-gap) * 0.4);
+  border-radius: var(--cl-radius-small);
+  color: var(--cl-ink);
+  cursor: default;
+  outline: none;
+}
+
+.cl-files-column-row[data-selected] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-files-column-row[data-focus-visible] {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: -2px;
+}
+
+.cl-files-column-row .cl-files-icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.cl-files-column-row .cl-files-icon > svg {
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+}
+
+.cl-files-column-name {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-files-column-chevron {
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  color: var(--cl-muted);
+}
+
+.cl-files-column-end {
+  flex: 1;
+  min-inline-size: 16rem;
+  min-block-size: 0;
+}
+
+/* The viewer: a file Scribant stores but does not edit. */
+.cl-files-viewer {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+/* The way back, the file's name, and its actions; on a narrow pane the actions go to the next
+   line rather than over the name. */
+.cl-files-viewer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5) calc(var(--cl-gap) * 0.8);
+  padding: calc(var(--cl-gap) * 0.7) calc(var(--cl-gap) * 1.2);
+  border-block-end: 1px solid var(--cl-separator);
+}
+
+.cl-files-viewer-title {
+  display: flex;
+  flex: 1 1 10rem;
+  flex-direction: column;
+  min-inline-size: 0;
+  font-size: var(--cl-small-size);
+}
+
+.cl-files-viewer-name {
+  margin: 0;
+  overflow: hidden;
+  color: var(--cl-ink);
+  font-size: var(--cl-body-size);
+  font-weight: var(--cl-strong-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-files-viewer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-files-viewer-pages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--cl-gap);
+  min-block-size: 0;
+  overflow: auto;
+  padding: calc(var(--cl-gap) * 1.2);
+  background: var(--cl-workspace);
+}
+
+.cl-files-viewer-pages:focus-visible {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: -2px;
+}
+
+.cl-files-viewer-page {
+  inline-size: min(100%, 34rem);
+  border-radius: calc(var(--cl-radius-small) * 0.5);
+  box-shadow: var(--cl-shadow);
+}
+
+/* Docs' sheets: a name, a folder to move to, a template. */
+.cl-files-sheet-form {
+  display: grid;
+  gap: var(--cl-gap);
+}
+
+.cl-files-sheet-tree {
+  max-block-size: 360px;
+  overflow: auto;
+}
+
+.cl-files-templates {
+  display: grid;
+  gap: calc(var(--cl-gap) * 0.25);
+  max-block-size: 360px;
+  overflow: auto;
+}
+
+.cl-files-template {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+  padding: calc(var(--cl-gap) * 0.5) calc(var(--cl-gap) * 0.75);
+  border-radius: var(--cl-radius-small);
+  cursor: default;
+  outline: none;
+}
+
+.cl-files-template svg {
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--cl-muted);
+}
+
+.cl-files-template[data-selected] {
+  background: var(--cl-accent);
+  color: var(--cl-accent-text);
+}
+
+.cl-files-template[data-selected] svg,
+.cl-files-template[data-selected] .cl-files-template-kind {
+  color: inherit;
+}
+
+.cl-files-template[data-focus-visible] {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: 1px;
+}
+
+.cl-files-template-kind {
+  margin-inline-start: auto;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+/* A list's frame, which takes the right-click for the item under it. */
+.cl-files-frame {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.cl-files-list-notice {
+  padding: 0 calc(var(--cl-gap) * 1.2) calc(var(--cl-gap) * 0.6);
+}
+
+/* The folders above, each a way back. */
+.cl-files-path-step {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+}
+
+.cl-files-path-step:hover {
+  color: var(--cl-ink);
+}
+
+.cl-files-path-step:focus-visible {
+  border-radius: var(--cl-radius-small);
+  outline: 2px solid var(--cl-ring);
+}
+
+.cl-files-star {
+  inline-size: 12px;
+  block-size: 12px;
+  margin-inline-start: calc(var(--cl-gap) * 0.3);
+  color: var(--cl-muted);
+  vertical-align: -1px;
+}
+
+/* The viewer: the file itself, as the web view shows it. */
+.cl-files-viewer-pages[data-kind="pdf"],
+.cl-files-viewer-pages[data-kind="video"] {
+  padding: 0;
+}
+
+.cl-files-viewer-pdf,
+.cl-files-viewer-media {
+  flex: 1;
+  inline-size: 100%;
+  min-block-size: 0;
+  border: 0;
+  background: var(--cl-workspace);
+}
+
+.cl-files-viewer-audio {
+  inline-size: min(480px, 100%);
+  margin-block: auto;
+}
+
+.cl-files-viewer-none {
+  display: grid;
+  justify-items: center;
+  gap: var(--cl-gap);
+  margin-block: auto;
+  text-align: center;
+}
+
+/* A file with no preview stands as its icon on a sheet, sized as a page's tile, not squeezed to
+   the icon's width. */
+.cl-files-viewer-none > .cl-files-thumb {
+  inline-size: 12rem;
+  block-size: auto;
+  aspect-ratio: 4 / 3;
+}
+
+/* The app's wrapper round Docs: where files are dropped to upload them. */
+.cl-docs-app {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.cl-docs-app > .cl-files,
+.cl-docs-app > .cl-doc {
+  flex: 1;
+  min-block-size: 0;
+}
+
+/* A document on its way from the core. */
+.cl-doc-loading {
+  display: grid;
+  align-content: start;
+  block-size: 100%;
+  padding: var(--cl-gap);
+  background: var(--cl-tile);
+}
+
+/* A file still being uploaded from this device (decision 0115): greyed, with a thin bar of how
+   much has been sent under its name, or a failure and Try Again. */
+.cl-files-tile[data-uploading],
+.cl-files-column-row[data-uploading] {
+  color: var(--cl-muted);
+}
+
+.cl-files-tile[data-uploading] .cl-files-thumb,
+.cl-files-column-row[data-uploading] .cl-files-icon {
+  opacity: 0.55;
+}
+
+.cl-files-upload {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.4);
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin-block-start: calc(var(--cl-gap) * 0.2);
+  font-size: var(--cl-small-size);
+}
+
+.cl-files-upload-bar {
+  flex: 1;
+  max-inline-size: 9rem;
+  block-size: 4px;
+  overflow: hidden;
+  border-radius: calc(var(--cl-radius-small) * 0.5);
+  background: var(--cl-chip);
+}
+
+.cl-files-upload-fill {
+  display: block;
+  block-size: 100%;
+  background: var(--cl-accent);
+  transition: inline-size 200ms ease-out;
+}
+
+.cl-files-column-row > .cl-files-upload {
+  flex: 0 1 5rem;
+  inline-size: auto;
+  margin-block-start: 0;
+}
+
+.cl-files-upload[data-failed] {
+  color: var(--cl-danger-text);
+}
+
+.cl-files-upload-retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--cl-strong-weight);
+  text-decoration: underline;
+  cursor: default;
+}
+
+.cl-files-upload-retry:focus-visible {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: 1px;
+}
+
+/* A text file that cannot be edited here: why, above the viewer. */
+.cl-docs-text-refused {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.6);
+  block-size: 100%;
+  min-block-size: 0;
+  padding-block-start: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-docs-text-refused > .cl-banner {
+  margin-inline: calc(var(--cl-gap) * 1.2);
+}
+
+/* On the iPhone (the shell's compact width): a file's name and when it changed. Its size, kind,
+   owner and access are in what opens when it is chosen. */
+@media (max-width: 699px) {
+  .cl-files-frame .cl-table-column:nth-child(n + 3),
+  .cl-files-frame .cl-table-cell:nth-child(n + 3) {
+    display: none;
+  }
+}
+
+/* A folder or list in iOS's stack, as the Files app draws one (decision 0130): full-width rows,
+   each as tall as a finger needs, with a line between them. */
+.cl-files-stack {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.cl-files-stack-list {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  outline: none;
+}
+
+.cl-files-stack-row {
+  display: flex;
+  align-items: center;
+  /* Clear room between the icon's tile and the name, as the Files app leaves (Aaron, 2026-11-27,
+     and again 2026-11-29: React Aria draws the row's one cell as `display: contents`, so a gap on
+     the cell never took effect, and the row's own gap is the one that counts). */
+  gap: calc(var(--cl-gap) * 1.2);
+  min-block-size: calc(var(--ui-control) * 1.3);
+  padding: calc(var(--cl-gap) * 0.35) var(--cl-gap);
+  border-block-end: 1px solid var(--cl-separator);
+  outline: none;
+  cursor: default;
+}
+
+.cl-files-stack-row[data-pressed] {
+  background: var(--cl-chip);
+}
+
+.cl-files-stack-row[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-files-stack-row[data-uploading] {
+  color: var(--cl-muted);
+}
+
+.cl-files-stack-row .cl-files-name-text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.cl-files-stack-details {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--ui-control);
+  block-size: var(--ui-control);
+  margin-inline-start: auto;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--cl-accent);
+  outline: none;
+}
+
+.cl-files-stack-details[data-pressed] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-files-stack-details[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+}
+
+.cl-files-stack-details > svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.cl-files-stack-chevron {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  color: var(--cl-muted);
+}
+
+.cl-files-stack-end {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 1rem;
+}
+
+/* In the places' list a chevron ends its row. */
+.cl-files-nav-chevron {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-inline-start: auto;
+  color: var(--cl-muted);
+}
+
+.cl-files-stack-empty {
+  padding: calc(var(--cl-gap) * 2) var(--cl-gap);
+  color: var(--cl-muted);
+  text-align: center;
+}
+
+/* Under touch (decision 0132): a folder's rows start at the layout margin, where the system's bar
+   starts its title and buttons. */
+:root[data-idiom="touch"] .cl-files-stack-row {
+  padding-inline: var(--cl-margin) calc(var(--cl-margin) * 0.5);
+}
+
+/* Under touch the Icons view is the Files app's grid (decision 0150): smaller tiles, three across
+   an iPhone, at the layout margin. */
+:root[data-idiom="touch"] .cl-files-icons {
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: var(--cl-gap) calc(var(--cl-gap) * 0.3);
+  padding: calc(var(--cl-gap) * 0.6) calc(var(--cl-margin) - var(--cl-gap) * 0.4);
+}

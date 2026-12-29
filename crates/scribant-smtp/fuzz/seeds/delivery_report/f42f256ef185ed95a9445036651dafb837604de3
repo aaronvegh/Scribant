@@ -1,0 +1,29 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: 
+MIME-Versn o.1:i0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message could not be delivered.
+--b
+Content)Type: message/deReporting-MTA:nd s;rt2; a@x.example
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rfc822; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnose@outside.es: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rfc822; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnose@outside.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 5.1.1 --

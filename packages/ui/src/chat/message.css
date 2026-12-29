@@ -1,0 +1,318 @@
+/* A message, its actions, reactions and thread summary. Every colour, font, radius and spacing
+   value is a token, or a multiple or mix of tokens; the rest is layout. */
+
+.cl-message {
+  position: relative;
+  /* Its ring is drawn from the keyboard only: see [data-focus-visible]. */
+  outline: none;
+  display: grid;
+  grid-template-columns: 2.4em 1fr;
+  column-gap: calc(var(--cl-gap) * 0.9);
+  padding: calc(var(--cl-gap) * 0.5) calc(var(--cl-gap) * 1.6);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+}
+
+.cl-message[data-grouped] {
+  padding-block-start: calc(var(--cl-gap) * 0.1);
+}
+
+/* Focus shows only from the keyboard, so a message clicked is not left marked. */
+.cl-message[data-hovered],
+.cl-message[data-focus-visible],
+.cl-message:has(:focus-visible),
+.cl-message[data-menu-open] {
+  background: color-mix(in srgb, var(--cl-chip) 55%, transparent);
+}
+
+.cl-message[data-pending] .cl-message-body {
+  color: var(--cl-muted);
+}
+
+.cl-message[data-refused] .cl-message-body {
+  color: var(--cl-muted);
+}
+
+/* A message opened from elsewhere, such as a search result: marked, then fading back. Only its
+   colour changes, so it plays with reduced motion too. */
+.cl-message[data-found] {
+  animation: cl-message-found 2.4s ease-out;
+}
+
+@keyframes cl-message-found {
+  0%,
+  40% {
+    background: var(--cl-accent-soft);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+.cl-message-gutter {
+  display: flex;
+  justify-content: center;
+  padding-block-start: 0.15em;
+}
+
+/* Hidden until the row is pointed at, it still takes its room: on one line, so that it is
+   never taller than the words beside it. Wrapped ("10:05" over "AM"), it made every message
+   that follows another's taller than its one line, and a run of them drift apart. */
+.cl-message-gutter-time {
+  visibility: hidden;
+  padding-block-start: 0.2em;
+  font-size: calc(var(--cl-small-size) * 0.9);
+  white-space: nowrap;
+}
+
+.cl-message[data-hovered] .cl-message-gutter-time,
+.cl-message[data-focus-visible] .cl-message-gutter-time,
+.cl-message:has(:focus-visible) .cl-message-gutter-time {
+  visibility: visible;
+}
+
+.cl-message-main {
+  min-inline-size: 0;
+}
+
+.cl-message-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--cl-gap) * 0.6);
+  margin-block-end: calc(var(--cl-gap) * 0.15);
+}
+
+.cl-message-author {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-message-time {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-message-marks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-message-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.25);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-message-mark-icon {
+  inline-size: 0.95em;
+  block-size: 0.95em;
+}
+
+.cl-message-edited {
+  margin-inline-start: calc(var(--cl-gap) * 0.3);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+/* "Edited" follows a last paragraph on its line. Only a paragraph: a code block drawn inline
+   would not scroll within itself, and ran past the message's edge. */
+.cl-message-body .cl-rich-text > p:last-child {
+  display: inline;
+}
+
+/* The toolbar of actions, at the message's top corner. */
+
+.cl-message-actions {
+  position: absolute;
+  inset-block-start: calc(var(--cl-gap) * -0.9);
+  inset-inline-end: calc(var(--cl-gap) * 1.2);
+  z-index: 1;
+  display: flex;
+  opacity: 0;
+  gap: calc(var(--cl-gap) * 0.1);
+  padding: calc(var(--cl-gap) * 0.2);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  box-shadow: 0 1px 3px var(--cl-shadow);
+}
+
+.cl-message[data-hovered] .cl-message-actions,
+.cl-message[data-focus-visible] .cl-message-actions,
+.cl-message:has(:focus-visible) .cl-message-actions,
+.cl-message-actions[data-open] {
+  opacity: 1;
+}
+
+.cl-message-action {
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--ui-control) * 0.85);
+  block-size: calc(var(--ui-control) * 0.85);
+  border: none;
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  background: none;
+  color: var(--cl-muted);
+  outline: none;
+  cursor: default;
+}
+
+.cl-message-action[data-hovered],
+.cl-message-action[aria-pressed="true"] {
+  background: var(--cl-chip);
+  color: var(--cl-ink);
+}
+
+.cl-message[data-focus-visible],
+.cl-message-action[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-message-action-icon {
+  inline-size: 1.05em;
+  block-size: 1.05em;
+}
+
+.cl-message-action-emoji {
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+/* Reactions. */
+
+.cl-message-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.4);
+  margin-block-start: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-reaction {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.35);
+  padding: calc(var(--cl-gap) * 0.15) calc(var(--cl-gap) * 0.55);
+  border: 1px solid var(--cl-border);
+  border-radius: 10em;
+  background: var(--cl-tile);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  outline: none;
+  cursor: default;
+}
+
+.cl-reaction[aria-pressed="true"] {
+  border-color: var(--cl-accent);
+  background: var(--cl-accent-soft);
+}
+
+.cl-reaction[data-hovered] {
+  border-color: color-mix(in srgb, var(--cl-border) 60%, var(--cl-ink));
+}
+
+.cl-reaction[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 1px;
+}
+
+.cl-reaction-count {
+  font-weight: var(--cl-strong-weight);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A thread's replies, under its first message. */
+
+/* At large text the last reply's time goes to the next line, rather than off the screen. */
+.cl-message-thread {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+  margin-block-start: calc(var(--cl-gap) * 0.4);
+  font-size: var(--cl-small-size);
+}
+
+.cl-message-repliers {
+  display: inline-flex;
+}
+
+.cl-message-repliers > * + * {
+  margin-inline-start: calc(var(--cl-gap) * -0.3);
+}
+
+.cl-message-replies {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--cl-accent);
+  font: inherit;
+  font-weight: var(--cl-strong-weight);
+  outline: none;
+  cursor: default;
+}
+
+.cl-message-replies[data-hovered] .cl-message-replies-count {
+  text-decoration: underline;
+}
+
+.cl-message-replies[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
+  border-radius: calc(var(--cl-radius-small) * 0.5);
+}
+
+.cl-message-thread-mentions {
+  margin-inline-start: calc(var(--cl-gap) * 0.5);
+  padding: 0.05em 0.5em;
+  border-radius: 10em;
+  background: var(--cl-accent);
+  color: var(--cl-accent-text);
+  font-size: calc(var(--cl-small-size) * 0.85);
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-message-last-reply {
+  min-inline-size: 0;
+  color: var(--cl-muted);
+}
+
+.cl-message-refused {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+  margin-block-start: calc(var(--cl-gap) * 0.3);
+  color: var(--cl-danger-text);
+  font-size: var(--cl-small-size);
+}
+
+/* A system notice: one quiet line. */
+
+/* A notice's time goes under its words when the two do not fit on one line, as with large text,
+   rather than both squeezing into narrow columns. */
+.cl-message-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 calc(var(--cl-gap) * 0.6);
+  padding: calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 1.6) calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 1.6 + 2.4em + var(--cl-gap) * 0.9);
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+}
+
+/* Under touch (decision 0132): a message starts at the layout margin, as the system's bars do
+   above it. A finger leaves no hover behind; an iPad's pointer marks a message as on the Mac. */
+:root[data-idiom="touch"] .cl-message {
+  grid-template-columns: 2.1em 1fr;
+  column-gap: calc(var(--cl-margin) * 0.75);
+  padding: calc(var(--cl-gap) * 0.5) var(--cl-margin);
+}
+

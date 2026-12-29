@@ -1,0 +1,21 @@
+Reportingporting-MTA: dns; x
+
+Final-Recªªªªªªªrfc822gone@outside.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 5.1.1 <gone@outside.example>: Recipient address
+ rejected: User unknown
+
+Final-Recipient: VUUUUUUslow@outside.example
+Act-MTA: dns; x
+
+Final-Recªªªªªªr unknown
+
+Final-Recipient: VUUUUUUslow@outside.example
+Act-MTA: dns; x
+
+Fiexample>: Recipient address
+ rejected: User unknown
+
+Final-Recipient: VUUUUUUslow@outside.example
+Action: delayestic-Code: smtp; 550 no

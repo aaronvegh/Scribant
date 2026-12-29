@@ -1,0 +1,487 @@
+/* The app bar (spec 9.6). Every colour, font, radius and spacing value is a token, or a multiple
+   or mix of tokens; the rest is layout.
+
+   As in the mockups: the tabs and the controls start at the same top. The tabs run down to the
+   bar's bottom line and join the workspace; the controls (Focus/Split, Ask, the account) are
+   shorter and stand clear of it. The mark, + and » sit on the tabs' label line. The bar's
+   bottom line is drawn under the tabs, so a joined tab covers it with no edge. */
+
+.cl-bar {
+  /* 13 px text: tabs 39 px tall from an 11 px top, controls 30 px; a 50 px bar. */
+  --bar-row: calc(var(--cl-small-size) * 3);
+  --bar-control: calc(var(--cl-small-size) * 2.3);
+
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: calc(var(--cl-gap) * 0.8);
+  padding-top: calc(var(--cl-small-size) * 0.85);
+  padding-inline: calc(var(--cl-gap) * 1.2);
+  background: var(--cl-bar);
+  color: var(--cl-bar-text);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cl-bar,
+.cl-bar * {
+  box-sizing: border-box;
+}
+
+.cl-bar::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  block-size: 1px;
+  background: var(--cl-bar-line);
+}
+
+.cl-bar-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.8);
+  block-size: var(--bar-row);
+  border-top: 3px solid transparent;
+}
+
+.cl-bar-end {
+  flex: 0 1 auto;
+  align-self: flex-start;
+  align-items: stretch;
+  gap: calc(var(--cl-gap) * 1);
+  min-inline-size: 0;
+  block-size: var(--bar-control);
+  border-top: none;
+}
+
+/* The mark, and on the Mac the window controls, share the controls' line at the end: the bar's
+   start and end are level, and only the tabs hang down to join the workspace. */
+.cl-bar-start {
+  align-self: flex-start;
+  block-size: var(--bar-control);
+  border-top: none;
+}
+
+.cl-bar-end > .cl-bar-account {
+  align-self: center;
+}
+
+/* The Mac draws its window controls over this space (Tauri's overlay title bar), centred on the
+   bar's start line by the window's traffic light position. */
+.cl-bar-window-controls {
+  flex: none;
+  inline-size: 68px;
+  align-self: stretch;
+}
+
+.cl-bar-spacer {
+  flex: 1;
+}
+
+/* The mark */
+
+.cl-bar-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  margin-inline-end: calc(var(--cl-gap) * 0.8);
+  font-size: calc(var(--cl-small-size) * 1.3);
+}
+
+.cl-bar-mark > svg {
+  inline-size: 1.45em;
+  block-size: 1.45em;
+}
+
+/* Tabs, », + */
+
+.cl-bar-tab-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  gap: calc(var(--cl-gap) * 0.2);
+  min-inline-size: 0;
+}
+
+.cl-bar-tabs {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: calc(var(--cl-gap) * 0.2);
+  outline: none;
+}
+
+.cl-bar-tab {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.7);
+  block-size: var(--bar-row);
+  padding-inline: calc(var(--cl-gap) * 1.2);
+  border-top: 3px solid transparent;
+  border-radius: var(--cl-radius-small) var(--cl-radius-small) 0 0;
+  color: var(--cl-bar-muted-text);
+  white-space: nowrap;
+  cursor: default;
+  outline: none;
+}
+
+.cl-bar-tab[data-glyph] {
+  padding-inline: calc(var(--cl-gap) * 0.7);
+}
+
+.cl-bar-tab .cl-glyph {
+  opacity: 0.5;
+}
+
+.cl-bar-tab[data-open] {
+  color: var(--cl-bar-text);
+}
+
+.cl-bar-tab[data-open] .cl-glyph,
+.cl-bar-tab[data-joined] .cl-glyph {
+  opacity: 1;
+}
+
+.cl-bar-tab[data-hovered]:not([data-joined]) {
+  background: color-mix(in srgb, var(--cl-bar) 88%, var(--cl-bar-text));
+}
+
+.cl-bar-tab[data-joined] {
+  background: var(--cl-workspace);
+  color: var(--cl-ink);
+  font-weight: var(--cl-strong-weight);
+}
+
+/* The focused tab's strip runs along its top edge, in --cl-bar-accent: a colour that stands out
+   from the bar, so the strip reads as the top of the tab rather than as missing height. */
+.cl-bar-tab[data-active] {
+  border-top-color: var(--cl-bar-accent);
+}
+
+.cl-bar-tab[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-bar-tab[data-dragging] {
+  opacity: 0.5;
+}
+
+.cl-bar-tabs .react-aria-DropIndicator[data-drop-target] {
+  outline: 1px solid var(--cl-accent);
+}
+
+.cl-bar-tab-label {
+  display: inline-flex;
+}
+
+/* A glyph-only tab's label is for assistive technology alone; it takes no room. */
+.cl-bar-tab[data-glyph] .cl-bar-tab-label {
+  position: absolute;
+}
+
+/* The column number is drawn, not written, so that it is not read twice: the tab's name already
+   says "column 2". */
+.cl-bar-tab[data-column]::after {
+  content: attr(data-column);
+  color: var(--cl-muted);
+  font-size: calc(var(--cl-small-size) * 0.8);
+  font-weight: normal;
+}
+
+/* A hidden copy of every tab in each form, for measuring. */
+.cl-bar-measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: calc(var(--cl-gap) * 0.2);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cl-bar-icon-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--bar-row);
+  padding-inline: calc(var(--cl-gap) * 0.6);
+  border: none;
+  border-top: 3px solid transparent;
+  border-radius: var(--cl-radius-small) var(--cl-radius-small) 0 0;
+  background: transparent;
+  color: var(--cl-bar-muted-text);
+  outline: none;
+}
+
+.cl-bar-icon-button[data-hovered],
+.cl-bar-icon-button[data-pressed] {
+  color: var(--cl-bar-text);
+}
+
+.cl-bar-icon {
+  inline-size: calc(var(--cl-small-size) * 1.35);
+  block-size: calc(var(--cl-small-size) * 1.35);
+}
+
+/* Focus / Split */
+
+.cl-bar-mode {
+  display: inline-flex;
+  flex: none;
+  align-items: stretch;
+  gap: calc(var(--cl-gap) * 0.2);
+  padding: calc(var(--cl-gap) * 0.25);
+  border: 1px solid var(--cl-bar-line);
+  border-radius: var(--cl-radius-small);
+}
+
+.cl-bar-mode-option {
+  /* WCAG 2.2's least target size, held whatever the bar's height while it lays out: axe once
+     measured the buttons on a busy runner before they had stretched to fill the switch. */
+  min-block-size: 24px;
+  padding: 0 calc(var(--cl-gap) * 1.1);
+  border: none;
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  background: transparent;
+  color: var(--cl-bar-muted-text);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+  line-height: 1.2;
+  outline: none;
+}
+
+.cl-bar-mode-option[data-hovered]:not([data-selected]) {
+  color: var(--cl-bar-text);
+}
+
+.cl-bar-mode-option[data-selected] {
+  background: var(--cl-control-selected);
+  color: var(--cl-control-selected-text);
+}
+
+/* Ask: a steady width. Only when the window is too narrow for even the tabs does it give a
+   little, dropping its shortcut before its label. */
+
+.cl-bar-ask {
+  container-type: inline-size;
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  inline-size: 17em;
+  min-inline-size: 9em;
+  padding: 0 calc(var(--cl-gap) * 1.1);
+  border: 1px solid var(--cl-bar-line);
+  border-radius: var(--cl-radius-small);
+  background: transparent;
+  color: var(--cl-bar-muted-text);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  line-height: 1.2;
+  text-align: start;
+  outline: none;
+}
+
+.cl-bar-ask[data-hovered] {
+  color: var(--cl-bar-text);
+}
+
+.cl-bar-ask-icon {
+  flex: none;
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  margin-inline-end: calc(var(--cl-gap) * 0.7);
+}
+
+.cl-bar-ask-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-bar-ask-key {
+  flex: none;
+  margin-inline-start: calc(var(--cl-gap) * 0.7);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+}
+
+@container (max-width: 12em) {
+  .cl-bar-ask-key {
+    display: none;
+  }
+}
+
+/* Account */
+
+.cl-bar-account {
+  display: inline-flex;
+  flex: none;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  outline: none;
+}
+
+.cl-bar-icon-button[data-focus-visible],
+.cl-bar-mode-option[data-focus-visible],
+.cl-bar-ask[data-focus-visible],
+.cl-bar-account[data-focus-visible],
+.cl-bar-assistant[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
+}
+
+/* Menus from + and » */
+
+.cl-bar-menu-popover {
+  min-inline-size: 14em;
+  padding: calc(var(--cl-gap) * 0.4);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  box-shadow: var(--cl-shadow);
+}
+
+.cl-bar-menu {
+  outline: none;
+}
+
+.cl-bar-menu-item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.8);
+  padding: calc(var(--cl-gap) * 0.5) calc(var(--cl-gap) * 0.8);
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  outline: none;
+  cursor: default;
+}
+
+.cl-bar-menu-item[data-focused] {
+  background: var(--cl-chip);
+}
+
+.cl-bar-menu-note {
+  margin-inline-start: auto;
+  color: var(--cl-muted);
+}
+
+/* iPhone: the bar at the bottom, with the current app's tab hanging from the content above. The
+   bar's line runs along its top, under the tab. */
+
+.cl-bar[data-device="iphone"] {
+  align-items: flex-start;
+  padding-top: 0;
+  padding-bottom: calc(var(--cl-gap) + env(safe-area-inset-bottom));
+}
+
+.cl-bar[data-device="iphone"]::after {
+  top: 0;
+  bottom: auto;
+}
+
+/* The open apps give way before the controls do: when there are more tabs than the screen is
+   wide, the tabs scroll, and Open and Ask keep their place and the bar's edge. The row runs to
+   the screen's leading edge, so a tab scrolls off the screen and not under a margin; where
+   tabs lie out of sight past its far end, it fades into the bar. */
+.cl-bar[data-device="iphone"] {
+  padding-inline-start: 0;
+}
+
+.cl-bar-tab-scroll {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+.cl-bar[data-device="iphone"] .cl-bar-tabs {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  padding-inline-start: calc(var(--cl-gap) * 1.2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cl-bar-tab-scroll[data-more]::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: calc(var(--cl-gap) * 3);
+  background: linear-gradient(to right, transparent, var(--cl-bar));
+  content: "";
+  pointer-events: none;
+}
+
+.cl-bar-tab-scroll[data-more]:dir(rtl)::after {
+  background: linear-gradient(to left, transparent, var(--cl-bar));
+}
+
+/* Open and Ask sit in the middle of the bar's height, clear of its top line: they are lowered
+   by half the space under the row, and take that much less under them. */
+.cl-bar[data-device="iphone"] .cl-bar-group {
+  margin-block: calc(var(--cl-gap) * 0.5) calc(var(--cl-gap) * -0.5);
+  border-top: none;
+  border-bottom: none;
+}
+
+.cl-bar[data-device="iphone"] .cl-bar-tab {
+  border-top: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 0 0 var(--cl-radius-small) var(--cl-radius-small);
+}
+
+.cl-bar[data-device="iphone"] .cl-bar-tab[data-joined] {
+  background: var(--cl-tile);
+}
+
+.cl-bar[data-device="iphone"] .cl-bar-tab[data-active] {
+  border-bottom-color: var(--cl-bar-accent);
+}
+
+.cl-bar[data-device="iphone"] .cl-bar-tab .cl-glyph {
+  opacity: 1;
+}
+
+.cl-bar-assistant {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: calc(var(--cl-small-size) * 2.6);
+  block-size: calc(var(--cl-small-size) * 2.6);
+  border: none;
+  border-radius: 50%;
+  background: var(--cl-accent);
+  color: var(--cl-accent-text);
+  outline: none;
+}
+
+.cl-bar-assistant-icon {
+  inline-size: 45%;
+  block-size: 45%;
+}
+
+.cl-bar-menu-empty {
+  margin: 0;
+  padding: calc(var(--cl-gap) * 0.5) calc(var(--cl-gap) * 0.8);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="968" viewBox="0 0 1344 968" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <!-- Spec 9.1: the layers of a client on Apple platforms (decisions 0174, 0186). Rendered to
+       client-layers.png with: rsvg-convert docs/images/client-layers.svg -o docs/images/client-layers.png -->
+  <rect width="1344" height="968" fill="#ffffff"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#b9b8b0"/>
+    </marker>
+  </defs>
+  <style>
+    .title { font-size: 26px; font-weight: 600; fill: #1b1b1b; }
+    .group { fill: #efeeea; stroke: #cfcec7; stroke-width: 2; }
+    .core { fill: #eef3fa; stroke: #2f6fd0; stroke-width: 3; }
+    .box { fill: #efeeea; stroke: #cfcec7; stroke-width: 2; }
+    .corebox { fill: #eef3fa; stroke: #cfcec7; stroke-width: 2; }
+    .server { fill: #ffffff; stroke: #cfcec7; stroke-width: 2; }
+    .head { font-size: 23px; font-weight: 600; fill: #1b1b1b; }
+    .name { font-size: 23px; font-weight: 600; fill: #1b1b1b; text-anchor: middle; }
+    .plain { font-size: 22px; fill: #1b1b1b; text-anchor: middle; }
+    .sub { font-size: 20px; fill: #6b6a66; text-anchor: middle; }
+    .bridge { font-size: 20px; fill: #6b6a66; text-anchor: middle; }
+    .link { stroke: #b9b8b0; stroke-width: 2; fill: none; marker-start: url(#a); marker-end: url(#a); }
+  </style>
+
+  <text class="title" x="44" y="58">One Rust core per org account; the app only renders</text>
+
+  <!-- The native app -->
+  <rect class="group" x="44" y="100" width="946" height="156" rx="14"/>
+  <text class="head" x="72" y="136">The native app (SwiftUI) on the Mac, the iPhone and the iPad</text>
+  <rect class="box" x="72" y="156" width="282" height="70" rx="12"/>
+  <text class="plain" x="213" y="199">App screens</text>
+  <rect class="box" x="376" y="156" width="282" height="70" rx="12"/>
+  <text class="name" x="517" y="186">Document page</text>
+  <text class="sub" x="517" y="212">Web view, the web editor</text>
+  <rect class="box" x="680" y="156" width="282" height="70" rx="12"/>
+  <text class="name" x="821" y="186">HTML mail</text>
+  <text class="sub" x="821" y="212">Web view, nothing runs</text>
+
+  <line class="link" x1="517" y1="262" x2="517" y2="286"/>
+  <rect x="44" y="292" width="946" height="54" rx="12" fill="none" stroke="#cfcec7" stroke-width="2" stroke-dasharray="8 6"/>
+  <text class="bridge" x="517" y="326">scribant-bridge: commands, answers and events, as lines of JSON</text>
+  <line class="link" x1="517" y1="352" x2="517" y2="376"/>
+
+  <!-- The core -->
+  <rect class="core" x="44" y="382" width="946" height="304" rx="14"/>
+  <text class="head" x="72" y="418">Rust core (scribant-client-core), one instance per org account</text>
+  <rect class="corebox" x="72" y="440" width="282" height="96" rx="12"/>
+  <text class="name" x="213" y="482">Sync engine</text>
+  <text class="sub" x="213" y="510">Cursors and scopes</text>
+  <rect class="corebox" x="376" y="440" width="282" height="96" rx="12"/>
+  <text class="name" x="517" y="482">Local store</text>
+  <text class="sub" x="517" y="510">SQLite + SQLCipher</text>
+  <rect class="corebox" x="680" y="440" width="282" height="96" rx="12"/>
+  <text class="name" x="821" y="482">Outbox</text>
+  <text class="sub" x="821" y="510">Pending mutations</text>
+  <rect class="corebox" x="72" y="560" width="282" height="96" rx="12"/>
+  <text class="name" x="213" y="602">Doc sessions</text>
+  <text class="sub" x="213" y="630">yrs, offline merge</text>
+  <rect class="corebox" x="376" y="560" width="282" height="96" rx="12"/>
+  <text class="name" x="517" y="602">Device keys</text>
+  <text class="sub" x="517" y="630">Enrolment, signing</text>
+  <rect class="corebox" x="680" y="560" width="282" height="96" rx="12"/>
+  <text class="name" x="821" y="602">Call media</text>
+  <text class="sub" x="821" y="630">LiveKit client SDK</text>
+
+  <!-- The server -->
+  <line class="link" x1="996" y1="548" x2="1040" y2="548"/>
+  <rect class="server" x="1046" y="440" width="254" height="218" rx="14"/>
+  <text class="name" x="1173" y="524">Scribant server</text>
+  <text class="sub" x="1173" y="556">WebSocket: RPC</text>
+  <text class="sub" x="1173" y="584">HTTPS: files</text>
+
+  <line class="link" x1="517" y1="692" x2="517" y2="724"/>
+
+  <!-- The system -->
+  <rect class="group" x="44" y="730" width="946" height="184" rx="14"/>
+  <text class="head" x="72" y="766">Operating system services</text>
+  <rect class="box" x="72" y="786" width="282" height="98" rx="12"/>
+  <text class="name" x="213" y="828">Key hardware</text>
+  <text class="sub" x="213" y="856">Secure Enclave, Keychain</text>
+  <rect class="box" x="376" y="786" width="282" height="98" rx="12"/>
+  <text class="name" x="517" y="828">Notifications</text>
+  <text class="sub" x="517" y="856">Push, badges</text>
+  <rect class="box" x="680" y="786" width="282" height="98" rx="12"/>
+  <text class="name" x="821" y="828">Call integration</text>
+  <text class="sub" x="821" y="856">Native call screens</text>
+</svg>

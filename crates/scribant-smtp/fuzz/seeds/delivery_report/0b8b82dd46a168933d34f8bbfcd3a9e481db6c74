@@ -1,0 +1,18 @@
+Report2; a@x.example
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; 55ivery Syst%em <MAILER-DAEMON@mx.dustioe.example>
+To: bounce+0192e2a0-0000ntent-Type: text/rfc644-header>
+Message-ID: <0192e4a0.example>
+Message-ID a@x.example
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; 55ivery Syst%em <MAILER-DAEMON@mx.dustioe.example>
+To: bounce+0192e2a0-0000ntent-Type: text/rfc644-header>
+Message-ID: <0192e4a0.example>
+Message-ID: <012e4a0.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@acPme.example>
+Subject: Your orde: <0192e4a0-0000-7000-8000-0ject: Your order
+--0 no

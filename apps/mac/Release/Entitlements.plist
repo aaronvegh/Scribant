@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- What the published app is signed with (scripts/release/build-mac-app.sh). They are the
+     entitlements the app it replaces had (decision 0180): the same sandbox, and the same
+     keychain group, which holds the keys of the accounts already on a Mac. -->
+<dict>
+	<!-- Sandboxed, reaching out only to the org's server. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<!-- Files the person picks in the Open and Save panels, to attach or to save an
+	     attachment (decision 0076). Nothing else outside the sandbox. -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<!-- The data protection keychain, for the database key and the Secure Enclave device key
+	     (spec 5.3, decision 0005). The first group is the default for the app's items. These
+	     need the provisioning profile embedded in the app. -->
+	<key>com.apple.application-identifier</key>
+	<string>9P5W2L6F6B.com.innoveghtive.Coldline</string>
+	<key>com.apple.developer.team-identifier</key>
+	<string>9P5W2L6F6B</string>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>9P5W2L6F6B.com.innoveghtive.Coldline</string>
+	</array>
+	<!-- Sparkle's installer (decision 0050): the sandboxed app reaches the installer, which
+	     runs outside the sandbox, through these two services. -->
+	<key>com.apple.security.temporary-exception.mach-lookup.global-name</key>
+	<array>
+		<string>com.innoveghtive.Coldline-spks</string>
+		<string>com.innoveghtive.Coldline-spki</string>
+	</array>
+</dict>
+</plist>

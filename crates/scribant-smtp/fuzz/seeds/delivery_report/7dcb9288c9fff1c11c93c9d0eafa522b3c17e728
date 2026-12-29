@@ -1,0 +1,17 @@
+From: Mail Delivery System <essorting-MTA: dns; mx.outside.example
+Arrival-Date: Fri, 20 Nov 2026 10:00:00 +0000
+
+Final-Recipient: rfginal-Recipient: rfc822;gone@outside.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 5.1.1 <gone@outside.example>: Recipient address
+ rejected: User unknown
+
+Final-Recipient: rfc822; slow@outside.exampcted: User unknown
+
+Final-Recipient: rfc822; slow@outsil-Recipient: rfc822; slow@outside.examplªªrfc822; a@x.example
+Action: failed
+Statusº 0.1.1
+Diagnostic-Code0-7000-8000-00000000000a@acme.example>
+Subject: Your order
+--b--

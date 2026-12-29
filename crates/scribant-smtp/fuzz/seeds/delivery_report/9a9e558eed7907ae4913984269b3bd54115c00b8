@@ -1,0 +1,30 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary=" failed
+Status: 5.1.1
+LER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary=" failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 5.1.1 <gone@out}ide.eRepot ysiagnostic-Code: 4.4.1
+: smotp; 
+550 
+ÿÿÿDiagnostic-Code: smtp; 550 5.1.1 <gone@out}ide.eRepot ysiagnostic-Code: 4.4.1
+: smotp; 
+550 
+ÿÿÿÿÿ5.1.1
+D'ÿ a@xêêêêhave to infmor you t=hat ysiagnostic-Code: 4.4.1
+: smotp; 
+550 
+A
+-b
+Contrsion: 1: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.example>
+Subject: Your order
+--b--

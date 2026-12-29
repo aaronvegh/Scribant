@@ -1,0 +1,23 @@
+Report2; a@xÿÿÿÿÿÿÿÿÿÿÿÿÿ00-8000-000000000b00a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Versiod: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+Status: 8.4.1
+--b
+Content-Typ.example
+Action: failed
+St\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\atus: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-CodSubject: Undelivered Mail Returned to Sender§
+MIME-Version: 1.0
+Conte’’-Type: multipart.report; òeport-type=delivery-status; boundary="b"
+
+--b
+Content-Type: teb
+Celivery Syst%em <MAILER-DAEMON@mx.outside.exampstatus; boundary="bjebject: Your order
+--0 no

@@ -1,0 +1,55 @@
+[package]
+name = "scribant-app"
+description = "The earlier Scribant app, frozen (decision 0187): a thin Tauri shell over scribant-client-core (spec 9.1, 9.2)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+default-run = "scribant-app"
+
+[lib]
+name = "scribant_app_lib"
+
+[build-dependencies]
+anyhow = "1"
+tauri-build = { version = "2.7", features = [] }
+
+[dependencies]
+anyhow = "1"
+scribant-client-core.workspace = true
+opentelemetry = { version = "0.33", default-features = false, features = ["trace"] }
+opentelemetry-otlp = { version = "0.33", default-features = false, features = ["trace", "grpc-tonic"] }
+opentelemetry_sdk = { version = "0.33", default-features = false, features = ["trace", "rt-tokio"] }
+base64.workspace = true
+rustls-pki-types = "1.16"
+serde.workspace = true
+serde_json.workspace = true
+tauri = { version = "2.12", features = [] }
+tauri-plugin-dialog = { version = "2.8.4", default-features = false }
+tokio = { workspace = true, features = ["rt", "sync"] }
+tracing.workspace = true
+tracing-opentelemetry = "0.34"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+ts-rs.workspace = true
+uuid.workspace = true
+
+# Notifications through the system's notification centre (decision 0048), and Sparkle, the
+# updater, loaded when the app starts (decision 0050): the two modules of this crate allowed
+# `unsafe`. The app is for Apple platforms only.
+[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
+block2 = "0.6"
+objc2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSBundle", "NSDate", "NSDictionary", "NSError", "NSString", "NSObject", "NSSet", "NSUserDefaults"] }
+objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "block2", "UNNotification", "UNNotificationContent", "UNNotificationRequest", "UNNotificationResponse", "UNNotificationSound", "UNNotificationTrigger", "UNUserNotificationCenter", "bitflags"] }
+
+[dev-dependencies]
+proptest.workspace = true
+
+[features]
+# Serve the built web assets, not a dev server. The Tauri CLI turns this on for builds.
+custom-protocol = ["tauri/custom-protocol"]
+
+[lints]
+workspace = true

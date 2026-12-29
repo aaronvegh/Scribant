@@ -1,0 +1,24 @@
+Reportple>
+To: bounce+0192e4aÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ2ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ00-8000-00000000000a@acme.example
+Subject: Undelivered Mail Reÿturned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I0-0000ntent-Typee>
+To: bounce+0192e4a0-0000-7000-80«ªªªªªª
+000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: mtuilpart/report; report-type=delivery: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.example>
+Subject: Your order x
+
+Final-Reci a@x.exampl0e
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smt[p; 550 no

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2572" height="550" viewBox="0 0 2572 550" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="2572" height="550" fill="#ffffff"/>
+<text x="42" y="56" font-size="25" font-weight="600" fill="#1a1a1a">Nine phases to 1.0, each ending in a working, tested gate</text>
+<rect x="42.0" y="98" width="264.0" height="306" rx="12" fill="#ffffff" stroke="#cfcdc6" stroke-width="2"/>
+<text x="174.0" y="138" text-anchor="middle" font-size="19" fill="#6b6b6b">Phase 0</text>
+<text x="174.0" y="172" text-anchor="middle" font-size="22" font-weight="600" fill="#1a1a1a">Foundations</text>
+<text x="174.0" y="220" text-anchor="middle" font-size="19" fill="#1a1a1a">Proto, model, authz</text>
+<text x="174.0" y="252" text-anchor="middle" font-size="19" fill="#1a1a1a">Store, event log</text>
+<text x="174.0" y="284" text-anchor="middle" font-size="19" fill="#1a1a1a">Server and CLI</text>
+<text x="174.0" y="316" text-anchor="middle" font-size="19" fill="#1a1a1a">Design sprint</text>
+<text x="174.0" y="348" text-anchor="middle" font-size="19" fill="#1a1a1a">Enrol and sync</text>
+<rect x="320.0" y="98" width="264.0" height="306" rx="12" fill="#ffffff" stroke="#cfcdc6" stroke-width="2"/>
+<text x="452.0" y="138" text-anchor="middle" font-size="19" fill="#6b6b6b">Phase 1</text>
+<text x="452.0" y="172" text-anchor="middle" font-size="22" font-weight="600" fill="#1a1a1a">Messaging</text>
+<text x="452.0" y="220" text-anchor="middle" font-size="19" fill="#1a1a1a">Chat and mail</text>
+<text x="452.0" y="252" text-anchor="middle" font-size="19" fill="#1a1a1a">macOS client</text>
+<text x="452.0" y="284" text-anchor="middle" font-size="19" fill="#1a1a1a">Search, Home</text>
+<text x="452.0" y="316" text-anchor="middle" font-size="19" fill="#1a1a1a">Docker self-host</text>
+<rect x="598.0" y="98" width="264.0" height="306" rx="12" fill="#ffffff" stroke="#cfcdc6" stroke-width="2"/>
+<text x="730.0" y="138" text-anchor="middle" font-size="19" fill="#6b6b6b">Phase 2</text>
+<text x="730.0" y="172" text-anchor="middle" font-size="22" font-weight="600" fill="#1a1a1a">Documents, support</text>
+<text x="730.0" y="220" text-anchor="middle" font-size="19" fill="#1a1a1a">Files, documents</text>
+<text x="730.0" y="252" text-anchor="middle" font-size="19" fill="#1a1a1a">SMTP gateway</text>
+<text x="730.0" y="284" text-anchor="middle" font-size="19" fill="#1a1a1a">Support tickets</text>
+<text x="730.0" y="316" text-anchor="middle" font-size="19" fill="#1a1a1a">Issues</text>
+<rect x="876.0" y="98" width="264.0" height="306" rx="12" fill="#ffffff" stroke="#cfcdc6" stroke-width="2"/>
+<text x="1008.0" y="138" text-anchor="middle" font-size="19" fill="#6b6b6b">Phase 3</text>
+<text x="1008.0" y="172" text-anchor="middle" font-size="22" font-weight="600" fill="#1a1a1a">Mobile</text>
+<text x="1008.0" y="220" text-anchor="middle" font-size="19" fill="#1a1a1a">iOS and iPadOS</text>
+<text x="1008.0" y="252" text-anchor="middle" font-size="19" fill="#1a1a1a">Push relay</text>
+<text x="1008.0" y="284" text-anchor="middle" font-size="19" fill="#1a1a1a">Everything so far,</text>
+<text x="1008.0" y="316" text-anchor="middle" font-size="19" fill="#1a1a1a">on the phone</text>
+<rect x="1154.0" y="98" width="264.0" height="306" rx="12" fill="#ffffff" stroke="#cfcdc6" stroke-width="2"/>
+<text x="1286.0" y="138" text-anchor="middle" font-size="19" fill="#6b6b6b">Phase 4</text>
+<text x="1286.0" y="172" text-anchor="middle" font-size="22" font-weight="600" fill="#1a1a1a">Polish, self-hosting</text>
+<text x="1286.0" y="220" text-anchor="middle" font-size="19" fill="#1a1a1a">Polish from daily use</text>
+<text x="1286.0" y="252" text-anchor="middle" font-size="19" fill="#1a1a1a">Performance budgets</text>
+<text x="1286.0" y="284" text-anchor="middle" font-size="19" fill="#1a1a1a">Self-hosting made easy</text>
+<text x="1286.0" y="316" text-anchor="middle" font-size="19" fill="#1a1a1a">Admin console</text>
+<text x="1286.0" y="348" text-anchor="middle" font-size="19" fill="#1a1a1a">Public docs and help</text>
+<rect x="1432.0" y="98" width="264.0" height="306" rx="12" fill="#ffffff" stroke="#cfcdc6" stroke-width="2"/>
+<text x="1564.0" y="138" text-anchor="middle" font-size="19" fill="#6b6b6b">Phase 5</text>
+<text x="1564.0" y="172" text-anchor="middle" font-size="22" font-weight="600" fill="#1a1a1a">Outside teams</text>
+<text x="1564.0" y="220" text-anchor="middle" font-size="19" fill="#1a1a1a">SDK preview</text>
+<text x="1564.0" y="252" text-anchor="middle" font-size="19" fill="#1a1a1a">GitHub, GitLab…</text>
+<text x="1564.0" y="284" text-anchor="middle" font-size="19" fill="#1a1a1a">Webhooks and bots</text>
+<text x="1564.0" y="316" text-anchor="middle" font-size="19" fill="#1a1a1a">Workspace assistant</text>
+<rect x="1710.0" y="98" width="264.0" height="306" rx="12" fill="#ffffff" stroke="#cfcdc6" stroke-width="2"/>
+<text x="1842.0" y="138" text-anchor="middle" font-size="19" fill="#6b6b6b">Phase 6</text>
+<text x="1842.0" y="172" text-anchor="middle" font-size="22" font-weight="600" fill="#1a1a1a">Hosted, apps</text>
+<text x="1842.0" y="220" text-anchor="middle" font-size="19" fill="#1a1a1a">Hosted sign-up</text>
+<text x="1842.0" y="252" text-anchor="middle" font-size="19" fill="#1a1a1a">Billing</text>
+<text x="1842.0" y="284" text-anchor="middle" font-size="19" fill="#1a1a1a">AI app builder</text>
+<text x="1842.0" y="316" text-anchor="middle" font-size="19" fill="#1a1a1a">Projects app</text>
+<rect x="1988.0" y="98" width="264.0" height="306" rx="12" fill="#ffffff" stroke="#cfcdc6" stroke-width="2"/>
+<text x="2120.0" y="138" text-anchor="middle" font-size="19" fill="#6b6b6b">Phase 7</text>
+<text x="2120.0" y="172" text-anchor="middle" font-size="22" font-weight="600" fill="#1a1a1a">Calls</text>
+<text x="2120.0" y="220" text-anchor="middle" font-size="19" fill="#1a1a1a">Calls, meetings</text>
+<text x="2120.0" y="252" text-anchor="middle" font-size="19" fill="#1a1a1a">Recording</text>
+<text x="2120.0" y="284" text-anchor="middle" font-size="19" fill="#1a1a1a">CallKit on iPhone</text>
+<rect x="2266.0" y="98" width="264.0" height="306" rx="12" fill="#e6effa" stroke="#2a76d2" stroke-width="2.5"/>
+<text x="2398.0" y="138" text-anchor="middle" font-size="19" fill="#6b6b6b">Phase 8</text>
+<text x="2398.0" y="172" text-anchor="middle" font-size="22" font-weight="600" fill="#1a1a1a">1.0</text>
+<text x="2398.0" y="220" text-anchor="middle" font-size="19" fill="#1a1a1a">Retention, export</text>
+<text x="2398.0" y="252" text-anchor="middle" font-size="19" fill="#1a1a1a">Legal hold</text>
+<text x="2398.0" y="284" text-anchor="middle" font-size="19" fill="#1a1a1a">Pen test passed</text>
+<text x="2398.0" y="316" text-anchor="middle" font-size="19" fill="#1a1a1a">1.0 release</text>
+<line x1="42" y1="440" x2="2522" y2="440" stroke="#cfcdc6" stroke-width="2"/>
+<path d="M2518,434 L2530,440 L2518,446 Z" fill="#cfcdc6"/>
+<rect x="303.0" y="430" width="20" height="20" fill="#2a76d2" transform="rotate(45 313.0 440)"/>
+<text x="313.0" y="488" text-anchor="middle" font-size="19" fill="#1a1a1a">Two clients sync</text>
+<text x="313.0" y="516" text-anchor="middle" font-size="19" fill="#6b6b6b">one object</text>
+<rect x="581.0" y="430" width="20" height="20" fill="#2a76d2" transform="rotate(45 591.0 440)"/>
+<text x="591.0" y="488" text-anchor="middle" font-size="19" fill="#1a1a1a">We use it daily</text>
+<text x="591.0" y="516" text-anchor="middle" font-size="19" fill="#6b6b6b">for our own work</text>
+<rect x="859.0" y="430" width="20" height="20" fill="#2a76d2" transform="rotate(45 869.0 440)"/>
+<text x="869.0" y="488" text-anchor="middle" font-size="19" fill="#1a1a1a">Shown to colleagues</text>
+<text x="869.0" y="516" text-anchor="middle" font-size="19" fill="#6b6b6b">real customer mail</text>
+<rect x="1137.0" y="430" width="20" height="20" fill="#2a76d2" transform="rotate(45 1147.0 440)"/>
+<text x="1147.0" y="488" text-anchor="middle" font-size="19" fill="#1a1a1a">Used every day</text>
+<text x="1147.0" y="516" text-anchor="middle" font-size="19" fill="#6b6b6b">on iPhone and iPad</text>
+<rect x="1415.0" y="430" width="20" height="20" fill="#2a76d2" transform="rotate(45 1425.0 440)"/>
+<text x="1425.0" y="488" text-anchor="middle" font-size="19" fill="#1a1a1a">Installed from the docs</text>
+<text x="1425.0" y="516" text-anchor="middle" font-size="19" fill="#6b6b6b">by someone new</text>
+<rect x="1693.0" y="430" width="20" height="20" fill="#2a76d2" transform="rotate(45 1703.0 440)"/>
+<text x="1703.0" y="488" text-anchor="middle" font-size="19" fill="#1a1a1a">Three outside teams</text>
+<text x="1703.0" y="516" text-anchor="middle" font-size="19" fill="#6b6b6b">30 days on it</text>
+<rect x="1971.0" y="430" width="20" height="20" fill="#2a76d2" transform="rotate(45 1981.0 440)"/>
+<text x="1981.0" y="488" text-anchor="middle" font-size="19" fill="#1a1a1a">Ten hosted teams</text>
+<text x="1981.0" y="516" text-anchor="middle" font-size="19" fill="#6b6b6b">30 days on it</text>
+<rect x="2249.0" y="430" width="20" height="20" fill="#2a76d2" transform="rotate(45 2259.0 440)"/>
+<text x="2259.0" y="488" text-anchor="middle" font-size="19" fill="#1a1a1a">Our own calls</text>
+<text x="2259.0" y="516" text-anchor="middle" font-size="19" fill="#6b6b6b">30 days in Scribant</text>
+</svg>

@@ -1,0 +1,21 @@
+From: Mail Delivery Syst%em<MAILER-00-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to innt-Type: multipart/report; report-typde.example>status; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to ÿÿinform you tÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿhat yohat your message cou: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc82example
+Actioþÿÿÿÿÿÿÿn: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+DiagnosticstFrom: Mail Deliveur 

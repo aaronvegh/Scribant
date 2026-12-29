@@ -1,0 +1,118 @@
+/* The top of a conversation. Every colour, font, radius and spacing value is a token, or a
+   multiple or mix of tokens; the rest is layout. */
+
+.cl-conversation-header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 1.2);
+  padding: calc(var(--cl-gap) * 0.9) calc(var(--cl-gap) * 1.6);
+  border-block-end: 1px solid var(--cl-separator);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+}
+
+.cl-conversation-header[data-narrow] {
+  padding-block: calc(var(--cl-gap) * 0.5);
+}
+
+.cl-conversation-heading {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.cl-conversation-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: calc(var(--cl-gap) * 0.7);
+}
+
+.cl-conversation-title {
+  margin: 0;
+  font-family: var(--cl-heading-font);
+  font-size: var(--cl-title-size);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+}
+
+.cl-conversation-space,
+.cl-conversation-archived {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-conversation-archived {
+  padding: 0 calc(var(--cl-gap) * 0.5);
+  border-radius: 10em;
+  background: var(--cl-chip);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-conversation-topic {
+  margin: calc(var(--cl-gap) * 0.2) 0 0;
+  overflow: hidden;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-conversation-buttons {
+  display: flex;
+  gap: calc(var(--cl-gap) * 0.3);
+}
+
+.cl-conversation-button {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.35);
+  min-block-size: calc(var(--ui-control) * 0.9);
+  padding: 0 calc(var(--cl-gap) * 0.55);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  color: var(--cl-ink);
+  font: inherit;
+  font-size: var(--cl-small-size);
+  outline: none;
+  cursor: default;
+}
+
+.cl-conversation-button[data-hovered] {
+  background: var(--cl-chip);
+}
+
+.cl-conversation-button[data-selected] .cl-conversation-icon {
+  color: var(--cl-accent);
+  fill: currentColor;
+}
+
+.cl-conversation-button[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 1px;
+}
+
+.cl-conversation-icon {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+/* As the iPhone's bar: back, the name, and the buttons, on one line. */
+.cl-conversation-header[data-bar] {
+  gap: calc(var(--cl-gap) * 0.4);
+  min-block-size: 2.75em;
+  padding: calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.6);
+}
+
+.cl-conversation-header[data-bar] .cl-conversation-title-row {
+  flex-wrap: nowrap;
+  gap: calc(var(--cl-gap) * 0.5);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.cl-conversation-header[data-bar] .cl-conversation-title {
+  overflow: hidden;
+  font-size: var(--cl-body-size);
+  text-overflow: ellipsis;
+}

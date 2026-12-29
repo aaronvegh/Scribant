@@ -1,0 +1,61 @@
+/* A conversation's messages. Every colour, font, radius and spacing value is a token, or a
+   multiple or mix of tokens; the rest is layout. */
+
+.cl-message-list {
+  /* Holds what is positioned inside it, such as hidden labels, so they scroll with it and
+     never stretch the column (a scroller that is not a containing block lets them out). */
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-message-list-start {
+  padding: calc(var(--cl-gap) * 1.2) calc(var(--cl-gap) * 1.6);
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+}
+
+.cl-message-list-older {
+  display: flex;
+  justify-content: center;
+  min-block-size: calc(var(--cl-gap) * 2);
+}
+
+.cl-message-list-day,
+.cl-message-list-unread {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.8);
+  margin: calc(var(--cl-gap) * 0.8) calc(var(--cl-gap) * 1.6) calc(var(--cl-gap) * 0.4);
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: calc(var(--cl-small-size) * 0.9);
+  font-weight: var(--cl-strong-weight);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cl-message-list-day::before,
+.cl-message-list-day::after,
+.cl-message-list-unread::after {
+  flex: 1;
+  border-block-start: 1px solid var(--cl-separator);
+  content: "";
+}
+
+.cl-message-list-unread {
+  color: var(--cl-danger-text);
+}
+
+.cl-message-list-unread::after {
+  border-color: var(--cl-danger-text);
+}
+
+/* Under touch (decision 0132): the start of the conversation at the layout margin. */
+:root[data-idiom="touch"] .cl-message-list-start {
+  padding-inline: var(--cl-margin);
+}

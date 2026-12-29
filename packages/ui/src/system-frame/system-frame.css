@@ -1,0 +1,698 @@
+/* A stand-in for iOS's own bars, for the mockups (decision 0132). The colours are the system's
+   for the scheme, from the tokens' `chrome*`, with the accent as the tint the app gives the
+   system; the sizes are the iPhone 17's as its simulator measures them, in points. Each page
+   keeps clear of the bars by the room named here, as it keeps clear of the system's by the safe
+   areas.
+
+   The room is named in three parts: `--frame-head`, from the screen's top to where a column's
+   content starts; `--frame-foot`, from its foot; and `--frame-rail`, the bars down the side. In
+   two columns the list is a panel of its own, `--frame-inset` in from the screen's edges, and the
+   detail column's page has the rest of the screen, beside it or under it (decision 0131). */
+
+.story-frame {
+  --frame-status: 62px;
+  --frame-row: 54px;
+  --frame-large: 52px;
+  --frame-tabs: 62px;
+  --frame-tabs-below: 25px;
+  --frame-home: 34px;
+  --frame-rail: 0px;
+  --frame-panel: 320px;
+  --frame-inset: 10px;
+  --frame-head: calc(var(--frame-status) + var(--frame-row));
+  --frame-foot: calc(var(--frame-tabs) + var(--frame-tabs-below) + 8px);
+
+  position: relative;
+  block-size: 100%;
+  overflow: hidden;
+  background: var(--cl-tile);
+  color: var(--cl-chrome-label);
+  font-family: var(--cl-system-font);
+}
+
+.story-frame[data-large] {
+  --frame-head: calc(var(--frame-status) + var(--frame-row) + var(--frame-large));
+}
+
+/* A screen to do something in: the tab bar gives way, and only the home indicator is left. */
+.story-frame[data-bars="bottom"][data-task] {
+  --frame-foot: var(--frame-home);
+}
+
+/* The bars down the trailing side: the iPhone Duo closed, and its inner display held sideways.
+   Each column keeps its title along its top; the bars' items and the tabs stand in the rail. */
+.story-frame[data-bars="side"] {
+  --frame-status: 44px;
+  --frame-row: 50px;
+  --frame-rail: 84px;
+  --frame-foot: 20px;
+}
+
+/* An iPad: the tab bar floats at the top, over the navigation bars. */
+.story-frame[data-bars="top"] {
+  --frame-status: 24px;
+  --frame-head: calc(var(--frame-status) + var(--frame-tabs) * 0.75 + var(--frame-row));
+  --frame-foot: 20px;
+}
+
+/* Each page, with the room the bars take named for its shell (`shell.css`). */
+.story-frame-page,
+.story-frame-detail {
+  --cl-system-top: var(--frame-head);
+  --cl-system-right: var(--frame-rail);
+  --cl-system-bottom: var(--frame-foot);
+  --cl-system-left: 0px;
+
+  position: absolute;
+  inset: 0;
+}
+
+/* What is chosen: the screen beside the list's panel, or the whole screen under it. */
+.story-frame-detail {
+  --cl-system-right: 0px;
+
+  inset-inline-end: var(--frame-rail);
+  background: var(--cl-tile);
+}
+
+.story-frame[data-arrangement="beside"] .story-frame-detail {
+  inset-inline-start: calc(var(--frame-panel) + var(--frame-inset) * 2);
+}
+
+.story-frame-nothing {
+  position: absolute;
+  inset: var(--frame-head) 0 var(--frame-foot);
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+}
+
+/* Over what is chosen, the screen behind the list's panel, dimmed alike all over. */
+.story-frame-dim {
+  position: absolute;
+  inset: 0;
+  background: var(--cl-chrome-dim);
+}
+
+/* The list's panel (decision 0131): in from the screen's edges, in the theme's workspace, with
+   its own bar; the page in it draws no ground of its own. Upright it slides over what is chosen
+   and casts its shadow on it. */
+.story-frame-panel {
+  position: absolute;
+  inset-block: var(--frame-inset);
+  inset-inline-start: var(--frame-inset);
+  inline-size: var(--frame-panel);
+  overflow: hidden;
+  border-radius: calc(var(--cl-radius) + var(--cl-gap) * 1.2);
+  background: var(--cl-workspace);
+  box-shadow: var(--cl-shadow);
+}
+
+.story-frame-panel[hidden] {
+  display: none;
+}
+
+.story-frame[data-bars="bottom"] .story-frame-panel {
+  inset-block-end: var(--frame-foot);
+}
+
+.story-frame-panel .story-frame-page {
+  --cl-system-top: calc(var(--frame-head) - var(--frame-inset));
+  --cl-system-right: 0px;
+  --cl-system-bottom: var(--frame-inset);
+}
+
+.story-frame-panel .cl-shell,
+.story-frame-panel .cl-column {
+  background: transparent;
+}
+
+/* The status bar: the time in the left ear, the signals in the right. */
+.story-frame-status {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  block-size: var(--frame-status);
+  padding-inline: calc(var(--cl-margin) * 2.6) calc(var(--cl-margin) * 2.1);
+  box-sizing: border-box;
+  font-size: var(--cl-body-size);
+  font-weight: var(--cl-strong-weight);
+  pointer-events: none;
+}
+
+.story-frame[data-bars="side"] .story-frame-status,
+.story-frame[data-bars="top"] .story-frame-status {
+  padding-inline: calc(var(--cl-margin) * 1.5);
+  font-size: calc(var(--cl-body-size) * 0.8);
+}
+
+.story-frame-signals {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+.story-frame-signal {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.story-frame-battery {
+  inline-size: 1.5em;
+  block-size: 1.5em;
+}
+
+/* Liquid Glass, as near as a blur and a tint come to it. */
+.story-frame-glass {
+  border: 1px solid var(--cl-chrome-line);
+  background: var(--cl-chrome-glass);
+  box-shadow: var(--cl-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  backdrop-filter: blur(16px) saturate(1.6);
+}
+
+/* A navigation bar: the way back, the title and the items, each glass of its own over the page,
+   along the top of its column. */
+.story-frame-navigation {
+  position: absolute;
+  inset-block-start: calc(var(--frame-head) - var(--frame-row));
+  inset-inline: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-frame[data-large] .story-frame-navigation {
+  inset-block-start: var(--frame-status);
+}
+
+.story-frame-panel .story-frame-navigation {
+  inset-block-start: calc(var(--frame-head) - var(--frame-row) - var(--frame-inset));
+}
+
+.story-frame[data-arrangement="one"] .story-frame-navigation {
+  inset-inline-end: var(--frame-rail);
+}
+
+.story-frame-navigation-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+  block-size: var(--frame-row);
+  padding-inline: var(--cl-margin);
+  box-sizing: border-box;
+}
+
+.story-frame-title {
+  overflow: hidden;
+  font-size: var(--cl-body-size);
+  font-weight: var(--cl-strong-weight);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.story-frame-subtitle {
+  display: block;
+  overflow: hidden;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-weight: normal;
+  text-overflow: ellipsis;
+}
+
+.story-frame-title[data-hidden] {
+  visibility: hidden;
+}
+
+.story-frame-large-title {
+  display: flex;
+  align-items: center;
+  block-size: var(--frame-large);
+  padding-inline: var(--cl-margin);
+  font-size: calc(var(--cl-body-size) * 2);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: 0;
+}
+
+/* Where a bar has no way back or no items, the same room, so that the title stays centred. */
+.story-frame-spacer {
+  inline-size: 44px;
+  block-size: 1px;
+}
+
+.story-frame-back,
+.story-frame-item {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--cl-chrome-label);
+  font: inherit;
+  cursor: default;
+}
+
+.story-frame-back {
+  justify-self: start;
+}
+
+.story-frame-items {
+  display: inline-flex;
+  justify-self: end;
+  border-radius: 10em;
+}
+
+.story-frame-item {
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+.story-frame-symbol {
+  inline-size: 1.3em;
+  block-size: 1.3em;
+  stroke-width: 1.75;
+}
+
+/* The rail down the side: the bars' items at its top, the tabs at its foot. */
+.story-frame-rail {
+  position: absolute;
+  inset-block-start: calc(var(--frame-status) + var(--cl-gap) * 0.6);
+  inset-inline-end: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.8);
+  inline-size: var(--frame-rail);
+}
+
+.story-frame-rail .story-frame-items {
+  flex-direction: column;
+}
+
+/* The tab bar, floating over the foot of the screen: each tab its symbol over its name, the one
+   in front in a lens of its own. */
+.story-frame-tabs {
+  position: absolute;
+  inset-block-end: var(--frame-tabs-below);
+  inset-inline: calc(var(--cl-margin) * 1.3);
+  display: flex;
+  align-items: stretch;
+  block-size: var(--frame-tabs);
+  padding: calc(var(--cl-gap) * 0.4);
+  border-radius: 10em;
+  box-sizing: border-box;
+}
+
+/* Two columns on a wide screen: the tab bar under what is chosen, not the whole width. */
+.story-frame[data-bars="bottom"][data-arrangement="over"] .story-frame-tabs {
+  inset-inline: 18%;
+}
+
+.story-frame[data-task] .story-frame-tabs {
+  display: none;
+}
+
+.story-frame[data-bars="top"] .story-frame-tabs {
+  inset-block: var(--frame-status) auto;
+  inset-inline: 25% 25%;
+  block-size: calc(var(--frame-tabs) * 0.75);
+}
+
+.story-frame[data-bars="side"] .story-frame-tabs {
+  inset-block: auto calc(var(--cl-gap) * 2);
+  inset-inline: auto calc(var(--cl-gap) * 0.6);
+  flex-direction: column;
+  inline-size: calc(var(--frame-rail) - var(--cl-gap) * 1.2);
+  block-size: auto;
+}
+
+.story-frame-tab {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--cl-gap) * 0.1);
+  min-inline-size: 0;
+  padding: 0;
+  border: none;
+  border-radius: 10em;
+  background: none;
+  color: var(--cl-chrome-label);
+  font: inherit;
+  cursor: default;
+}
+
+.story-frame[data-bars="side"] .story-frame-tab {
+  padding-block: calc(var(--cl-gap) * 0.5);
+}
+
+/* The tab in front: its symbol in the accent, the tint the app gives the system, and its name
+   in the bar's own colour, since an accent is not always legible as small text on the glass. */
+.story-frame-tab[aria-selected="true"] {
+  background: var(--cl-chrome-selected);
+}
+
+.story-frame-tab[aria-selected="true"] .story-frame-symbol {
+  color: var(--cl-accent);
+}
+
+.story-frame-tab-icon {
+  position: relative;
+  display: inline-flex;
+}
+
+.story-frame-tab-title {
+  font-size: calc(var(--cl-body-size) * 10 / 17);
+  font-weight: var(--cl-strong-weight);
+}
+
+.story-frame[data-bars="top"] .story-frame-tab {
+  flex-direction: row;
+}
+
+.story-frame[data-bars="top"] .story-frame-tab-icon {
+  display: none;
+}
+
+.story-frame[data-bars="top"] .story-frame-tab-title {
+  font-size: var(--cl-body-size);
+}
+
+.story-frame-badge {
+  position: absolute;
+  inset-block-start: calc(var(--cl-gap) * 0.2);
+  inset-inline-start: calc(50% + 0.35em);
+  min-inline-size: 1.5em;
+  padding: 0 calc(var(--cl-gap) * 0.3);
+  border-radius: 10em;
+  box-sizing: border-box;
+  background: var(--cl-chrome-badge);
+  color: var(--cl-chrome-badge-text);
+  font-size: calc(var(--cl-body-size) * 11 / 17);
+  font-weight: var(--cl-strong-weight);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.story-frame[data-bars="top"] .story-frame-badge {
+  position: static;
+  margin-inline-start: calc(var(--cl-gap) * 0.4);
+}
+
+/* The home indicator, at the foot of every screen. */
+.story-frame-indicator {
+  position: absolute;
+  inset-block-end: 8px;
+  inset-inline-start: 50%;
+  inline-size: 139px;
+  block-size: 5px;
+  border-radius: 10em;
+  background: var(--cl-chrome-indicator);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* A sidebar's title stands at its leading edge, as the system's sidebar has it, beside its items. */
+.story-frame-panel .story-frame-navigation-row {
+  display: flex;
+}
+
+.story-frame-panel .story-frame-navigation-row > .story-frame-spacer:first-child {
+  display: none;
+}
+
+.story-frame-panel .story-frame-title {
+  flex: 1;
+  font-size: calc(var(--cl-body-size) * 1.2);
+  font-weight: var(--cl-heading-weight);
+  text-align: start;
+}
+
+/* A screen with no bars but the status bar and the home indicator: a new device's first. */
+.story-frame[data-screen] {
+  --frame-head: var(--frame-status);
+  --frame-foot: var(--frame-home);
+}
+
+/* Over the camera, the status bar and home indicator are drawn light, as iOS draws them on dark. */
+.story-frame[data-dark] .story-frame-status {
+  color: var(--cl-glyph-text);
+}
+
+.story-frame[data-dark] .story-frame-indicator {
+  background: var(--cl-glyph-text);
+}
+
+/* A sheet (decision 0129): on an iPhone it rises to just under the status bar, with what it is
+   over dimmed behind it; on an iPad it stands in the middle of the screen. Its bar is its own:
+   the grabber, the way back, the title and Done. */
+.story-frame[data-sheet] {
+  --sheet-top: calc(var(--frame-status) + var(--cl-gap) * 0.8);
+  --sheet-head: calc(var(--cl-gap) * 1.2 + var(--frame-row));
+}
+
+.story-frame-behind {
+  position: absolute;
+  inset: 0;
+}
+
+.story-frame-sheet {
+  position: absolute;
+  inset: var(--sheet-top) 0 0;
+  overflow: hidden;
+  border-start-start-radius: calc(var(--cl-radius) + var(--cl-gap) * 2.4);
+  border-start-end-radius: calc(var(--cl-radius) + var(--cl-gap) * 2.4);
+  background: var(--cl-workspace);
+  box-shadow: var(--cl-shadow);
+}
+
+.story-frame[data-bars="top"] .story-frame-sheet {
+  inset: 50% auto auto 50%;
+  inline-size: min(540px, calc(100% - var(--cl-gap) * 8));
+  block-size: min(640px, calc(100% - var(--frame-status) * 4));
+  border-radius: calc(var(--cl-radius) + var(--cl-gap) * 2.4);
+  transform: translate(-50%, -50%);
+}
+
+.story-frame-sheet .story-frame-page {
+  --cl-system-top: var(--sheet-head);
+  --cl-system-bottom: var(--frame-home);
+
+  overflow-y: auto;
+}
+
+.story-frame[data-bars="top"] .story-frame-sheet .story-frame-page {
+  --cl-system-bottom: var(--cl-gap);
+}
+
+.story-frame-sheet .story-frame-navigation {
+  inset-block-start: 0;
+  align-items: stretch;
+  padding-block-start: calc(var(--cl-gap) * 0.5);
+}
+
+.story-frame-grabber {
+  align-self: center;
+  inline-size: calc(var(--cl-gap) * 3.6);
+  block-size: calc(var(--cl-gap) * 0.5);
+  border-radius: 10em;
+  background: var(--cl-chrome-line);
+}
+
+.story-frame[data-bars="top"] .story-frame-grabber {
+  visibility: hidden;
+}
+
+/* Done: words, not a symbol, in a capsule of glass, in the tint the app gives the system. */
+.story-frame-done {
+  justify-self: end;
+  min-inline-size: 44px;
+  block-size: 44px;
+  padding: 0 calc(var(--cl-gap) * 1.2);
+  border-radius: 10em;
+  color: var(--cl-accent);
+  font: inherit;
+  font-weight: var(--cl-strong-weight);
+  cursor: default;
+}
+
+/* A page that starts under the sheet's bar, as the app's sheet's web view does (`Sheet.swift`). */
+.story-frame-sheet .story-frame-page[data-under] {
+  --cl-system-top: 0px;
+
+  inset-block-start: var(--sheet-head);
+}
+
+/* The keyboard is up (decision 0131): every page ends at it, and it covers the tab bar. Its
+   height is the iPhone 17's, with the row for the emoji and dictation keys under the letters;
+   the iPad's is taller. */
+/* As many attributes as a screen to do something in has, and after it, so the keyboard wins. */
+.story-frame[data-bars][data-keyboard] {
+  --frame-keyboard: 336px;
+  --frame-foot: var(--frame-keyboard);
+}
+
+.story-frame[data-keyboard][data-bars="top"] {
+  --frame-keyboard: 404px;
+}
+
+.story-frame-keyboard {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 1.2);
+  block-size: var(--frame-keyboard);
+  box-sizing: border-box;
+  /* Under the letters, the row of the emoji and dictation keys, and the home indicator's room. */
+  padding: calc(var(--cl-gap) * 1.2) calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 6.2);
+  border-start-start-radius: calc(var(--cl-radius) + var(--cl-gap) * 2.4);
+  border-start-end-radius: calc(var(--cl-radius) + var(--cl-gap) * 2.4);
+}
+
+.story-frame-keys {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.story-frame-key {
+  display: grid;
+  flex: 0 1 34px;
+  place-items: center;
+  block-size: 44px;
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-chrome-selected);
+  color: var(--cl-chrome-label);
+  font-size: calc(var(--cl-body-size) * 22 / 17);
+}
+
+.story-frame-key[data-wide] {
+  flex: 0 1 48px;
+  font-size: calc(var(--cl-body-size) * 16 / 17);
+}
+
+.story-frame-key[data-space] {
+  flex: 1 1 auto;
+  max-inline-size: 200px;
+  font-size: calc(var(--cl-body-size) * 16 / 17);
+}
+
+/* The tab bar and the home indicator are under the keyboard. */
+.story-frame[data-keyboard] .story-frame-tabs {
+  visibility: hidden;
+}
+
+/* The iPad's keys are wider and taller. */
+.story-frame[data-bars="top"] .story-frame-keys {
+  gap: var(--cl-gap);
+}
+
+.story-frame[data-bars="top"] .story-frame-key {
+  flex-basis: 64px;
+  block-size: 56px;
+}
+
+.story-frame[data-bars="top"] .story-frame-key[data-wide] {
+  flex-basis: 96px;
+}
+
+.story-frame[data-bars="top"] .story-frame-key[data-space] {
+  max-inline-size: 400px;
+}
+
+/* iOS's context menu (decision 0133): the screen blurred and dimmed, what was pressed lifted
+   over it, the strip of reactions, and the menu under them, each on the system's glass. */
+.story-frame-press {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--cl-margin);
+}
+
+.story-frame-press-blur {
+  position: absolute;
+  inset: 0;
+  background: var(--cl-chrome-glass);
+  backdrop-filter: blur(18px);
+}
+
+.story-frame-press-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 1.2);
+  inline-size: min(100%, 360px);
+}
+
+.story-frame-press-lifted {
+  overflow: hidden;
+  border-radius: calc(var(--cl-radius) + var(--cl-gap));
+  background: var(--cl-tile);
+  box-shadow: var(--cl-shadow);
+}
+
+.story-frame-press-strip {
+  display: flex;
+  align-self: flex-start;
+  gap: calc(var(--cl-gap) * 0.5);
+  padding: calc(var(--cl-gap) * 0.6);
+  border-radius: 10em;
+  background: var(--cl-tile);
+  box-shadow: var(--cl-shadow);
+}
+
+.story-frame-press-emoji {
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: 10em;
+  background: none;
+  color: var(--cl-chrome-label);
+  font-size: calc(var(--cl-body-size) * 26 / 17);
+}
+
+.story-frame-press-menu {
+  align-self: flex-start;
+  inline-size: min(100%, 250px);
+  overflow: hidden;
+  border-radius: calc(var(--cl-radius) + var(--cl-gap) * 1.4);
+  background: var(--cl-tile);
+  box-shadow: var(--cl-shadow);
+}
+
+.story-frame-press-group + .story-frame-press-group {
+  border-block-start: 8px solid var(--cl-chrome-line);
+}
+
+.story-frame-press-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 44px;
+  padding-inline: calc(var(--cl-gap) * 2);
+  color: var(--cl-chrome-label);
+  font-size: var(--cl-body-size);
+}
+
+.story-frame-press-item + .story-frame-press-item {
+  border-block-start: 1px solid var(--cl-chrome-line);
+}
+
+.story-frame-press-item[data-destructive] {
+  color: var(--cl-danger-text);
+}

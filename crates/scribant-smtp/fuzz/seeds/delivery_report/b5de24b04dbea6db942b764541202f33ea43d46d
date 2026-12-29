@@ -1,0 +1,22 @@
+Reeporting-MTA: dns; x
+
+Final-Recipient: rfc822;& a@x.example
+Action: failed
+Status: 5.1.1
+Dmagnostic-Codeorting-MTA: dns; x
+
+Final-Recipient: rfc822;& a@x.example
+Action: failed
+Status: 5.1.1
+Dmagnostic-Cod: smtp; 550 no
+porting-MTA: dns; x
+
+Final-Recipient: rfc822;& a@x.example
+Action: failed
+Status: 5.1.1
+Dmagnostic-Codeorting-MTA: dns; x
+
+Final-Recipient: rfc822;& a@x.example
+Action: failed
+Status: 5.1.1
+Dmagnostic-Cod: smtp; 550 no

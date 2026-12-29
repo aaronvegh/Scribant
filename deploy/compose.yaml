@@ -1,0 +1,142 @@
+# Scribant, self-hosted with Docker Compose (spec 6.9, decision 0040). README.md says how to
+# install, upgrade, back up and restore.
+#
+# `docker compose run --rm setup init …` writes this install's settings and secrets next to
+# this file, and `compose.override.yaml` with its ports. Then `docker compose up -d` starts
+# the server and PostgreSQL.
+
+name: scribant
+
+# Each container's logs are kept in rotated, compressed files of at most 10 MB, five of them, so
+# they never fill the disk (decision 0081). `docker compose logs` reads them as before.
+x-logging: &logging
+  driver: local
+  options:
+    max-size: 10m
+    max-file: "5"
+
+services:
+  scribant:
+    image: ${SCRIBANT_IMAGE:-ghcr.io/aaronvegh/scribant-server:latest}
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - scribant-data:/var/lib/scribant
+      - ./config:/etc/scribant:ro
+      - ./backups:/backups
+      # The preview converter's socket (decision 0110); the image names it.
+      - converter-socket:/run/scribant-converter
+    secrets:
+      - master_key_passphrase
+      - postgres_password
+    stop_grace_period: 30s
+    logging: *logging
+    # Room for `max_connections` (10,000 by default) and the server's own files.
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
+
+  # Takes the instance's backups on the schedule set in the console, checks each, and removes
+  # those older than the console says to keep (decision 0190). It is a service of its own
+  # because a backup reads every row as PostgreSQL's administrator, whose password the server
+  # never holds. It reads the server's files and settings, and writes only to `backups/`, or
+  # to the bucket the console names.
+  backups:
+    image: ${SCRIBANT_IMAGE:-ghcr.io/aaronvegh/scribant-server:latest}
+    command: ["backups"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - scribant-data:/var/lib/scribant:ro
+      - ./config:/etc/scribant:ro
+      - ./backups:/backups
+    secrets:
+      - master_key_passphrase
+      - postgres_password
+    stop_grace_period: 30s
+    logging: *logging
+
+  postgres:
+    image: postgres:18.7-trixie@sha256:9f4fd4aa918f52ae3d6f3b687f1de90d8f867cd4d520021545a9a50c120eae3b
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    secrets:
+      - postgres_password
+    healthcheck:
+      test: ["CMD", "pg_isready", "--username=postgres", "--dbname=postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    logging: *logging
+
+  # Makes previews of PDFs, Office files and videos (decision 0110): a picture of the first
+  # page or frame, and a PDF of an Office file for the viewer. It opens files people upload, so
+  # it runs with no network, a read-only root and only the privileges it needs to run each file
+  # as a user of its own and clean up after it. It holds nothing of the server's: the server
+  # sends it one file at a time through the socket in `converter-socket`. Without it, files
+  # other than images simply have no preview.
+  converter:
+    image: ${SCRIBANT_CONVERTER_IMAGE:-ghcr.io/aaronvegh/scribant-converter:latest}
+    restart: unless-stopped
+    network_mode: none
+    read_only: true
+    # LibreOffice keeps a pipe in /tmp; the converter empties it after every file.
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 256
+    mem_limit: 2g
+    volumes:
+      - converter-socket:/run/scribant-converter
+      - converter-work:/work
+    healthcheck:
+      test: ["CMD", "test", "-S", "/run/scribant-converter/converter.sock"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    logging: *logging
+
+  # Scans mail coming in for malware (decision 0098), for the SMTP gateway's `[smtp] clamav =
+  # "tcp:clamav:3310"`. It needs about 1.5 GB of memory, so it runs only on an install that
+  # receives mail, with the `mail` profile: `COMPOSE_PROFILES=mail` in `.env`. freshclam, in
+  # the same container, keeps its signatures up to date in `clamav-data`. While it cannot scan,
+  # as when it first downloads them, mail is refused for now and its senders try again. The
+  # Debian image, because `clamav/clamav` is made for amd64 alone and the server runs on arm64 too.
+  clamav:
+    profiles: [mail]
+    image: clamav/clamav-debian:1.5.5@sha256:e5e9d956ed5e67841bb82c082f65ffd0057b15d70cbcf3a4524ce2f2ce8fd72e
+    restart: unless-stopped
+    volumes:
+      - clamav-data:/var/lib/clamav
+    logging: *logging
+
+  # Runs only when asked: `docker compose run --rm setup init …`.
+  setup:
+    profiles: [setup]
+    image: ${SCRIBANT_IMAGE:-ghcr.io/aaronvegh/scribant-server:latest}
+    volumes:
+      - .:/install
+      - scribant-data:/var/lib/scribant
+    network_mode: none
+
+volumes:
+  scribant-data:
+  postgres-data:
+  clamav-data:
+  converter-socket:
+  converter-work:
+
+secrets:
+  master_key_passphrase:
+    file: ./secrets/master_key_passphrase
+  postgres_password:
+    file: ./secrets/postgres_password

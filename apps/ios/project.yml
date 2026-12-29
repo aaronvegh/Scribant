@@ -1,0 +1,173 @@
+# The app for the iPhone and iPad (decision 0186), in place of the TestFlight app built with
+# Tauri: the same identifier, keychain groups and app group, so that it arrives as that app's
+# update and finds its accounts. Everything but its entry is the `Workspace` library of the
+# package in apps/mac, which the Mac's app shares. `build.sh` generates the project from this
+# with xcodegen, after building the bridge to the core.
+name: Workspace
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  Workspace:
+    path: ../mac
+settings:
+  base:
+    DEVELOPMENT_TEAM: 9P5W2L6F6B
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    MARKETING_VERSION: "0.5.1"
+    CURRENT_PROJECT_VERSION: "0.5.1"
+    # The bridge is built for Apple's own chips alone, in the simulator too (bridge.sh).
+    ARCHS: arm64
+targets:
+  App:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      # Every string a person reads, in the catalogue the Mac's app has (decision 0045).
+      - path: ../mac/Localizable.xcstrings
+      # A document's page, the web editor's, which build.sh builds (decision 0178).
+      - path: Generated/document
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: Workspace
+        product: Workspace
+      # The Notification Service Extension, which shows what is pushed (spec 5.10).
+      - target: NotificationService
+    settings:
+      base:
+        # The executable's name, which no one reads; the name under the icon is below. Not the
+        # library's, which is a module of its own.
+        PRODUCT_NAME: WorkspaceApp
+        PRODUCT_BUNDLE_IDENTIFIER: com.innoveghtive.Coldline
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_USER_SCRIPT_SANDBOXING: true
+    info:
+      path: App/Info.plist
+      properties:
+        # The name under the icon: Shared/Product.swift's, which build.sh reads (decision 0175).
+        CFBundleDisplayName: ${PRODUCT_DISPLAY_NAME}
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen:
+          UIColorName: ""
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+        UIRequiredDeviceCapabilities: [arm64]
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        # The keychain group the device keys are kept in, which the Notification Service
+        # Extension shares (spec 5.10). The app reads it here, since the team's prefix is known
+        # only to the build; an unsigned build leaves it out, and keeps them in its own.
+        ScribantKeychainGroup: $(AppIdentifierPrefix)com.innoveghtive.coldline.shared
+        # Only the encryption every app may use without a licence: TLS, and the system's own
+        # for the local database (decision 0017).
+        ITSAppUsesNonExemptEncryption: false
+        # Why the app may reach the local network, where an org's server may be (decision 0121).
+        NSLocalNetworkUsageDescription: ${PRODUCT_DISPLAY_NAME} connects to your organisation's server, which may be on your local network.
+        # Why the camera is asked for: only once Scan an Invitation is chosen (decision 0136),
+        # and to take photos the person attaches.
+        NSCameraUsageDescription: ${PRODUCT_DISPLAY_NAME} uses the camera to scan an invitation's code, to join your team, and to take photos you attach.
+        # An invitation's link, scribant://enrol?…, opens the app to join the org it names.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.innoveghtive.Coldline.enrol
+            CFBundleURLSchemes: [scribant, coldline]
+        # What is dragged within the app: an issue's card to another column of the board, and
+        # a document, a file or a folder to a folder. Undeclared, a type is not dragged at all.
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: dev.scribant.issue
+            UTTypeDescription: Issue
+            UTTypeConformsTo: [public.data]
+          - UTTypeIdentifier: dev.scribant.docs-item
+            UTTypeDescription: Docs item
+            UTTypeConformsTo: [public.data]
+    entitlements:
+      path: App/App.entitlements
+      properties:
+        # The first group is where an item goes when none is named: the app's own, which holds
+        # each account's database key. The second holds the device keys and the extension's
+        # sign-in details, for the extension (spec 5.3, 5.10; decision 0004). The same as the
+        # TestFlight app's, so that its update finds them.
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)com.innoveghtive.Coldline
+          - $(AppIdentifierPrefix)com.innoveghtive.coldline.shared
+        com.apple.security.application-groups: [group.com.innoveghtive.coldline]
+        # Push (spec 5.10, decision 0144). Xcode makes it production when it exports for the
+        # App Store.
+        aps-environment: development
+        # Files can be read once the device has been unlocked after starting up, as the keys
+        # can, so that what arrives while it is locked can be fetched (spec 5.11, decision 0004).
+        com.apple.developer.default-data-protection: NSFileProtectionCompleteUntilFirstUserAuthentication
+  # The Notification Service Extension (spec 5.10, decision 0144). Woken by a push that names
+  # only a device and a notification, it signs in as the device through the Rust core, linked in
+  # as a static library that build.sh builds, and shows what the notification says.
+  NotificationService:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: NotificationService
+        excludes: ["include"]
+    dependencies:
+      - framework: Frameworks/ScribantPush.xcframework
+        embed: false
+      - sdk: Security.framework
+      - sdk: UserNotifications.framework
+      - sdk: libiconv.tbd
+    settings:
+      base:
+        PRODUCT_NAME: NotificationService
+        PRODUCT_BUNDLE_IDENTIFIER: com.innoveghtive.Coldline.NotificationService
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+    info:
+      path: NotificationService/Info.plist
+      properties:
+        CFBundleDisplayName: ${PRODUCT_DISPLAY_NAME}
+        # The app's, as App Store Connect wants them the same.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationService
+        # The keychain group the device keys and each account's sign-in details are in.
+        ScribantKeychainGroup: $(AppIdentifierPrefix)com.innoveghtive.coldline.shared
+    entitlements:
+      path: NotificationService/NotificationService.entitlements
+      properties:
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)com.innoveghtive.coldline.shared
+        com.apple.security.application-groups: [group.com.innoveghtive.coldline]
+  # The app joining a real server, driven as a person drives it (join-test.sh).
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.innoveghtive.Coldline.UITests
+        TEST_TARGET_NAME: App
+        GENERATE_INFOPLIST_FILE: true
+        SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated
+schemes:
+  App:
+    build:
+      targets:
+        App: all
+    test:
+      targets: [UITests]
+

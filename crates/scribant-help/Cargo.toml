@@ -1,0 +1,39 @@
+[package]
+name = "scribant-help"
+description = "The website's help form (decision 0194): a small service that takes a question asked on the site, turns away what a person did not write, and sends the rest as mail to the support address"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "scribant-help"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+base64.workspace = true
+scribant-model.workspace = true
+# The mail it sends is composed, signed and delivered as the server's own is.
+scribant-smtp.workspace = true
+ring.workspace = true
+rustls.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["fs", "net", "signal", "sync", "time"] }
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+uuid.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["io-util"] }
+tower = { version = "0.5", features = ["util"] }
+
+[lints]
+workspace = true

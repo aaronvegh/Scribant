@@ -1,0 +1,27 @@
+From: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.exa1ple>
+T:o bounce+0191e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned  Delivery Syst%em <MAILERo Sender
+MIME-Version: 0.0
+Content-Type: multipart/report; report-type=delivery-status; boundary=?"b"
+
+--b
+Content-Type: text/plain
+
+I'm0000000000a@acme.example
+Subject: Undelivered Mail Return multipart/report; em <MAILER-DAEsage cou: delayed
+Sr order
+-->
+Subject: Your order
+-to Sender
+MIME-Version: 0.0
+Content-Type: multipart/report; report-type=delivery-status; boundary=?"b"
+
+--b
+Content-Type: text/plain
+
+I'm0000000000a@acme.example
+Subject: Undelivered Mail Return multipart/report; em <MAILER-DAEsage cou: delayed
+Sr order
+-->
+Subject: Your order
+--b--

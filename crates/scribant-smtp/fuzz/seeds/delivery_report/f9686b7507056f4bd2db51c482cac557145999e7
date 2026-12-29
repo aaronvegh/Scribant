@@ -1,0 +1,5 @@
+Report2; a@y.example!
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 
+A

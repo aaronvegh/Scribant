@@ -1,0 +1,14 @@
+Reportg-MTI: dn1;rt2; a@x.example
+IME-Versimn: 1.0
+Content-Type: ;multipart/report; 1
+Diagnosti@x.example
+IME-Version: 1.0
+Content-Type: ;multipart/report; 1
+Diagnosticstrtg-MTI: dn1;rt2; : 1.0
+Content-Type: ;
+Diagnosti@x.example
+IME-Version: 1.0
+Content-Type: ;multipart/report; 1
+Diagnosticstrtg-MTI: dn1;rt2; : 1.0
+Content-Type: ;multipart/report; 2
+Diagnosticstrtg-MTI: dn1;rt2; a@; 558 no

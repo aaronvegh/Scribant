@@ -1,0 +1,189 @@
+/* The app around the shell: the page itself, the first run's enrolment, and the pieces the app
+   puts in the shell's sheets. Every colour, font, radius and spacing value is a token from
+   @scribant/tokens (spec 9.7), or a multiple of one; the rest is layout. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  block-size: 100%;
+  margin: 0;
+}
+
+/* A window, not a page: the page never scrolls or bounces, not even under the title bar. The
+   panes inside scroll on their own. */
+html,
+body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  /* As in a Mac app, the interface's own words (labels, buttons, the nav) are not text to
+     select, and the pointer stays an arrow over them. What people write is: below. */
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+  background: var(--cl-workspace);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Under touch (decision 0132), text follows the person's Dynamic Type setting: iOS's web view
+   gives the root the size of its Body text style, which the token stylesheet makes every size a
+   multiple of. Where the system has no such font the stylesheet's default 17 px stands. */
+:root[data-idiom="touch"] {
+  font: -apple-system-body;
+}
+
+/* What people write, and what they type into, can be selected and copied. */
+.cl-rich-text,
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: auto;
+}
+
+/* Images and links are not dragged out of the window as a web page's are. */
+img,
+a {
+  -webkit-user-drag: none;
+}
+
+#root > .cl-shell {
+  block-size: 100%;
+}
+
+/* A place files can be dropped on (decision 0076): it holds a pane without changing its layout. */
+.drop-area {
+  display: contents;
+}
+
+.app-loading {
+  block-size: 100%;
+}
+
+/* First run: enrolment fills the window. */
+
+.first-run {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 100%;
+  /* Clear of the status bar, the home indicator and the cameras on iOS, where the page fills
+     the screen (decision 0126); nought on the Mac. */
+  padding: calc(var(--cl-gap) * 2 + env(safe-area-inset-top)) calc(var(--cl-gap) * 2 + env(safe-area-inset-right))
+    calc(var(--cl-gap) * 2 + env(safe-area-inset-bottom)) calc(var(--cl-gap) * 2 + env(safe-area-inset-left));
+}
+
+.first-run-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cl-gap);
+  inline-size: min(34em, 100%);
+  padding: calc(var(--cl-gap) * 2);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  background: var(--cl-tile);
+  box-shadow: var(--cl-shadow);
+}
+
+.first-run-tile h1 {
+  margin: 0;
+  font-family: var(--cl-heading-font);
+  font-size: var(--cl-title-size);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+}
+
+/* Enrolment, on first run and in the sheet. */
+
+.enrol,
+.enrol-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cl-gap);
+}
+
+.enrol p {
+  margin: 0;
+}
+
+.enrol-lead,
+.enrol-muted {
+  color: var(--cl-muted);
+}
+
+.enrol-org {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.5);
+  padding: var(--cl-gap);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-accent-soft);
+}
+
+.enrol-fingerprint {
+  font-size: calc(var(--cl-body-size) * 1.1);
+  word-spacing: calc(var(--cl-gap) * 0.5);
+  overflow-wrap: anywhere;
+}
+
+.enrol-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--cl-gap) * 0.5);
+}
+
+.enrol-error {
+  color: var(--cl-danger-text);
+}
+
+/* A failure to save the appearance, over whatever is on screen. */
+
+.appearance-failure {
+  position: fixed;
+  inset-block-start: var(--cl-gap);
+  inset-inline: var(--cl-gap);
+  z-index: 1;
+  margin-inline: auto;
+  max-inline-size: 34em;
+}
+
+/* A compose window (decision 0075) or a message window: Mail's compose screen, or a
+   conversation, fills it. */
+.compose-window,
+.message-window {
+  display: flex;
+  flex-direction: column;
+  block-size: 100vh;
+}
+
+/* Join, on an iPhone or iPad's first run or for a link opened from outside (decision 0136): the
+   whole window, scrolling where the keyboard or a large text size needs it. */
+.join-screen {
+  block-size: 100%;
+  overflow: auto;
+  background: var(--cl-workspace);
+}
+
+/* A screen of the Settings sheet on iOS (decision 0137): the section, scrolling under the
+   sheet's bar. */
+.settings-sheet-screen {
+  box-sizing: border-box;
+  block-size: 100%;
+  overflow: auto;
+  background: var(--cl-workspace);
+}
+
+.settings-sheet-padded {
+  padding: calc(var(--cl-gap) * 1.6) var(--cl-margin) calc(var(--cl-gap) * 2);
+}

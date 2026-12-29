@@ -1,0 +1,29 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outsid?.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Maiour message could not be delivered.
+--b
+Content)Type: message/deReporting-MTA:nd s;rt1; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.7
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rfc822; @x.example
+Acrfc822; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnose@outside.example
+Action: failed
+Status: 5.1.1
+Diagnostic have to inform you that your message coulld not be delivered.
+--b
+Content)Type: message/d%Reporting-MTA:nd s;rt2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipienp: rfc822; a@x.example
+Acrfc822; a@x.0000a@aªªªªªªªple>
+Subject: Your order
+--b--

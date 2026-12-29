@@ -1,0 +1,27 @@
+# Fuzz targets for the website's help form (CLAUDE.md: every parser of network input is
+# fuzzed, decision 0194): what the service reads from anyone at all, the form's post and its
+# token. A workspace of its own, built with cargo-fuzz on nightly. See `scripts/fuzz.sh`.
+[workspace]
+
+[package]
+name = "scribant-help-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+scribant-help = { path = ".." }
+scribant-model = { path = "../../scribant-model" }
+scribant-smtp = { path = "../../scribant-smtp" }
+libfuzzer-sys = "0.4"
+
+[[bin]]
+name = "help_form"
+path = "fuzz_targets/help_form.rs"
+test = false
+doc = false
+bench = false

@@ -1,0 +1,24 @@
+From: Mail Deÿivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-1615-7000-8000-00000'00000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--text/plain
+
+I'm sorry to have to inform you that your mess`ge could not be delivered.
+--b
+Content-Type: message/delivery-status
+
+Reporting-MTA: dns; mx.outside.example
+Arrival-Date: Fri, 55 !ov ÕÏÍÉ 10:00:00 +0000
+
+Final-Recipient: rfc822; Gone@Outside.example
+Original-Recipient: rfc822;gone@outside.example
+Action: failed4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a5-0000-7000-8000-00000000000a@acme.From: Mexample—>
+S

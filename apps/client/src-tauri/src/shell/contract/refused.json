@@ -1,0 +1,4879 @@
+[
+  {
+    "why": "a command the shell does not have",
+    "command": "dealloc",
+    "arguments": {}
+  },
+  {
+    "why": "a command of Tauri's own plugins, not the shell's",
+    "command": "registerListener",
+    "arguments": {
+      "event": "tab",
+      "handler": "__CHANNEL__:1"
+    }
+  },
+  {
+    "why": "a symbol that is not on the list",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "home",
+          "title": "Home",
+          "symbol": "trash.fill",
+          "count": null
+        }
+      ],
+      "front": "home"
+    }
+  },
+  {
+    "why": "a symbol that is a path",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "home",
+          "title": "Home",
+          "symbol": "../../etc/passwd",
+          "count": null
+        }
+      ],
+      "front": "home"
+    }
+  },
+  {
+    "why": "thirteen tabs",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "t0",
+          "title": "Tab",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "t1",
+          "title": "Tab",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "t2",
+          "title": "Tab",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "t3",
+          "title": "Tab",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "t4",
+          "title": "Tab",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "t5",
+          "title": "Tab",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "t6",
+          "title": "Tab",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "t7",
+          "title": "Tab",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "t8",
+          "title": "Tab",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "t9",
+          "title": "Tab",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "t10",
+          "title": "Tab",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "t11",
+          "title": "Tab",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "t12",
+          "title": "Tab",
+          "symbol": "house.fill",
+          "count": null
+        }
+      ],
+      "front": null
+    }
+  },
+  {
+    "why": "two tabs with one id",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "home",
+          "title": "Home",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "home",
+          "title": "Home",
+          "symbol": "house.fill",
+          "count": null
+        }
+      ],
+      "front": "home"
+    }
+  },
+  {
+    "why": "a tab in front that is not there",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "home",
+          "title": "Home",
+          "symbol": "house.fill",
+          "count": null
+        },
+        {
+          "id": "chat",
+          "title": "Chat",
+          "symbol": "bubble.left.and.bubble.right.fill",
+          "count": 5
+        },
+        {
+          "id": "mail",
+          "title": "Mail",
+          "symbol": "envelope.fill",
+          "count": 2
+        },
+        {
+          "id": "docs",
+          "title": "Docs",
+          "symbol": "doc.text.fill",
+          "count": 0
+        },
+        {
+          "id": "issues",
+          "title": "Issues",
+          "symbol": "ladybug.fill",
+          "count": null
+        }
+      ],
+      "front": "calendar"
+    }
+  },
+  {
+    "why": "an id with a space",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "my app",
+          "title": "Home",
+          "symbol": "house.fill",
+          "count": null
+        }
+      ],
+      "front": null
+    }
+  },
+  {
+    "why": "an empty id",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "",
+          "title": "Home",
+          "symbol": "house.fill",
+          "count": null
+        }
+      ],
+      "front": null
+    }
+  },
+  {
+    "why": "an id of 65 bytes",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Home",
+          "symbol": "house.fill",
+          "count": null
+        }
+      ],
+      "front": null
+    }
+  },
+  {
+    "why": "a blank title",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "home",
+          "title": "   ",
+          "symbol": "house.fill",
+          "count": null
+        }
+      ],
+      "front": null
+    }
+  },
+  {
+    "why": "a title of 121 characters",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "home",
+          "title": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "symbol": "house.fill",
+          "count": null
+        }
+      ],
+      "front": null
+    }
+  },
+  {
+    "why": "a title with a line break",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "home",
+          "title": "Ho\nme",
+          "symbol": "house.fill",
+          "count": null
+        }
+      ],
+      "front": null
+    }
+  },
+  {
+    "why": "a count of a million",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "home",
+          "title": "Home",
+          "symbol": "house.fill",
+          "count": 1000000
+        }
+      ],
+      "front": null
+    }
+  },
+  {
+    "why": "a count below nought",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "home",
+          "title": "Home",
+          "symbol": "house.fill",
+          "count": -1
+        }
+      ],
+      "front": null
+    }
+  },
+  {
+    "why": "a field the shell does not know",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [],
+      "front": null,
+      "selector": "release"
+    }
+  },
+  {
+    "why": "a tab with a field the shell does not know",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [
+        {
+          "id": "home",
+          "title": "Home",
+          "symbol": "house.fill",
+          "count": null,
+          "image": "file:///x.png"
+        }
+      ],
+      "front": null
+    }
+  },
+  {
+    "why": "tabs that are not a list",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": "home",
+      "front": null
+    }
+  },
+  {
+    "why": "no arguments",
+    "command": "set_tabs",
+    "arguments": null
+  },
+  {
+    "why": "a bar for no tab",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "",
+      "levels": [
+        {
+          "id": "list",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "thirteen items",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "x",
+          "subtitle": "",
+          "items": [
+            {
+              "id": "i0",
+              "title": "Item",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            },
+            {
+              "id": "i1",
+              "title": "Item",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            },
+            {
+              "id": "i2",
+              "title": "Item",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            },
+            {
+              "id": "i3",
+              "title": "Item",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            },
+            {
+              "id": "i4",
+              "title": "Item",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            },
+            {
+              "id": "i5",
+              "title": "Item",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            },
+            {
+              "id": "i6",
+              "title": "Item",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            },
+            {
+              "id": "i7",
+              "title": "Item",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            },
+            {
+              "id": "i8",
+              "title": "Item",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            },
+            {
+              "id": "i9",
+              "title": "Item",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            },
+            {
+              "id": "i10",
+              "title": "Item",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            },
+            {
+              "id": "i11",
+              "title": "Item",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            },
+            {
+              "id": "i12",
+              "title": "Item",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            }
+          ],
+          "overflow": [],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "forty-one items in the menu",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [
+            {
+              "id": "m0",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m1",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m2",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m3",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m6",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m7",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m8",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m9",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m10",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m11",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m12",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m13",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m14",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m15",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m16",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m17",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m18",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m19",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m20",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m21",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m22",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m23",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m24",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m25",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m26",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m27",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m28",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m29",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m30",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m31",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m32",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m33",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m34",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m35",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m36",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m37",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m38",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m39",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "m40",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            }
+          ],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "forty-one items in the menu, a submenu's counted",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [
+            {
+              "id": "move",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": [
+                {
+                  "id": "f0",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f1",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f2",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f3",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f4",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f5",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f6",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f7",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f8",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f9",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f10",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f11",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f12",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f13",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f14",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f15",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f16",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f17",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f18",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f19",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f20",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f21",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f22",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f23",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f24",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f25",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f26",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f27",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f28",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f29",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f30",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f31",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f32",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f33",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f34",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f35",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f36",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f37",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f38",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                },
+                {
+                  "id": "f39",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                }
+              ]
+            }
+          ],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "a submenu within a submenu",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [
+            {
+              "id": "move",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": [
+                {
+                  "id": "deeper",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": [
+                    {
+                      "id": "f1",
+                      "title": "More",
+                      "enabled": true,
+                      "checked": false,
+                      "items": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "a submenu item with the id of another in the menu",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [
+            {
+              "id": "archive",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "move",
+              "title": "More",
+              "enabled": true,
+              "checked": false,
+              "items": [
+                {
+                  "id": "archive",
+                  "title": "More",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                }
+              ]
+            }
+          ],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "an item and a menu item with one id",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "x",
+          "subtitle": "",
+          "items": [
+            {
+              "id": "a",
+              "title": "A",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            }
+          ],
+          "overflow": [
+            {
+              "id": "a",
+              "title": "A",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            }
+          ],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "an item with no title",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "x",
+          "subtitle": "",
+          "items": [
+            {
+              "id": "a",
+              "title": "",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            }
+          ],
+          "overflow": [],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "a priority the shell does not know",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "x",
+          "subtitle": "",
+          "items": [
+            {
+              "id": "a",
+              "title": "A",
+              "symbol": "sparkles",
+              "group": "",
+              "priority": "urgent",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            }
+          ],
+          "overflow": [],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "a group that is not an id",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "x",
+          "subtitle": "",
+          "items": [
+            {
+              "id": "a",
+              "title": "A",
+              "symbol": "sparkles",
+              "group": "my group",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true,
+              "placement": "trailing"
+            }
+          ],
+          "overflow": [],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "a colour by name",
+    "command": "set_tint",
+    "arguments": {
+      "accent": "red",
+      "ground": "#ffffff",
+      "sidebar": "#d7e3e8",
+      "dark": true
+    }
+  },
+  {
+    "why": "a colour with alpha",
+    "command": "set_tint",
+    "arguments": {
+      "accent": "#0f766eff",
+      "ground": "#ffffff",
+      "sidebar": "#d7e3e8",
+      "dark": true
+    }
+  },
+  {
+    "why": "a colour that is not hex",
+    "command": "set_tint",
+    "arguments": {
+      "accent": "#0f766g",
+      "ground": "#ffffff",
+      "sidebar": "#d7e3e8",
+      "dark": true
+    }
+  },
+  {
+    "why": "watch with no channel",
+    "command": "watch",
+    "arguments": {}
+  },
+  {
+    "why": "watch with something that is not Tauri's channel",
+    "command": "watch",
+    "arguments": {
+      "events": "__CHANNEL__:1; alert(1)"
+    }
+  },
+  {
+    "why": "watch with a second channel",
+    "command": "watch",
+    "arguments": {
+      "events": "__CHANNEL__:1",
+      "more": "__CHANNEL__:2"
+    }
+  },
+  {
+    "why": "an item at an end the bar does not have",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "x",
+          "subtitle": "",
+          "items": [
+            {
+              "id": "a",
+              "title": "A",
+              "symbol": "sparkles",
+              "placement": "center",
+              "group": "",
+              "priority": "standard",
+              "pinned": false,
+              "enabled": true
+            }
+          ],
+          "overflow": [],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "a tint that does not say whether the page is dark",
+    "command": "set_tint",
+    "arguments": {
+      "accent": "#0f766e",
+      "ground": "#ffffff",
+      "sidebar": "#d7e3e8"
+    }
+  },
+  {
+    "why": "a tab apart from the others, which the contract no longer has",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [],
+      "front": null,
+      "ask": {
+        "id": "search",
+        "title": "Ask",
+        "symbol": "sparkles",
+        "count": null
+      }
+    }
+  },
+  {
+    "why": "a stack with no levels",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "two levels with one id",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "places",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        },
+        {
+          "id": "places",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "nine levels",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "docs",
+      "levels": [
+        {
+          "id": "l0",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        },
+        {
+          "id": "l1",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        },
+        {
+          "id": "l2",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        },
+        {
+          "id": "l3",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        },
+        {
+          "id": "l4",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        },
+        {
+          "id": "l5",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        },
+        {
+          "id": "l6",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        },
+        {
+          "id": "l7",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        },
+        {
+          "id": "l8",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "a level whose id has a slash",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "docs",
+      "levels": [
+        {
+          "id": "folder/a",
+          "title": "x",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "a cover for no tab",
+    "command": "cover",
+    "arguments": {
+      "tab": ""
+    }
+  },
+  {
+    "why": "a cover with a picture of its own",
+    "command": "cover",
+    "arguments": {
+      "tab": "chat",
+      "image": "data:image/png;base64,AAAA"
+    }
+  },
+  {
+    "why": "the bar alone, which the contract no longer has",
+    "command": "set_bar",
+    "arguments": {
+      "tab": "chat",
+      "title": "x",
+      "items": [],
+      "overflow": [],
+      "task": false
+    }
+  },
+  {
+    "why": "the detail column's page setting the tabs",
+    "window": "detail",
+    "command": "set_tabs",
+    "arguments": {
+      "tabs": [],
+      "front": null
+    }
+  },
+  {
+    "why": "the detail column's page taking the main page's watch",
+    "window": "detail",
+    "command": "watch",
+    "arguments": {
+      "events": "__CHANNEL__:1"
+    }
+  },
+  {
+    "why": "the main page speaking for the detail column",
+    "command": "detail_drawn",
+    "arguments": {
+      "tab": "mail",
+      "levels": []
+    }
+  },
+  {
+    "why": "another window speaking for the detail column",
+    "window": "compose-1",
+    "command": "detail_cover",
+    "arguments": {
+      "tab": "mail"
+    }
+  },
+  {
+    "why": "a detail column past the stack's levels",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "mail",
+      "levels": [
+        {
+          "id": "a",
+          "title": "A",
+          "subtitle": "",
+          "items": [],
+          "overflow": [],
+          "task": false
+        }
+      ],
+      "detail": 2,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "a level drawn twice",
+    "window": "detail",
+    "command": "detail_drawn",
+    "arguments": {
+      "tab": "mail",
+      "levels": [
+        "a",
+        "a"
+      ]
+    }
+  },
+  {
+    "why": "a drawn level that is no id",
+    "window": "detail",
+    "command": "detail_drawn",
+    "arguments": {
+      "tab": "mail",
+      "levels": [
+        "a b"
+      ]
+    }
+  },
+  {
+    "why": "a ground that is not hex",
+    "command": "set_tint",
+    "arguments": {
+      "accent": "#0f766e",
+      "ground": "white",
+      "sidebar": "#d7e3e8",
+      "dark": false
+    }
+  },
+  {
+    "why": "a tint without the sidebar's colour",
+    "command": "set_tint",
+    "arguments": {
+      "accent": "#0f766e",
+      "ground": "#ffffff",
+      "dark": false
+    }
+  },
+  {
+    "why": "a stack that does not count what was chosen",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "#platform-dev",
+          "subtitle": "",
+          "items": [
+            {
+              "id": "ask",
+              "title": "Ask",
+              "symbol": "sparkles",
+              "placement": "trailing",
+              "group": "end",
+              "priority": "standard",
+              "pinned": true,
+              "enabled": true
+            },
+            {
+              "id": "account",
+              "title": "Sam Ortiz",
+              "symbol": "person.crop.circle",
+              "group": "account",
+              "priority": "low",
+              "pinned": true,
+              "enabled": true,
+              "placement": "trailing"
+            }
+          ],
+          "overflow": [
+            {
+              "id": "mute",
+              "title": "Mute",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "leave",
+              "title": "Leave",
+              "enabled": false,
+              "checked": false,
+              "items": []
+            }
+          ],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": ""
+    }
+  },
+  {
+    "why": "a sidebar's name with a line break",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "chat",
+      "levels": [
+        {
+          "id": "list",
+          "title": "#platform-dev",
+          "subtitle": "",
+          "items": [
+            {
+              "id": "ask",
+              "title": "Ask",
+              "symbol": "sparkles",
+              "placement": "trailing",
+              "group": "end",
+              "priority": "standard",
+              "pinned": true,
+              "enabled": true
+            },
+            {
+              "id": "account",
+              "title": "Sam Ortiz",
+              "symbol": "person.crop.circle",
+              "group": "account",
+              "priority": "low",
+              "pinned": true,
+              "enabled": true,
+              "placement": "trailing"
+            }
+          ],
+          "overflow": [
+            {
+              "id": "mute",
+              "title": "Mute",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            },
+            {
+              "id": "leave",
+              "title": "Leave",
+              "enabled": false,
+              "checked": false,
+              "items": []
+            }
+          ],
+          "task": false
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": "Show\nSidebar"
+    }
+  },
+  {
+    "why": "a menu with no area",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 0,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Edit",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "a menu far off the page",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 1000000000.0,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Edit",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "five in the strip",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        },
+        {
+          "id": "r4",
+          "title": "React with 🎉",
+          "emoji": "🎉",
+          "symbol": null,
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Edit",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "an item of the strip with an emoji and a symbol",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": "star",
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Edit",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "an item of the strip with neither",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": null,
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Edit",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "an emoji with a line break",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍\n",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Edit",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "a symbol the shell does not have",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Edit",
+          "symbol": "trash.slash.fill",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "a submenu within a submenu",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Edit",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": [
+                {
+                  "id": "m9",
+                  "title": "Deeper",
+                  "symbol": null,
+                  "group": "",
+                  "danger": false,
+                  "enabled": true,
+                  "items": []
+                }
+              ]
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "an id twice, once in a submenu",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Edit",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m0",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "an id in the strip and the menu",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "r0",
+          "title": "Edit",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "an action with no title",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": " ",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "a field the shell does not know",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Edit",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [],
+          "selector": "deleteBackward:"
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "too many actions",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m3",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m4",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m5",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m6",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m8",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m9",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m10",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m11",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m12",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m13",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m14",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m15",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m16",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m17",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m18",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m19",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m20",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m21",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m22",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m23",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m24",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m25",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m26",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m27",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m28",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m29",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m30",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m31",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m32",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m33",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m34",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m35",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m36",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m37",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m38",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m39",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m40",
+          "title": "Action",
+          "symbol": null,
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "the main window's menu from the detail column",
+    "command": "menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Edit",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    },
+    "window": "detail"
+  },
+  {
+    "why": "the detail column's menu from the main window",
+    "command": "detail_menu",
+    "arguments": {
+      "at": {
+        "x": 0,
+        "y": 212.5,
+        "width": 402,
+        "height": 64
+      },
+      "strip": [
+        {
+          "id": "r0",
+          "title": "React with 👍",
+          "emoji": "👍",
+          "symbol": null,
+          "chosen": true
+        },
+        {
+          "id": "r1",
+          "title": "React with 👀",
+          "emoji": "👀",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r2",
+          "title": "React with ✅",
+          "emoji": "✅",
+          "symbol": null,
+          "chosen": false
+        },
+        {
+          "id": "r3",
+          "title": "Add Reaction",
+          "emoji": "",
+          "symbol": "face.smiling",
+          "chosen": false
+        }
+      ],
+      "items": [
+        {
+          "id": "m0",
+          "title": "Edit",
+          "symbol": "pencil",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m1",
+          "title": "Pin to Conversation",
+          "symbol": "pin",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m2",
+          "title": "Remind Me",
+          "symbol": "bell",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": [
+            {
+              "id": "m3",
+              "title": "In 20 Minutes",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m4",
+              "title": "In an Hour",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            },
+            {
+              "id": "m5",
+              "title": "Custom…",
+              "symbol": null,
+              "group": "",
+              "danger": false,
+              "enabled": true,
+              "items": []
+            }
+          ]
+        },
+        {
+          "id": "m6",
+          "title": "Copy Link",
+          "symbol": "link",
+          "group": "",
+          "danger": false,
+          "enabled": true,
+          "items": []
+        },
+        {
+          "id": "m7",
+          "title": "Delete",
+          "symbol": "trash",
+          "group": "g1",
+          "danger": true,
+          "enabled": true,
+          "items": []
+        }
+      ]
+    }
+  },
+  {
+    "why": "a shortcut given twice",
+    "command": "main_menu",
+    "arguments": {
+      "parts": [
+        {
+          "place": "own",
+          "title": "Apps",
+          "items": [
+            {
+              "id": "a",
+              "title": "A",
+              "shortcut": "Meta+1",
+              "group": "",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": []
+            },
+            {
+              "id": "b",
+              "title": "B",
+              "shortcut": "Meta+1",
+              "group": "",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "why": "a shortcut the menu bar cannot take",
+    "command": "main_menu",
+    "arguments": {
+      "parts": [
+        {
+          "place": "own",
+          "title": "Apps",
+          "items": [
+            {
+              "id": "a",
+              "title": "A",
+              "shortcut": "Meta+Enter",
+              "group": "",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "why": "a menu of its own with no name",
+    "command": "main_menu",
+    "arguments": {
+      "parts": [
+        {
+          "place": "own",
+          "title": "",
+          "items": [
+            {
+              "id": "a",
+              "title": "A",
+              "shortcut": null,
+              "group": "",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "why": "a name for what is added to the system's File menu",
+    "command": "main_menu",
+    "arguments": {
+      "parts": [
+        {
+          "place": "file",
+          "title": "File",
+          "items": [
+            {
+              "id": "a",
+              "title": "A",
+              "shortcut": null,
+              "group": "",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "why": "a submenu within a submenu",
+    "command": "main_menu",
+    "arguments": {
+      "parts": [
+        {
+          "place": "own",
+          "title": "Apps",
+          "items": [
+            {
+              "id": "a",
+              "title": "A",
+              "shortcut": null,
+              "group": "",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": [
+                {
+                  "id": "b",
+                  "title": "B",
+                  "shortcut": null,
+                  "group": "",
+                  "enabled": true,
+                  "checked": false,
+                  "inList": false,
+                  "items": [
+                    {
+                      "id": "c",
+                      "title": "C",
+                      "shortcut": null,
+                      "group": "",
+                      "enabled": true,
+                      "checked": false,
+                      "inList": false,
+                      "items": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "why": "a place the system has no part for",
+    "command": "main_menu",
+    "arguments": {
+      "parts": [
+        {
+          "place": "edit",
+          "title": "Apps",
+          "items": [
+            {
+              "id": "a",
+              "title": "A",
+              "shortcut": null,
+              "group": "",
+              "enabled": true,
+              "checked": false,
+              "inList": false,
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "why": "the main window's menu bar from the detail column",
+    "window": "detail",
+    "command": "main_menu",
+    "arguments": {
+      "parts": []
+    }
+  },
+  {
+    "why": "Go To from the detail column",
+    "window": "detail",
+    "command": "go_to",
+    "arguments": {
+      "open": true,
+      "text": "pla",
+      "label": "Go to or search",
+      "placeholder": "Go to a conversation, person or search",
+      "sections": [
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "container:c1",
+              "title": "#platform-dev",
+              "detail": "Engineering",
+              "symbol": "number"
+            },
+            {
+              "id": "person:p2",
+              "title": "Platon Ivanov",
+              "detail": "",
+              "symbol": "person.crop.circle"
+            },
+            {
+              "id": "object:m3",
+              "title": "Platform plan",
+              "detail": "Design",
+              "symbol": "doc"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "search-all",
+              "title": "Search everything for “pla”",
+              "detail": "",
+              "symbol": "magnifyingglass"
+            }
+          ]
+        }
+      ],
+      "defaultRow": "container:c1",
+      "finding": true
+    }
+  },
+  {
+    "why": "a default that is none of the rows",
+    "command": "go_to",
+    "arguments": {
+      "open": true,
+      "text": "pla",
+      "label": "Go to or search",
+      "placeholder": "Go to a conversation, person or search",
+      "sections": [
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "container:c1",
+              "title": "#platform-dev",
+              "detail": "Engineering",
+              "symbol": "number"
+            },
+            {
+              "id": "person:p2",
+              "title": "Platon Ivanov",
+              "detail": "",
+              "symbol": "person.crop.circle"
+            },
+            {
+              "id": "object:m3",
+              "title": "Platform plan",
+              "detail": "Design",
+              "symbol": "doc"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "search-all",
+              "title": "Search everything for “pla”",
+              "detail": "",
+              "symbol": "magnifyingglass"
+            }
+          ]
+        }
+      ],
+      "defaultRow": "object:zz",
+      "finding": true
+    }
+  },
+  {
+    "why": "two rows with one id",
+    "command": "go_to",
+    "arguments": {
+      "open": true,
+      "text": "pla",
+      "label": "Go to or search",
+      "placeholder": "Go to a conversation, person or search",
+      "sections": [
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "container:c1",
+              "title": "#platform-dev",
+              "detail": "Engineering",
+              "symbol": "number"
+            },
+            {
+              "id": "person:p2",
+              "title": "Platon Ivanov",
+              "detail": "",
+              "symbol": "person.crop.circle"
+            },
+            {
+              "id": "object:m3",
+              "title": "Platform plan",
+              "detail": "Design",
+              "symbol": "doc"
+            },
+            {
+              "id": "container:c1",
+              "title": "#platform-dev",
+              "detail": "Engineering",
+              "symbol": "number"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "search-all",
+              "title": "Search everything for “pla”",
+              "detail": "",
+              "symbol": "magnifyingglass"
+            }
+          ]
+        }
+      ],
+      "defaultRow": "container:c1",
+      "finding": true
+    }
+  },
+  {
+    "why": "a symbol not on the list",
+    "command": "go_to",
+    "arguments": {
+      "open": true,
+      "text": "pla",
+      "label": "Go to or search",
+      "placeholder": "Go to a conversation, person or search",
+      "sections": [
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "container:c1",
+              "title": "#platform-dev",
+              "detail": "Engineering",
+              "symbol": "trash.fill"
+            },
+            {
+              "id": "person:p2",
+              "title": "Platon Ivanov",
+              "detail": "",
+              "symbol": "person.crop.circle"
+            },
+            {
+              "id": "object:m3",
+              "title": "Platform plan",
+              "detail": "Design",
+              "symbol": "doc"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "search-all",
+              "title": "Search everything for “pla”",
+              "detail": "",
+              "symbol": "magnifyingglass"
+            }
+          ]
+        }
+      ],
+      "defaultRow": "container:c1",
+      "finding": true
+    }
+  },
+  {
+    "why": "a row with no title",
+    "command": "go_to",
+    "arguments": {
+      "open": true,
+      "text": "pla",
+      "label": "Go to or search",
+      "placeholder": "Go to a conversation, person or search",
+      "sections": [
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "container:c1",
+              "title": " ",
+              "detail": "Engineering",
+              "symbol": "number"
+            },
+            {
+              "id": "person:p2",
+              "title": "Platon Ivanov",
+              "detail": "",
+              "symbol": "person.crop.circle"
+            },
+            {
+              "id": "object:m3",
+              "title": "Platform plan",
+              "detail": "Design",
+              "symbol": "doc"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "search-all",
+              "title": "Search everything for “pla”",
+              "detail": "",
+              "symbol": "magnifyingglass"
+            }
+          ]
+        }
+      ],
+      "defaultRow": "container:c1",
+      "finding": true
+    }
+  },
+  {
+    "why": "words with a control character",
+    "command": "go_to",
+    "arguments": {
+      "open": true,
+      "text": "pla\u0007",
+      "label": "Go to or search",
+      "placeholder": "Go to a conversation, person or search",
+      "sections": [
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "container:c1",
+              "title": "#platform-dev",
+              "detail": "Engineering",
+              "symbol": "number"
+            },
+            {
+              "id": "person:p2",
+              "title": "Platon Ivanov",
+              "detail": "",
+              "symbol": "person.crop.circle"
+            },
+            {
+              "id": "object:m3",
+              "title": "Platform plan",
+              "detail": "Design",
+              "symbol": "doc"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "search-all",
+              "title": "Search everything for “pla”",
+              "detail": "",
+              "symbol": "magnifyingglass"
+            }
+          ]
+        }
+      ],
+      "defaultRow": "container:c1",
+      "finding": true
+    }
+  },
+  {
+    "why": "five sections",
+    "command": "go_to",
+    "arguments": {
+      "open": true,
+      "text": "pla",
+      "label": "Go to or search",
+      "placeholder": "Go to a conversation, person or search",
+      "sections": [
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "r0",
+              "title": "x",
+              "detail": "",
+              "symbol": "doc"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "r1",
+              "title": "x",
+              "detail": "",
+              "symbol": "doc"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "r2",
+              "title": "x",
+              "detail": "",
+              "symbol": "doc"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "r3",
+              "title": "x",
+              "detail": "",
+              "symbol": "doc"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "r4",
+              "title": "x",
+              "detail": "",
+              "symbol": "doc"
+            }
+          ]
+        }
+      ],
+      "defaultRow": "r0",
+      "finding": true
+    }
+  },
+  {
+    "why": "a field Go To does not have",
+    "command": "go_to",
+    "arguments": {
+      "open": true,
+      "text": "pla",
+      "label": "Go to or search",
+      "placeholder": "Go to a conversation, person or search",
+      "sections": [
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "container:c1",
+              "title": "#platform-dev",
+              "detail": "Engineering",
+              "symbol": "number"
+            },
+            {
+              "id": "person:p2",
+              "title": "Platon Ivanov",
+              "detail": "",
+              "symbol": "person.crop.circle"
+            },
+            {
+              "id": "object:m3",
+              "title": "Platform plan",
+              "detail": "Design",
+              "symbol": "doc"
+            }
+          ]
+        },
+        {
+          "title": "",
+          "rows": [
+            {
+              "id": "search-all",
+              "title": "Search everything for “pla”",
+              "detail": "",
+              "symbol": "magnifyingglass"
+            }
+          ]
+        }
+      ],
+      "defaultRow": "container:c1",
+      "finding": true,
+      "anchor": "ask"
+    }
+  },
+  {
+    "why": "a scan with no title",
+    "command": "scan",
+    "arguments": {
+      "title": "",
+      "hint": "Hold your phone up to the code.",
+      "byHand": "Enter the details by hand"
+    }
+  },
+  {
+    "why": "a scan's words holding a control character",
+    "command": "scan",
+    "arguments": {
+      "title": "Scan a code",
+      "hint": "Hold\u0007 it up",
+      "byHand": "Enter the details by hand"
+    }
+  },
+  {
+    "why": "a sheet with no screens",
+    "window": "settings",
+    "command": "sheet_stack",
+    "arguments": {
+      "levels": []
+    }
+  },
+  {
+    "why": "a sheet's screen twice",
+    "window": "settings",
+    "command": "sheet_stack",
+    "arguments": {
+      "levels": [
+        {
+          "id": "settings",
+          "title": "Settings"
+        },
+        {
+          "id": "settings",
+          "title": "Settings"
+        }
+      ]
+    }
+  },
+  {
+    "why": "more screens than a sheet holds",
+    "window": "settings",
+    "command": "sheet_stack",
+    "arguments": {
+      "levels": [
+        {
+          "id": "s0",
+          "title": "Settings"
+        },
+        {
+          "id": "s1",
+          "title": "Settings"
+        },
+        {
+          "id": "s2",
+          "title": "Settings"
+        },
+        {
+          "id": "s3",
+          "title": "Settings"
+        },
+        {
+          "id": "s4",
+          "title": "Settings"
+        }
+      ]
+    }
+  },
+  {
+    "why": "a field a sheet's cover does not have",
+    "window": "settings",
+    "command": "sheet_cover",
+    "arguments": {
+      "tab": "settings"
+    }
+  },
+  {
+    "why": "a photo picker that may give nothing",
+    "command": "pick_photos",
+    "arguments": {
+      "limit": 0
+    }
+  },
+  {
+    "why": "a photo picker that may give more than a message attaches",
+    "command": "pick_photos",
+    "arguments": {
+      "limit": 21
+    }
+  },
+  {
+    "why": "a photo picker from the Settings sheet",
+    "window": "settings",
+    "command": "pick_photos",
+    "arguments": {
+      "limit": 1
+    }
+  },
+  {
+    "why": "a photo with no name",
+    "command": "take_photo",
+    "arguments": {
+      "name": ""
+    }
+  },
+  {
+    "why": "a photo's name that is a path",
+    "command": "take_photo",
+    "arguments": {
+      "name": "../Photo"
+    }
+  },
+  {
+    "why": "a photo's name that would hide the file",
+    "command": "take_photo",
+    "arguments": {
+      "name": ".Photo"
+    }
+  },
+  {
+    "why": "a mail being written asking for push, which is the main page's to ask",
+    "window": "compose-1",
+    "command": "register_push",
+    "arguments": {}
+  },
+  {
+    "why": "push asked for with arguments it does not take",
+    "command": "register_push",
+    "arguments": {
+      "token": "a1b2"
+    }
+  },
+  {
+    "why": "a row's swipe held by the detail column's page, which has no rows that swipe",
+    "window": "detail",
+    "command": "hold_swipe",
+    "arguments": {
+      "held": true
+    }
+  },
+  {
+    "why": "a row's swipe held without saying whether",
+    "command": "hold_swipe",
+    "arguments": {}
+  },
+  {
+    "why": "a row's swipe held with what it does not take",
+    "command": "hold_swipe",
+    "arguments": {
+      "held": true,
+      "row": "m1"
+    }
+  },
+  {
+    "why": "a subtitle on two lines",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "docs",
+      "levels": [
+        {
+          "id": "item.0193a7c2-5b1e-7c3a-9f00-1d2e3f405199",
+          "title": "Release plan",
+          "subtitle": "Suggesting\nchanges",
+          "items": [],
+          "overflow": [
+            {
+              "id": "suggest",
+              "title": "Suggest Changes",
+              "enabled": true,
+              "checked": true,
+              "items": []
+            },
+            {
+              "id": "rename",
+              "title": "Rename",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            }
+          ],
+          "task": true
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "a submenu checked",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "docs",
+      "levels": [
+        {
+          "id": "item.0193a7c2-5b1e-7c3a-9f00-1d2e3f405199",
+          "title": "Release plan",
+          "subtitle": "Suggesting",
+          "items": [],
+          "overflow": [
+            {
+              "id": "move",
+              "title": "Move To",
+              "enabled": true,
+              "checked": true,
+              "items": [
+                {
+                  "id": "inbox",
+                  "title": "Inbox",
+                  "enabled": true,
+                  "checked": false,
+                  "items": []
+                }
+              ]
+            }
+          ],
+          "task": true
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "a level without a subtitle",
+    "command": "set_stack",
+    "arguments": {
+      "tab": "docs",
+      "levels": [
+        {
+          "id": "item.0193a7c2-5b1e-7c3a-9f00-1d2e3f405199",
+          "title": "Release plan",
+          "items": [],
+          "overflow": [
+            {
+              "id": "suggest",
+              "title": "Suggest Changes",
+              "enabled": true,
+              "checked": true,
+              "items": []
+            },
+            {
+              "id": "rename",
+              "title": "Rename",
+              "enabled": true,
+              "checked": false,
+              "items": []
+            }
+          ],
+          "task": true
+        }
+      ],
+      "detail": null,
+      "nothing": "",
+      "chosen": 0,
+      "sidebar": ""
+    }
+  },
+  {
+    "why": "undo said by the detail column's page with the main page's command",
+    "window": "detail",
+    "command": "set_undo",
+    "arguments": {
+      "canUndo": true,
+      "canRedo": false,
+      "undo": "Undo",
+      "redo": "Redo",
+      "cancel": "Cancel"
+    }
+  },
+  {
+    "why": "undo said by the main page with the detail column's command",
+    "command": "detail_set_undo",
+    "arguments": {
+      "canUndo": true,
+      "canRedo": false,
+      "undo": "Undo",
+      "redo": "Redo",
+      "cancel": "Cancel"
+    }
+  },
+  {
+    "why": "undo said without whether there is something to redo",
+    "command": "set_undo",
+    "arguments": {
+      "canUndo": true
+    }
+  },
+  {
+    "why": "undo without the words of the shake's question",
+    "command": "set_undo",
+    "arguments": {
+      "canUndo": true,
+      "canRedo": false,
+      "undo": "",
+      "redo": "Redo",
+      "cancel": "Cancel"
+    }
+  },
+  {
+    "why": "a share naming a path, not a copy's id",
+    "command": "share_file",
+    "arguments": {
+      "id": "../Scribant Picked",
+      "at": {
+        "x": 16.0,
+        "y": 300.0,
+        "width": 120.0,
+        "height": 44.0
+      }
+    }
+  },
+  {
+    "why": "a share that points at nothing",
+    "command": "share_file",
+    "arguments": {
+      "id": "0193a7c2-5b1e-7c3a-9f00-1d2e3f405162",
+      "at": {
+        "x": 16.0,
+        "y": 300.0,
+        "width": 0.0,
+        "height": 44.0
+      }
+    }
+  },
+  {
+    "why": "a share from the main page with the detail column's command",
+    "command": "detail_share_file",
+    "arguments": {
+      "id": "0193a7c2-5b1e-7c3a-9f00-1d2e3f405162",
+      "at": {
+        "x": 16.0,
+        "y": 300.0,
+        "width": 120.0,
+        "height": 44.0
+      }
+    }
+  },
+  {
+    "why": "a share from the detail column's page with the main page's command",
+    "window": "detail",
+    "command": "share_file",
+    "arguments": {
+      "id": "0193a7c2-5b1e-7c3a-9f00-1d2e3f405162",
+      "at": {
+        "x": 16.0,
+        "y": 300.0,
+        "width": 120.0,
+        "height": 44.0
+      }
+    }
+  }
+]

@@ -1,0 +1,36 @@
+/* The org switcher's popover: the person and the current org above the menu. */
+
+.cl-org-switcher {
+  min-inline-size: min(18em, 90vw);
+  max-inline-size: 90vw;
+}
+
+.cl-org-switcher-who {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+  padding: calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 0.7);
+  margin-block-end: calc(var(--cl-gap) * 0.4);
+  border-block-end: 1px solid var(--cl-separator);
+}
+
+.cl-org-switcher-lines {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-org-switcher-name {
+  overflow: hidden;
+  font-weight: var(--cl-strong-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-org-switcher-status {
+  overflow: hidden;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

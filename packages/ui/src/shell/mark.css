@@ -1,0 +1,10 @@
+/* Scribant's mark (decision 0165): the wordmark's dart, in the sash's indigo and gold, the same in
+   every theme, as the icon and the wordmark are. Its size is its container's. */
+
+.cl-mark-first {
+  fill: var(--cl-brand-indigo);
+}
+
+.cl-mark-second {
+  fill: var(--cl-brand-gold);
+}

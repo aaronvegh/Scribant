@@ -1,0 +1,43 @@
+/* Mail's screen. Every colour, font, radius and spacing value is a token, or a multiple or mix
+   of tokens; the rest is layout. */
+
+.cl-mail {
+  display: grid;
+  grid-template-columns: minmax(200px, 240px) minmax(280px, 380px) minmax(0, 1fr);
+  block-size: 100%;
+  min-block-size: 0;
+  background: var(--cl-tile);
+}
+
+.cl-mail-narrow {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Two panes, on an iPhone wide enough for them: the list and the conversation (decision 0123). */
+.cl-mail-pair {
+  grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+}
+
+.cl-mail-nav,
+.cl-mail-list,
+.cl-mail-reader {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.cl-mail-nav,
+.cl-mail-list {
+  border-inline-end: 1px solid var(--cl-separator);
+}
+
+.cl-mail-placeholder {
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  padding: calc(var(--cl-gap) * 2);
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  text-align: center;
+}

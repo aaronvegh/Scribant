@@ -1,0 +1,826 @@
+/* The Issues app's screen, after `phase-2-issues.png` and its triage and board mockups. Every colour, font, radius and spacing
+   value is a token, or a multiple or mix of tokens; the rest is layout. */
+
+.cl-issues {
+  display: grid;
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) minmax(340px, 420px);
+  block-size: 100%;
+  min-block-size: 0;
+  background: var(--cl-tile);
+  font-family: var(--cl-body-font);
+}
+
+.cl-issues-narrow {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Two panes, on an iPhone wide enough for them: the issues and the one chosen (decision 0123). */
+.cl-issues-pair {
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+}
+
+.cl-issues-nav,
+.cl-issues-list,
+.cl-issues-detail {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.cl-issues-nav,
+.cl-issues-list {
+  border-inline-end: 1px solid var(--cl-separator);
+}
+
+.cl-issues-nav-pane {
+  block-size: 100%;
+}
+
+.cl-issues-nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.6);
+  padding: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-issues-nav-title {
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-body-size) * 1.3);
+  font-weight: var(--cl-heading-weight);
+}
+
+/* The list: its title, how it is shown, and its filters, over the issues. */
+.cl-issues-list-pane {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+.cl-issues-list-top {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.7);
+  padding: var(--cl-gap) calc(var(--cl-gap) * 1.2) calc(var(--cl-gap) * 0.7);
+}
+
+.cl-issues-list-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-issues-list-title {
+  margin: 0;
+  color: var(--cl-ink);
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-title-size) * 0.75);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+}
+
+.cl-issues-list-search {
+  flex: 1 1 10rem;
+  max-inline-size: 16rem;
+  margin-inline-start: auto;
+}
+
+.cl-issues-milestone {
+  max-inline-size: 28rem;
+}
+
+.cl-issues-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-issues-list-body {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  padding: 0 calc(var(--cl-gap) * 0.6) var(--cl-gap);
+}
+
+.cl-issues-key {
+  color: var(--cl-muted);
+  font-family: var(--cl-mono-font);
+  font-size: var(--cl-small-size);
+  white-space: nowrap;
+}
+
+.cl-issues-row-title {
+  display: block;
+  color: var(--cl-ink);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-issues-row-component {
+  display: block;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-issues-nobody {
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  color: var(--cl-faint);
+}
+
+/* The board: a column for each status, its issues as cards. */
+.cl-issues-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--cl-gap);
+  padding: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 0.6);
+}
+
+.cl-issues-board-column {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.6);
+  min-inline-size: 0;
+  padding: calc(var(--cl-gap) * 0.6);
+  border-radius: var(--cl-radius);
+  background: var(--cl-chip);
+}
+
+.cl-issues-board-heading {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+  margin: 0;
+  color: var(--cl-ink);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-issues-board-count {
+  color: var(--cl-muted);
+}
+
+.cl-issues-board-empty {
+  margin: 0;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-issues-cards {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-issues-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.35);
+  inline-size: 100%;
+  padding: calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 0.7);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  color: var(--cl-ink);
+  font: inherit;
+  text-align: start;
+  cursor: default;
+}
+
+.cl-issues-card[data-selected] {
+  border-color: var(--cl-accent);
+  box-shadow: 0 0 0 1px var(--cl-accent);
+}
+
+.cl-issues-card:focus-visible {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: 2px;
+}
+
+.cl-issues-card-title {
+  font-size: var(--cl-body-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-issues-card-foot {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-issues-card-gap {
+  flex: 1;
+}
+
+/* The issue chosen. */
+.cl-issues-detail-pane {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+}
+
+.cl-issues-detail-scroll {
+  flex: 1;
+  min-block-size: 0;
+  overflow: auto;
+  padding: calc(var(--cl-gap) * 1.2);
+}
+
+.cl-issues-detail-marks {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+}
+
+.cl-issues-detail-title {
+  margin: calc(var(--cl-gap) * 0.5) 0 var(--cl-gap);
+  color: var(--cl-ink);
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-title-size) * 0.7);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+  line-height: 1.2;
+}
+
+.cl-issues-detail-banner {
+  margin-block-end: var(--cl-gap);
+}
+
+.cl-issues-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(var(--cl-gap) * 0.7) var(--cl-gap);
+  padding: calc(var(--cl-gap) * 0.8);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+}
+
+.cl-issues-field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.3);
+}
+
+.cl-issues-field-label {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-issues-assignee {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.4);
+  min-block-size: 2rem;
+  color: var(--cl-ink);
+}
+
+.cl-issues-nobody-text {
+  color: var(--cl-muted);
+}
+
+.cl-issues-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.5);
+  margin-block: var(--cl-gap);
+}
+
+.cl-issues-description {
+  color: var(--cl-ink);
+  line-height: 1.5;
+}
+
+.cl-issues-section-heading {
+  margin: calc(var(--cl-gap) * 1.2) 0 calc(var(--cl-gap) * 0.5);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cl-issues-events {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-issues-event {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 calc(var(--cl-gap) * 0.5);
+  color: var(--cl-ink);
+  font-size: var(--cl-small-size);
+}
+
+.cl-issues-event-text {
+  flex: 1;
+}
+
+.cl-issues-event-time {
+  color: var(--cl-muted);
+}
+
+.cl-issues-comment-box {
+  padding: calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 1.2) calc(var(--cl-gap) * 1.2);
+}
+
+.cl-issues-nav-file {
+  padding: 0 calc(var(--cl-gap) * 0.8) calc(var(--cl-gap) * 0.6);
+}
+
+.cl-issues-nav-file > .cl-button {
+  inline-size: 100%;
+}
+
+.cl-issues-nav-top > .cl-field {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.cl-issues-quiet,
+.cl-issues-empty,
+.cl-issues-pending {
+  margin: 0;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-issues-empty {
+  padding: calc(var(--cl-gap) * 2) calc(var(--cl-gap) * 1.2);
+  font-size: var(--cl-body-size);
+  text-align: center;
+}
+
+.cl-issues-row-title[data-pending] {
+  color: var(--cl-muted);
+}
+
+/* Before there is a list: what Issues is, and the button to make one. */
+.cl-issues-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--cl-gap);
+  block-size: 100%;
+  padding: calc(var(--cl-gap) * 2);
+  background: var(--cl-tile);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  text-align: center;
+}
+
+.cl-issues-start-title {
+  margin: 0;
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-body-size) * 1.4);
+  font-weight: var(--cl-heading-weight);
+}
+
+.cl-issues-start-body {
+  max-inline-size: 36em;
+  margin: 0;
+  color: var(--cl-muted);
+  line-height: 1.5;
+}
+
+/* Comments: who wrote each and when, over what they wrote. */
+.cl-issues-comment-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-issues-comment {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.3);
+  color: var(--cl-ink);
+  line-height: 1.5;
+}
+
+.cl-issues-comment[data-pending] {
+  opacity: 0.7;
+}
+
+.cl-issues-comment-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+  font-size: var(--cl-small-size);
+}
+
+.cl-issues-comment-author {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-issues-comment-more {
+  margin-inline-start: auto;
+}
+
+/* The sheets' forms. */
+.cl-issues-form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 1.2);
+  min-inline-size: min(520px, 80vw);
+}
+
+.cl-issues-form > p {
+  margin: 0;
+}
+
+.cl-issues-form-description {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-issues-form-label {
+  padding: 0;
+  color: var(--cl-ink);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-issues-form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--cl-gap) * 0.5);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.cl-issues-form-rows {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.5);
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-issues-form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-issues-form-row > .cl-field:first-child {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.cl-issues-milestone-row > .cl-checkbox {
+  padding-block-end: calc(var(--cl-gap) * 0.4);
+}
+
+/* The app's wrapper round the issue open: where files are dropped to attach them. */
+.cl-issues-detail-area {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+}
+
+.cl-issues-detail-area > .cl-issues-detail-pane {
+  flex: 1;
+  min-block-size: 0;
+}
+
+/* The tickets that report an issue (decision 0106). */
+.cl-issues-reports-count {
+  margin: 0 0 calc(var(--cl-gap) * 0.6);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-issues-reports-count[data-waiting] {
+  color: var(--cl-ink);
+  font-size: var(--cl-body-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-issues-report-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-issues-report {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-issues-report-who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-issues-report-name {
+  color: var(--cl-ink);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-issues-report-open {
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cl-radius-small);
+  background: none;
+  font: inherit;
+  font-weight: var(--cl-strong-weight);
+  text-align: start;
+  cursor: default;
+}
+
+.cl-issues-report-open[data-hovered] {
+  text-decoration: underline;
+}
+
+.cl-issues-report-open[data-focus-visible] {
+  outline: 2px solid var(--cl-ring);
+  outline-offset: 2px;
+}
+
+.cl-issues-report-ticket {
+  color: var(--cl-muted);
+  font-family: var(--cl-mono-font);
+  font-size: var(--cl-small-size);
+}
+
+/* On the iPhone (the shell's compact width): the table's rows as cards, with the title across
+   and the rest around it, and the board's columns one under another, as a grouped list. */
+@media (max-width: 699px) {
+  .cl-issues-list-body .cl-table,
+  .cl-issues-list-body .cl-table-body {
+    display: block;
+  }
+
+  .cl-issues-list-body .cl-table-header {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .cl-issues-list-body .cl-table-row {
+    display: grid;
+    grid-template-areas:
+      "key key who"
+      "title title title"
+      "status severity .";
+    grid-template-columns: auto auto 1fr;
+    gap: calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.6);
+    align-items: center;
+    padding: calc(var(--cl-gap) * 0.9) calc(var(--cl-gap) * 1.2);
+    border-block-end: 1px solid var(--cl-separator);
+  }
+
+  .cl-issues-list-body .cl-table-cell {
+    display: block;
+    padding: 0;
+    border: none;
+  }
+
+  .cl-issues-list-body .cl-table-cell:nth-child(1) {
+    grid-area: key;
+  }
+
+  .cl-issues-list-body .cl-table-cell:nth-child(2) {
+    grid-area: title;
+  }
+
+  .cl-issues-list-body .cl-table-cell:nth-child(3) {
+    grid-area: status;
+  }
+
+  .cl-issues-list-body .cl-table-cell:nth-child(4) {
+    grid-area: severity;
+  }
+
+  .cl-issues-list-body .cl-table-cell:nth-child(5) {
+    grid-area: who;
+    justify-self: end;
+  }
+
+  .cl-issues-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 699px) {
+  .cl-issues-list-body .cl-table-row .cl-table-cell {
+    block-size: auto;
+    min-block-size: 0;
+  }
+}
+
+/* In iOS's stack the list is always narrow, whatever the screen's width: on an iPad or the Duo
+   it is a panel of its own (decision 0131). Its rows are cards there too. */
+.cl-issues-list-pane[data-stacked] .cl-issues-list-body .cl-table,
+.cl-issues-list-pane[data-stacked] .cl-issues-list-body .cl-table-body {
+  display: block;
+}
+
+.cl-issues-list-pane[data-stacked] .cl-issues-list-body .cl-table-header {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.cl-issues-list-pane[data-stacked] .cl-issues-list-body .cl-table-row {
+  display: grid;
+  grid-template-areas:
+    "key key who"
+    "title title title"
+    "status severity .";
+  grid-template-columns: auto auto 1fr;
+  gap: calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.6);
+  align-items: center;
+  padding: calc(var(--cl-gap) * 0.9) calc(var(--cl-gap) * 1.2);
+  border-block-end: 1px solid var(--cl-separator);
+}
+
+.cl-issues-list-pane[data-stacked] .cl-issues-list-body .cl-table-cell {
+  display: block;
+  padding: 0;
+  border: none;
+}
+
+.cl-issues-list-pane[data-stacked] .cl-issues-list-body .cl-table-cell:nth-child(1) {
+  grid-area: key;
+}
+
+.cl-issues-list-pane[data-stacked] .cl-issues-list-body .cl-table-cell:nth-child(2) {
+  grid-area: title;
+}
+
+.cl-issues-list-pane[data-stacked] .cl-issues-list-body .cl-table-cell:nth-child(3) {
+  grid-area: status;
+}
+
+.cl-issues-list-pane[data-stacked] .cl-issues-list-body .cl-table-cell:nth-child(4) {
+  grid-area: severity;
+}
+
+.cl-issues-list-pane[data-stacked] .cl-issues-list-body .cl-table-cell:nth-child(5) {
+  grid-area: who;
+  justify-self: end;
+}
+
+.cl-issues-list-pane[data-stacked] .cl-issues-board {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cl-issues-list-pane[data-stacked] .cl-issues-list-body .cl-table-row .cl-table-cell {
+  block-size: auto;
+  min-block-size: 0;
+}
+
+/* Under touch (decision 0132), iOS's list, as Chat's and Mail's: the lists' places at the layout
+   margin; over the issues, the search field across the width, then how they are laid out; and a
+   milestone's board as a list grouped by status, the columns' headings in the theme's own type
+   and the cards as rows from edge to edge, with a line between them. */
+:root[data-idiom="touch"] .cl-issues-nav-top {
+  padding: calc(var(--cl-gap) * 0.4) var(--cl-margin);
+}
+
+:root[data-idiom="touch"] .cl-issues-list-top {
+  gap: calc(var(--cl-gap) * 0.8);
+  padding: calc(var(--cl-gap) * 0.4) var(--cl-margin) calc(var(--cl-gap) * 0.6);
+}
+
+:root[data-idiom="touch"] .cl-issues-list-heading {
+  flex-direction: column-reverse;
+  align-items: stretch;
+}
+
+:root[data-idiom="touch"] .cl-issues-list-search {
+  flex: none;
+  max-inline-size: none;
+  margin: 0;
+}
+
+:root[data-idiom="touch"] .cl-issues-milestone {
+  max-inline-size: none;
+}
+
+:root[data-idiom="touch"] .cl-issues-list-body {
+  padding: 0 0 calc(var(--cl-gap) * 1.6);
+}
+
+:root[data-idiom="touch"] .cl-issues-board {
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--cl-gap) * 1.2);
+  padding: 0;
+}
+
+:root[data-idiom="touch"] .cl-issues-board-column {
+  gap: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+:root[data-idiom="touch"] .cl-issues-board-heading {
+  padding: calc(var(--cl-gap) * 0.4) var(--cl-margin) calc(var(--cl-gap) * 0.2);
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-body-size) * 1.12);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+}
+
+:root[data-idiom="touch"] .cl-issues-board-empty {
+  padding: 0 var(--cl-margin);
+}
+
+:root[data-idiom="touch"] .cl-issues-cards {
+  gap: 0;
+}
+
+:root[data-idiom="touch"] .cl-issues-cards > li + li {
+  border-block-start: 1px solid var(--cl-separator);
+  margin-inline-start: var(--cl-margin);
+}
+
+:root[data-idiom="touch"] .cl-issues-card {
+  padding: calc(var(--cl-gap) * 0.8) var(--cl-margin);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+:root[data-idiom="touch"] .cl-issues-cards > li + li .cl-issues-card {
+  padding-inline-start: 0;
+}
+
+:root[data-idiom="touch"] .cl-issues-card:active {
+  background: var(--cl-chip);
+}
+
+:root[data-idiom="touch"] .cl-issues-card[data-selected] {
+  background: var(--cl-accent-soft);
+  box-shadow: none;
+}
+
+/* An issue starts at the layout margin, where the system's bar titles start. */
+:root[data-idiom="touch"] .cl-issues-detail-scroll {
+  padding: calc(var(--cl-gap) * 1.2) var(--cl-margin);
+}
+
+/* Under touch, where the rows are cards (on the iPhone, and in iOS's stack), they run from edge
+   to edge at the layout margin, with a line between them from where their words start, as iOS's
+   list has it. */
+:root[data-idiom="touch"] .cl-issues-list-pane[data-stacked] .cl-issues-list-body .cl-table-row {
+  position: relative;
+  padding-inline: var(--cl-margin);
+  border-block-end: none;
+}
+
+:root[data-idiom="touch"] .cl-issues-list-pane[data-stacked] .cl-issues-list-body .cl-table-row + .cl-table-row::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--cl-margin) 0;
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+@media (max-width: 699px) {
+  :root[data-idiom="touch"] .cl-issues-list-body .cl-table-row {
+    position: relative;
+    padding-inline: var(--cl-margin);
+    border-block-end: none;
+  }
+
+  :root[data-idiom="touch"] .cl-issues-list-body .cl-table-row + .cl-table-row::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: var(--cl-margin) 0;
+    border-block-start: 1px solid var(--cl-separator);
+  }
+}

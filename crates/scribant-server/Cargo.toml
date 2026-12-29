@@ -1,0 +1,109 @@
+[package]
+name = "scribant-server"
+description = "The Scribant server binary: configuration, wiring, HTTP and WebSocket listeners"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[features]
+# Entry points for the fuzz targets in `fuzz/` (decision 0003). Never enabled in a build that
+# ships.
+fuzzing = ["dep:sqlx"]
+
+[dependencies]
+anyhow = "1"
+argon2 = { version = "0.5", default-features = false, features = ["alloc"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio", "ws"] }
+capnp.workspace = true
+capnp-rpc.workspace = true
+scribant-events.workspace = true
+scribant-authz.workspace = true
+scribant-docs.workspace = true
+scribant-files.workspace = true
+scribant-model.workspace = true
+scribant-chat.workspace = true
+scribant-issues.workspace = true
+scribant-docs-app.workspace = true
+scribant-mail.workspace = true
+scribant-plugin-host.workspace = true
+scribant-sdk.workspace = true
+scribant-proto.workspace = true
+scribant-push.workspace = true
+scribant-search.workspace = true
+scribant-smtp.workspace = true
+scribant-store.workspace = true
+futures.workspace = true
+getrandom = { version = "0.4", features = ["sys_rng"] }
+hyper = { version = "1", features = ["server", "http1"] }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+ring.workspace = true
+instant-acme = { version = "0.8", default-features = false, features = ["rcgen", "ring"] }
+async-trait = "0.1"
+base64.workspace = true
+# DNS for checking mail domains' records (spec 6.8), on Tokio, reading resolv.conf.
+hickory-resolver = { version = "0.26", default-features = false, features = ["tokio", "system-config"] }
+# Mail domains' DKIM keys (spec 6.8). 0.10 is the first release without RUSTSEC-2023-0071.
+rsa = { version = "0.10", features = ["pkcs1v15"] }
+bytes = "1"
+http-body-util = "0.1"
+object_store = { version = "0.14", default-features = false, features = ["aws-base", "fs", "ring"] }
+http = "1"
+hyper-rustls = { version = "0.27", default-features = false, features = ["http1", "tls12", "logging"] }
+rustls-native-certs = "0.8"
+hyper-util = { version = "0.1", features = ["tokio", "server", "client-legacy", "http1", "service"] }
+p256 = { workspace = true, features = ["pkcs8", "pem"] }
+sqlx = { workspace = true, optional = true }
+opentelemetry = { version = "0.33", default-features = false, features = ["trace"] }
+opentelemetry-otlp = { version = "0.33", default-features = false, features = ["trace", "grpc-tonic"] }
+opentelemetry_sdk = { version = "0.33", default-features = false, features = ["trace", "rt-tokio"] }
+rustls.workspace = true
+rustls-pki-types = "1"
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+time.workspace = true
+socket2 = { workspace = true }
+tokio = { workspace = true, features = ["net", "signal", "time", "sync", "rt"] }
+tokio-rustls.workspace = true
+tower-service = "0.3"
+toml.workspace = true
+url = "2"
+tower = { version = "0.5", default-features = false, features = ["util"] }
+tracing.workspace = true
+tracing-opentelemetry = "0.34"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+uuid.workspace = true
+x509-parser = "0.18"
+zeroize = "1.8"
+
+[dev-dependencies]
+tempfile = "3"
+# The load test's people, each a real client core on a device of their own (spec 1.2).
+scribant-client-core.workspace = true
+# A test DNS server, answering for mail domains' records.
+hickory-proto.workspace = true
+# Signing mail sent to the SMTP gateway in its tests (decision 0098).
+mail-auth.workspace = true
+# The website's help form, whose mail the gateway takes as a ticket (decision 0194).
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+scribant-help.workspace = true
+tower = { version = "0.5", features = ["util"] }
+image = { workspace = true, features = ["png"] }
+sha2.workspace = true
+sqlx.workspace = true
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+testcontainers.workspace = true
+testcontainers-modules.workspace = true
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["handshake"] }
+yrs.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "scribant-server"
+path = "src/main.rs"

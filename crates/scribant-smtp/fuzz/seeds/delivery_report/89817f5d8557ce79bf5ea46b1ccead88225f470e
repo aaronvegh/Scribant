@@ -1,0 +1,22 @@
+From: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-00side.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+SSender
+MIME-Version: 1.0
+Content-Type: mulatus: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+*
+F<ben@acme.example>
+Message-ID: 00-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: mulatus: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+*
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.example«ªªªªªª
+>
+Subject: Your order
+--b--

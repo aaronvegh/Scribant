@@ -1,0 +1,44 @@
+/* A filter chip. Every colour, font, radius and spacing value is a token. */
+
+.cl-filter-chip {
+  padding: calc(var(--cl-gap) * 0.15) calc(var(--cl-gap) * 0.6);
+  border-radius: 10em;
+  background: var(--cl-chip);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-filter-chip[data-on] {
+  background: var(--cl-control-selected);
+  color: var(--cl-control-selected-text);
+}
+
+/* A chip that is pressed: a filter's own, or one that opens a menu of its choices. */
+.cl-filter-button,
+.cl-filter-menu {
+  border: none;
+  cursor: default;
+  font-family: inherit;
+  outline: none;
+}
+
+.cl-filter-button[data-hovered],
+.cl-filter-button[data-pressed],
+.cl-filter-menu[data-hovered],
+.cl-filter-menu[data-pressed] {
+  background: color-mix(in srgb, var(--cl-chip) 88%, var(--cl-ink));
+}
+
+.cl-filter-button[data-on][data-hovered],
+.cl-filter-button[data-on][data-pressed],
+.cl-filter-menu[data-on][data-hovered],
+.cl-filter-menu[data-on][data-pressed] {
+  background: color-mix(in srgb, var(--cl-control-selected) 88%, var(--cl-ink));
+}
+
+.cl-filter-button[data-focus-visible],
+.cl-filter-menu[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
+}

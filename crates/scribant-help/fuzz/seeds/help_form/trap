@@ -1,0 +1,6 @@
+multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxk
+------WebKitFormBoundary7MA4YWxk
+Content-Disposition: form-data; name="website"
+
+https://spam.example
+------WebKitFormBoundary7MA4YWxk--

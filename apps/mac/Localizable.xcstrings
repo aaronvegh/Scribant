@@ -1,0 +1,6470 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    " or " : {
+
+    },
+    "#" : {
+
+    },
+    "%@ %@ is ready." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@ is ready."
+          }
+        }
+      }
+    },
+    "%@ (build %@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ (build %2$@)"
+          }
+        }
+      }
+    },
+    "%@ (you)" : {
+
+    },
+    "%@ Could Not Start" : {
+
+    },
+    "%@ Was Offboarded" : {
+
+    },
+    "%@ actions" : {
+
+    },
+    "%@ added %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ added %2$@"
+          }
+        }
+      }
+    },
+    "%@ already has a channel called #%@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ already has a channel called #%2$@."
+          }
+        }
+      }
+    },
+    "%@ and %@ are typing…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ and %2$@ are typing…"
+          }
+        }
+      }
+    },
+    "%@ approves each new device before it can connect. Its Owners and Admins have been told about this one." : {
+
+    },
+    "%@ asks for emergency access" : {
+
+    },
+    "%@ asks for your reply by %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ asks for your reply by %2$@"
+          }
+        }
+      }
+    },
+    "%@ asks you to approve or decline this. Your answer is final." : {
+
+    },
+    "%@ asks you to approve this" : {
+
+    },
+    "%@ asks you to approve this by %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ asks you to approve this by %2$@"
+          }
+        }
+      }
+    },
+    "%@ at %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "%@ becomes the owner of what they owned in the org’s spaces, and takes the mail they had claimed in the mailboxes %@ reads." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ becomes the owner of what they owned in the org’s spaces, and takes the mail they had claimed in the mailboxes %2$@ reads."
+          }
+        }
+      }
+    },
+    "%@ can read what it asks for until %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ can read what it asks for until %2$@."
+          }
+        }
+      }
+    },
+    "%@ checks for updates every few hours and installs them when you quit." : {
+
+    },
+    "%@ couldn’t check for updates. It will try again later." : {
+
+    },
+    "%@ enrolled it with a code. Approve it only if you know it is theirs." : {
+
+    },
+    "%@ held this mail back because it claims to be from %@ but failed that domain’s checks. Its links and attachments are turned off until it is released." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ held this mail back because it claims to be from %2$@ but failed that domain’s checks. Its links and attachments are turned off until it is released."
+          }
+        }
+      }
+    },
+    "%@ held this mail back because it looks like spam. Its links and attachments are turned off until it is released." : {
+
+    },
+    "%@ held this mail back because its sender could not be checked. Its links and attachments are turned off until it is released." : {
+
+    },
+    "%@ in %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ in %2$@"
+          }
+        }
+      }
+    },
+    "%@ is on this Mac already. Choose it in the Go menu." : {
+
+    },
+    "%@ is on this iPad already. Choose it under the app’s name." : {
+
+    },
+    "%@ is on this iPhone already. Choose it under the app’s name." : {
+
+    },
+    "%@ is put in it." : {
+
+    },
+    "%@ is typing…" : {
+
+    },
+    "%@ is up to date." : {
+
+    },
+    "%@ isn’t on this Mac" : {
+
+    },
+    "%@ isn’t on this iPad" : {
+
+    },
+    "%@ isn’t on this iPhone" : {
+
+    },
+    "%@ joined" : {
+
+    },
+    "%@ left" : {
+
+    },
+    "%@ made this channel" : {
+
+    },
+    "%@ mentioned you" : {
+
+    },
+    "%@ of files." : {
+
+    },
+    "%@ opens here as soon as this iPad is approved. If you close the app, open it again to see." : {
+
+    },
+    "%@ opens here as soon as this iPhone is approved. If you close the app, open it again to see." : {
+
+    },
+    "%@ posted" : {
+
+    },
+    "%@ removed %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ removed %2$@"
+          }
+        }
+      }
+    },
+    "%@ renamed this channel to %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ renamed this channel to %2$@"
+          }
+        }
+      }
+    },
+    "%@ replied in a thread" : {
+
+    },
+    "%@ sent you a message" : {
+
+    },
+    "%@ sent you mail" : {
+
+    },
+    "%@ set the topic: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ set the topic: %2$@"
+          }
+        }
+      }
+    },
+    "%@ shared something with you" : {
+
+    },
+    "%@ took emergency access" : {
+
+    },
+    "%@ waits on your reply" : {
+
+    },
+    "%@ written to %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ written to %2$@."
+          }
+        }
+      }
+    },
+    "%@ · Markdown file · saved %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · Markdown file · saved %2$@"
+          }
+        }
+      }
+    },
+    "%@ · Text file · saved %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · Text file · saved %2$@"
+          }
+        }
+      }
+    },
+    "%@ · blocked" : {
+
+    },
+    "%@ · edited %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · edited %2$@"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, %lld saved" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$lld saved"
+          }
+        }
+      }
+    },
+    "%@, counted from %@ (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, counted from %2$@ (%3$@)"
+          }
+        }
+      }
+    },
+    "%@, outside your team" : {
+
+    },
+    "%@. Others can open it, but not change it, until you check it in." : {
+
+    },
+    "%@. You can open it, but not change it, until it is checked in." : {
+
+    },
+    "%@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "%@: any" : {
+
+    },
+    "%@’s device" : {
+
+    },
+    "%@’s new device is waiting for approval" : {
+
+    },
+    "%@’s role" : {
+
+    },
+    "%@’s role, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@’s role, %2$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+
+    },
+    "%lld Conversations Selected" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Conversation Selected"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Conversations Selected"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld People" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Person"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld People"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld Posters" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Poster"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Posters"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld archived" : {
+
+    },
+    "%lld backups" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld backup"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld backups"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld changes behind." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld change behind."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld changes behind."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld changes waiting to send" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld change waiting to send"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld changes waiting to send"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld changes you made haven’t been sent and will be lost." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld change you made hasn’t been sent and will be lost."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld changes you made haven’t been sent and will be lost."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld comments" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld comment"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld comments"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld customers are waiting on this" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld customer is waiting on this"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld customers are waiting on this"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld customers reported this" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld customer reported this"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld customers reported this"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld customers wait on this" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld customer waits on this"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld customers wait on this"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld days" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld devices" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld device"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld devices"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld earlier messages" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld earlier message"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld earlier messages"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld files" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld file"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld files"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld hours" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hour"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld hours"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld invited" : {
+
+    },
+    "%lld issues" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld issue"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld issues"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld items" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld items"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld mentions" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld mention"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld mentions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld mentions of you" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld mention of you"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld mentions of you"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld messages" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld message"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld messages"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld messages match “%@”" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@matching@ “%2$@”"
+          },
+          "substitutions" : {
+            "matching" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg message matches"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg messages match"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld more pictures" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more picture"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld more pictures"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld new messages" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new message"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new messages"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld new notifications" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new notification"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new notifications"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "%lld of %lld done" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld done"
+          }
+        }
+      }
+    },
+    "%lld of %lld verified" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld verified"
+          }
+        }
+      }
+    },
+    "%lld open" : {
+
+    },
+    "%lld open now" : {
+
+    },
+    "%lld people" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld person"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld people"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld records wrong" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld record wrong"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld records wrong"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld reminders" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld reminder"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld reminders"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld replies" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld reply"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld replies"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld results" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld result"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld results"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld rows" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld row"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rows"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld saved" : {
+
+    },
+    "%lld shared mailboxes" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld shared mailbox"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld shared mailboxes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld suggestions" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld suggestion"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld suggestions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld things need looking at" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld thing needs looking at"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld things need looking at"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld things need you. Here’s where to start." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld thing needs you. Here’s where to start."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld things need you. Here’s where to start."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld unread" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld unread"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld unread"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld waiting" : {
+
+    },
+    "%lld waiting for approval" : {
+
+    },
+    "%lld waiting, %lld stopped after failing." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld waiting, %2$lld stopped after failing."
+          }
+        }
+      }
+    },
+    "%lld." : {
+
+    },
+    "(edited)" : {
+
+    },
+    "(no subject)" : {
+
+    },
+    "1 reply" : {
+
+    },
+    "1 year" : {
+
+    },
+    "@%lld" : {
+
+    },
+    "A" : {
+
+    },
+    "A Code for %@" : {
+
+    },
+    "A Place" : {
+
+    },
+    "A backup is being taken, since %@." : {
+
+    },
+    "A backup was asked for at %@." : {
+
+    },
+    "A capital letter, then one to nine capital letters or digits." : {
+
+    },
+    "A code for another device works until %@." : {
+
+    },
+    "A code for their device to scan" : {
+
+    },
+    "A code for your new device to scan" : {
+
+    },
+    "A conversation can have any number of labels. Folders and labels are yours alone." : {
+
+    },
+    "A conversation is filed in one folder. Deleting a folder doesn’t delete its mail: it shows in the Archive." : {
+
+    },
+    "A customer" : {
+
+    },
+    "A device that has not connected for this long deletes what it holds of the org." : {
+
+    },
+    "A device was away too long" : {
+
+    },
+    "A draft is kept in Drafts, on all your devices, to go on with later." : {
+
+    },
+    "A draft, scheduled to send %@." : {
+
+    },
+    "A draft. It hasn’t been sent." : {
+
+    },
+    "A file" : {
+
+    },
+    "A file you can’t open" : {
+
+    },
+    "A folder on the server" : {
+
+    },
+    "A folder or an S3 bucket away from this machine. Without a backup, a failed disk loses everything." : {
+
+    },
+    "A mailbox that a group reads and answers together, such as support@ or billing@." : {
+
+    },
+    "A new device is waiting for approval" : {
+
+    },
+    "A note only %@ people read…" : {
+
+    },
+    "A person’s name" : {
+
+    },
+    "A picture" : {
+
+    },
+    "A reply Mail sends by itself, once to each person who writes to you while you are away." : {
+
+    },
+    "A secure workspace for your team: chat, mail, documents and issues, on your own server." : {
+
+    },
+    "A space holds a team’s channels, documents, files and issue lists. Its Managers decide who is in it." : {
+
+    },
+    "About" : {
+
+    },
+    "About %@" : {
+
+    },
+    "Accept" : {
+
+    },
+    "Access" : {
+
+    },
+    "Access is open." : {
+
+    },
+    "Access key ID" : {
+
+    },
+    "Access ran out" : {
+
+    },
+    "Access to" : {
+
+    },
+    "Action" : {
+
+    },
+    "Active" : {
+
+    },
+    "Actual Size" : {
+
+    },
+    "Add" : {
+
+    },
+    "Add Address" : {
+
+    },
+    "Add Address…" : {
+
+    },
+    "Add Domain" : {
+
+    },
+    "Add Domain…" : {
+
+    },
+    "Add Link" : {
+
+    },
+    "Add Organisation" : {
+
+    },
+    "Add Organisation…" : {
+
+    },
+    "Add People" : {
+
+    },
+    "Add People…" : {
+
+    },
+    "Add Posters" : {
+
+    },
+    "Add Posters…" : {
+
+    },
+    "Add Reaction" : {
+
+    },
+    "Add a Device" : {
+
+    },
+    "Add a Device…" : {
+
+    },
+    "Add a Domain…" : {
+
+    },
+    "Add a Link" : {
+
+    },
+    "Add a Mail Domain" : {
+
+    },
+    "Add a mail domain first, in Mail Domains." : {
+
+    },
+    "Add a person or a group" : {
+
+    },
+    "Add an Address for %@" : {
+
+    },
+    "Add an organisation" : {
+
+    },
+    "Add your phone" : {
+
+    },
+    "Add “%@”" : {
+
+    },
+    "Added" : {
+
+    },
+    "Added %@" : {
+
+    },
+    "Added a mail domain" : {
+
+    },
+    "Added someone to a group" : {
+
+    },
+    "Address" : {
+
+    },
+    "Addresses" : {
+
+    },
+    "Adds your reaction" : {
+
+    },
+    "Add…" : {
+
+    },
+    "Admin" : {
+
+    },
+    "Admin Could Not Be Shown" : {
+
+    },
+    "Admin Could Not Do That" : {
+
+    },
+    "Admin Is for Those Who Run the Org" : {
+
+    },
+    "After this long, what was trashed is deleted for good." : {
+
+    },
+    "Alerts are off for %@ on this Mac" : {
+
+    },
+    "Alerts are off on this iPad" : {
+
+    },
+    "Alerts are off on this iPhone" : {
+
+    },
+    "Alerts reach iPhones and iPads through the project’s relay, which sees no content." : {
+
+    },
+    "All" : {
+
+    },
+    "All Emoji" : {
+
+    },
+    "All members" : {
+
+    },
+    "All of Chat" : {
+
+    },
+    "All open" : {
+
+    },
+    "Allow %@ to use the camera in Settings, or type the details instead." : {
+
+    },
+    "Allow software keys" : {
+
+    },
+    "Also hand over their own mailbox and My files" : {
+
+    },
+    "Also here: %@" : {
+
+    },
+    "Also send to #%@" : {
+
+    },
+    "Always for %@" : {
+
+    },
+    "An Owner or Admin approves each device before it can connect. Off, an invitation is enough." : {
+
+    },
+    "An Owner or Admin of %@ turned this Mac down. Nothing of %@ is kept on it." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "An Owner or Admin of %1$@ turned this Mac down. Nothing of %2$@ is kept on it."
+          }
+        }
+      }
+    },
+    "An Owner or Admin of %@ turned this iPad down. Nothing of %@ is kept on it." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "An Owner or Admin of %1$@ turned this iPad down. Nothing of %2$@ is kept on it."
+          }
+        }
+      }
+    },
+    "An Owner or Admin of %@ turned this iPhone down. Nothing of %@ is kept on it." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "An Owner or Admin of %1$@ turned this iPhone down. Nothing of %2$@ is kept on it."
+          }
+        }
+      }
+    },
+    "An S3 bucket" : {
+
+    },
+    "An app notified you" : {
+
+    },
+    "An archived space is read-only, with everything in it, until it is brought back." : {
+
+    },
+    "An earlier change it depends on was refused." : {
+
+    },
+    "An enrolment was refused" : {
+
+    },
+    "An invitation from your team. Opening its link on this Mac fills everything in." : {
+
+    },
+    "An issue list belongs to a space. Everyone in the space can see its issues and file them." : {
+
+    },
+    "Android" : {
+
+    },
+    "Announcement channel" : {
+
+    },
+    "Announcement channel in %@" : {
+
+    },
+    "Announcements" : {
+
+    },
+    "Another Owner or Admin approves a request before anything is seen. Recommended for teams over 20." : {
+
+    },
+    "Another of your devices: there, open Settings, then Devices, and choose Add a Device." : {
+
+    },
+    "Any" : {
+
+    },
+    "Any Time" : {
+
+    },
+    "Any of my mailboxes" : {
+
+    },
+    "Anyone" : {
+
+    },
+    "Anyone here can use @channel and @here" : {
+
+    },
+    "Anyone in %@ can read, join and post." : {
+
+    },
+    "Anyone in the space can read, join and post." : {
+
+    },
+    "Anywhere" : {
+
+    },
+    "Appearance" : {
+
+    },
+    "Approve" : {
+
+    },
+    "Approve it or turn it down in Admin, under Devices." : {
+
+    },
+    "Approve new devices" : {
+
+    },
+    "Approve or refuse it in Admin, under Emergency Access." : {
+
+    },
+    "Approved a device" : {
+
+    },
+    "Approved by %@" : {
+
+    },
+    "Apps" : {
+
+    },
+    "Archive" : {
+
+    },
+    "Archive Channel" : {
+
+    },
+    "Archive “%@”?" : {
+
+    },
+    "Archived" : {
+
+    },
+    "Archive…" : {
+
+    },
+    "Archiving makes the space read-only. Nothing in it is deleted, and it can be brought back." : {
+
+    },
+    "As" : {
+
+    },
+    "As in Settings: %@" : {
+
+    },
+    "Ascending" : {
+
+    },
+    "Ask" : {
+
+    },
+    "Ask for Approval" : {
+
+    },
+    "Ask for a Response By" : {
+
+    },
+    "Ask for a Response By…" : {
+
+    },
+    "Asked by %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Asked by %1$@, %2$@"
+          }
+        }
+      }
+    },
+    "Asked for a backup" : {
+
+    },
+    "Asked for emergency access" : {
+
+    },
+    "Asks for approval" : {
+
+    },
+    "Assign to Me" : {
+
+    },
+    "Assigned to" : {
+
+    },
+    "Assigned to me" : {
+
+    },
+    "Assignee" : {
+
+    },
+    "At" : {
+
+    },
+    "Attach" : {
+
+    },
+    "Attach Files" : {
+
+    },
+    "Attach Files…" : {
+
+    },
+    "Attachment" : {
+
+    },
+    "Audio" : {
+
+    },
+    "Audit" : {
+
+    },
+    "Audit Log" : {
+
+    },
+    "Audit Row" : {
+
+    },
+    "Auditor" : {
+
+    },
+    "Automatic" : {
+
+    },
+    "Automatic follows your Mac." : {
+
+    },
+    "Automatic follows your iPad. Text follows the size chosen in the iPad’s Settings, under Display & Brightness." : {
+
+    },
+    "Automatic follows your iPhone. Text follows the size chosen in the iPhone’s Settings, under Display & Brightness." : {
+
+    },
+    "Automatic reply" : {
+
+    },
+    "Awaiting your decision" : {
+
+    },
+    "Away" : {
+
+    },
+    "Back" : {
+
+    },
+    "Back Up Now" : {
+
+    },
+    "Back up" : {
+
+    },
+    "Backup Settings" : {
+
+    },
+    "Backup Settings…" : {
+
+    },
+    "Backups" : {
+
+    },
+    "Backups go to" : {
+
+    },
+    "Bcc" : {
+
+    },
+    "Best Match" : {
+
+    },
+    "Beta" : {
+
+    },
+    "Bigger" : {
+
+    },
+    "Board" : {
+
+    },
+    "Body" : {
+
+    },
+    "Bold" : {
+
+    },
+    "Bring Back" : {
+
+    },
+    "Broken at row %@: the log was changed. Checked %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Broken at row %1$@: the log was changed. Checked %2$@."
+          }
+        }
+      }
+    },
+    "Bucket" : {
+
+    },
+    "Bulleted List" : {
+
+    },
+    "Camera" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Cancel Request" : {
+
+    },
+    "Cancel Request to Join “%@”…" : {
+
+    },
+    "Cancel Request…" : {
+
+    },
+    "Cancel the request to join %@?" : {
+
+    },
+    "Catching up…" : {
+
+    },
+    "Cc" : {
+
+    },
+    "Cc/Bcc" : {
+
+    },
+    "Cc/Bcc, From" : {
+
+    },
+    "Change" : {
+
+    },
+    "Change Link…" : {
+
+    },
+    "Change Time…" : {
+
+    },
+    "Change When It Sends" : {
+
+    },
+    "Change the Link" : {
+
+    },
+    "Change the words, or suggest changes for someone to accept" : {
+
+    },
+    "Changed" : {
+
+    },
+    "Changed Between" : {
+
+    },
+    "Changed a policy" : {
+
+    },
+    "Changed an owner" : {
+
+    },
+    "Changed by %@ on %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Changed by %1$@ on %2$@"
+          }
+        }
+      }
+    },
+    "Changed something" : {
+
+    },
+    "Changed the backup settings" : {
+
+    },
+    "Changed: %@" : {
+
+    },
+    "Change…" : {
+
+    },
+    "Channel" : {
+
+    },
+    "Channel Details" : {
+
+    },
+    "Channels" : {
+
+    },
+    "Channels, people, folders, mailboxes, lists, documents and saved searches." : {
+
+    },
+    "Chat" : {
+
+    },
+    "Chat Could Not Be Searched" : {
+
+    },
+    "Chat Could Not Be Shown" : {
+
+    },
+    "Chat Could Not Do That" : {
+
+    },
+    "Check Again" : {
+
+    },
+    "Check In" : {
+
+    },
+    "Check Now" : {
+
+    },
+    "Check Out" : {
+
+    },
+    "Check it out to keep others from changing it while you work." : {
+
+    },
+    "Check that this is the key fingerprint you were given:" : {
+
+    },
+    "Checked %@" : {
+
+    },
+    "Checked out by %@" : {
+
+    },
+    "Checked out by %@. You can read it." : {
+
+    },
+    "Checked out by you" : {
+
+    },
+    "Checking for updates…" : {
+
+    },
+    "Checking the chain…" : {
+
+    },
+    "Checks" : {
+
+    },
+    "Choose" : {
+
+    },
+    "Choose Dates…" : {
+
+    },
+    "Choose New to make a document or upload files." : {
+
+    },
+    "Choose a Group" : {
+
+    },
+    "Choose a Space" : {
+
+    },
+    "Choose a Time…" : {
+
+    },
+    "Choose a channel or a person." : {
+
+    },
+    "Choose a document or a file in the folder." : {
+
+    },
+    "Choose a time from now to a year ahead." : {
+
+    },
+    "Choose a version to see what has changed since." : {
+
+    },
+    "Choose an issue from the list." : {
+
+    },
+    "Choose where backups go" : {
+
+    },
+    "Chosen Dates" : {
+
+    },
+    "City or region" : {
+
+    },
+    "Claim" : {
+
+    },
+    "Claimed by %@" : {
+
+    },
+    "Claimed by %@." : {
+
+    },
+    "Clear" : {
+
+    },
+    "Clear Filters" : {
+
+    },
+    "Clear Recent Searches" : {
+
+    },
+    "Close" : {
+
+    },
+    "Close Details" : {
+
+    },
+    "Close Pinned" : {
+
+    },
+    "Close Saved" : {
+
+    },
+    "Close Thread" : {
+
+    },
+    "Closed" : {
+
+    },
+    "Code" : {
+
+    },
+    "Columns" : {
+
+    },
+    "Comes with every workspace" : {
+
+    },
+    "Comment" : {
+
+    },
+    "Comment (⌘Return)" : {
+
+    },
+    "Comment Actions" : {
+
+    },
+    "Comment on the selected words" : {
+
+    },
+    "Comment on “%@”" : {
+
+    },
+    "Comment, or @mention someone…" : {
+
+    },
+    "Commenter" : {
+
+    },
+    "Comments" : {
+
+    },
+    "Comments and suggestions" : {
+
+    },
+    "Comparing with %@" : {
+
+    },
+    "Component" : {
+
+    },
+    "Components" : {
+
+    },
+    "Connecting…" : {
+
+    },
+    "Continue" : {
+
+    },
+    "Contributor" : {
+
+    },
+    "Conversation" : {
+
+    },
+    "Conversations" : {
+
+    },
+    "Copy" : {
+
+    },
+    "Copy Link" : {
+
+    },
+    "Copy Text" : {
+
+    },
+    "Copy of %@" : {
+
+    },
+    "Copy the %@ record’s value" : {
+
+    },
+    "Copy the record’s value" : {
+
+    },
+    "Couldn’t upload" : {
+
+    },
+    "Couldn’t upload. Hold it down to try again." : {
+
+    },
+    "Counted from" : {
+
+    },
+    "Create" : {
+
+    },
+    "Create Mailbox" : {
+
+    },
+    "Create Space" : {
+
+    },
+    "Created" : {
+
+    },
+    "Created %@" : {
+
+    },
+    "Critical" : {
+
+    },
+    "Current version" : {
+
+    },
+    "Customers’ mail becomes tickets" : {
+
+    },
+    "Customers’ mail to it is then only mail: its people claim it and mark it done." : {
+
+    },
+    "Custom…" : {
+
+    },
+    "DNS Records" : {
+
+    },
+    "DNS has another record there." : {
+
+    },
+    "DNS has no such record." : {
+
+    },
+    "DNS has: %@" : {
+
+    },
+    "Dark" : {
+
+    },
+    "Day" : {
+
+    },
+    "Decided by" : {
+
+    },
+    "Decline" : {
+
+    },
+    "Declined by %@" : {
+
+    },
+    "Delegates" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Delete %@" : {
+
+    },
+    "Delete %@’s comment" : {
+
+    },
+    "Delete %lld conversations for good?" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld conversation for good?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Delete %lld conversations for good?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Delete Draft" : {
+
+    },
+    "Delete Folder…" : {
+
+    },
+    "Delete Forever" : {
+
+    },
+    "Delete Label…" : {
+
+    },
+    "Delete Message" : {
+
+    },
+    "Delete Message…" : {
+
+    },
+    "Delete Rule" : {
+
+    },
+    "Delete Saved Search" : {
+
+    },
+    "Delete everything in the Trash for good?" : {
+
+    },
+    "Delete the folder “%@”?" : {
+
+    },
+    "Delete the label “%@”?" : {
+
+    },
+    "Delete the template “%@”?" : {
+
+    },
+    "Delete these %lld for everyone they were sent to?" : {
+
+    },
+    "Delete this comment?" : {
+
+    },
+    "Delete this conversation for good?" : {
+
+    },
+    "Delete this mail for everyone it was sent to?" : {
+
+    },
+    "Delete this message?" : {
+
+    },
+    "Delete this rule?" : {
+
+    },
+    "Delete “%@”" : {
+
+    },
+    "Deleted something for good" : {
+
+    },
+    "Delete…" : {
+
+    },
+    "Descending" : {
+
+    },
+    "Description" : {
+
+    },
+    "Description (optional)" : {
+
+    },
+    "Description:" : {
+
+    },
+    "Details" : {
+
+    },
+    "Devices" : {
+
+    },
+    "Devices per person" : {
+
+    },
+    "Devices without a Secure Enclave, such as the command line, keep their key in software. They are labelled." : {
+
+    },
+    "Direct conversation" : {
+
+    },
+    "Direct message with %@" : {
+
+    },
+    "Disable" : {
+
+    },
+    "Disable %@?" : {
+
+    },
+    "Disabled someone" : {
+
+    },
+    "Disable…" : {
+
+    },
+    "Disabling signs out every device at once. Their work stays. Offboarding also hands what they owned, and the mail they had claimed, to someone else." : {
+
+    },
+    "Discard" : {
+
+    },
+    "Discard Changes" : {
+
+    },
+    "Discard Issue" : {
+
+    },
+    "Discard this issue?" : {
+
+    },
+    "Discard your changes to this issue?" : {
+
+    },
+    "Discuss in Chat" : {
+
+    },
+    "Docs" : {
+
+    },
+    "Docs Could Not Be Shown" : {
+
+    },
+    "Docs Could Not Do That" : {
+
+    },
+    "Document" : {
+
+    },
+    "Documents" : {
+
+    },
+    "Documents and files" : {
+
+    },
+    "Documents you open, make or change show here." : {
+
+    },
+    "Domain" : {
+
+    },
+    "Done" : {
+
+    },
+    "Done by %@" : {
+
+    },
+    "Done by %@." : {
+
+    },
+    "Done under it" : {
+
+    },
+    "Don’t Ask for a Response" : {
+
+    },
+    "Download" : {
+
+    },
+    "Download Version %lld" : {
+
+    },
+    "Downloading the update" : {
+
+    },
+    "Download…" : {
+
+    },
+    "Draft" : {
+
+    },
+    "Drafts" : {
+
+    },
+    "Drop files here, or choose New." : {
+
+    },
+    "Due" : {
+
+    },
+    "Due %@" : {
+
+    },
+    "Duplicate" : {
+
+    },
+    "During quiet hours, notifications are still kept and listed, but don’t alert." : {
+
+    },
+    "Each change as it’s made. Expect rough edges." : {
+
+    },
+    "Each conversation with a customer is a ticket, numbered from the key: %@-1. It has a status, a priority and whoever took it." : {
+
+    },
+    "Each mailbox’s people" : {
+
+    },
+    "Each organisation has a colour of its own, to tell them apart." : {
+
+    },
+    "Each organisation’s windows have a colour of their own, to tell them apart." : {
+
+    },
+    "Each person gets a link that joins their first device." : {
+
+    },
+    "Edit" : {
+
+    },
+    "Edit %@" : {
+
+    },
+    "Edit Anyway" : {
+
+    },
+    "Edit Issue" : {
+
+    },
+    "Edit Issue…" : {
+
+    },
+    "Edit List…" : {
+
+    },
+    "Edit Message" : {
+
+    },
+    "Edit Rule" : {
+
+    },
+    "Edit Template" : {
+
+    },
+    "Editing" : {
+
+    },
+    "Editing Message" : {
+
+    },
+    "Editor" : {
+
+    },
+    "Elsewhere" : {
+
+    },
+    "Emergency Access" : {
+
+    },
+    "Emergency access" : {
+
+    },
+    "Emergency access needs a second approver" : {
+
+    },
+    "Emergency access opened" : {
+
+    },
+    "Emoji" : {
+
+    },
+    "Empty" : {
+
+    },
+    "Empty Trash" : {
+
+    },
+    "Enable" : {
+
+    },
+    "Enabled someone" : {
+
+    },
+    "End %@’s access now?" : {
+
+    },
+    "End Access Now" : {
+
+    },
+    "Ended" : {
+
+    },
+    "Ended emergency access" : {
+
+    },
+    "Ends" : {
+
+    },
+    "Engineering" : {
+
+    },
+    "Enrolled" : {
+
+    },
+    "Enrolled a device" : {
+
+    },
+    "Every %lld hours" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Every %lld hour"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Every %lld hours"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Every Org" : {
+
+    },
+    "Every change is recorded in the audit log" : {
+
+    },
+    "Every condition given must hold." : {
+
+    },
+    "Every day" : {
+
+    },
+    "Every day at %@ (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Every day at %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "Every device of theirs is signed out at once, and they can no longer sign in. Their work stays." : {
+
+    },
+    "Every hour" : {
+
+    },
+    "Every new message in the channels you’ve joined, and all of the below." : {
+
+    },
+    "Every org" : {
+
+    },
+    "Everyone in the org" : {
+
+    },
+    "Everyone in the org is in #%@, and nobody leaves it." : {
+
+    },
+    "Everyone in the space can see its issues and file them." : {
+
+    },
+    "Everyone reads and replies here; the people named post." : {
+
+    },
+    "Everyone reads and replies; people you name post." : {
+
+    },
+    "Everyone with access to what it is in can reach it" : {
+
+    },
+    "Everything" : {
+
+    },
+    "Export" : {
+
+    },
+    "Export As" : {
+
+    },
+    "Export the Audit Log?" : {
+
+    },
+    "Exported the audit log" : {
+
+    },
+    "Export…" : {
+
+    },
+    "Failed its sender’s checks" : {
+
+    },
+    "File" : {
+
+    },
+    "File Issue" : {
+
+    },
+    "File Issue (⌘Return)" : {
+
+    },
+    "File in" : {
+
+    },
+    "Files" : {
+
+    },
+    "Files, each kept once" : {
+
+    },
+    "Filter" : {
+
+    },
+    "Filter Channels" : {
+
+    },
+    "Filter Documents" : {
+
+    },
+    "Filter Issues" : {
+
+    },
+    "Filter Mail" : {
+
+    },
+    "Find an issue" : {
+
+    },
+    "Find an issue by its key or title" : {
+
+    },
+    "Find messages by their words." : {
+
+    },
+    "Fixed" : {
+
+    },
+    "Folder" : {
+
+    },
+    "Folders" : {
+
+    },
+    "Folders & Labels" : {
+
+    },
+    "For" : {
+
+    },
+    "For when the people who can open something cannot be reached. Those who manage it, and every Owner and Admin, are told at once, and everything you do under it is in the audit log." : {
+
+    },
+    "Formatting" : {
+
+    },
+    "Forward" : {
+
+    },
+    "Forward to" : {
+
+    },
+    "Forwarded" : {
+
+    },
+    "Forwarded automatically" : {
+
+    },
+    "Forwarding" : {
+
+    },
+    "Found on the Server" : {
+
+    },
+    "From" : {
+
+    },
+    "From %@" : {
+
+    },
+    "From a folder above" : {
+
+    },
+    "From a mailbox with an address on a verified domain." : {
+
+    },
+    "From anyone" : {
+
+    },
+    "From outside your team. %@ came in through the mail gateway, but its sender could not be checked. Take care with links and attachments." : {
+
+    },
+    "From outside your team. %@ came in through the mail gateway. The sender checks out (%@). Replies leave %@ as email." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "From outside your team. %1$@ came in through the mail gateway. The sender checks out (%2$@). Replies leave %3$@ as email."
+          }
+        }
+      }
+    },
+    "From the folder %@" : {
+
+    },
+    "From the space %@" : {
+
+    },
+    "From this space’s Templates" : {
+
+    },
+    "From: %@" : {
+
+    },
+    "Fwd:" : {
+
+    },
+    "Gave a mail address" : {
+
+    },
+    "Gave access" : {
+
+    },
+    "Gave an org role" : {
+
+    },
+    "Get the iPhone app, then scan a code from here. Each device has its own key." : {
+
+    },
+    "Getting %@…" : {
+
+    },
+    "Getting Started" : {
+
+    },
+    "Give it a severity and an assignee, and it joins the open issues." : {
+
+    },
+    "Go" : {
+
+    },
+    "Go To" : {
+
+    },
+    "Go To…" : {
+
+    },
+    "Go to Message" : {
+
+    },
+    "Go to a channel, person, folder or document" : {
+
+    },
+    "Good" : {
+
+    },
+    "Good afternoon, %@." : {
+
+    },
+    "Good afternoon." : {
+
+    },
+    "Good evening, %@." : {
+
+    },
+    "Good evening." : {
+
+    },
+    "Good for one device, until %@. Send it in a way only %@ reads." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Good for one device, until %1$@. Send it in a way only %2$@ reads."
+          }
+        }
+      }
+    },
+    "Good morning, %@." : {
+
+    },
+    "Good morning." : {
+
+    },
+    "Group" : {
+
+    },
+    "Groups" : {
+
+    },
+    "Hand their work to" : {
+
+    },
+    "Hardware key" : {
+
+    },
+    "Has Attachments" : {
+
+    },
+    "Has attachments" : {
+
+    },
+    "Hash" : {
+
+    },
+    "Heading" : {
+
+    },
+    "Health" : {
+
+    },
+    "Held by the mail gateway. Release what is real; delete what is not." : {
+
+    },
+    "Held in quarantine." : {
+
+    },
+    "Held mail is deleted for all its recipients in your team. This can’t be undone." : {
+
+    },
+    "Help Them Recover…" : {
+
+    },
+    "Here now" : {
+
+    },
+    "Hide Details" : {
+
+    },
+    "Hide Pinned Messages" : {
+
+    },
+    "Hide Resolved" : {
+
+    },
+    "Hide This List" : {
+
+    },
+    "Hide its folders" : {
+
+    },
+    "High" : {
+
+    },
+    "History" : {
+
+    },
+    "Home" : {
+
+    },
+    "Home Could Not Be Shown" : {
+
+    },
+    "Home Could Not Be Shown for %@" : {
+
+    },
+    "Icons" : {
+
+    },
+    "If this is a mistake, ask an Owner or Admin for a new invitation, then join again." : {
+
+    },
+    "Image" : {
+
+    },
+    "Import as a Document…" : {
+
+    },
+    "Importance" : {
+
+    },
+    "Important" : {
+
+    },
+    "Import…" : {
+
+    },
+    "In" : {
+
+    },
+    "In 1 Hour" : {
+
+    },
+    "In 20 Minutes" : {
+
+    },
+    "In progress" : {
+
+    },
+    "In software, on the device’s disk" : {
+
+    },
+    "In the Secure Enclave: it cannot leave the device" : {
+
+    },
+    "In the Trash" : {
+
+    },
+    "In the device’s hardware: it cannot leave the device" : {
+
+    },
+    "In: %@" : {
+
+    },
+    "Inbox" : {
+
+    },
+    "Include the Trash" : {
+
+    },
+    "Insert Emoji" : {
+
+    },
+    "Insert Picture" : {
+
+    },
+    "Insert Table" : {
+
+    },
+    "Installing the update" : {
+
+    },
+    "Internal Note" : {
+
+    },
+    "Internal note" : {
+
+    },
+    "Invite" : {
+
+    },
+    "Invite Again…" : {
+
+    },
+    "Invite People…" : {
+
+    },
+    "Invite Someone" : {
+
+    },
+    "Invite your team" : {
+
+    },
+    "Invited" : {
+
+    },
+    "Invited someone" : {
+
+    },
+    "Invite…" : {
+
+    },
+    "Issue" : {
+
+    },
+    "Issue List" : {
+
+    },
+    "Issue list: %@" : {
+
+    },
+    "Issued a code" : {
+
+    },
+    "Issues" : {
+
+    },
+    "Issues Could Not Be Shown" : {
+
+    },
+    "Issues Could Not Do That" : {
+
+    },
+    "Issues · %@" : {
+
+    },
+    "It becomes read-only for everyone in it. Nothing in it is deleted, and it can be brought back." : {
+
+    },
+    "It can never connect again, and it deletes what it holds of the org when it next tries." : {
+
+    },
+    "It can never connect again. To use it again, add it as a new device." : {
+
+    },
+    "It checks for updates every few hours and installs them when you quit." : {
+
+    },
+    "It has not been filed, and what you wrote will be lost." : {
+
+    },
+    "It has not read its releases feed yet." : {
+
+    },
+    "It is here" : {
+
+    },
+    "It is kept in the sidebar, on your other devices too." : {
+
+    },
+    "It is kept with your saved searches, on your other devices too." : {
+
+    },
+    "It is not on this Mac, or you can no longer see it." : {
+
+    },
+    "It is not on this iPad, or you can no longer see it." : {
+
+    },
+    "It is not on this iPhone, or you can no longer see it." : {
+
+    },
+    "It is sent when this Mac is online again" : {
+
+    },
+    "It is taken off the mail that has it." : {
+
+    },
+    "It is taken out of the conversation for everyone." : {
+
+    },
+    "It is told it was not approved. To join, it needs a new invitation." : {
+
+    },
+    "It matches" : {
+
+    },
+    "It must end after it starts." : {
+
+    },
+    "It needs a subject." : {
+
+    },
+    "It no longer exists, or you can no longer see it." : {
+
+    },
+    "It shows in your list of devices." : {
+
+    },
+    "It was deleted, or you can no longer see it." : {
+
+    },
+    "Italic" : {
+
+    },
+    "Item" : {
+
+    },
+    "Items" : {
+
+    },
+    "Its certificate (PEM)" : {
+
+    },
+    "Its history shows when you’re online." : {
+
+    },
+    "Its history starts once it is sent." : {
+
+    },
+    "Its issues are numbered from it: %@-42" : {
+
+    },
+    "Its key" : {
+
+    },
+    "Its key has changed: not connecting" : {
+
+    },
+    "Its mail is not deleted: it shows in the Archive." : {
+
+    },
+    "Its messages, mail and files on this Mac are deleted, with this Mac’s key for it." : {
+
+    },
+    "Its name in Mail" : {
+
+    },
+    "Its name in Mail, %@@, stays." : {
+
+    },
+    "Its name in the Templates menu" : {
+
+    },
+    "Its name under Templates" : {
+
+    },
+    "Its notifications still arrive and are listed. %@’s alerts are as they were." : {
+
+    },
+    "Its notifications still arrive and are listed. Alerts from %@ are as they were." : {
+
+    },
+    "It’s still a draft" : {
+
+    },
+    "It’s still a draft in %@" : {
+
+    },
+    "Jobs" : {
+
+    },
+    "Join" : {
+
+    },
+    "Join %@" : {
+
+    },
+    "Join Channel" : {
+
+    },
+    "Join it to post, and to have it in your list and hear of what’s new." : {
+
+    },
+    "Join one more organisation. %@ stays on this Mac as it is." : {
+
+    },
+    "Join one more organisation. %@ stays on this iPad as it is." : {
+
+    },
+    "Join one more organisation. %@ stays on this iPhone as it is." : {
+
+    },
+    "Join your team" : {
+
+    },
+    "Join your team in one of the app’s windows, then add your other devices here." : {
+
+    },
+    "Join your team in one of the app’s windows, then choose what you’re notified of here." : {
+
+    },
+    "Join your team in one of the app’s windows, then set up your mail here." : {
+
+    },
+    "Just you" : {
+
+    },
+    "Keep It as a Draft" : {
+
+    },
+    "Keep Waiting" : {
+
+    },
+    "Keep as Draft" : {
+
+    },
+    "Keep backups for" : {
+
+    },
+    "Keep this search in the sidebar" : {
+
+    },
+    "Keep what is in the Trash for" : {
+
+    },
+    "Keeping and Access" : {
+
+    },
+    "Kept" : {
+
+    },
+    "Kept. Type a new one to change it." : {
+
+    },
+    "Key" : {
+
+    },
+    "Key fingerprint" : {
+
+    },
+    "Kind" : {
+
+    },
+    "Kind: %@" : {
+
+    },
+    "Label" : {
+
+    },
+    "Labels" : {
+
+    },
+    "Last Active" : {
+
+    },
+    "Last Seen" : {
+
+    },
+    "Last active" : {
+
+    },
+    "Last checked %@." : {
+
+    },
+    "Last connected" : {
+
+    },
+    "Last seen" : {
+
+    },
+    "Last used %@" : {
+
+    },
+    "Later" : {
+
+    },
+    "Leave Channel" : {
+
+    },
+    "Leave Channel%@" : {
+
+    },
+    "Leave Channel…" : {
+
+    },
+    "Leave in the Inbox" : {
+
+    },
+    "Leave this private channel?" : {
+
+    },
+    "Left" : {
+
+    },
+    "Less safe than the default." : {
+
+    },
+    "Let Go" : {
+
+    },
+    "Light" : {
+
+    },
+    "Likely spam" : {
+
+    },
+    "Link" : {
+
+    },
+    "Link an Issue…" : {
+
+    },
+    "Link previews" : {
+
+    },
+    "Link…" : {
+
+    },
+    "Linux" : {
+
+    },
+    "List" : {
+
+    },
+    "List Settings" : {
+
+    },
+    "Load Images" : {
+
+    },
+    "Load More" : {
+
+    },
+    "Loading a remote image tells its sender that you read the mail, so Mail asks first. These are the senders’ domains you chose to load images from always." : {
+
+    },
+    "Loading a remote image tells its sender that you read the mail, so Mail asks first. These are the senders’ domains you chose to load images from always. Swipe to remove one." : {
+
+    },
+    "Loading its history…" : {
+
+    },
+    "Loading them tells the sender when you read this." : {
+
+    },
+    "Loading what needs you…" : {
+
+    },
+    "Loading…" : {
+
+    },
+    "Look at this" : {
+
+    },
+    "Look over the policies" : {
+
+    },
+    "Low" : {
+
+    },
+    "Low importance" : {
+
+    },
+    "Mac" : {
+
+    },
+    "Made a group" : {
+
+    },
+    "Made a link" : {
+
+    },
+    "Made the org" : {
+
+    },
+    "Mail" : {
+
+    },
+    "Mail Addresses" : {
+
+    },
+    "Mail Could Not Be Shown" : {
+
+    },
+    "Mail Could Not Do That" : {
+
+    },
+    "Mail Domains" : {
+
+    },
+    "Mail Settings" : {
+
+    },
+    "Mail cannot be sent from this domain yet." : {
+
+    },
+    "Mail from Outside" : {
+
+    },
+    "Mail from outside to it arrives in %@, and its people can answer outside %@ from it." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mail from outside to it arrives in %1$@, and its people can answer outside %2$@ from it."
+          }
+        }
+      }
+    },
+    "Mail from outside to it arrives in %@’s own mailbox, and they can send outside %@ from it." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mail from outside to it arrives in %1$@’s own mailbox, and they can send outside %2$@ from it."
+          }
+        }
+      }
+    },
+    "Mail from outside to it is refused from now on. The mailbox, and the mail in it, stay." : {
+
+    },
+    "Mail from outside to these arrives here, and its people answer from them." : {
+
+    },
+    "Mail from outside to these arrives in their own mailbox, and they send outside the org from them." : {
+
+    },
+    "Mail is no longer sent or received on it." : {
+
+    },
+    "Mail sent to you is answered once per sender while you’re away." : {
+
+    },
+    "Mail they had claimed, back with its mailbox: %@" : {
+
+    },
+    "Mail they had claimed, handed to %@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mail they had claimed, handed to %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Mail to your own mailbox is sent on to these people and groups as well, up to %lld. You still get it." : {
+
+    },
+    "Mail to your own mailbox is sent on to these people and groups as well, up to %lld. You still get it. Your mail is not forwarded now." : {
+
+    },
+    "Mail you begin and don’t send is kept here." : {
+
+    },
+    "Mail · from %@" : {
+
+    },
+    "Mailbox" : {
+
+    },
+    "Mailboxes" : {
+
+    },
+    "Make a group first: open someone in People, and choose Change… beside Groups." : {
+
+    },
+    "Make a group first: open someone in People, and choose Groups." : {
+
+    },
+    "Make a new code for them, which takes the place of one not yet used" : {
+
+    },
+    "Make an Issue List…" : {
+
+    },
+    "Manager" : {
+
+    },
+    "Managers" : {
+
+    },
+    "Mark Done" : {
+
+    },
+    "Mark Fixed" : {
+
+    },
+    "Mark Fixed (⇧⌘F)" : {
+
+    },
+    "Mark Read" : {
+
+    },
+    "Mark Unread from Here" : {
+
+    },
+    "Mark as Read" : {
+
+    },
+    "Mark as Unread" : {
+
+    },
+    "Mark as read" : {
+
+    },
+    "Mark it as read" : {
+
+    },
+    "Markdown" : {
+
+    },
+    "Markdown…" : {
+
+    },
+    "Me" : {
+
+    },
+    "Medium" : {
+
+    },
+    "Meeting notes" : {
+
+    },
+    "Member" : {
+
+    },
+    "Mention" : {
+
+    },
+    "Mention Someone" : {
+
+    },
+    "Mentions and direct messages" : {
+
+    },
+    "Message" : {
+
+    },
+    "Message %@" : {
+
+    },
+    "Messages" : {
+
+    },
+    "Messages and mail to you, mentions of you or your groups, @channel and @here, and replies in threads you’re in." : {
+
+    },
+    "Messages, mail, documents, files and issues: whatever you can see in %@." : {
+
+    },
+    "Milestone" : {
+
+    },
+    "Milestones" : {
+
+    },
+    "Milestone’s name" : {
+
+    },
+    "Mine" : {
+
+    },
+    "Mode" : {
+
+    },
+    "Modified" : {
+
+    },
+    "Monthly releases, matching your organisation’s server." : {
+
+    },
+    "More" : {
+
+    },
+    "More Formatting" : {
+
+    },
+    "More than %lld results" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "More than %lld result"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "More than %lld results"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Move" : {
+
+    },
+    "Move to" : {
+
+    },
+    "Move to Inbox" : {
+
+    },
+    "Move to Trash" : {
+
+    },
+    "Move “%@”" : {
+
+    },
+    "Moved something on" : {
+
+    },
+    "Moved something to the Trash" : {
+
+    },
+    "Move…" : {
+
+    },
+    "Mute %@ on this Mac" : {
+
+    },
+    "Mute %@ on this iPad" : {
+
+    },
+    "Mute %@ on this iPhone" : {
+
+    },
+    "Mute notifications on this Mac" : {
+
+    },
+    "Mute notifications on this iPad" : {
+
+    },
+    "Mute notifications on this iPhone" : {
+
+    },
+    "My Files" : {
+
+    },
+    "My files" : {
+
+    },
+    "My organisation runs its own certificate authority" : {
+
+    },
+    "NEW" : {
+
+    },
+    "Name" : {
+
+    },
+    "Name This Version" : {
+
+    },
+    "Name This Version…" : {
+
+    },
+    "Name:" : {
+
+    },
+    "Needs reply" : {
+
+    },
+    "Needs triage" : {
+
+    },
+    "Needs triage." : {
+
+    },
+    "Needs you" : {
+
+    },
+    "Never" : {
+
+    },
+    "Never connected" : {
+
+    },
+    "Never used" : {
+
+    },
+    "New" : {
+
+    },
+    "New Channel" : {
+
+    },
+    "New Channel…" : {
+
+    },
+    "New Component" : {
+
+    },
+    "New Conversation" : {
+
+    },
+    "New Document" : {
+
+    },
+    "New Folder" : {
+
+    },
+    "New Folder…" : {
+
+    },
+    "New Group" : {
+
+    },
+    "New Group…" : {
+
+    },
+    "New Issue" : {
+
+    },
+    "New Issue (⌘N)" : {
+
+    },
+    "New Issue List" : {
+
+    },
+    "New Issue List…" : {
+
+    },
+    "New Label" : {
+
+    },
+    "New Label…" : {
+
+    },
+    "New Mailbox" : {
+
+    },
+    "New Mailbox…" : {
+
+    },
+    "New Message" : {
+
+    },
+    "New Message (⌘N)" : {
+
+    },
+    "New Milestone" : {
+
+    },
+    "New Rule" : {
+
+    },
+    "New Rule…" : {
+
+    },
+    "New Shared Mailbox" : {
+
+    },
+    "New Space" : {
+
+    },
+    "New Space…" : {
+
+    },
+    "New Template" : {
+
+    },
+    "New Template…" : {
+
+    },
+    "New from Template" : {
+
+    },
+    "New from Template…" : {
+
+    },
+    "New message" : {
+
+    },
+    "New messages" : {
+
+    },
+    "New notification" : {
+
+    },
+    "New reply in a thread" : {
+
+    },
+    "Newest" : {
+
+    },
+    "Next Conversation" : {
+
+    },
+    "Next Week" : {
+
+    },
+    "Nightly" : {
+
+    },
+    "No Conversation" : {
+
+    },
+    "No Conversation Selected" : {
+
+    },
+    "No Device Selected" : {
+
+    },
+    "No Devices Here" : {
+
+    },
+    "No Domain Selected" : {
+
+    },
+    "No Draft Selected" : {
+
+    },
+    "No Drafts" : {
+
+    },
+    "No Due Date" : {
+
+    },
+    "No Issue Selected" : {
+
+    },
+    "No Issues Here" : {
+
+    },
+    "No Issues Match" : {
+
+    },
+    "No Mail Domains" : {
+
+    },
+    "No Mailbox Selected" : {
+
+    },
+    "No One Here" : {
+
+    },
+    "No One Selected" : {
+
+    },
+    "No Request Selected" : {
+
+    },
+    "No Requests" : {
+
+    },
+    "No Row Selected" : {
+
+    },
+    "No Rows Match" : {
+
+    },
+    "No Shared Mailboxes" : {
+
+    },
+    "No Space Selected" : {
+
+    },
+    "No Spaces Here" : {
+
+    },
+    "No app could open the file." : {
+
+    },
+    "No comments or suggestions." : {
+
+    },
+    "No comments or suggestions. Select some words and choose Comment." : {
+
+    },
+    "No description." : {
+
+    },
+    "No due date" : {
+
+    },
+    "No emoji found" : {
+
+    },
+    "No good backup has been made." : {
+
+    },
+    "No issue lists yet. Someone who can make one in a space will set one up." : {
+
+    },
+    "No issue matches." : {
+
+    },
+    "No label" : {
+
+    },
+    "No limit" : {
+
+    },
+    "No longer in %@" : {
+
+    },
+    "No mail domain is verified yet: see Mail Domains." : {
+
+    },
+    "No mailbox has an address on this domain yet. Addresses are given in People, to a person or a shared mailbox, once the domain is verified." : {
+
+    },
+    "No messages match “%@”" : {
+
+    },
+    "No newer release, when it last looked: %@." : {
+
+    },
+    "No recipients" : {
+
+    },
+    "No schedule is set: backups are taken only when asked for." : {
+
+    },
+    "No subject" : {
+
+    },
+    "Nobody" : {
+
+    },
+    "Nobody else is on this mail to discuss it with." : {
+
+    },
+    "Nobody else." : {
+
+    },
+    "Nobody has claimed this yet." : {
+
+    },
+    "Nobody has taken this yet." : {
+
+    },
+    "Nobody manages this space yet." : {
+
+    },
+    "Nobody yet" : {
+
+    },
+    "None" : {
+
+    },
+    "None Yet" : {
+
+    },
+    "None yet. Choose “Always for…” above mail from outside to add one." : {
+
+    },
+    "Normal" : {
+
+    },
+    "Not Done" : {
+
+    },
+    "Not checked" : {
+
+    },
+    "Not checked yet" : {
+
+    },
+    "Not checked yet." : {
+
+    },
+    "Not counted yet" : {
+
+    },
+    "Not delivered" : {
+
+    },
+    "Not delivered to %@." : {
+
+    },
+    "Not delivered to %@. Their server said: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Not delivered to %1$@. Their server said: %2$@"
+          }
+        }
+      }
+    },
+    "Not done" : {
+
+    },
+    "Not done: %@" : {
+
+    },
+    "Not filed" : {
+
+    },
+    "Not in an Org Yet" : {
+
+    },
+    "Not joined" : {
+
+    },
+    "Not saved" : {
+
+    },
+    "Not sent" : {
+
+    },
+    "Not sent yet" : {
+
+    },
+    "Not sent: %@" : {
+
+    },
+    "Not set" : {
+
+    },
+    "Not valid: %@" : {
+
+    },
+    "Not verified" : {
+
+    },
+    "Nothing" : {
+
+    },
+    "Nothing Chosen" : {
+
+    },
+    "Nothing Found" : {
+
+    },
+    "Nothing Here" : {
+
+    },
+    "Nothing Here Matches" : {
+
+    },
+    "Nothing Is Assigned to You" : {
+
+    },
+    "Nothing Needs Triage" : {
+
+    },
+    "Nothing Pinned" : {
+
+    },
+    "Nothing Recent" : {
+
+    },
+    "Nothing Saved" : {
+
+    },
+    "Nothing Shared with You" : {
+
+    },
+    "Nothing Starred" : {
+
+    },
+    "Nothing can be made here" : {
+
+    },
+    "Nothing here matches." : {
+
+    },
+    "Nothing here." : {
+
+    },
+    "Nothing needs looking at" : {
+
+    },
+    "Nothing needs you right now." : {
+
+    },
+    "Nothing saved" : {
+
+    },
+    "Nothing you can see matches. Try fewer words, or fewer filters." : {
+
+    },
+    "Nothing you can see matches. Try fewer words." : {
+
+    },
+    "Notification Settings Couldn’t Be Read" : {
+
+    },
+    "Notifications" : {
+
+    },
+    "Notifications are still kept and listed on Home. To see them as they come, allow them in Settings." : {
+
+    },
+    "Notifications are still kept and listed. To see them as they come, allow them in System Settings." : {
+
+    },
+    "Notifications still arrive and are listed." : {
+
+    },
+    "Notifications, Mail, Devices and the sidebar’s colour are set for each organisation." : {
+
+    },
+    "Notify Me About" : {
+
+    },
+    "Notify me about" : {
+
+    },
+    "Now" : {
+
+    },
+    "Numbered List" : {
+
+    },
+    "OK" : {
+
+    },
+    "Object" : {
+
+    },
+    "Off" : {
+
+    },
+    "Off, its people claim mail and mark it done, with no numbers or statuses." : {
+
+    },
+    "Offboard" : {
+
+    },
+    "Offboard %@" : {
+
+    },
+    "Offboarded someone" : {
+
+    },
+    "Offboard…" : {
+
+    },
+    "Offline" : {
+
+    },
+    "On" : {
+
+    },
+    "On %@ at %@, %@ wrote:" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "On %1$@ at %2$@, %3$@ wrote:"
+          }
+        }
+      }
+    },
+    "On the new device, open %@ and choose Scan an Invitation, then point its camera at this code." : {
+
+    },
+    "On the server’s machine, in its folder:" : {
+
+    },
+    "One new message" : {
+
+    },
+    "One thing needs you. Here’s where to start." : {
+
+    },
+    "Only an Owner, an Admin or an Auditor of %@ can open it." : {
+
+    },
+    "Only people added to it" : {
+
+    },
+    "Only people added to it." : {
+
+    },
+    "Only reminders you set, and when something is shared with you." : {
+
+    },
+    "Only the list’s editors can change its settings." : {
+
+    },
+    "Only the people named here can reach this folder and what it holds." : {
+
+    },
+    "Only those it is shared with" : {
+
+    },
+    "Only those its Managers add" : {
+
+    },
+    "Only verified domains are offered. %@ is not verified yet: see Mail Domains." : {
+
+    },
+    "Only when asked for" : {
+
+    },
+    "Only you" : {
+
+    },
+    "Open" : {
+
+    },
+    "Open %@" : {
+
+    },
+    "Open %@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Open %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "Open In…" : {
+
+    },
+    "Open Settings" : {
+
+    },
+    "Open System Settings…" : {
+
+    },
+    "Open channel" : {
+
+    },
+    "Open channel in %@" : {
+
+    },
+    "Open in %@" : {
+
+    },
+    "Open in Issues" : {
+
+    },
+    "Open in Mail" : {
+
+    },
+    "Open in New Window" : {
+
+    },
+    "Open in New Windows" : {
+
+    },
+    "Open now" : {
+
+    },
+    "Opened a file" : {
+
+    },
+    "Opened by %@" : {
+
+    },
+    "Opening the link on their Mac, iPhone or iPad joins that device as theirs. A code made for them before and not yet used no longer works." : {
+
+    },
+    "Opens in %@" : {
+
+    },
+    "Opens in Issues" : {
+
+    },
+    "Opens in Mail" : {
+
+    },
+    "Optional" : {
+
+    },
+    "Optional. Add your domain and set the DNS records it shows you." : {
+
+    },
+    "Options" : {
+
+    },
+    "Or Type These on the New Device" : {
+
+    },
+    "Or Type the Details" : {
+
+    },
+    "Or type these on the new device" : {
+
+    },
+    "Order" : {
+
+    },
+    "Organisation" : {
+
+    },
+    "Organisation, %@" : {
+
+    },
+    "Otherwise they are kept, read-only, and can be handed over later. Handing them over is recorded in the audit log." : {
+
+    },
+    "Out of Office" : {
+
+    },
+    "Out of office" : {
+
+    },
+    "Outside" : {
+
+    },
+    "Oversight" : {
+
+    },
+    "Owner" : {
+
+    },
+    "Owners and Admins" : {
+
+    },
+    "PDF" : {
+
+    },
+    "PDF…" : {
+
+    },
+    "PUSH_NEW_ACTIVITY" : {
+      "comment" : "What iOS shows for a push when the Notification Service Extension does not run: crates/scribant-push-extension's notify-new-activity, which a test keeps the same (decision 0144).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New activity"
+          }
+        }
+      }
+    },
+    "Paragraph Style" : {
+
+    },
+    "Paragraph Style, %@" : {
+
+    },
+    "Past Month" : {
+
+    },
+    "Past Week" : {
+
+    },
+    "Past Year" : {
+
+    },
+    "People" : {
+
+    },
+    "People who can read your mailbox and send mail from it. What they send says who wrote it." : {
+
+    },
+    "People who can read your mailbox and send mail from it. What they send says who wrote it. Nobody else reads your mailbox now." : {
+
+    },
+    "Photo %@" : {
+
+    },
+    "Photos" : {
+
+    },
+    "Pin a message from its menu to keep it at hand." : {
+
+    },
+    "Pin to Conversation" : {
+
+    },
+    "Pinned" : {
+
+    },
+    "Pinned Messages" : {
+
+    },
+    "Pinned in %@" : {
+
+    },
+    "Places" : {
+
+    },
+    "Policies" : {
+
+    },
+    "Preparing the update" : {
+
+    },
+    "Presentation" : {
+
+    },
+    "Preview of %@" : {
+
+    },
+    "Previous Conversation" : {
+
+    },
+    "Priority" : {
+
+    },
+    "Private" : {
+
+    },
+    "Private channel" : {
+
+    },
+    "Private channel in %@" : {
+
+    },
+    "Project brief" : {
+
+    },
+    "Push through the relay" : {
+
+    },
+    "Quarantine" : {
+
+    },
+    "Quick Look" : {
+
+    },
+    "Quiet hours" : {
+
+    },
+    "Quote" : {
+
+    },
+    "Ran a stopped job again" : {
+
+    },
+    "Re:" : {
+
+    },
+    "React" : {
+
+    },
+    "React with %@" : {
+
+    },
+    "Read" : {
+
+    },
+    "Read By" : {
+
+    },
+    "Read This Again from the Server" : {
+
+    },
+    "Read and answered by" : {
+
+    },
+    "Read receipts on mail inside the org" : {
+
+    },
+    "Read something" : {
+
+    },
+    "Read the Release Notes" : {
+
+    },
+    "Reading" : {
+
+    },
+    "Recent" : {
+
+    },
+    "Recent documents" : {
+
+    },
+    "Recently Used" : {
+
+    },
+    "Recorded with It" : {
+
+    },
+    "Redo" : {
+
+    },
+    "Refresh" : {
+
+    },
+    "Refuse" : {
+
+    },
+    "Refuse %@’s request?" : {
+
+    },
+    "Refused" : {
+
+    },
+    "Refused emergency access" : {
+
+    },
+    "Region" : {
+
+    },
+    "Reject" : {
+
+    },
+    "Release" : {
+
+    },
+    "Release Channel" : {
+
+    },
+    "Release channel" : {
+
+    },
+    "Release to Inbox" : {
+
+    },
+    "Releases being tried before they become Stable." : {
+
+    },
+    "Remind Me" : {
+
+    },
+    "Reminder" : {
+
+    },
+    "Reminder %@" : {
+
+    },
+    "Reminders" : {
+
+    },
+    "Remote Images" : {
+
+    },
+    "Remote images are held back." : {
+
+    },
+    "Remove" : {
+
+    },
+    "Remove %@" : {
+
+    },
+    "Remove Access" : {
+
+    },
+    "Remove Domain…" : {
+
+    },
+    "Remove Link" : {
+
+    },
+    "Remove Reminder" : {
+
+    },
+    "Remove Signature" : {
+
+    },
+    "Remove Star" : {
+
+    },
+    "Remove from Saved" : {
+
+    },
+    "Remove from This Ticket" : {
+
+    },
+    "Remove “%@” from This Mac?" : {
+
+    },
+    "Remove “%@” from This Mac…" : {
+
+    },
+    "Remove “%@”?" : {
+
+    },
+    "Removed a link" : {
+
+    },
+    "Removed a mail domain" : {
+
+    },
+    "Removes your reaction" : {
+
+    },
+    "Remove…" : {
+
+    },
+    "Removing a domain stops mail being sent and received on it." : {
+
+    },
+    "Rename" : {
+
+    },
+    "Rename Document" : {
+
+    },
+    "Rename Folder" : {
+
+    },
+    "Rename Label" : {
+
+    },
+    "Rename the Mailbox" : {
+
+    },
+    "Rename…" : {
+
+    },
+    "Reopen" : {
+
+    },
+    "Replace “%@” with “%@”" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Replace “%1$@” with “%2$@”"
+          }
+        }
+      }
+    },
+    "Replied in a thread" : {
+
+    },
+    "Reply" : {
+
+    },
+    "Reply (⌘R)" : {
+
+    },
+    "Reply All" : {
+
+    },
+    "Reply asked for by %@" : {
+
+    },
+    "Reply in Thread" : {
+
+    },
+    "Reply to %@" : {
+
+    },
+    "Reply to %@…" : {
+
+    },
+    "Reply…" : {
+
+    },
+    "Reported by customers" : {
+
+    },
+    "Reports" : {
+
+    },
+    "Request" : {
+
+    },
+    "Request Access" : {
+
+    },
+    "Request Access…" : {
+
+    },
+    "Request Emergency Access" : {
+
+    },
+    "Reset" : {
+
+    },
+    "Resolve" : {
+
+    },
+    "Respond by %@" : {
+
+    },
+    "Restart to Update" : {
+
+    },
+    "Restore" : {
+
+    },
+    "Restore This Version" : {
+
+    },
+    "Restore Version %lld" : {
+
+    },
+    "Restricted" : {
+
+    },
+    "Results" : {
+
+    },
+    "Return to save, Escape to cancel" : {
+
+    },
+    "Revoke" : {
+
+    },
+    "Revoke “%@”?" : {
+
+    },
+    "Revoked" : {
+
+    },
+    "Revoked a device" : {
+
+    },
+    "Revoke…" : {
+
+    },
+    "Revoking stops the device connecting, at once. It deletes what it holds of the org when it next tries to connect." : {
+
+    },
+    "Right" : {
+
+    },
+    "Role" : {
+
+    },
+    "Row" : {
+
+    },
+    "Rules" : {
+
+    },
+    "Run Again" : {
+
+    },
+    "Save" : {
+
+    },
+    "Save %@ As…" : {
+
+    },
+    "Save (⌘Return)" : {
+
+    },
+    "Save As…" : {
+
+    },
+    "Save Changes" : {
+
+    },
+    "Save Draft" : {
+
+    },
+    "Save Search" : {
+
+    },
+    "Save Search…" : {
+
+    },
+    "Save a message, or ask to be reminded of it, from its menu." : {
+
+    },
+    "Save a search to keep it here." : {
+
+    },
+    "Save for Later" : {
+
+    },
+    "Save this message as a draft?" : {
+
+    },
+    "Save to Files" : {
+
+    },
+    "Saved" : {
+
+    },
+    "Saved %@" : {
+
+    },
+    "Saved Searches" : {
+
+    },
+    "Saved as version %lld" : {
+
+    },
+    "Saved on this Mac" : {
+
+    },
+    "Saved on this iPad" : {
+
+    },
+    "Saved on this iPhone" : {
+
+    },
+    "Saving…" : {
+
+    },
+    "Scan an Invitation" : {
+
+    },
+    "Scan the QR code in an invitation, or on another of your devices under Settings › Devices." : {
+
+    },
+    "Schedule" : {
+
+    },
+    "Scheduled" : {
+
+    },
+    "Search" : {
+
+    },
+    "Search Chat" : {
+
+    },
+    "Search Chat, Mail, Docs and Issues" : {
+
+    },
+    "Search Could Not Be Done" : {
+
+    },
+    "Search Could Not Do That" : {
+
+    },
+    "Search Emoji" : {
+
+    },
+    "Search Everything" : {
+
+    },
+    "Search Index" : {
+
+    },
+    "Search everything" : {
+
+    },
+    "Search everything for “%@”" : {
+
+    },
+    "Search in Conversation" : {
+
+    },
+    "Searching…" : {
+
+    },
+    "Secret" : {
+
+    },
+    "Secure Enclave key" : {
+
+    },
+    "See the Policies" : {
+
+    },
+    "Seen %@" : {
+
+    },
+    "Select some words to comment on them" : {
+
+    },
+    "Send" : {
+
+    },
+    "Send %@" : {
+
+    },
+    "Send (⌘Return)" : {
+
+    },
+    "Send Comment" : {
+
+    },
+    "Send Later" : {
+
+    },
+    "Send Later…" : {
+
+    },
+    "Send Now" : {
+
+    },
+    "Send Request" : {
+
+    },
+    "Send an out-of-office reply" : {
+
+    },
+    "Send and receive mail outside the org" : {
+
+    },
+    "Senders see when their mail was read." : {
+
+    },
+    "Sends %@" : {
+
+    },
+    "Sent" : {
+
+    },
+    "Sent to" : {
+
+    },
+    "Server Version" : {
+
+    },
+    "Service address" : {
+
+    },
+    "Set Up Backups…" : {
+
+    },
+    "Set a Due Date" : {
+
+    },
+    "Set the records marked below with your DNS provider, then check again. Changes can take an hour to appear." : {
+
+    },
+    "Settings" : {
+
+    },
+    "Settings…" : {
+
+    },
+    "Several" : {
+
+    },
+    "Several people are typing…" : {
+
+    },
+    "Severity" : {
+
+    },
+    "Share" : {
+
+    },
+    "Share “%@”" : {
+
+    },
+    "Shared" : {
+
+    },
+    "Shared by %@" : {
+
+    },
+    "Shared by %@ until %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Shared by %1$@ until %2$@"
+          }
+        }
+      }
+    },
+    "Shared with me" : {
+
+    },
+    "Shares it as %@" : {
+
+    },
+    "Share…" : {
+
+    },
+    "Sharing and Mail" : {
+
+    },
+    "Show" : {
+
+    },
+    "Show %lld More" : {
+
+    },
+    "Show %lld Resolved" : {
+
+    },
+    "Show Details" : {
+
+    },
+    "Show Earlier Messages" : {
+
+    },
+    "Show More" : {
+
+    },
+    "Show Older Mail" : {
+
+    },
+    "Show Pinned Messages" : {
+
+    },
+    "Show Timings" : {
+
+    },
+    "Show a Code…" : {
+
+    },
+    "Show as" : {
+
+    },
+    "Show as Board" : {
+
+    },
+    "Show as Icons, a List or Columns" : {
+
+    },
+    "Show as List" : {
+
+    },
+    "Show as a List or a Board (⇧⌘B)" : {
+
+    },
+    "Show every org on this Mac together" : {
+
+    },
+    "Show in %@" : {
+
+    },
+    "Show in Audit" : {
+
+    },
+    "Show in Enclosing Folder" : {
+
+    },
+    "Show its folders" : {
+
+    },
+    "Show the Newer Version" : {
+
+    },
+    "Show these words" : {
+
+    },
+    "Shows the message where it was said" : {
+
+    },
+    "Shows these words" : {
+
+    },
+    "Sidebar" : {
+
+    },
+    "Sidebar Colour" : {
+
+    },
+    "Sidebar colour" : {
+
+    },
+    "Sign Out" : {
+
+    },
+    "Sign Out…" : {
+
+    },
+    "Sign out a device you no longer have, and it can never connect again." : {
+
+    },
+    "Sign out “%@”?" : {
+
+    },
+    "Signature" : {
+
+    },
+    "Signatures" : {
+
+    },
+    "Signed in" : {
+
+    },
+    "Since %@" : {
+
+    },
+    "Size" : {
+
+    },
+    "Smaller" : {
+
+    },
+    "Software key" : {
+
+    },
+    "Solved" : {
+
+    },
+    "Some of these people are outside your team. %@ will get this as email, outside %@. Check that nothing below is only for the team." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Some of these people are outside your team. %1$@ will get this as email, outside %2$@. Check that nothing below is only for the team."
+          }
+        }
+      }
+    },
+    "Someone" : {
+
+    },
+    "Someone asks for emergency access" : {
+
+    },
+    "Someone else changed this first." : {
+
+    },
+    "Someone saved a newer version of this file. Your last changes here were not saved." : {
+
+    },
+    "Someone took emergency access" : {
+
+    },
+    "Something was shared with you" : {
+
+    },
+    "Something went wrong on this Mac: %@" : {
+
+    },
+    "Something went wrong on this iPad: %@" : {
+
+    },
+    "Something went wrong on this iPhone: %@" : {
+
+    },
+    "Sort By" : {
+
+    },
+    "Space" : {
+
+    },
+    "Space:" : {
+
+    },
+    "Spaces" : {
+
+    },
+    "Spam score %@ of 10" : {
+
+    },
+    "Specification" : {
+
+    },
+    "Spreadsheet" : {
+
+    },
+    "Stable" : {
+
+    },
+    "Star" : {
+
+    },
+    "Star it" : {
+
+    },
+    "Starred" : {
+
+    },
+    "Start Again" : {
+
+    },
+    "Starts" : {
+
+    },
+    "State" : {
+
+    },
+    "State: %@" : {
+
+    },
+    "Status" : {
+
+    },
+    "Still sending to %@." : {
+
+    },
+    "Still sending to %@; trying again at %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Still sending to %1$@; trying again at %2$@."
+          }
+        }
+      }
+    },
+    "Stop Comparing" : {
+
+    },
+    "Stop Making Tickets" : {
+
+    },
+    "Stop Uploading" : {
+
+    },
+    "Stop making tickets in %@?" : {
+
+    },
+    "Stop sharing with %@" : {
+
+    },
+    "Stopped uploading" : {
+
+    },
+    "Stops waiting and removes this Mac from the org’s devices" : {
+
+    },
+    "Stops waiting and removes this iPad from the org’s devices." : {
+
+    },
+    "Stops waiting and removes this iPhone from the org’s devices." : {
+
+    },
+    "Storage" : {
+
+    },
+    "Strikethrough" : {
+
+    },
+    "Subheading" : {
+
+    },
+    "Subject" : {
+
+    },
+    "Subject contains" : {
+
+    },
+    "Subject has" : {
+
+    },
+    "Suggest Changes" : {
+
+    },
+    "Suggesting" : {
+
+    },
+    "Suggesting: only words change" : {
+
+    },
+    "Suggesting: only words change. What you type and delete is marked for an editor to accept." : {
+
+    },
+    "Suggestion by %@" : {
+
+    },
+    "Swipe a device to revoke it." : {
+
+    },
+    "Swipe an address to remove it." : {
+
+    },
+    "Swipe to sign out a device you no longer have. It can never connect again." : {
+
+    },
+    "Take Off the Schedule" : {
+
+    },
+    "Take it off the schedule" : {
+
+    },
+    "Takes Getting Started out of Admin, for everyone who runs the org" : {
+
+    },
+    "Takes Getting Started out of Admin, for everyone who runs the org." : {
+
+    },
+    "Templates" : {
+
+    },
+    "Text File" : {
+
+    },
+    "Text size" : {
+
+    },
+    "That Could Not Be Done" : {
+
+    },
+    "That Could Not Be Opened" : {
+
+    },
+    "That account is no longer on this Mac." : {
+
+    },
+    "That account is no longer on this iPad." : {
+
+    },
+    "That account is no longer on this iPhone." : {
+
+    },
+    "That can’t be done: %@" : {
+
+    },
+    "That issue is not on this Mac, or you can no longer see it." : {
+
+    },
+    "That issue is not on this iPad, or you can no longer see it." : {
+
+    },
+    "That issue is not on this iPhone, or you can no longer see it." : {
+
+    },
+    "That link isn’t an invitation to join. Ask for a new one, or type the address and the code." : {
+
+    },
+    "That message is not on this Mac, or you can no longer see it." : {
+
+    },
+    "That message is not on this iPad, or you can no longer see it." : {
+
+    },
+    "That message is not on this iPhone, or you can no longer see it." : {
+
+    },
+    "The Audit Log Was Exported" : {
+
+    },
+    "The Camera Is Not Available" : {
+
+    },
+    "The Picture Could Not Be Added" : {
+
+    },
+    "The Request Couldn’t Be Cancelled" : {
+
+    },
+    "The backup service is not running, so no backup is being taken. On the server’s machine: docker compose up -d" : {
+
+    },
+    "The backups could not be listed or tidied: %@" : {
+
+    },
+    "The bucket %@" : {
+
+    },
+    "The checks could not run" : {
+
+    },
+    "The code works for %lld more minutes, once." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "The code works for %lld more minute, once."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "The code works for %lld more minutes, once."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "The database is every org’s on this server together." : {
+
+    },
+    "The defaults are safe for most teams. Change what yours needs." : {
+
+    },
+    "The editor could not be made safe to load." : {
+
+    },
+    "The editor stopped. Close this window and open the document again." : {
+
+    },
+    "The editor stopped: %@" : {
+
+    },
+    "The file could not be saved." : {
+
+    },
+    "The file could not be saved: %@" : {
+
+    },
+    "The first %lld messages that match “%@”" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The first %1$lld messages that match “%2$@”"
+          }
+        }
+      }
+    },
+    "The first version is kept shortly after the first change." : {
+
+    },
+    "The last good backup was %@." : {
+
+    },
+    "The message as its sender wrote it" : {
+
+    },
+    "The most devices one person may enrol." : {
+
+    },
+    "The name of a person or a group" : {
+
+    },
+    "The newest backup failed: %@" : {
+
+    },
+    "The newest good backup is from %@, which is too long ago." : {
+
+    },
+    "The order of what was found" : {
+
+    },
+    "The org has its own certificate authority" : {
+
+    },
+    "The org’s home" : {
+
+    },
+    "The org’s key matches the one in the code." : {
+
+    },
+    "The quick brown fox jumps over the lazy dog." : {
+
+    },
+    "The record could not be looked up." : {
+
+    },
+    "The rows that match what is shown are written oldest first, a line of JSON each. The export is itself recorded in the log." : {
+
+    },
+    "The server" : {
+
+    },
+    "The server at this address doesn’t hold the key in the code, so it isn’t the organisation you were sent to. Nothing was joined. Check the address with whoever gave you the code." : {
+
+    },
+    "The server could not be reached. %@" : {
+
+    },
+    "The server didn’t accept this code. It may be mistyped or already used, or it may have run out: a code from another of your devices lasts ten minutes, and an invitation’s 72 hours. Ask for a new one." : {
+
+    },
+    "The server fetches a preview of links from outside the org. Turning it off forgets those kept." : {
+
+    },
+    "The server refused: %@" : {
+
+    },
+    "The server takes its own backups and checks each one after it is made. The newest good backup is never removed." : {
+
+    },
+    "The server’s certificate is not trusted. If your organisation runs its own certificate authority, add its certificate." : {
+
+    },
+    "The subject it fills in, if any" : {
+
+    },
+    "The whole database" : {
+
+    },
+    "Their Account" : {
+
+    },
+    "Their Invitation" : {
+
+    },
+    "Their Reason" : {
+
+    },
+    "Their account is disabled and their %lld devices are revoked, at once. Everything they made stays where it is." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Their account is disabled and their %lld device is revoked, at once. Everything they made stays where it is."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Their account is disabled and their %lld devices are revoked, at once. Everything they made stays where it is."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Their account is disabled and their devices are revoked. Everything they made stays where it is." : {
+
+    },
+    "Their account is disabled, at once. Everything they made stays where it is." : {
+
+    },
+    "Their invitation works until %@." : {
+
+    },
+    "Then" : {
+
+    },
+    "Then: %@" : {
+
+    },
+    "There is nowhere to show that yet." : {
+
+    },
+    "There’s already a channel called #%@ here." : {
+
+    },
+    "These words are no longer in the document" : {
+
+    },
+    "They left: their account is disabled, and their work stays. Enabled again, they join with a new code on each device." : {
+
+    },
+    "Things they owned, now owned by %@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Things they owned, now owned by %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "This Document Could Not Be Opened" : {
+
+    },
+    "This Draft Could Not Be Opened" : {
+
+    },
+    "This File Could Not Be Opened Here" : {
+
+    },
+    "This Folder Is Empty" : {
+
+    },
+    "This Issue Is Gone" : {
+
+    },
+    "This Mac" : {
+
+    },
+    "This Mac Wasn’t Approved" : {
+
+    },
+    "This Mac holds your key. Nobody else can sign in as you." : {
+
+    },
+    "This Mac is removed from the org’s devices. You can join again with a new code." : {
+
+    },
+    "This Mac keeps the channels you’ve joined. You can read this one when the Mac is online." : {
+
+    },
+    "This Mac keeps the folders you’ve starred or opened lately. You can open this one when the Mac is online." : {
+
+    },
+    "This Mac keeps your direct conversations. You can read this one when the Mac is online." : {
+
+    },
+    "This Mac stays on %@’s list of devices until it is signed out from another of your devices, or by an admin." : {
+
+    },
+    "This Mac’s name" : {
+
+    },
+    "This Mac’s sign-in was refused" : {
+
+    },
+    "This build of the app has no editor in it." : {
+
+    },
+    "This build was made on a developer’s Mac, so it doesn’t update itself." : {
+
+    },
+    "This can’t be changed once the channel is made." : {
+
+    },
+    "This can’t be undone." : {
+
+    },
+    "This channel is archived. It can be read, but nothing more is said in it." : {
+
+    },
+    "This device is waiting for approval." : {
+
+    },
+    "This device was revoked. It can never connect again; to use it, its person adds it as a new device." : {
+
+    },
+    "This document is not on this Mac, or you can no longer see it." : {
+
+    },
+    "This document is not on this iPad, or you can no longer see it." : {
+
+    },
+    "This document is not on this iPhone, or you can no longer see it." : {
+
+    },
+    "This draft is gone: it was sent or deleted on another device." : {
+
+    },
+    "This file has Markdown that can’t be kept here. Saving a change writes it again without that." : {
+
+    },
+    "This file is not on this Mac, or you can no longer see it." : {
+
+    },
+    "This file is not on this iPad, or you can no longer see it." : {
+
+    },
+    "This file is not on this iPhone, or you can no longer see it." : {
+
+    },
+    "This iPad" : {
+
+    },
+    "This iPad Wasn’t Approved" : {
+
+    },
+    "This iPad holds your key. Nobody else can sign in as you." : {
+
+    },
+    "This iPad is removed from the org’s devices. You can join again with a new code." : {
+
+    },
+    "This iPad keeps the channels you’ve joined. You can read this one when the iPad is online." : {
+
+    },
+    "This iPad keeps the folders you’ve starred or opened lately. You can open this one when the iPad is online." : {
+
+    },
+    "This iPad keeps your direct conversations. You can read this one when the iPad is online." : {
+
+    },
+    "This iPad’s name" : {
+
+    },
+    "This iPad’s sign-in was refused" : {
+
+    },
+    "This iPhone" : {
+
+    },
+    "This iPhone Wasn’t Approved" : {
+
+    },
+    "This iPhone holds your key. Nobody else can sign in as you." : {
+
+    },
+    "This iPhone is removed from the org’s devices. You can join again with a new code." : {
+
+    },
+    "This iPhone keeps the channels you’ve joined. You can read this one when the iPhone is online." : {
+
+    },
+    "This iPhone keeps the folders you’ve starred or opened lately. You can open this one when the iPhone is online." : {
+
+    },
+    "This iPhone keeps your direct conversations. You can read this one when the iPhone is online." : {
+
+    },
+    "This iPhone’s name" : {
+
+    },
+    "This iPhone’s sign-in was refused" : {
+
+    },
+    "This is where %@ begins." : {
+
+    },
+    "This is where your conversation begins." : {
+
+    },
+    "This issue is gone: it was deleted, or you can no longer see it." : {
+
+    },
+    "This issue wasn’t filed." : {
+
+    },
+    "This one has ended: no reply is sent now." : {
+
+    },
+    "This organisation runs its own certificate authority" : {
+
+    },
+    "This request needs a second approver." : {
+
+    },
+    "This row is part of the checked chain. It cannot be changed or deleted." : {
+
+    },
+    "This server does not hold the organisation key you confirmed. Do not continue; tell your admin." : {
+
+    },
+    "This server runs %@." : {
+
+    },
+    "This week" : {
+
+    },
+    "Those who manage what it asks for, and every Owner and Admin, were told of this request. Everything done under it is in the audit log." : {
+
+    },
+    "Thread" : {
+
+    },
+    "Ticket Key" : {
+
+    },
+    "Ticket key" : {
+
+    },
+    "Tickets" : {
+
+    },
+    "Tickets are numbered after it, as SUPPORT-1: a capital letter, then letters or digits, two to ten in all." : {
+
+    },
+    "Time" : {
+
+    },
+    "Time Zone" : {
+
+    },
+    "Time zone" : {
+
+    },
+    "Title" : {
+
+    },
+    "To" : {
+
+    },
+    "To %@" : {
+
+    },
+    "To hurry it along, ask an Owner or Admin to open Admin › Devices, where this Mac waits at the top." : {
+
+    },
+    "To hurry it along, ask an Owner or Admin to open Admin, then Devices, where this iPad waits at the top." : {
+
+    },
+    "To hurry it along, ask an Owner or Admin to open Admin, then Devices, where this iPhone waits at the top." : {
+
+    },
+    "To:" : {
+
+    },
+    "Today" : {
+
+    },
+    "Today, %@" : {
+
+    },
+    "Took a mail address away" : {
+
+    },
+    "Took access away" : {
+
+    },
+    "Took an org role away" : {
+
+    },
+    "Took back a request to join" : {
+
+    },
+    "Took someone out of a group" : {
+
+    },
+    "Topic" : {
+
+    },
+    "Topic (optional)" : {
+
+    },
+    "Topic:" : {
+
+    },
+    "Track bugs and work to be done" : {
+
+    },
+    "Trash" : {
+
+    },
+    "Triage" : {
+
+    },
+    "Tried %lld times" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tried %lld time"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tried %lld times"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Try Again" : {
+
+    },
+    "Try Uploading Again" : {
+
+    },
+    "Turn Down" : {
+
+    },
+    "Turn Down…" : {
+
+    },
+    "Turn On" : {
+
+    },
+    "Turn down “%@”?" : {
+
+    },
+    "Turn this off to keep the folder to the people named here." : {
+
+    },
+    "Turned a device down" : {
+
+    },
+    "Type a name to go to it." : {
+
+    },
+    "Type its address and the code you were given, or paste an invitation’s link. %@ stays on this Mac as it is." : {
+
+    },
+    "Type the address and the code you were given, or paste an invitation’s link." : {
+
+    },
+    "Unarchive" : {
+
+    },
+    "Unarchive Channel" : {
+
+    },
+    "Unarchive it from its details" : {
+
+    },
+    "Unassigned" : {
+
+    },
+    "Unbroken: %@, checked %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Unbroken: %1$@, checked %2$@."
+          }
+        }
+      }
+    },
+    "Underline" : {
+
+    },
+    "Undo" : {
+
+    },
+    "Unpin" : {
+
+    },
+    "Unpin from Conversation" : {
+
+    },
+    "Unread" : {
+
+    },
+    "Until" : {
+
+    },
+    "Until %@" : {
+
+    },
+    "Untitled" : {
+
+    },
+    "Untitled folder" : {
+
+    },
+    "Up to date." : {
+
+    },
+    "Updates" : {
+
+    },
+    "Updates come from the App Store." : {
+
+    },
+    "Upload" : {
+
+    },
+    "Upload a New Version…" : {
+
+    },
+    "Upload as Version %lld" : {
+
+    },
+    "Uploading" : {
+
+    },
+    "Uploading…" : {
+
+    },
+    "Upload…" : {
+
+    },
+    "Urgent" : {
+
+    },
+    "Use %@ on another iPhone, iPad or Mac." : {
+
+    },
+    "Use %@ on another iPhone, iPad or Mac. This shows a code for the new device to scan." : {
+
+    },
+    "Verified" : {
+
+    },
+    "Version" : {
+
+    },
+    "Version %@ is ready to install." : {
+
+    },
+    "Version %@." : {
+
+    },
+    "Version %lld" : {
+
+    },
+    "Version %lld (current)" : {
+
+    },
+    "Versions" : {
+
+    },
+    "Versions show when you’re online." : {
+
+    },
+    "Video" : {
+
+    },
+    "View only" : {
+
+    },
+    "Viewer" : {
+
+    },
+    "Viewer for %lld hours" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Viewer for %lld hour"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Viewer for %lld hours"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Viewer: you can read, not change" : {
+
+    },
+    "Viewers can read it. Commenters can comment and suggest changes. Editors can change it, and managers can share it too." : {
+
+    },
+    "Views" : {
+
+    },
+    "Waiting" : {
+
+    },
+    "Waiting for Approval" : {
+
+    },
+    "Waiting for approval" : {
+
+    },
+    "Waiting on a reply" : {
+
+    },
+    "Waiting on me" : {
+
+    },
+    "Waiting on others" : {
+
+    },
+    "Welcome to %@" : {
+
+    },
+    "What" : {
+
+    },
+    "What Mail does by itself with mail as it arrives, in this order." : {
+
+    },
+    "What happened, and what you expected…" : {
+
+    },
+    "What it is for" : {
+
+    },
+    "What new mail from a mailbox ends with." : {
+
+    },
+    "What new mail from this mailbox ends with. It is kept as you type." : {
+
+    },
+    "What the list is for" : {
+
+    },
+    "What you changed here has not been saved." : {
+
+    },
+    "What, and on What" : {
+
+    },
+    "What: %@" : {
+
+    },
+    "What: anything" : {
+
+    },
+    "When" : {
+
+    },
+    "When mail arrives that is" : {
+
+    },
+    "When: %@" : {
+
+    },
+    "Where" : {
+
+    },
+    "Where a code comes from" : {
+
+    },
+    "Where to search" : {
+
+    },
+    "Wherever you haven’t chosen otherwise." : {
+
+    },
+    "Who" : {
+
+    },
+    "Who can create spaces" : {
+
+    },
+    "Who can join" : {
+
+    },
+    "Who can join:" : {
+
+    },
+    "Who can see it" : {
+
+    },
+    "Who can see it:" : {
+
+    },
+    "Who can send mail outside the org" : {
+
+    },
+    "Who has access" : {
+
+    },
+    "Who: %@" : {
+
+    },
+    "Who: anyone" : {
+
+    },
+    "Whoever creates a space manages it." : {
+
+    },
+    "Whose settings these are" : {
+
+    },
+    "Windows" : {
+
+    },
+    "Wipe a device not seen for" : {
+
+    },
+    "With nobody to take it, what they owned stays theirs, and can be handed over later by offboarding them again." : {
+
+    },
+    "Withdraw" : {
+
+    },
+    "Withdraw Request" : {
+
+    },
+    "Withdrawn" : {
+
+    },
+    "Withdrew a code" : {
+
+    },
+    "Won’t fix" : {
+
+    },
+    "Word" : {
+
+    },
+    "Words" : {
+
+    },
+    "Words in its subject" : {
+
+    },
+    "Words kept to start mail from: in a new message, choose one under Templates." : {
+
+    },
+    "Words kept to start mail from: in new mail, choose one under Templates." : {
+
+    },
+    "Word…" : {
+
+    },
+    "Works with the apps from version %@. On the server’s machine, in its folder:" : {
+
+    },
+    "Worth a look" : {
+
+    },
+    "Write" : {
+
+    },
+    "Write in Full" : {
+
+    },
+    "Wrong" : {
+
+    },
+    "Yesterday" : {
+
+    },
+    "Yesterday, %@" : {
+
+    },
+    "You" : {
+
+    },
+    "You already have a conversation with %@. Open goes to it." : {
+
+    },
+    "You already have a conversation with %@. With only them, Open goes to it." : {
+
+    },
+    "You can come back only if someone in it adds you again." : {
+
+    },
+    "You can comment and suggest changes; an editor accepts them" : {
+
+    },
+    "You can leave this window open. %@ opens here as soon as this Mac is approved." : {
+
+    },
+    "You can no longer see this document. What is here is as it was." : {
+
+    },
+    "You can read this file, not change it." : {
+
+    },
+    "You can’t add to that folder." : {
+
+    },
+    "You can’t add to “%@”." : {
+
+    },
+    "You can’t change %@. Only the list’s editors, and whoever it’s assigned to, can." : {
+
+    },
+    "You can’t change %@’s status. Only the list’s editors, and whoever it’s assigned to, can." : {
+
+    },
+    "You can’t change that issue’s status. Only the list’s editors, and whoever it’s assigned to, can." : {
+
+    },
+    "You can’t move that. Only whoever made it, or someone who manages it, can move it." : {
+
+    },
+    "You can’t move “%@”. Only whoever made it, or someone who manages it, can move it." : {
+
+    },
+    "You claimed this." : {
+
+    },
+    "You get a link to send them. Opening it on their Mac, iPhone or iPad joins that device as theirs." : {
+
+    },
+    "You get the DNS records to set with your DNS provider. Mail is sent and received on the domain once they check out." : {
+
+    },
+    "You have a draft answering this." : {
+
+    },
+    "You have a draft forwarding this." : {
+
+    },
+    "You have a new message" : {
+
+    },
+    "You have new mail" : {
+
+    },
+    "You joined as an Admin" : {
+
+    },
+    "You joined as an Owner" : {
+
+    },
+    "You marked this done." : {
+
+    },
+    "You no longer have permission (%@)." : {
+
+    },
+    "You see a space’s names, sizes and activity, not what is in it." : {
+
+    },
+    "You were mentioned" : {
+
+    },
+    "You: %@" : {
+
+    },
+    "Your Devices in %@" : {
+
+    },
+    "Your Reason" : {
+
+    },
+    "Your answer is scheduled to send %@." : {
+
+    },
+    "Your issues" : {
+
+    },
+    "Your org asks another Owner or Admin to approve before %@ sees anything." : {
+
+    },
+    "Your org asks another Owner or Admin to approve before you see anything." : {
+
+    },
+    "Your org asks for no second approver: access opens as soon as you send this." : {
+
+    },
+    "Your other devices keep alerting. Banners and sounds are set in Settings." : {
+
+    },
+    "Your other devices keep alerting. Banners and sounds are set in System Settings." : {
+
+    },
+    "Your scheduled message wasn’t sent" : {
+
+    },
+    "Your server is running" : {
+
+    },
+    "Your server is running. A few things are worth doing now; each takes a few minutes." : {
+
+    },
+    "Your tickets" : {
+
+    },
+    "You’re All Caught Up" : {
+
+    },
+    "You’re an Admin" : {
+
+    },
+    "You’re an Auditor" : {
+
+    },
+    "You’re an Owner" : {
+
+    },
+    "You’re reading %@" : {
+
+    },
+    "a folder that is gone" : {
+
+    },
+    "a label that is gone" : {
+
+    },
+    "a milestone" : {
+
+    },
+    "a place" : {
+
+    },
+    "added" : {
+
+    },
+    "assigned it to %@" : {
+
+    },
+    "assigned to %@" : {
+
+    },
+    "bcc %@" : {
+
+    },
+    "by date" : {
+
+    },
+    "cc %@" : {
+
+    },
+    "changed its description" : {
+
+    },
+    "checked out" : {
+
+    },
+    "edited" : {
+
+    },
+    "failed" : {
+
+    },
+    "filed it" : {
+
+    },
+    "for %@" : {
+
+    },
+    "from %@" : {
+
+    },
+    "iPad" : {
+
+    },
+    "iPhone" : {
+
+    },
+    "in %@" : {
+
+    },
+    "its app" : {
+
+    },
+    "just now" : {
+
+    },
+    "mark as read" : {
+
+    },
+    "moved it to %@" : {
+
+    },
+    "no app could open the file" : {
+
+    },
+    "nobody yet" : {
+
+    },
+    "none" : {
+
+    },
+    "only %@ people" : {
+
+    },
+    "passed" : {
+
+    },
+    "plans" : {
+
+    },
+    "put it in %@" : {
+
+    },
+    "queued %@" : {
+
+    },
+    "removed" : {
+
+    },
+    "replies go to %@" : {
+
+    },
+    "retitled it “%@”" : {
+
+    },
+    "sent by %@" : {
+
+    },
+    "set its severity to %@" : {
+
+    },
+    "severity %@" : {
+
+    },
+    "someone" : {
+
+    },
+    "star" : {
+
+    },
+    "starred" : {
+
+    },
+    "suggests" : {
+
+    },
+    "the audit log could not be read" : {
+
+    },
+    "the file could not be attached" : {
+
+    },
+    "to %@" : {
+
+    },
+    "today at %@" : {
+
+    },
+    "tomorrow at %@" : {
+
+    },
+    "took it" : {
+
+    },
+    "took it out of its component" : {
+
+    },
+    "took it out of its milestone" : {
+
+    },
+    "unassigned it" : {
+
+    },
+    "with attachments" : {
+
+    },
+    "with the trash" : {
+
+    },
+    "yesterday at %@" : {
+
+    },
+    "“%@” Couldn’t Be Removed" : {
+
+    },
+    "“%@” was saved in %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "“%1$@” was saved in %2$@."
+          }
+        }
+      }
+    },
+    "•" : {
+
+    },
+    "⌥⌘F searches everything." : {
+
+    }
+  },
+  "version" : "1.0"
+}

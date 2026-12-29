@@ -1,0 +1,317 @@
+/* The Search column. Every colour, font, radius and spacing value is a token, or a multiple or
+   mix of tokens; the rest is layout. */
+
+.cl-search-column {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  block-size: 100%;
+  min-block-size: 0;
+  background: var(--cl-tile);
+}
+
+.cl-search-column-narrow {
+  display: flex;
+  flex-direction: column;
+}
+
+.cl-search-side-pane,
+.cl-search-results-pane {
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.cl-search-side-pane {
+  border-inline-end: 1px solid var(--cl-separator);
+}
+
+/* The sidebar. */
+
+.cl-search-side-top {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.6);
+  padding: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-search-side-title {
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-body-size) * 1.3);
+  font-weight: var(--cl-heading-weight);
+}
+
+.cl-search-side-scroll {
+  /* Holds what is positioned inside it, such as hidden labels, so they scroll with it and
+     never stretch the column (a scroller that is not a containing block lets them out). */
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  padding: 0 calc(var(--cl-gap) * 0.8) calc(var(--cl-gap) * 0.8);
+}
+
+.cl-search-filters {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.7);
+}
+
+.cl-search-filters-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-search-filters-head .cl-nav-heading,
+.cl-search-lists .cl-nav-heading {
+  margin: 0;
+  padding-inline: 0;
+}
+
+.cl-search-dates {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-search-lists {
+  margin-block-start: calc(var(--cl-gap) * 1.2);
+}
+
+.cl-search-side-list {
+  position: relative;
+  outline: none;
+}
+
+.cl-search-side-row {
+  outline: none;
+}
+
+.cl-search-side-row[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-search-side-row[data-pending] {
+  color: var(--cl-muted);
+}
+
+/* A saved search's delete button shows on hover and focus, as a Mac sidebar's does. It is only
+   made clear, not hidden, so the keyboard and VoiceOver still reach it. */
+.cl-search-side-row .cl-button {
+  opacity: 0;
+}
+
+.cl-search-side-row[data-hovered] .cl-button,
+.cl-search-side-row[data-focus-visible] .cl-button,
+.cl-search-side-row:focus-within .cl-button {
+  opacity: 1;
+}
+
+.cl-search-side-none {
+  margin: 0;
+  padding: calc(var(--cl-gap) * 0.3) 0;
+  color: var(--cl-muted);
+}
+
+/* The results. */
+
+.cl-search-results {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+}
+
+.cl-search-results-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.6);
+  padding: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-search-results-count {
+  color: var(--cl-muted);
+}
+
+.cl-search-hits {
+  /* As .cl-search-side-scroll. */
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  padding: 0 calc(var(--cl-gap) * 0.5) calc(var(--cl-gap) * 0.5);
+  outline: none;
+}
+
+.cl-search-hit {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: calc(var(--cl-gap) * 0.7);
+  padding: calc(var(--cl-gap) * 0.7) calc(var(--cl-gap) * 0.6);
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  outline: none;
+  cursor: default;
+}
+
+.cl-search-hit + .cl-search-hit {
+  margin-block-start: calc(var(--cl-gap) * 0.1);
+}
+
+.cl-search-hit[data-hovered] {
+  background: color-mix(in srgb, var(--cl-chip) 55%, transparent);
+}
+
+.cl-search-hit[data-selected] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-search-hit[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-search-hit[data-trashed] .cl-search-hit-name {
+  color: var(--cl-muted);
+}
+
+.cl-search-hit-icon {
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  margin-block-start: 0.15em;
+  color: var(--cl-muted);
+}
+
+.cl-search-hit-main {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.15);
+  min-inline-size: 0;
+}
+
+.cl-search-hit-line {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--cl-gap) * 0.5);
+  min-inline-size: 0;
+}
+
+.cl-search-hit-name {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  font-weight: var(--cl-strong-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-search-hit-place {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  color: var(--cl-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-search-hit-time {
+  flex: none;
+  margin-inline-start: auto;
+  color: var(--cl-muted);
+  font-size: calc(var(--cl-small-size) * 0.92);
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-search-hit-snippet {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--cl-muted);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.cl-search-hit-match {
+  border-radius: calc(var(--cl-radius-small) * 0.4);
+  background: var(--cl-accent-soft);
+  color: var(--cl-ink);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-search-hit-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.3);
+  margin-block-start: calc(var(--cl-gap) * 0.2);
+}
+
+.cl-search-note {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+  margin: 0;
+  padding: calc(var(--cl-gap) * 2) calc(var(--cl-gap) * 1.2);
+  color: var(--cl-muted);
+  text-align: center;
+}
+
+.cl-search-note p {
+  margin: 0;
+}
+
+.cl-search-note-icon {
+  inline-size: calc(var(--cl-gap) * 2.4);
+  block-size: calc(var(--cl-gap) * 2.4);
+}
+
+.cl-search-more {
+  display: flex;
+  justify-content: center;
+  padding: calc(var(--cl-gap) * 0.6);
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+/* Touch (decision 0132): the system's bar carries Search's title, and the query, the filters and
+   the results sit at the layout margin. */
+
+:root[data-idiom="touch"] .cl-search-side-title {
+  display: none;
+}
+
+:root[data-idiom="touch"] .cl-search-side-top {
+  padding: calc(var(--cl-gap) * 0.4) var(--cl-margin) calc(var(--cl-gap) * 0.8);
+}
+
+:root[data-idiom="touch"] .cl-search-side-scroll {
+  padding: 0 var(--cl-margin) calc(var(--cl-gap) * 1.6);
+}
+
+:root[data-idiom="touch"] .cl-search-side-scroll .cl-nav-heading,
+:root[data-idiom="touch"] .cl-search-side-row {
+  padding-inline: 0;
+}
+
+:root[data-idiom="touch"] .cl-search-side .cl-nav-foot {
+  padding-inline: var(--cl-margin);
+}
+
+:root[data-idiom="touch"] .cl-search-results-top {
+  padding: calc(var(--cl-gap) * 0.4) var(--cl-margin) calc(var(--cl-gap) * 0.6);
+}
+
+:root[data-idiom="touch"] .cl-search-hits {
+  padding: 0 0 calc(var(--cl-gap) * 1.6);
+}
+
+:root[data-idiom="touch"] .cl-search-hit {
+  padding: calc(var(--cl-gap) * 0.7) var(--cl-margin);
+  border-radius: 0;
+}

@@ -1,0 +1,9 @@
+EHLO client.example
+MAIL FROM:<grace@outside.example> SIZE=100 BODY=8BITMIME
+RCPT TO:<help@acme.example>
+DATA
+Subject: hi
+
+..dot
+.
+QUIT

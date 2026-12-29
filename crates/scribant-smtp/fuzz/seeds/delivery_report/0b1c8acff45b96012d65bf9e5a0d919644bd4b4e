@@ -1,0 +1,6 @@
+Reporting-MTA: dns; x
+
+Final-Recªªªªªªªrfc822; a@x.example
+Action: failed
+Statusº 0.1.1
+Diagnostic-Code: smtp; 550 no

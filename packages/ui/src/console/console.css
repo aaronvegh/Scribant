@@ -1,0 +1,711 @@
+/* The admin console (spec 10.1): its areas, a list and what is chosen, as Issues lays out its three. Every colour, font,
+   radius and spacing value is a token, or a multiple or mix of tokens; the rest is layout. */
+
+.cl-console {
+  display: grid;
+  grid-template-columns: minmax(190px, 220px) minmax(0, 1fr) minmax(340px, 440px);
+  block-size: 100%;
+  min-block-size: 0;
+  background: var(--cl-tile);
+  font-family: var(--cl-body-font);
+  color: var(--cl-ink);
+}
+
+.cl-console[data-panes="page"] {
+  grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
+}
+
+.cl-console[data-panes="pair"] {
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+}
+
+.cl-console[data-panes="one"] {
+  display: flex;
+  flex-direction: column;
+}
+
+.cl-console-nav-pane,
+.cl-console-list,
+.cl-console-detail {
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+}
+
+.cl-console-nav-pane,
+.cl-console-list {
+  border-inline-end: 1px solid var(--cl-separator);
+}
+
+.cl-console-nav {
+  block-size: 100%;
+}
+
+.cl-console-nav-top {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.2);
+  padding: calc(var(--cl-gap) * 0.9) calc(var(--cl-gap) * 0.9) calc(var(--cl-gap) * 0.5);
+}
+
+.cl-console-nav-org {
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-body-size) * 1.3);
+  font-weight: var(--cl-heading-weight);
+}
+
+.cl-console-nav-role {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+/* The middle: the area's name and tools over what it lists. */
+.cl-console-list-pane,
+.cl-console-page,
+.cl-console-detail-pane {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100%;
+}
+
+.cl-console-list-top {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.7);
+  padding: var(--cl-gap) calc(var(--cl-gap) * 1.2) calc(var(--cl-gap) * 0.7);
+}
+
+.cl-console-list-heading,
+.cl-console-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-console-title {
+  margin: 0;
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-title-size) * 0.75);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+}
+
+.cl-console-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-console-tools > .cl-search {
+  flex: 1 1 160px;
+}
+
+.cl-console-list-body {
+  flex: 1;
+  min-block-size: 0;
+  padding: 0 calc(var(--cl-gap) * 0.6) var(--cl-gap);
+}
+
+.cl-console-empty {
+  margin: 0;
+  padding: var(--cl-gap);
+  color: var(--cl-muted);
+}
+
+.cl-console-muted {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+/* A person, in a row: their avatar, name and address. */
+.cl-console-who {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+  min-inline-size: 0;
+}
+
+.cl-console-who-text {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-console-who-name {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-console-who-address {
+  overflow: hidden;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Devices, grouped by person, and in a person's detail. */
+.cl-console-device-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.5);
+  outline: none;
+}
+
+.cl-console-device-owner {
+  padding: calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 0.6) calc(var(--cl-gap) * 0.2);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-console-devices {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-console-device {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.7);
+  padding: calc(var(--cl-gap) * 0.5) calc(var(--cl-gap) * 0.6);
+  border-radius: var(--cl-radius-small);
+}
+
+.cl-console-device-row {
+  cursor: default;
+  outline: none;
+}
+
+.cl-console-device-row[data-hovered] {
+  background: var(--cl-chip);
+}
+
+.cl-console-device-row[data-selected] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-console-device-row[data-focus-visible] {
+  box-shadow: inset 0 0 0 2px var(--cl-ring);
+}
+
+.cl-console-device-icon {
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  color: var(--cl-muted);
+}
+
+.cl-console-device-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-console-device-name {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-console-device-seen {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  white-space: nowrap;
+}
+
+.cl-console-device-seen[data-waiting] {
+  color: var(--cl-accent);
+  font-weight: var(--cl-strong-weight);
+}
+
+/* What is chosen: its name over its facts, its sections and what can be done. */
+.cl-console-detail-pane,
+.cl-console-page {
+  gap: calc(var(--cl-gap) * 1.2);
+  padding: calc(var(--cl-gap) * 1.2);
+}
+
+.cl-console-detail-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-console-detail-icon {
+  flex: none;
+  inline-size: 2em;
+  block-size: 2em;
+  color: var(--cl-muted);
+}
+
+.cl-console-detail-names {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-console-detail-title {
+  margin: 0;
+  font-family: var(--cl-heading-font);
+  font-size: calc(var(--cl-title-size) * 0.65);
+  font-weight: var(--cl-heading-weight);
+}
+
+.cl-console-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: calc(var(--cl-gap) * 0.5) var(--cl-gap);
+  margin: 0;
+}
+
+.cl-console-fact {
+  display: contents;
+}
+
+.cl-console-fact-label {
+  color: var(--cl-muted);
+}
+
+.cl-console-fact-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.4);
+  margin: 0;
+}
+
+.cl-console-section {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.5);
+}
+
+.cl-console-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-console-section-title {
+  margin: 0;
+  font-size: var(--cl-body-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-console-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.5);
+}
+
+.cl-console-note {
+  margin: 0;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-console-note:empty {
+  display: none;
+}
+
+/* Health: one card for each check, those needing someone first. */
+.cl-console-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--cl-gap);
+  align-items: start;
+}
+
+.cl-console-check {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.6);
+  padding: var(--cl-gap);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  background: var(--cl-workspace);
+}
+
+.cl-console-check[data-tone="warning"] {
+  border-color: var(--cl-outside-text);
+}
+
+.cl-console-check[data-tone="bad"] {
+  border-color: var(--cl-danger-text);
+}
+
+.cl-console-check-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+}
+
+.cl-console-check-head > .cl-console-section-title {
+  flex: 1;
+}
+
+.cl-console-check-icon {
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  color: var(--cl-muted);
+}
+
+.cl-console-check-summary {
+  margin: 0;
+}
+
+.cl-console-notes {
+  margin: 0;
+  padding-inline-start: 1.2em;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-console-jobs {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-console-job {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-console-job-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-console-job-kind {
+  font-family: var(--cl-mono-font);
+  font-size: var(--cl-small-size);
+}
+
+.cl-console-job-error {
+  overflow: hidden;
+  color: var(--cl-danger-text);
+  font-family: var(--cl-mono-font);
+  font-size: var(--cl-small-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-console-avatars {
+  display: flex;
+  gap: calc(var(--cl-gap) * 0.2);
+}
+
+.cl-console-people,
+.cl-console-rows,
+.cl-console-records,
+.cl-console-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A row to choose, where the list is not a table: a domain, a request. */
+.cl-console-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.6);
+  inline-size: 100%;
+  padding: calc(var(--cl-gap) * 0.6);
+  border: 0;
+  border-radius: var(--cl-radius-small);
+  background: transparent;
+  color: var(--cl-ink);
+  font: inherit;
+  text-align: start;
+}
+
+.cl-console-row:hover {
+  background: var(--cl-chip);
+}
+
+.cl-console-row[aria-current] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-console-row:focus-visible {
+  outline: 2px solid var(--cl-ring);
+}
+
+.cl-console-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cl-gap);
+}
+
+.cl-console-group-title {
+  margin: 0;
+  padding: 0 calc(var(--cl-gap) * 0.6);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-console-pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+/* Policies: a group of rows, each its words beside its control. */
+.cl-console-policy-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.5);
+  max-inline-size: 760px;
+}
+
+.cl-console-policies {
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  background: var(--cl-workspace);
+  list-style: none;
+}
+
+.cl-console-policy {
+  display: flex;
+  align-items: center;
+  gap: var(--cl-gap);
+  padding: calc(var(--cl-gap) * 0.8) var(--cl-gap);
+}
+
+.cl-console-policy + .cl-console-policy {
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-console-policy-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.2);
+  min-inline-size: 0;
+}
+
+.cl-console-policy-name {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-console-policy-warning {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.3);
+  color: var(--cl-outside-text);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-console-policy-warning-icon {
+  inline-size: 1em;
+  block-size: 1em;
+}
+
+.cl-console-policy-changed {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-style: italic;
+}
+
+.cl-console-policy-control {
+  flex: none;
+}
+
+/* Mail domains: each record as DNS needs it, and what DNS gave. */
+.cl-console-record {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.3);
+  padding: calc(var(--cl-gap) * 0.6);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+}
+
+.cl-console-record[data-state="failing"],
+.cl-console-record[data-state="missing"] {
+  border-color: var(--cl-danger-text);
+}
+
+.cl-console-record-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+}
+
+.cl-console-record-icon {
+  flex: none;
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  color: var(--cl-success-text);
+}
+
+.cl-console-record[data-state="failing"] .cl-console-record-icon,
+.cl-console-record[data-state="missing"] .cl-console-record-icon {
+  color: var(--cl-danger-text);
+}
+
+.cl-console-record-kind {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-console-record-name {
+  flex: 1;
+  overflow: hidden;
+  color: var(--cl-muted);
+  font-family: var(--cl-mono-font);
+  font-size: var(--cl-small-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-console-record-value,
+.cl-console-code {
+  font-family: var(--cl-mono-font);
+  font-size: var(--cl-small-size);
+  overflow-wrap: anywhere;
+}
+
+.cl-console-record-found {
+  color: var(--cl-danger-text);
+  font-size: var(--cl-small-size);
+}
+
+/* Audit: the chain's state over the log. */
+.cl-console-chain {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+  padding: calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.6);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-success);
+  color: var(--cl-success-text);
+  font-size: var(--cl-small-size);
+}
+
+.cl-console-chain[data-broken] {
+  background: var(--cl-danger);
+  color: var(--cl-danger-text);
+}
+
+.cl-console-chain-icon {
+  flex: none;
+  inline-size: 1.1em;
+  block-size: 1.1em;
+}
+
+.cl-console-chain-text {
+  flex: 1;
+}
+
+.cl-console-audit-what {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.4);
+}
+
+.cl-console-inline-icon {
+  inline-size: 1em;
+  block-size: 1em;
+  vertical-align: -0.15em;
+}
+
+/* Emergency access: the reason given, quoted. */
+.cl-console-reason {
+  margin: 0;
+  padding: calc(var(--cl-gap) * 0.5) var(--cl-gap);
+  border-inline-start: 3px solid var(--cl-separator);
+  font-style: italic;
+}
+
+/* Getting started: the steps after setup, the next one stressed. */
+.cl-console-start-head {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.6);
+  max-inline-size: 760px;
+}
+
+.cl-console-start-lead {
+  margin: 0;
+  color: var(--cl-muted);
+}
+
+.cl-console-start-steps {
+  display: flex;
+  flex-direction: column;
+  max-inline-size: 760px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  background: var(--cl-workspace);
+  list-style: none;
+}
+
+.cl-console-start-step {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.7);
+  padding: calc(var(--cl-gap) * 0.8) var(--cl-gap);
+}
+
+.cl-console-start-step + .cl-console-start-step {
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-console-start-step[data-next] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-console-start-step[data-done] .cl-console-policy-name {
+  color: var(--cl-muted);
+}
+
+.cl-console-start-mark {
+  display: flex;
+  flex: none;
+}
+
+.cl-console-start-tick {
+  inline-size: 1.2em;
+  block-size: 1.2em;
+  color: var(--cl-muted);
+}
+
+.cl-console-start-step[data-done] .cl-console-start-tick {
+  color: var(--cl-success-text);
+}
+
+.cl-console-start-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.2);
+  min-inline-size: 0;
+}

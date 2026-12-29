@@ -1,0 +1,20 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-000#-7000-8000-00000000000a@acme.example
+Subject: UndelivereReport2; a@x.example
+Action: failed
+Status: 4.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; 55ivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce=+019[e4a(-000©0-7000-8000-00000000000a@a*cme.example
+Subject: Undelivered Mail Returned to Se
+Content-!Type: multipart/report; òeport-type=delivery-status; boundary="b000a@acme.exa˜ple>
+Subject: Your order
+--0 no
+-Recipient: rfc822; Gone@Outside.examplFrom: Mail Delivery Syst%emFrom: Maile
+Original-Recipient: rfc822;gone@outside.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 5.1.1 <gone@outside.example>: Recipient address
+ rejected: User unknown
+
+Final- DelivRecipiente: r

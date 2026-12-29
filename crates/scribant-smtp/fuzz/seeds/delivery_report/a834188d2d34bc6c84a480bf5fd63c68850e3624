@@ -1,0 +1,25 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+3909e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=d
+To: bounce+0192e4a0-0000-7000-8000-00utside.example
+Arrival-Date: Fri, 20 Nov 2026 10:00outside.example>
+To: bounce+3909e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=d
+To: bounce+0192e4a0-0000-7000-8000-00utside.example
+Arrival-Date: Fri, 20 Nov 2026 10:00:00 +0000
+
+FinacR-liepient: rfc822; Gone@Outside.example
+Original-Recipient: rfc82Ì;gone@outside.example
+Action: failed
+Status:00 +0000
+
+FinacR-liepient: rfc822; Gone@Outside.example
+Original-Recipient: rfc82Ì;gone@outside.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 5ubject: Your order
+--b--

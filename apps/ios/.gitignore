@@ -1,0 +1,14 @@
+build/
+*.xcodeproj/
+# Written by xcodegen from project.yml.
+App/Info.plist
+App/App.entitlements
+NotificationService/Info.plist
+NotificationService/NotificationService.entitlements
+# The extension's Rust library, which build.sh builds.
+Frameworks/
+# The documents' web page, which build.sh builds.
+Generated/
+# The release's signing, which scripts/release/sign-ios-project.sh writes for its run.
+release-signing.yml
+ExportOptions.plist

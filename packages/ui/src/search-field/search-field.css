@@ -1,0 +1,28 @@
+/* Search: the clear button shows only when there is something to clear, and WebKit's own clear
+   button and decorations are hidden in favour of ours. */
+
+.cl-search[data-empty] .cl-search-clear {
+  visibility: hidden;
+}
+
+.cl-search .cl-input {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.cl-search .cl-input::-webkit-search-cancel-button,
+.cl-search .cl-input::-webkit-search-decoration {
+  display: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Under touch (decision 0132), as iOS draws a search field: a filled capsule, with no border,
+   in the reading size. */
+:root[data-idiom="touch"] .cl-search .cl-input-box {
+  min-block-size: calc(var(--ui-control) * 0.82);
+  border-color: transparent;
+  border-radius: 10em;
+  background: var(--cl-chip);
+  font-size: var(--cl-body-size);
+}

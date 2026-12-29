@@ -1,0 +1,79 @@
+# cargo-deny: licences, advisories, bans and sources.
+# Every dependency must carry a licence compatible with distribution under AGPL-3.0-or-later.
+# The [licenses] allow list is also the list for npm packages: scripts/npm-licences.mjs reads it.
+
+[graph]
+all-features = true
+
+[advisories]
+version = 2
+yanked = "deny"
+ignore = [
+  # astral-tokio-tar is unmaintained (not vulnerable). It comes only through testcontainers, a
+  # test-only dependency that runs PostgreSQL in Docker for scribant-store's tests. Agreed by
+  # Aaron on 2026-11-12. Remove when testcontainers drops it.
+  { id = "RUSTSEC-2026-0440", reason = "test-only, via testcontainers; unmaintained, not vulnerable" },
+  # proc-macro-error is unmaintained (not vulnerable): a build-time macro used by glib, which
+  # Tauri uses only for its Linux (GTK) backend. The app ships on Apple platforms only
+  # (spec 9.3), so it is never built. Remove when Tauri's GTK stack drops it (decision 0017).
+  { id = "RUSTSEC-2024-0370", reason = "build-time macro, only on Tauri's Linux backend, which Scribant does not ship" },
+  # chrono is unmaintained (not vulnerable), and humantime with it, since it wraps chrono. Both
+  # come only through object_store (scribant-files' file storage) and schemars (rmcp, the CLI's
+  # MCP server), which use them throughout. Neither has a known vulnerability; a vulnerability
+  # advisory has its own ID and still fails this check. Agreed by Aaron on 2026-11-17. Remove
+  # when object_store and schemars move off chrono.
+  { id = "RUSTSEC-2026-0543", reason = "chrono, via object_store and schemars; unmaintained, not vulnerable" },
+  { id = "RUSTSEC-2026-0542", reason = "humantime, via object_store; unmaintained (wraps chrono), not vulnerable" },
+  # smallstr is unmaintained (not vulnerable): yrs, the Rust port of Yjs that collaborative
+  # documents are built on (decision 0013), uses it for short strings, and there is no yrs
+  # without it. A vulnerability advisory has its own ID and still fails this check. Proposed
+  # in decision 0107, for Aaron's agreement. Remove when yrs moves off it.
+  { id = "RUSTSEC-2026-0215", reason = "smallstr, via yrs; unmaintained, not vulnerable" },
+]
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+# The list is shared with npm packages, so some licences on it no crate uses.
+unused-allowed-license = "allow"
+allow = [
+  "0BSD",
+  "AGPL-3.0-or-later",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BlueOak-1.0.0",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "BSL-1.0",
+  "CC0-1.0",
+  "ISC",
+  "MIT",
+  "MPL-2.0",
+  "Unicode-3.0",
+  "Zlib",
+]
+
+# SQLCipher's crate declares SQLite's public-domain dedication ("blessing") and libtomcrypt's
+# WTFPL. Both are permissive and compatible with AGPL; libtomcrypt is not compiled on Apple or
+# Linux. Allowed for this crate only, with Aaron's agreement (decision 0017).
+[[licenses.exceptions]]
+crate = "sqlcipher-src"
+allow = ["blessing", "WTFPL"]
+
+# Mozilla's root certificates, packaged as data, which mail-auth's resolver brings in. Aaron
+# allowed its licence for this crate alone (decision 0098).
+[[licenses.exceptions]]
+crate = "webpki-root-certs"
+allow = ["CDLA-Permissive-2.0"]
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

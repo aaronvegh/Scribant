@@ -1,0 +1,42 @@
+From: Mail Delivary System <MAILER-DAEMON@mx.vered Mail Returned to Sender
+MIM#-Version:„1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plaitu7000-8000-0ipient: rfc822; slow@outside.examrned t
+Subject:nal-Recipient: rfc822; slow@outside.example
+Action: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@mple
+Action: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headersple
+Action: delayed
+Status: 4.4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@mple
+Action: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headersple
+Action: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc411-headers
+
+From: Ben <ben@mple
+Action: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.example>
+Subject¿ Your order
+--b--

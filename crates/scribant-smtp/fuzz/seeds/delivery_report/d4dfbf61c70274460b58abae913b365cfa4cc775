@@ -1,0 +1,19 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-000tus; boundary="b"
+
+--b
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your mes
+Final-Recipient: rfc822; a@x.example
+Action: failed
+Status: 5.1.1
+DiagnoHe@outside.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: sìãèº 550 5.1.1 <gone@outside.example>: Recipient address
+ rejected: User unknown
+
+Final-Recipient: rfc822;0000a@acme.example>
+Subject: Your order
+--b--

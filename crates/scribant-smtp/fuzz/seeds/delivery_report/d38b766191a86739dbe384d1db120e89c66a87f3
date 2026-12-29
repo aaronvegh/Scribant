@@ -1,0 +1,20 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounšš+01920ea4-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Versn o.1:i0
+Content-Type: multiyour message could not be delivered.<gone@outside.example>: Recipient address
+ rejected: User unknown
+
+Final-Recipient: rfc822; slow@outside.example
+Aciont: delayed
+Status: 4.4.1
+-ipient: rfc822; a@xw@outside.example
+Aciont: delayed
+Status: 4.4.1
+--[
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0191e4a0-0000-7000-8000-00000000000a@aªªªªªªªple>
+Subject: Your order
+--b--

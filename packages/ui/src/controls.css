@@ -1,0 +1,29 @@
+/* What every control shares (spec 9.2). A control is as tall as a button: comfortable with a
+   pointer, and 44 px where the pointer is a finger, Apple's minimum touch target. This is layout,
+   not a token; the theme does not change it. */
+
+:root {
+  --ui-control: calc(var(--cl-small-size) * 2.2);
+}
+
+@media (pointer: coarse) {
+  :root {
+    --ui-control: 44px;
+  }
+}
+
+/* Under touch (decision 0132), as on an iPhone or iPad, whatever the pointer: a story at an
+   iPhone's size is drawn as the iPhone will draw it. At least 44 px, and taller as the person's
+   Dynamic Type makes the text larger, which the small size follows, so the words never outgrow
+   the control. */
+:root[data-idiom="touch"] {
+  --ui-control: max(44px, calc(var(--cl-small-size) * 2.6));
+}
+
+/* A button takes the system's fixed control font, not the page's, so under touch a button that
+   gives no size of its own, and the icon drawn at its text's size, would stay small whatever the
+   person's Dynamic Type. Under touch it takes the small size instead. With no weight to its
+   selector, any size a component gives its button wins. */
+:where(:root[data-idiom="touch"] button) {
+  font-size: var(--cl-small-size);
+}

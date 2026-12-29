@@ -1,0 +1,7 @@
+Reportg-MTI: dn1;rt2; a@x.example
+IME-Version: 1.0
+Content-Type: multipart/report; 1
+Diagnosticstrtg-MTI: dn1;rt2; a@x.example
+IME-Version: 1.0
+Content-Type: multipart/report; 0
+Diagnosticstic-Code: smtp:Ö‡õõFimtpic-Codo

@@ -1,0 +1,29 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.000-00000000000a@acme.examplÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ00-8000-00000000000a@acme.example
+Subject: Undelivered Mail Returned To Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--[
+Content-Type: text/plain
+
+I'm sorry to have to inform you that your message cou: delayed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+Fr
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--[
+Content-Type: text/plain
+
+I'm soyed
+Status: 4.4.1
+--b
+Content-Type: text/rfc822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0191e4a0-0000-7000-80ÇqÇqÇ000000a@aªªªªªªªple>
+Subject
+--b
+Content)Type:

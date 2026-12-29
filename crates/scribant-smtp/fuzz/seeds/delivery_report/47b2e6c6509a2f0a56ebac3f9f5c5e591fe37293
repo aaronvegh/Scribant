@@ -1,0 +1,7 @@
+Reporting-.example
+Action: failed
+StatMTA: dns; x
+
+Final-Recipient: rfc822; a@x.example
+Action: failedample
+Al-> 550 no

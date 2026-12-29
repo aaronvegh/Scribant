@@ -1,0 +1,25 @@
+[package]
+name = "scribant-formats"
+description = "Scribant Rich Text to and from Markdown and DOCX: import, export and the MCP server's text"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+scribant-model.workspace = true
+image = { workspace = true, features = ["png", "jpeg", "gif", "webp"] }
+pulldown-cmark.workspace = true
+quick-xml.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+uuid.workspace = true
+zip.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

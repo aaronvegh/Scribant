@@ -1,0 +1,8 @@
+Reporting-MTA: dns; x
+
+Final-Recipient: rfc822; a@x.example
+Action: From: Mail Delivery Syst%em <MAILER-DAEMONÙmx.outside.example>
+To: bèounce+0191e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Ufailed
+Status: 0.1.1
+Dinport; report-type

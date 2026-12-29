@@ -1,0 +1,416 @@
+/* A mailbox's list. Every colour, font, radius and spacing value is a token, or a multiple or
+   mix of tokens; the rest is layout. */
+
+.cl-mail-list-pane {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+}
+
+.cl-mail-list-top {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.6);
+  padding: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-mail-list-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-mail-list-folder {
+  min-inline-size: 9em;
+}
+
+/* Where the rows are, which a right-click and Delete are heard from. */
+.cl-mail-rows-frame {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.cl-mail-rows {
+  /* Holds what is positioned inside it, such as hidden labels, so they scroll with it and
+     never stretch the column (a scroller that is not a containing block lets them out). */
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  padding: 0 calc(var(--cl-gap) * 0.5) calc(var(--cl-gap) * 0.5);
+  outline: none;
+}
+
+.cl-mail-row {
+  display: grid;
+  grid-template-columns: 0.8em auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: calc(var(--cl-gap) * 0.6);
+  padding: calc(var(--cl-gap) * 0.7) calc(var(--cl-gap) * 0.6);
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+  outline: none;
+  cursor: default;
+}
+
+.cl-mail-row + .cl-mail-row {
+  margin-block-start: calc(var(--cl-gap) * 0.1);
+}
+
+.cl-mail-row[data-hovered] {
+  background: color-mix(in srgb, var(--cl-chip) 55%, transparent);
+}
+
+.cl-mail-row[data-selected] {
+  background: var(--cl-accent-soft);
+}
+
+.cl-mail-row[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: -2px;
+}
+
+.cl-mail-row[data-pending] {
+  color: var(--cl-muted);
+}
+
+.cl-mail-row-dot {
+  display: flex;
+  justify-content: center;
+  padding-block-start: 0.7em;
+}
+
+.cl-mail-row-dot-icon {
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  border-radius: 50%;
+  background: var(--cl-accent);
+  color: var(--cl-accent);
+}
+
+.cl-mail-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.1);
+  min-inline-size: 0;
+}
+
+.cl-mail-row-line {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--cl-gap) * 0.4);
+  min-inline-size: 0;
+}
+
+.cl-mail-row-sender {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  font-weight: var(--cl-strong-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-mail-row-time {
+  margin-inline-start: auto;
+}
+
+.cl-mail-row-count,
+.cl-mail-row-time {
+  flex: none;
+  color: var(--cl-muted);
+  font-size: calc(var(--cl-small-size) * 0.92);
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-mail-row-attached {
+  flex: none;
+  inline-size: 0.95em;
+  block-size: 0.95em;
+  align-self: center;
+  color: var(--cl-muted);
+}
+
+.cl-mail-row-star {
+  flex: none;
+  inline-size: 0.95em;
+  block-size: 0.95em;
+  align-self: center;
+  color: var(--cl-accent);
+}
+
+.cl-mail-row-subject,
+.cl-mail-row-snippet {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-mail-row[data-unread] .cl-mail-row-subject {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-mail-row-snippet {
+  color: var(--cl-muted);
+}
+
+.cl-mail-row-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.3);
+  margin-block-start: calc(var(--cl-gap) * 0.2);
+}
+
+.cl-mail-row-draft-mark {
+  flex: none;
+  color: var(--cl-danger-text);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-mail-list-empty {
+  flex: 1;
+  margin: 0;
+  padding: calc(var(--cl-gap) * 1.6) calc(var(--cl-gap) * 1.2);
+  color: var(--cl-muted);
+  text-align: center;
+}
+
+/* As tall as the sidebar's foot (`.cl-nav-foot`), so their lines meet across the columns. */
+.cl-mail-list-more {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: calc(var(--ui-control) + var(--cl-gap) * 1.6 + 1px);
+  padding: calc(var(--cl-gap) * 0.8);
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+/* What a drag of conversations carries, beside the pointer (./drag.tsx). */
+.cl-mail-drag {
+  position: fixed;
+  z-index: 1000;
+  max-inline-size: 20em;
+  overflow: hidden;
+  padding: calc(var(--cl-gap) * 0.35) calc(var(--cl-gap) * 0.7);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  box-shadow: var(--cl-shadow);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(calc(var(--cl-gap) * 1.2), calc(var(--cl-gap) * 0.6));
+}
+
+/* While dragging, nothing in the page is selected as text. */
+:root[data-mail-dragging] {
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* A support mailbox's ticket views, on a line of their own under the filters. */
+.cl-mail-list-tickets {
+  align-self: flex-start;
+  min-inline-size: 12em;
+}
+
+/* Under touch (decision 0132), iOS's list, as Chat's (conversation-nav.css): the search field
+   and the filters across the width at the layout margin, and rows from edge to edge, with a line
+   between them from where the words start. The sender is in the reading size, as Apple's Mail has
+   it, and the subject and preview in the small. A row shows it is pressed, not pointed at. */
+:root[data-idiom="touch"] .cl-mail-list-top {
+  gap: calc(var(--cl-gap) * 0.8);
+  padding: calc(var(--cl-gap) * 0.4) var(--cl-margin) calc(var(--cl-gap) * 0.6);
+}
+
+:root[data-idiom="touch"] .cl-mail-list-controls > .cl-nav-filters {
+  flex: 1;
+}
+
+:root[data-idiom="touch"] .cl-mail-rows {
+  padding: 0 0 calc(var(--cl-gap) * 1.6);
+}
+
+:root[data-idiom="touch"] .cl-mail-row {
+  --cl-mail-row-start: calc(var(--cl-margin) * 0.5);
+
+  position: relative;
+  padding: calc(var(--cl-gap) * 0.8) var(--cl-margin) calc(var(--cl-gap) * 0.8) var(--cl-mail-row-start);
+  border-radius: 0;
+}
+
+:root[data-idiom="touch"] .cl-mail-row + .cl-mail-row {
+  margin-block-start: 0;
+}
+
+/* From where the words start: past the unread mark's column and the avatar (medium, 2.3 times
+   the small size, which is the row's own). */
+:root[data-idiom="touch"] .cl-mail-row + .cl-mail-row::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: calc(var(--cl-mail-row-start) + 3.1em + var(--cl-gap) * 1.2) 0;
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+:root[data-idiom="touch"] .cl-mail-row[data-hovered] {
+  background: transparent;
+}
+
+:root[data-idiom="touch"] .cl-mail-row[data-pressed] {
+  background: var(--cl-chip);
+}
+
+:root[data-idiom="touch"] .cl-mail-row[data-selected] {
+  background: var(--cl-accent-soft);
+}
+
+:root[data-idiom="touch"] .cl-mail-row-sender {
+  font-size: var(--cl-body-size);
+}
+
+/* Where the row is narrow for its words, as at Dynamic Type's largest sizes, the sender has the
+   first line and the time goes to the line under it, rather than leaving the sender a few
+   letters. The width is in the row's own ems, so it follows the text's size. */
+:root[data-idiom="touch"] .cl-mail-row-main {
+  container: mail-row / inline-size;
+}
+
+@container mail-row (max-width: 13em) {
+  .cl-mail-row-line {
+    flex-wrap: wrap;
+  }
+
+  .cl-mail-row-sender {
+    flex-basis: 100%;
+  }
+
+  .cl-mail-row-time {
+    margin-inline-start: 0;
+  }
+}
+
+/* Swipes on a row under touch (./swipe.tsx, decision 0146). The browser scrolls the list up and
+   down and leaves a touch across a row to the page; the row slides by the finger, and what can
+   be done to it is behind it on the side it uncovers, each side's buttons sharing what is shown,
+   in Apple's colours. Pulled far enough, the button at the edge takes the whole of it. */
+:root[data-idiom="touch"] .cl-mail-rows {
+  overflow-x: hidden;
+}
+
+:root[data-idiom="touch"] .cl-mail-row {
+  touch-action: pan-y;
+}
+
+.cl-mail-row[data-swipe] {
+  transform: translateX(var(--cl-swipe-x, 0px));
+}
+
+.cl-mail-row[data-swipe="settle"] {
+  transition: transform 250ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.cl-mail-swipe {
+  position: absolute;
+  inset-block: 0;
+  display: flex;
+  overflow: hidden;
+}
+
+/* Only the side the row uncovers is there; the other, of no width, is hidden, from VoiceOver too. */
+.cl-mail-row:not([data-swipe-side="leading"]) .cl-mail-swipe[data-side="leading"],
+.cl-mail-row:not([data-swipe-side="trailing"]) .cl-mail-swipe[data-side="trailing"] {
+  visibility: hidden;
+}
+
+.cl-mail-swipe[data-side="leading"] {
+  inset-inline-end: 100%;
+  inline-size: var(--cl-swipe-lead, 0px);
+}
+
+.cl-mail-swipe[data-side="trailing"] {
+  flex-direction: row-reverse;
+  inset-inline-start: 100%;
+  inline-size: var(--cl-swipe-trail, 0px);
+}
+
+.cl-mail-row[data-swipe="settle"] .cl-mail-swipe {
+  transition: inline-size 250ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.cl-mail-swipe-action {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--cl-gap) * 0.25);
+  min-inline-size: 0;
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  color: var(--cl-glyph-text);
+  font-family: var(--cl-system-font);
+  font-size: calc(var(--cl-small-size) * 0.85);
+  font-weight: var(--cl-strong-weight);
+  transition: flex-grow 150ms ease-out;
+}
+
+.cl-mail-row[data-swipe-full] .cl-mail-swipe-action:not([data-edge]) {
+  flex-grow: 0;
+}
+
+.cl-mail-swipe-action[data-tone="read"] {
+  background: var(--cl-glyph-blue);
+}
+
+.cl-mail-swipe-action[data-tone="star"] {
+  background: var(--cl-glyph-orange);
+}
+
+.cl-mail-swipe-action[data-tone="archive"] {
+  background: var(--cl-glyph-violet);
+}
+
+.cl-mail-swipe-action[data-tone="inbox"] {
+  background: var(--cl-glyph-teal);
+}
+
+/* Solid, as Apple's: the theme's danger pair the other way round, whose contrast is checked. */
+.cl-mail-swipe-action[data-tone="delete"] {
+  background: var(--cl-danger-text);
+  color: var(--cl-danger);
+}
+
+.cl-mail-swipe-icon {
+  flex: none;
+  inline-size: 1.4em;
+  block-size: 1.4em;
+}
+
+.cl-mail-swipe-label {
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-mail-row[data-swipe="settle"],
+  .cl-mail-row[data-swipe="settle"] .cl-mail-swipe,
+  .cl-mail-swipe-action {
+    transition: none;
+  }
+}

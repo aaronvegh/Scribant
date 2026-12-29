@@ -1,0 +1,47 @@
+[package]
+name = "scribant-bridge"
+description = "The client core for a native app (decision 0174): requests and changes as lines of JSON, and the few C functions through which Swift reaches them in the app's own process"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+# A static library for the app to link, and a Rust library for the tests.
+crate-type = ["staticlib", "lib"]
+
+[dependencies]
+base64.workspace = true
+scribant-client-core.workspace = true
+scribant-formats.workspace = true
+rustls-pki-types = "1"
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio = { workspace = true, features = ["fs", "rt-multi-thread"] }
+tracing.workspace = true
+
+[dev-dependencies]
+# What the client core's test harness needs (crates/scribant-client-core/tests/common), which
+# these tests share: a real server and a real PostgreSQL.
+scribant-converter.workspace = true
+scribant-docs.workspace = true
+scribant-files.workspace = true
+scribant-model.workspace = true
+scribant-push.workspace = true
+scribant-server.workspace = true
+scribant-store.workspace = true
+hickory-proto.workspace = true
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+sqlx.workspace = true
+tempfile = "3"
+testcontainers.workspace = true
+time.workspace = true
+testcontainers-modules.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,6 @@
+Reporting-MTA: dn: failed
+Status: 5.1.1
+Diagnode: smtp; x
+
+
+Diagnostic-Code: smtp; 550 no

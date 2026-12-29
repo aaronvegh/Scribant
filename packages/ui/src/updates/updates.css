@@ -1,0 +1,67 @@
+/* The Updates settings (decision 0050), laid out like the Appearance section beside it: rows
+   divided by separators. Every colour, font, radius and spacing value is a token, or a multiple
+   of one; the rest is layout. */
+
+.cl-updates {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.9);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+  color: var(--cl-ink);
+}
+
+.cl-updates-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.6) var(--cl-gap);
+  padding-block-end: calc(var(--cl-gap) * 0.9);
+  border-block-end: 1px solid var(--cl-separator);
+}
+
+.cl-updates-version {
+  color: var(--cl-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-updates-note {
+  margin: 0;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-updates-description {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-updates-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.6) var(--cl-gap);
+  padding-block-start: calc(var(--cl-gap) * 0.9);
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-updates-now {
+  display: flex;
+  flex: 1 1 16em;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.2);
+  min-inline-size: 0;
+}
+
+.cl-updates-busy {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+}
+
+.cl-updates-actions {
+  display: flex;
+  flex: 0 0 auto;
+}

@@ -1,0 +1,7 @@
+Res;rt2; abject: Undelivered Mail Returned to Sender
+MIME-Version: gnosticstic-Code: smtp; x
+
+Final-Recipient: rfc822; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: smtp; 550 no

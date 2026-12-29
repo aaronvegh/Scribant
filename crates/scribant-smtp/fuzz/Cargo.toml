@@ -1,0 +1,63 @@
+# Fuzz targets for the SMTP gateway, whose input is anyone on the internet (CLAUDE.md: every
+# parser of network input is fuzzed; decision 0098). A workspace of its own, built with
+# cargo-fuzz on nightly:
+#
+#     cd crates/scribant-smtp/fuzz && cargo +nightly fuzz run smtp_command
+[workspace]
+
+[package]
+name = "scribant-smtp-fuzz"
+version = "0.0.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+scribant-smtp = { path = ".." }
+libfuzzer-sys = "0.4"
+tokio = { version = "1", features = ["rt", "io-util"] }
+
+[[bin]]
+name = "smtp_command"
+path = "fuzz_targets/smtp_command.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "smtp_session"
+path = "fuzz_targets/smtp_session.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "mime_message"
+path = "fuzz_targets/mime_message.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "smtp_reply"
+path = "fuzz_targets/smtp_reply.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "delivery_report"
+path = "fuzz_targets/delivery_report.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "relay_event"
+path = "fuzz_targets/relay_event.rs"
+test = false
+doc = false
+bench = false

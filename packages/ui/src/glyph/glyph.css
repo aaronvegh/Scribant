@@ -1,0 +1,33 @@
+/* App glyph. Sizes are multiples of the shared text sizes, so glyphs keep their place beside text. */
+
+.cl-glyph {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  color: var(--cl-glyph-text);
+  border-radius: calc(var(--cl-radius-small) * 0.75);
+}
+
+.cl-glyph[data-size="small"] {
+  inline-size: calc(var(--cl-small-size) * 1.45);
+  block-size: calc(var(--cl-small-size) * 1.45);
+}
+
+.cl-glyph[data-size="medium"] {
+  inline-size: calc(var(--cl-small-size) * 2.1);
+  block-size: calc(var(--cl-small-size) * 2.1);
+  border-radius: var(--cl-radius-small);
+}
+
+.cl-glyph[data-size="large"] {
+  inline-size: calc(var(--cl-small-size) * 2.8);
+  block-size: calc(var(--cl-small-size) * 2.8);
+  border-radius: var(--cl-radius-small);
+}
+
+.cl-glyph-icon {
+  inline-size: 62%;
+  block-size: 62%;
+  stroke-width: 2.25;
+}

@@ -1,0 +1,235 @@
+/* The Appearance sheet, as in its mockup. Every colour, font, radius and spacing value is a token,
+   or a multiple or mix of tokens; the rest is layout. Each preview and swatch sets its own
+   data-theme and data-accent, so the tokens it reads are those of what it pictures. */
+
+.cl-appearance {
+  display: flex;
+  flex-direction: column;
+  container-type: inline-size;
+}
+
+/* The cards: as many across as fit. */
+.cl-appearance-themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14em, 1fr));
+  gap: var(--cl-gap);
+  padding-block-end: calc(var(--cl-gap) * 1.2);
+}
+
+.cl-theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.7);
+  padding: var(--cl-gap);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  background: var(--cl-tile);
+  color: var(--cl-ink);
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-theme-card[data-hovered]:not([data-selected]) {
+  border-color: var(--cl-control-border);
+}
+
+.cl-theme-card[data-selected] {
+  border-color: var(--cl-accent);
+  box-shadow: inset 0 0 0 1px var(--cl-accent);
+}
+
+.cl-theme-card[data-focus-visible] {
+  outline: 2px solid var(--cl-accent);
+  outline-offset: 2px;
+}
+
+.cl-theme-card[data-selected] .cl-radio-ring {
+  border-color: var(--cl-accent);
+}
+
+.cl-theme-card[data-selected] .cl-radio-ring::after {
+  visibility: visible;
+}
+
+.cl-theme-card-name {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+/* The name in the theme's own heading font. */
+.cl-theme-name {
+  flex: 1;
+  color: inherit;
+  font-family: var(--cl-heading-font);
+  font-weight: var(--cl-heading-weight);
+  letter-spacing: var(--cl-letter-spacing);
+}
+
+.cl-theme-description {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  line-height: 1.45;
+}
+
+/* The picture: the bar with its chosen control, and three tiles each with a heading, two lines
+   and an accent button. */
+.cl-theme-preview {
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  aspect-ratio: 9 / 4;
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-workspace);
+}
+
+.cl-theme-preview-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4%;
+  block-size: 18%;
+  padding-inline: 4%;
+  background: var(--cl-bar);
+}
+
+.cl-theme-preview-pill {
+  inline-size: 7%;
+  block-size: 30%;
+  border-radius: 10em;
+  background: var(--cl-bar-muted-text);
+  opacity: 0.6;
+}
+
+.cl-theme-preview-pill[data-chosen] {
+  inline-size: 10%;
+  block-size: 45%;
+  background: var(--cl-control-selected);
+  opacity: 1;
+}
+
+.cl-theme-preview-tiles {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3%;
+  padding: 3%;
+}
+
+.cl-theme-preview-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6%;
+  padding: 9% 8%;
+  border-radius: calc(var(--cl-radius-small) * 0.6);
+  background: var(--cl-tile);
+}
+
+.cl-theme-preview-heading,
+.cl-theme-preview-line,
+.cl-theme-preview-button {
+  display: block;
+  border-radius: 10em;
+}
+
+.cl-theme-preview-heading {
+  inline-size: 55%;
+  block-size: 6%;
+  background: var(--cl-ink);
+}
+
+.cl-theme-preview-line {
+  inline-size: 85%;
+  block-size: 4%;
+  background: var(--cl-faint);
+}
+
+.cl-theme-preview-short {
+  inline-size: 60%;
+}
+
+.cl-theme-preview-button {
+  inline-size: 40%;
+  block-size: 8%;
+  margin-block-start: auto;
+  background: var(--cl-accent);
+}
+
+/* Where only one card fits across, as on an iPhone, each has its picture beside its name and
+   description, so more of them and the settings below them fit on the screen together. */
+@container (max-width: 34em) {
+  .cl-appearance-themes {
+    grid-template-columns: 1fr;
+  }
+
+  .cl-theme-card {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    grid-template-rows: auto 1fr;
+    gap: calc(var(--cl-gap) * 0.3) var(--cl-gap);
+    align-items: start;
+  }
+
+  .cl-theme-preview {
+    grid-row: 1 / span 2;
+  }
+}
+
+/* Where the text is so large that a picture beside it would leave the words a narrow strip, as at
+   Dynamic Type's largest sizes, the picture sits above them. */
+@container (max-width: 14em) {
+  .cl-theme-card {
+    grid-template-columns: 1fr;
+  }
+
+  .cl-theme-preview {
+    grid-row: auto;
+    max-inline-size: 60%;
+  }
+}
+
+/* A setting: its name, and its control at the end. */
+.cl-appearance-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--cl-gap) * 0.6) var(--cl-gap);
+  padding-block: calc(var(--cl-gap) * 0.9);
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+/* The accents: a circle each, ringed when chosen. */
+.cl-swatches {
+  display: flex;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-swatch {
+  display: inline-flex;
+  padding: calc(var(--cl-ring) * 2);
+  border-radius: 50%;
+  outline: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cl-swatch-dot {
+  display: block;
+  inline-size: 1.6em;
+  block-size: 1.6em;
+  border-radius: 50%;
+  background: var(--cl-accent);
+}
+
+.cl-swatch[data-selected] .cl-swatch-dot {
+  box-shadow:
+    0 0 0 var(--cl-ring) var(--cl-tile),
+    0 0 0 calc(var(--cl-ring) * 2) var(--cl-accent);
+}
+
+.cl-swatch[data-focus-visible] {
+  outline: 2px solid var(--cl-ink);
+  outline-offset: 0;
+}

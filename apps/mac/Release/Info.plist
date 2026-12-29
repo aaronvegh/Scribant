@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- What the published app's Info.plist has besides what every build of it has
+     (apps/mac/build.sh merges it in). -->
+<dict>
+	<!-- An invitation's link, scribant://enrol?…, opens the app to join the org it names
+	     (decision 0136). The second scheme is the one links made before the rename carry. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.innoveghtive.Coldline.enrol</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>scribant</string>
+				<string>coldline</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

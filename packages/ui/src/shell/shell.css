@@ -1,0 +1,148 @@
+/* The shell and its workspace (spec 9.6). */
+
+.cl-shell {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+  background: var(--cl-workspace);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+}
+
+/* The tiles sit close under the app bar, as in the mockups. */
+.cl-workspace {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+  padding: calc(var(--cl-gap) * 0.6) var(--cl-gap) var(--cl-gap);
+}
+
+.cl-workspace-notices {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.5);
+  margin-block-end: var(--cl-gap);
+}
+
+.cl-workspace-columns {
+  display: grid;
+  flex: 1;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--shell-fit) - 1) * var(--cl-gap)) / var(--shell-fit));
+  gap: var(--cl-gap);
+  min-block-size: 0;
+  /* Room for the focused column's ring, which a scroller would otherwise clip along its edges. */
+  margin: calc(var(--cl-ring) * -1);
+  padding: var(--cl-ring);
+  scroll-padding: var(--cl-ring);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cl-workspace-columns > .cl-column {
+  scroll-snap-align: start;
+}
+
+.cl-workspace-empty {
+  margin: auto;
+  color: var(--cl-muted);
+}
+
+/* iPhone: the app fills the screen, and its tab hangs from it into the bar below. */
+.cl-shell[data-device="iphone"] .cl-workspace {
+  padding: 0;
+  padding-top: env(safe-area-inset-top);
+  background: var(--cl-tile);
+}
+
+.cl-shell[data-device="iphone"] .cl-column {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Inside iOS's own shell (decision 0126): the system draws the tab bar and the navigation bar,
+   over the page. The app fills the screen behind them and keeps clear of them by the safe
+   areas, which on the iPhone Duo include the side its bars stand down. A story has no system
+   round it, and names the same distances itself. */
+.cl-shell[data-chrome="system"] {
+  --cl-safe-top: var(--cl-system-top, env(safe-area-inset-top));
+  --cl-safe-right: var(--cl-system-right, env(safe-area-inset-right));
+  --cl-safe-bottom: var(--cl-system-bottom, env(safe-area-inset-bottom));
+  --cl-safe-left: var(--cl-system-left, env(safe-area-inset-left));
+
+  position: relative;
+  background: var(--cl-tile);
+}
+
+.cl-shell[data-chrome="system"] .cl-workspace {
+  padding: var(--cl-safe-top) var(--cl-safe-right) var(--cl-safe-bottom) var(--cl-safe-left);
+}
+
+.cl-shell[data-chrome="system"] .cl-workspace-notices {
+  margin: calc(var(--cl-gap) * 0.6) var(--cl-gap);
+}
+
+.cl-shell[data-chrome="system"] .cl-workspace-columns {
+  margin: 0;
+  padding: 0;
+}
+
+.cl-shell[data-chrome="system"] .cl-column {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* The list column of two is the system's sidebar, a panel of its own: the list's page draws no
+   ground there, so the panel shows through it. What stands on the page keeps its own. */
+:root:has(.cl-shell[data-sidebar]),
+:root:has(.cl-shell[data-sidebar]) body,
+.cl-shell[data-chrome="system"][data-sidebar],
+.cl-shell[data-sidebar] .cl-column {
+  background: transparent;
+}
+
+.cl-shell-anchor {
+  position: absolute;
+  inset-block-start: var(--cl-safe-top);
+  inset-inline-end: calc(var(--cl-safe-right) + var(--cl-gap));
+  inline-size: 0;
+  block-size: 0;
+}
+
+/* An app's levels inside iOS's own navigation stack (decision 0127): each fills the column, one
+   over another, and only the one in front shows. The others stay drawn, so going back finds
+   each where it was scrolled to. */
+.cl-levels {
+  position: relative;
+  block-size: 100%;
+  overflow: hidden;
+}
+
+.cl-level {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: auto;
+  visibility: hidden;
+}
+
+.cl-level[data-front] {
+  visibility: visible;
+}
+
+/* A level's content fills it, as an app's screen fills its column. */
+.cl-level > * {
+  flex: 1;
+  min-block-size: 0;
+  min-inline-size: 0;
+}

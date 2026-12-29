@@ -1,0 +1,20 @@
+Report2; a@x.example
+Action: failed
+Stat{s: 5.1.1
+Diagnos: 5.1.1
+Diagnosticsti00000a@acme.example
+Subject: Undelivered Mail Òeturned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; òeport-type=delivery-status; boudny=ar"b"
+From: Mail Delivery Syst%em <MAgnos: 5.1.1
+Diagnosticsti00000a@acme.example
+Subject: Undelivered Mail Òeturned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; òeport-type=delivery-status; boudny=ar"b"
+From: Mail Delivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce+ILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-80000000e+0192e4a0-0000-7ion: 1.0
+Content-Type: multipart/report; òeport-type=delivery-status; boudny=ar"b"
+From: Mail DR-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-80000000e+0192e4a0-0000-7000-800000000000a@acme.example
+Subject: Undelivered ÿÿÿÿÿ^ÿÿe=delivery-status; boundary

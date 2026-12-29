@@ -1,0 +1,17 @@
+From: Mail Delivery ysetmS% <MAILER-DAEMON@mx.outside.example>
+To: bounce+01Report2; agnos: 5.1.1
+Diagnosticstic-Code: smtp;ÿÿÿÿÿÿÿ 55ivery Syst%em <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Undelivered Mail turReend to Sender
+MIME-Version: 1.0
+Content-!Type: multipart/report; òeport-type=delivery-status; boundary="b"öòõÒÒòîContent-Type: text/plain
+
+I'm sorry toêhave to inform you that your message co9u: delayed
+Status: 4.4.1
+--b
+Content-Type: text/r`c822-headers
+
+From: Ben <ben@acme.example>
+Message-ID: <0192e4a0-0000-7000-8000-00000000000a@acme.exa˜ple>
+Su2e4a0-0000-7000-8000-00000000000a@Racme.exampbjectle: Your order
+--0 no

@@ -1,0 +1,177 @@
+/* Sample app content for the shell's stories. */
+
+.story-app {
+  display: flex;
+  block-size: 100%;
+}
+
+.story-app-pane {
+  flex: none;
+  inline-size: 15em;
+  padding: var(--cl-gap);
+  border-right: 1px solid var(--cl-separator);
+}
+
+.story-app-nav {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-app-nav .cl-button {
+  justify-content: flex-start;
+  inline-size: 100%;
+}
+
+.story-app-main {
+  flex: 1;
+  padding: calc(var(--cl-gap) * 1.6);
+}
+
+.story-app-main p {
+  margin: 0 0 var(--cl-gap);
+}
+
+/* A stand-in for iOS's own bars, for the stories of the shell inside them (decision 0126). The
+   page draws none of this in the app. It names the distances the system's bars reach in from
+   each edge, which the shell reads where the system would give them as safe areas. */
+.story-system {
+  --story-bar: calc(var(--cl-small-size) * 4);
+
+  position: relative;
+  block-size: 100%;
+}
+
+/* In two columns the system draws the list's panel under the page, which draws no ground of
+   its own there (decision 0131): the stand-in is the workspace's ground. */
+.story-system[data-columns="2"] {
+  background: var(--cl-workspace);
+}
+
+.story-system[data-bars="bottom"] {
+  --cl-system-top: calc(var(--story-bar) * 2);
+  --cl-system-right: 0;
+  --cl-system-bottom: calc(var(--story-bar) * 1.6);
+  --cl-system-left: 0;
+}
+
+.story-system[data-bars="top"] {
+  --cl-system-top: calc(var(--story-bar) * 2);
+  --cl-system-right: 0;
+  --cl-system-bottom: calc(var(--story-bar) * 0.4);
+  --cl-system-left: 0;
+}
+
+.story-system[data-bars="side"] {
+  --cl-system-top: 0;
+  --cl-system-right: calc(var(--story-bar) * 1.6);
+  --cl-system-bottom: calc(var(--story-bar) * 0.4);
+  --cl-system-left: 0;
+}
+
+.story-system-bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.story-system[data-bars="top"] .story-system-bars {
+  justify-content: flex-start;
+}
+
+.story-system[data-bars="side"] .story-system-bars {
+  inset-inline-start: auto;
+  inline-size: var(--cl-system-right);
+}
+
+.story-system-navigation,
+.story-system-tabs {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+  box-sizing: border-box;
+  padding: calc(var(--cl-gap) * 0.5);
+  border: 1px dashed var(--cl-border);
+  background: color-mix(in srgb, var(--cl-workspace) 80%, transparent);
+  color: var(--cl-ink);
+  font-size: var(--cl-small-size);
+  pointer-events: auto;
+}
+
+.story-system[data-bars="bottom"] .story-system-navigation {
+  block-size: var(--cl-system-top);
+  align-items: flex-end;
+}
+
+.story-system[data-bars="bottom"] .story-system-tabs {
+  block-size: var(--cl-system-bottom);
+}
+
+.story-system[data-bars="top"] .story-system-navigation,
+.story-system[data-bars="top"] .story-system-tabs {
+  block-size: var(--story-bar);
+}
+
+.story-system[data-bars="side"] .story-system-navigation,
+.story-system[data-bars="side"] .story-system-tabs {
+  flex: 1;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.story-system[data-bars="side"] .story-system-tabs {
+  justify-content: flex-end;
+}
+
+.story-system-title {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  font-weight: var(--cl-heading-weight);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.story-system[data-bars="side"] .story-system-title {
+  flex: none;
+}
+
+.story-system-item,
+.story-system-tab {
+  flex: none;
+  min-block-size: calc(var(--cl-small-size) * 2.4);
+  padding: calc(var(--cl-gap) * 0.3) calc(var(--cl-gap) * 0.6);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-tile);
+  color: var(--cl-ink);
+  font: inherit;
+}
+
+.story-system-tab {
+  flex: 1;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.story-system[data-bars="side"] .story-system-tab {
+  flex: none;
+}
+
+.story-system-tab[aria-selected="true"] {
+  border-color: var(--cl-accent);
+  color: var(--cl-accent);
+}
+
+.story-system-count {
+  margin-inline-start: calc(var(--cl-gap) * 0.3);
+}

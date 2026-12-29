@@ -1,0 +1,38 @@
+[package]
+name = "scribant-store"
+description = "The only PostgreSQL access layer. Every query takes a permission context"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+base64.workspace = true
+scribant-authz.workspace = true
+scribant-docs.workspace = true
+scribant-model.workspace = true
+jiff.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+percent-encoding = "2"
+time.workspace = true
+tokio = { workspace = true, features = ["process"] }
+tracing.workspace = true
+url = "2"
+uuid.workspace = true
+
+[dev-dependencies]
+p256.workspace = true
+proptest.workspace = true
+testcontainers.workspace = true
+testcontainers-modules.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+yrs.workspace = true
+
+[lints]
+workspace = true

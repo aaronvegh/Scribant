@@ -1,0 +1,41 @@
+# Scribant's copy of yrs 0.28.2 with fixes that no release has yet (decision 0118). UPSTREAM.md
+# says exactly what it holds and when to remove it. The source is upstream's, unformatted and
+# unlinted by us, so that a comparison with upstream shows only the fixes.
+[package]
+name = "yrs"
+version = "0.28.2"
+description = "High performance implementation of the Yjs CRDT"
+license = "MIT"
+authors = ["Kevin Jahns <kevin.jahns@pm.me>", "Bartosz Sypytkowski <b.sypytkowski@gmail.com>"]
+edition = "2018"
+homepage = "https://github.com/y-crdt/y-crdt/"
+repository = "https://github.com/y-crdt/y-crdt/"
+readme = "README.md"
+publish = false
+
+[features]
+default = []
+weak = []
+sync = []
+small-client = []
+
+[dependencies]
+thiserror = "2"
+fastrand = { version = "2", features = ["js"] }
+smallstr = { version = "0.3", features = ["union"] }
+smallvec = { version = "1.16", features = ["union", "const_generics", "const_new"] }
+async-lock = "3.4"
+async-trait = "0.1"
+arc-swap = "1.9"
+serde = { version = "1.0", features = ["derive", "rc"] }
+serde_json = "1.0"
+dashmap = "6.2"
+
+# For upstream's own tests, run from this directory (UPSTREAM.md).
+[dev-dependencies]
+flate2 = "1"
+ropey = "1.6.0"
+proptest = "1.11"
+proptest-derive = "0.8.0"
+assert_matches2 = "0.1"
+uuid = "1.26"

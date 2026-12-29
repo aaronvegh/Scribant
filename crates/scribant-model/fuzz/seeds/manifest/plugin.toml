@@ -1,0 +1,34 @@
+[plugin]
+id        = "testapp"
+name      = "Test Board"
+version   = "1.0.0"
+sdk       = "1"
+publisher = "Scribant"
+
+[scopes]
+types     = { "testapp.*" = ["read", "write"], "coldline.space" = ["read"] }
+directory = "read"
+
+[type."testapp.board"]
+version = 1
+parents = ["coldline.space"]
+capabilities = { container = [] }
+
+[type."testapp.board".fields]
+name = { kind = "text", required = true, max = 100 }
+
+[type."testapp.task"]
+version = 1
+parents = ["testapp.board"]
+lifecycle = { states = ["open", "doing", "done"], initial = "open", transitions = [["open", "doing"], ["doing", "done"]] }
+
+[type."testapp.task".fields]
+title    = { kind = "text", required = true, max = 200, column = true }
+priority = { kind = "integer", min = 1, max = 5, column = true }
+
+[annotation."testapp.flag"]
+shared = false
+on = ["testapp.task"]
+
+[annotation."testapp.flag".fields]
+note = { kind = "text", max = 200 }

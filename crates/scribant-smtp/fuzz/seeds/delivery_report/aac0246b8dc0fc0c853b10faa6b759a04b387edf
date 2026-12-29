@@ -1,0 +1,8 @@
+Reporting-MTA:Fÿÿÿÿcme.example
+0a@acme.exawmple
+Subject: 1.0
+Content-Type: multipart/report; reportLtype=deãnldivery-status; boundary="b"
+
+--b
+Content-Type:+s; text/plx
+

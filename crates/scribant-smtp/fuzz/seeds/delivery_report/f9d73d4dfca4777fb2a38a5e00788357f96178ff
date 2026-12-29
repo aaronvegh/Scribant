@@ -1,0 +1,26 @@
+Report2; a@xhave to ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿinform you thing-MTA:nd s;rt2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnos: yoFrom: M delayed
+S Mail Returned to Sender
+MIME-Version: 1.0
+Content-Type: multipart/report; òeport-type=delivery-status; boundary="b"
+
+--b
+Conte
+MIME-Versn o.1:i0
+Conct: Your order
+--b--eport2; a@x.example
+Action: failed
+Status: 4.1.1
+Di`gnos: 5.1.1
+D@mx.outside.example>
+To: bounce+01Report2; a@x.example
+Action: failed
+Status: 4.1.1
+Di`gnos: 5.1.1
+iont: delayed
+S Mail Returned to Sender
+MIME-Diagnosticur message cou: delayed
+Status:stic-Code: smtp; 5 4.415ivery Syst%em <MAILER-DAEMON@
+om

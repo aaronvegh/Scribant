@@ -1,0 +1,22 @@
+From: Mail Delivery System <MAILER-DAEMON@mReporting-MTA:nd s;rt2; a@x.example
+Action:] fªªªªªªªailed
+Status: 5.1.x.outside.exelmap>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Unde
+Reporting-MTA: dns; mx.outs
+ted: User unknown
+rned to Sender
+MIME-Version: 1.0
+Content-Type <MAILER-DAEMON@mReporting-MTA:nd s;rt2; a@x.example
+Action:] fªªªªªªªailed
+Status: 5.1.x.outside.exelmap>
+To: bounce+0192e4a0-0000-7000-8000-00000000000a@acme.example
+Subject: Unde
+Reporting-MTA: dns; mx.outs
+ted: User unknown
+rned to Sender
+MI: multipart/report; reportt-ypde.example>status; bounal-Recipient: rfc822; slow@outside.example
+Action: delayed
+Status: 4.4.1
+--b
+Content-Type: t(«t/rf

@@ -1,0 +1,17 @@
+From: Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-+000-7000-8000-
+Content-Type: texFrom:(% <MAILERt-type=deliveReport1; a@r~u that your message could not be delivered.-
+-b
+Conender
+MIME-Version: 1.0
+Content-Type: multit ymx.outside.example>
+To: bounce+0192e4a0-0000-7000-80r0-00000000000a@acme.example
+Subject: Undelivered Mail Retueturned to SenderVUUUUUUersion: 1.0
+Content-Type: multipart/rep torer;port-type=delivery-status; boundary="b"
+
+--b
+Content-Type: texFrom:(% <MAILERt-type=deliveReport1; a@r~u that your message could not be delivered.-
+-b
+Contentpe: 
+--b
+Content-Type: texFrom:(% <MAILERt-type=deliveReport1; a@r~u that yoide.ex

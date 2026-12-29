@@ -1,0 +1,122 @@
+/* Mail's settings. Every colour, font, radius and spacing value is a token, or a multiple or mix
+   of tokens; the rest is layout. */
+
+.cl-mail-settings {
+  min-inline-size: min(620px, 86vw);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+}
+
+.cl-mail-settings-panel {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 1);
+  padding-block-start: calc(var(--cl-gap) * 1);
+}
+
+.cl-mail-settings-note {
+  margin: 0;
+  color: var(--cl-muted);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+}
+
+.cl-mail-settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-mail-settings-heading {
+  margin: 0;
+  font-family: var(--cl-heading-font);
+  font-size: var(--cl-body-size);
+  font-weight: var(--cl-heading-weight);
+}
+
+.cl-mail-settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cl-mail-settings-item {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.5);
+  padding: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 0.6);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+}
+
+.cl-mail-settings-item[data-pending] {
+  color: var(--cl-muted);
+}
+
+.cl-mail-settings-item-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+}
+
+.cl-mail-settings-item-name {
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-mail-settings-item-detail {
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-mail-settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-mail-settings-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--cl-gap) * 0.8);
+}
+
+.cl-mail-settings-held {
+  padding: calc(var(--cl-gap) * 0.6);
+  border-radius: var(--cl-radius-small);
+  background: var(--cl-chip);
+}
+
+/* A rule's conditions and actions, each a framed group. */
+.cl-mail-rule-part {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.8);
+  margin: 0;
+  padding: calc(var(--cl-gap) * 0.8);
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius-small);
+}
+
+.cl-mail-rule-legend {
+  padding-inline: calc(var(--cl-gap) * 0.3);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-mail-settings-row {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-mail-settings-row > :first-child {
+  flex: 1;
+  min-inline-size: 0;
+}

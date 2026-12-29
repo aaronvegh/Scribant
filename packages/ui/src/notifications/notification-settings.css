@@ -1,0 +1,45 @@
+/* The Notifications settings (decision 0078), laid out like the Updates section beside them:
+   groups divided by separators. Every colour, font, radius and spacing value is a token, or a
+   multiple of one; the rest is layout. */
+
+.cl-notification-settings {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.9);
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-body-size);
+}
+
+.cl-notification-settings-row {
+  max-inline-size: 22em;
+  padding-block-end: calc(var(--cl-gap) * 0.9);
+  border-block-end: 1px solid var(--cl-separator);
+}
+
+.cl-notification-settings-description {
+  margin: 0;
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+.cl-notification-settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--cl-gap) * 0.4);
+  padding-block-start: calc(var(--cl-gap) * 0.9);
+  border-block-start: 1px solid var(--cl-separator);
+}
+
+.cl-notification-settings-quiet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9em, 1fr));
+  gap: calc(var(--cl-gap) * 0.6);
+  margin-block-start: calc(var(--cl-gap) * 0.4);
+}
+
+/* A time zone's name is longer than a time. */
+.cl-notification-settings-quiet > .cl-combo-box {
+  grid-column: 1 / -1;
+  max-inline-size: 22em;
+}

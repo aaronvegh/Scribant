@@ -1,0 +1,10 @@
+RTA: dns;rt2; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnos: 5.1.1
+Diagnosticstic-Code: smtp; x
+
+Final-Recipient: rfc822; a@x.example
+Action: failed
+Status: 5.1.1
+Diagnostic-Code: <MAIrom: Maiail Delivery Syste

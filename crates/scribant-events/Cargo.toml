@@ -1,0 +1,29 @@
+[package]
+name = "scribant-events"
+description = "The per-org event sequence, event log, cursors, and permission-filtered fan-out"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+scribant-model.workspace = true
+scribant-store.workspace = true
+thiserror.workspace = true
+time.workspace = true
+tokio = { workspace = true, features = ["sync", "time", "rt"] }
+tracing.workspace = true
+
+[dev-dependencies]
+scribant-authz.workspace = true
+proptest.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+testcontainers.workspace = true
+testcontainers-modules.workspace = true
+uuid.workspace = true
+
+[lints]
+workspace = true

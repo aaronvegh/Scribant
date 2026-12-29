@@ -1,0 +1,77 @@
+/* A terminal window, for the installer's mockup. Every colour, font, radius and spacing value is a token. */
+
+.story-terminal {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: hidden;
+  border: 1px solid var(--cl-border);
+  border-radius: var(--cl-radius);
+  background: var(--cl-workspace);
+  color: var(--cl-ink);
+}
+
+.story-terminal-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--cl-gap);
+  padding: calc(var(--cl-gap) * 0.5) calc(var(--cl-gap) * 0.8);
+  border-block-end: 1px solid var(--cl-separator);
+  background: var(--cl-tile);
+  font-family: var(--cl-body-font);
+  font-size: var(--cl-small-size);
+}
+
+.story-terminal-dots {
+  display: flex;
+  gap: calc(var(--cl-gap) * 0.35);
+}
+
+.story-terminal-dots > span {
+  inline-size: 0.8em;
+  block-size: 0.8em;
+  border-radius: 50%;
+  background: var(--cl-separator);
+}
+
+.story-terminal-title {
+  color: var(--cl-muted);
+}
+
+.story-terminal-text {
+  flex: 1;
+  margin: 0;
+  padding: var(--cl-gap);
+  overflow: auto;
+  font-family: var(--cl-mono-font);
+  font-size: var(--cl-small-size);
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.story-terminal-typed {
+  color: var(--cl-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--cl-accent);
+  font-weight: var(--cl-strong-weight);
+}
+
+.story-terminal-heading,
+.story-terminal-strong {
+  font-weight: var(--cl-strong-weight);
+}
+
+.story-terminal-good {
+  color: var(--cl-success-text);
+}
+
+.story-terminal-quiet {
+  color: var(--cl-muted);
+}
+
+.story-terminal-qr {
+  display: block;
+  inline-size: 240px;
+  margin-inline-start: calc(var(--cl-gap) * 1.5);
+}

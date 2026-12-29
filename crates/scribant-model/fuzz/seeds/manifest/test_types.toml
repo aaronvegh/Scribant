@@ -1,0 +1,19 @@
+[type."test.box"]
+version = 1
+parents = ["coldline.space", "test.box"]
+capabilities = { container = [], versioned = "full" }
+
+[type."test.box".fields]
+name = { kind = "text", required = true, max = 100, column = true }
+
+[type."test.note"]
+version = 1
+parents = ["test.box"]
+capabilities = { versioned = "edits" }
+lifecycle = { states = ["draft", "review", "done"], initial = "draft", transitions = [["draft", "review"], ["review", "done"], ["review", "draft"]] }
+
+[type."test.note".fields]
+text     = { kind = "markdown" }
+priority = { kind = "integer", min = 1, max = 5, column = true }
+due      = { kind = "date", column = true }
+related  = { kind = "ref", to = "test.note" }

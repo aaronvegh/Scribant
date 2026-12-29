@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The main window, the detail column's page on iOS, the Settings window and Mail's compose and message windows: Scribant's own commands, and listening for changes and menu items.",
+  "windows": [
+    "main",
+    "detail",
+    "settings",
+    "compose-*",
+    "message-*"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten"
+  ]
+}

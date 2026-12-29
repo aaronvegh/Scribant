@@ -1,0 +1,66 @@
+/* A thread. Every colour, font, radius and spacing value is a token, or a multiple or mix of
+   tokens; the rest is layout. */
+
+.cl-thread {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+  color: var(--cl-ink);
+  font-family: var(--cl-body-font);
+}
+
+.cl-thread-header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--cl-gap) * 0.6);
+  padding: calc(var(--cl-gap) * 0.7) calc(var(--cl-gap) * 1.2);
+  border-block-end: 1px solid var(--cl-separator);
+}
+
+/* In iOS's stack the system's bar names the thread and goes back (decision 0127): `hidden` must
+   win over the flex above, or the thread has two headings (Aaron, 2026-11-26). */
+.cl-thread-header[hidden] {
+  display: none;
+}
+
+.cl-thread-title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--cl-heading-font);
+  font-size: var(--cl-body-size);
+  font-weight: var(--cl-heading-weight);
+}
+
+.cl-thread-body {
+  /* Holds what is positioned inside it, such as hidden labels, so they scroll with it and
+     never stretch the column (a scroller that is not a containing block lets them out). */
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  padding-block: calc(var(--cl-gap) * 0.6);
+}
+
+.cl-thread-body .cl-message {
+  padding-inline: calc(var(--cl-gap) * 1.2);
+}
+
+.cl-thread-count {
+  padding: calc(var(--cl-gap) * 0.4) calc(var(--cl-gap) * 1.2);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+  font-weight: var(--cl-strong-weight);
+}
+
+.cl-thread-gone {
+  margin: 0;
+  padding: calc(var(--cl-gap) * 0.8) calc(var(--cl-gap) * 1.2);
+  color: var(--cl-muted);
+  font-size: var(--cl-small-size);
+}
+
+/* As in the conversation: the replies scroll right up to the composer. */
+.cl-thread-composer {
+  padding: 0 calc(var(--cl-gap) * 1.2) calc(var(--cl-gap) * 1.2);
+}

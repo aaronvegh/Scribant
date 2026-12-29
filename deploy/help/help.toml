@@ -1,0 +1,24 @@
+# The help form's settings (decision 0194), for our instance. Copy this to `config/help/` in
+# the install. README.md says how to set it up.
+
+# Plain HTTP, which the site's web server passes the form's address on to.
+listen = "0.0.0.0:8080"
+# The site. Only its pages may post the form.
+origin = "https://scribant.app"
+# The site's web server adds the address each request came from.
+forwarded_for = true
+
+[mail]
+# The support mailbox the questions arrive in, as tickets.
+to = "help@mail.example.org"
+# The form's own address. The asker's address is where answers go (Reply-To).
+from = "form@scribant.app"
+# The server's mail gateway, on the install's private network.
+host = "scribant"
+port = 2525
+
+[mail.dkim]
+# The key the form's mail is signed with, as a Docker secret. Its public half is published
+# in DNS at form._domainkey.scribant.app.
+selector = "form"
+key = "/run/secrets/help_dkim_key"

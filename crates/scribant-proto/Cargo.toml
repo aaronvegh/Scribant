@@ -1,0 +1,27 @@
+[package]
+name = "scribant-proto"
+description = "Cap'n Proto schemas for the client–server protocol, and the code generated from them"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+capnp.workspace = true
+capnp-rpc.workspace = true
+scribant-model.workspace = true
+futures.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+p256.workspace = true
+proptest.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

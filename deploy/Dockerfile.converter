@@ -1,0 +1,69 @@
+# syntax=docker/dockerfile:1
+#
+# The preview converter's image, for amd64 and arm64 (spec 8.4, decision 0110). It holds
+# `scribant-converter` and the tools that open files people upload: LibreOffice (MPL-2.0),
+# MuPDF (AGPL-3.0) and FFmpeg (LGPL-2.1+, agreed by Aaron for this image only). Compose runs
+# it with no network, a read-only root and few privileges; `scribant-converter serve` refuses
+# to start with any network at all. Build it from the repository's root:
+#
+#     docker buildx build --file deploy/Dockerfile.converter --platform linux/amd64,linux/arm64 .
+
+ARG RUST_IMAGE=rust:1.98.0-slim-trixie@sha256:17d1ba895198f9934c6314ec5346a0d5115372f3243390c3d731e242f35c2f27
+ARG RUNTIME_IMAGE=debian:trixie-20261104-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2
+
+FROM --platform=$BUILDPLATFORM ${RUST_IMAGE} AS build
+ARG BUILDARCH
+ARG TARGETARCH
+ENV RUSTUP_TOOLCHAIN=1.98.0
+WORKDIR /src
+COPY . .
+RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
+    --mount=type=cache,target=/src/target,id=scribant-converter-target-${TARGETARCH},sharing=locked \
+    set -eu; \
+    case "$TARGETARCH" in \
+        amd64) target=x86_64-unknown-linux-gnu; compiler=gcc-x86-64-linux-gnu; cc=x86_64-linux-gnu-gcc ;; \
+        arm64) target=aarch64-unknown-linux-gnu; compiler=gcc-aarch64-linux-gnu; cc=aarch64-linux-gnu-gcc ;; \
+        *) echo "unsupported architecture $TARGETARCH" >&2; exit 1 ;; \
+    esac; \
+    if [ "$TARGETARCH" != "$BUILDARCH" ]; then \
+        apt-get update; \
+        apt-get install --yes --no-install-recommends "$compiler" "libc6-dev-$TARGETARCH-cross"; \
+        rm -rf /var/lib/apt/lists/*; \
+        export "CARGO_TARGET_$(echo "$target" | tr 'a-z-' 'A-Z_')_LINKER=$cc"; \
+    fi; \
+    rustup target add "$target"; \
+    # As in the server's image: a crate left half written by a build cut short is fetched afresh.
+    if ! cargo fetch --locked --target "$target"; then \
+        rm -rf /usr/local/cargo/registry/cache /usr/local/cargo/registry/src; \
+        cargo fetch --locked --target "$target"; \
+    fi; \
+    cargo build --locked --release --target "$target" -p scribant-converter; \
+    mkdir -p /out; \
+    cp "target/$target/release/scribant-converter" /out/
+
+FROM ${RUNTIME_IMAGE}
+ARG SCRIBANT_REVISION=unknown
+LABEL org.opencontainers.image.title="Scribant preview converter" \
+      org.opencontainers.image.description="Makes previews of files uploaded to Scribant, in a sandbox with no network" \
+      org.opencontainers.image.source="https://github.com/aaronvegh/Scribant" \
+      org.opencontainers.image.licenses="AGPL-3.0-or-later" \
+      org.opencontainers.image.revision="${SCRIBANT_REVISION}"
+# LibreOffice without its desktop parts; metric-compatible fonts, so documents keep their
+# layout; `sleep`, which the sandbox runs as the job user to prove it; and `tini`.
+RUN set -eu; \
+    apt-get update; \
+    apt-get install --yes --no-install-recommends \
+        libreoffice-writer-nogui libreoffice-calc-nogui libreoffice-impress-nogui \
+        mupdf-tools ffmpeg procps coreutils tini \
+        fonts-dejavu-core fonts-liberation2 fonts-crosextra-carlito fonts-crosextra-caladea \
+        fonts-noto-core; \
+    rm -rf /var/lib/apt/lists/*; \
+    groupadd --system --gid 10102 convert; \
+    useradd --system --uid 10102 --gid 10102 --home-dir /nonexistent --no-create-home --shell /usr/sbin/nologin convert; \
+    install --directory --mode=0755 /work /run/scribant-converter
+COPY --from=build /out/scribant-converter /usr/local/bin/
+# The converter itself runs as root, with only the privileges Compose leaves it, so that it can
+# run each job as `convert` and clean up after it; it never opens a file itself. `tini` is the
+# first process, so the tools' orphaned children are reaped.
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/scribant-converter"]
+CMD ["serve"]

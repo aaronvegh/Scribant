@@ -1,0 +1,12 @@
+From:&Mail Delivery System <MAILER-DAEMON@mx.outside.example>
+To: bounce+0192e4a0-0000-7000-80?00-00000000000a@acme.example
+Subject: Undelivered Mail Returned to Sender
+MIME-Versn o.1:i0
+Content-Type: multipart/report; report-type=delivery-status; boundary="b"
+
+--b
+Content-Type: text/plais
+ rejected: 192e4a0-0e
+Actaon000-7000-8000-00ipned to Sender
+MIME-Versn o.1:i0
+Content-Type: multiparFrom: Mx.outsit/repodrte.e
