@@ -74,6 +74,22 @@ impl LocalStore {
         Ok(wanted)
     }
 
+    /// The objects this device does not hold that a change of its own, not yet answered, names:
+    /// the server may not have made them yet.
+    ///
+    /// # Errors
+    /// If the database cannot be read.
+    pub fn unmade(&self) -> Result<HashSet<ObjectId>> {
+        let mut unmade = HashSet::new();
+        for entry in self.outbox()? {
+            let object = entry.mutation.op.object();
+            if entry.outcome.is_none() && self.object(object)?.is_none() {
+                unmade.insert(object);
+            }
+        }
+        Ok(unmade)
+    }
+
     /// Remembers that the user opened what `scope` holds, at `at`, keeping the [`RECENT`]
     /// most recent. Returns whether it was not among them before.
     ///
@@ -308,5 +324,32 @@ mod tests {
             .unwrap();
         assert_eq!(deleted, 0);
         assert!(store.object(root).unwrap().is_some());
+    }
+
+    #[test]
+    fn a_place_is_unmade_until_the_server_answers() {
+        let mut store = LocalStore::open(&temp_folder(), &Secret::random().unwrap()).unwrap();
+        let space = ObjectId::generate();
+        let made = store
+            .enqueue(crate::mutation::Op::Create {
+                object: space,
+                type_name: builtin::space().as_str().to_owned(),
+                parent: ObjectId::generate(),
+                body: serde_json::json!({ "name": "Plans" }),
+                owner: None,
+                inherits: true,
+                classification: None,
+                retention_class: None,
+            })
+            .unwrap();
+        assert_eq!(store.unmade().unwrap(), HashSet::from([space]));
+        let committed = crate::mutation::Outcome::Committed {
+            version: 1,
+            seq: 10,
+            grant: None,
+            annotation: None,
+        };
+        store.record_outcome(made, &committed).unwrap();
+        assert_eq!(store.unmade().unwrap(), HashSet::new());
     }
 }

@@ -393,3 +393,29 @@ async fn an_image_has_a_thumbnail_and_a_changed_source_stops_its_upload() {
     account.cancel_upload(&upload).await.unwrap();
     assert!(account.uploads().await.unwrap().is_empty());
 }
+
+/// A space opened, and a file put in it, the moment it is made: the device gets what it holds.
+/// It once asked for the space before the server had made it, and now and then took the refusal
+/// for the last word, so the space stayed empty. That was a race, so it is run many times.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn a_space_opened_as_it_is_made_fills_in() {
+    let w = world().await;
+    let device = Device::new(&w);
+    let client = device.start();
+    let account = enrol(&w, &client, w.server.addr(), &w.ada_code, w.ada.actor()).await;
+    live(&account).await;
+    let source = w.dir.join("plan.bin");
+    std::fs::write(&source, content(1000)).unwrap();
+    for i in 0..40 {
+        let space = account
+            .create_space(&format!("Plans {i}"), None, false)
+            .await
+            .unwrap();
+        account
+            .upload_file(&space, source.to_str().unwrap(), None)
+            .await
+            .unwrap();
+        open(&account, space.parse().unwrap()).await;
+        arrived(&account, &space, "plan.bin").await;
+    }
+}

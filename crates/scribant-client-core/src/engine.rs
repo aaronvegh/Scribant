@@ -109,6 +109,9 @@ pub struct Shared {
     undone: RefCell<std::collections::VecDeque<UndoneView>>,
     /// Wakes the session's scope keeper: what the device should keep may have changed.
     scopes_wake: Notify,
+    /// Whether the keeper left a scope unasked for until the outbox's next answer: its place is
+    /// one the server is still to make.
+    scopes_waiting: Cell<bool>,
     /// Docs' Shared with me as the server last gave it (decision 0184).
     given: RefCell<Vec<Object>>,
     /// The scopes the server refused this session, as the user cannot see them.
@@ -633,6 +636,7 @@ pub(crate) fn spawn(
                 seen_marked: RefCell::new(HashSet::new()),
                 undone: RefCell::new(std::collections::VecDeque::new()),
                 scopes_wake: Notify::new(),
+                scopes_waiting: Cell::new(false),
                 refused: RefCell::new(HashSet::new()),
                 given: RefCell::new(Vec::new()),
                 wanted: RefCell::new(None),
@@ -1338,7 +1342,7 @@ async fn keep_scopes(
     let user = shared.record()?.user;
     // What to keep comes from the directory: until it has come, there is nothing to say, and
     // the device is not whole.
-    let Some((mut wanted, named)) = shared.with_store(|s| {
+    let Some((mut wanted, named, unmade)) = shared.with_store(|s| {
         let Some(directory) = s.directory()? else {
             return Ok(None);
         };
@@ -1347,7 +1351,11 @@ async fn keep_scopes(
             .iter()
             .filter_map(|entry| entry.id.parse().ok())
             .collect();
-        Ok(Some((s.wanted_scopes(user, Some(attachments))?, named)))
+        Ok(Some((
+            s.wanted_scopes(user, Some(attachments))?,
+            named,
+            s.unmade()?,
+        )))
     })?
     else {
         return Ok(());
@@ -1359,6 +1367,17 @@ async fn keep_scopes(
         Scope::Own => true,
     });
     wanted.retain(|w| !shared.refused.borrow().contains(w));
+    // A place just made here is asked for once the server has answered the change that makes it.
+    // Asked for sooner, it was refused as not there, and that refusal, read after the change's
+    // answer, had the device forget the place was opened: it stayed empty.
+    let asking = wanted.len();
+    wanted.retain(|w| match w {
+        Scope::Container(id) | Scope::Object(id) => requested.contains(w) || !unmade.contains(id),
+        Scope::Own => true,
+    });
+    if wanted.len() < asking {
+        shared.scopes_waiting.set(true);
+    }
     *shared.wanted.borrow_mut() = Some(wanted.clone());
     // Asked for all at once: the server takes them in turn, but none waits a round trip for
     // the answer to the one before.
@@ -1566,8 +1585,12 @@ async fn send_outbox(
                 return;
             }
             Ok((answered, sent @ (Sent::Answered(_) | Sent::Moved), touched)) => {
-                // An upload may have waited for the place it goes into to be made.
+                // An upload may have waited for the place it goes into to be made, and so may
+                // getting what the place holds.
                 shared.wake_uploads();
+                if shared.scopes_waiting.take() {
+                    shared.scopes_wake.notify_one();
+                }
                 // A conversation moved renames what the outbox held, so everything is read
                 // again, as it is rare.
                 let touched = if sent == Sent::Moved {
