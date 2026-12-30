@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 
-import { check, ids, references } from "./check.mjs";
+import { check, ids, references, versioned } from "./check.mjs";
 
 function site(files) {
   const dist = mkdtempSync(join(tmpdir(), "website-check-"));
@@ -48,4 +48,20 @@ test("each link that leads nowhere is said, with the page it is on", () => {
     'index.html: "docs/a/#nothing" names a part the page does not have',
     'index.html: "docs/gone/" leads nowhere',
   ].sort());
+});
+
+test("a page loads each file by what is in it, so that a new page never gets an old file", () => {
+  const page = '<link href="../assets/site.css"><img src="../pictures/a.png" srcset="../pictures/a.png"><link href="../assets/fonts/b.woff2"><a href="../docs/">d</a><script src="../assets/lost.js"></script>';
+  const before = site({ "assets/site.css": "one", "pictures/a.png": "a", "assets/fonts/b.woff2": "b", "docs/index.html": "" });
+  const after = site({ "assets/site.css": "two", "pictures/a.png": "a" });
+  const [css, src, srcset, ...rest] = references(versioned(page, before));
+  assert.match(css, /^\.\.\/assets\/site\.css\?v=[0-9a-f]{10}$/);
+  assert.equal(src, srcset);
+  assert.deepEqual(rest, ["../assets/fonts/b.woff2", "../docs/", "../assets/lost.js"]);
+  const next = references(versioned(page, after));
+  assert.notEqual(next[0], css);
+  assert.equal(next[1], src);
+  // The check reads an address without its mark, and still names a file that is missing.
+  writeFileSync(join(before, "docs/index.html"), versioned(page, before));
+  assert.deepEqual(check(before), ['docs/index.html: "../assets/lost.js" leads nowhere']);
 });

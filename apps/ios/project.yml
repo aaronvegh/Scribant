@@ -16,8 +16,8 @@ settings:
     DEVELOPMENT_TEAM: 9P5W2L6F6B
     SWIFT_VERSION: "6.0"
     SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
-    MARKETING_VERSION: "0.6.0"
-    CURRENT_PROJECT_VERSION: "0.6.0"
+    MARKETING_VERSION: "0.6.1"
+    CURRENT_PROJECT_VERSION: "0.6.1"
     # The bridge is built for Apple's own chips alone, in the simulator too (bridge.sh).
     ARCHS: arm64
 targets:

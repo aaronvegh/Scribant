@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { firstCommand, pngSize, readDocs, readHome, readPages, readPicture, readReleases, words } from "./site.mjs";
+import { APP_SLUGS, firstCommand, pngSize, readApps, readDocs, readHome, readPages, readPicture, readReleases, words } from "./site.mjs";
 
 /** A PNG's first bytes, which are all the size is read from. */
 function png(width, height) {
@@ -120,4 +120,24 @@ test("the releases are read from their notes, the newest first", () => {
   ]);
   // The page has the notes without their title, which the page sets itself.
   assert.equal(releases[0].body, "\nFaster search.\n\n- Search is faster.\n\n## Upgrading\n\nRun `./upgrade`.\n");
+});
+
+test("an app's page is a headline, what it does best and everything else", () => {
+  const page = (title) => `---\ntitle: ${title}\nheadline: It's {{name}}'s\nlead: A lead.\n---\n\n## One\n\nWords.\n\n- A point\n- Another\n\n## Two\n\nMore words.\n\n## Also in ${title}\n\n### Small\n\nA line.\n`;
+  const pages = Object.fromEntries(APP_SLUGS.map((slug) => [`content/apps/${slug}.md`, page(slug)]));
+  const apps = readApps(root(pages), site);
+  assert.deepEqual(apps.map((app) => app.path), APP_SLUGS.map((slug) => `apps/${slug}/`));
+  assert.equal(apps[0].headline, "It’s Arrow’s");
+  assert.deepEqual(apps[0].features, [
+    { title: "One", text: "Words.", points: ["A point", "Another"] },
+    { title: "Two", text: "More words.", points: [] },
+  ]);
+  assert.deepEqual(apps[0].also, { title: "Also in chat", items: [{ title: "Small", text: "A line." }] });
+
+  const changed = (from, to) => () => readApps(root({ ...pages, "content/apps/mail.md": page("mail").replace(from, to) }), site);
+  assert.throws(changed("headline:", "headlines:"), /mail\.md: its front matter has no headline/);
+  assert.throws(changed("More words.\n", ""), /"Two" has no text under it/);
+  assert.throws(changed("A line.", "A line.\n\nAnother line."), /"Another line\." has no place on the page/);
+  assert.throws(changed("## Also in mail\n\n### Small\n\nA line.\n", ""), /then a part that begins "Also"/);
+  assert.throws(() => readApps(root({ ...pages, "content/apps/calls.md": page("calls") }), site), /calls\.md is not one of the apps/);
 });

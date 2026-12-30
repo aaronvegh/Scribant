@@ -17,6 +17,7 @@ The build stops, saying why, for a link or a `#part` that leads nowhere, a missi
 | --- | --- |
 | `site.json` | The product's name, the site's address, the images' name, where the apps are, and where the help form posts. The name is written here alone (decision 0175). `published` says whether a release puts the site on the server (`scripts/release/publish-site.sh`) |
 | `content/home.md` | The home page's words: the headline, the six apps, the three reasons, what is coming and the three steps. They are written as a person talks, not by the rules below |
+| `content/apps/<app>.md` | Each app's own page, at `/apps/<app>/`: what it does best, then everything else. Written as the home page is, and each thing it says is true of the app today. `lib/templates.mjs` has the pictures (`APP_PAGES`) |
 | `content/docs/nav.json` | The documentation's sections and their pages, in order |
 | `content/docs/<section>/<page>.md` | A page |
 | `pictures/` | Pictures of the apps, and the steps that take them |

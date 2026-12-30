@@ -11,15 +11,15 @@ import { escape } from "./markdown.mjs";
 /**
  * A picture of the apps, by day and by night: the stylesheet shows the one for the page's
  * colours, and the browser loads only that one. On a narrow window `phone`, if there is one,
- * is shown in its place.
+ * is shown in its place. One at the head of a page is loaded at once (`eager`).
  */
-export function picture(shot, phone) {
+export function picture(shot, phone, loading = "lazy") {
   const one = (night) => {
     const src = (s) => escape(night ? s.night : s.src);
     const narrow = phone ? `<source media="(max-width: 760px)" srcset="${src(phone)}" width="${phone.width}" height="${phone.height}">` : "";
-    return `<picture class="${night ? "only-night" : "only-day"}">${narrow}<img src="${src(shot)}" width="${shot.width}" height="${shot.height}" alt="${escape(shot.alt)}" loading="lazy" decoding="async"></picture>`;
+    return `<picture class="${night ? "only-night" : "only-day"}">${narrow}<img src="${src(shot)}" width="${shot.width}" height="${shot.height}" alt="${escape(shot.alt)}" loading="${loading}" decoding="async"></picture>`;
   };
-  return shot.night ? one(false) + one(true) : `<img src="${escape(shot.src)}" width="${shot.width}" height="${shot.height}" alt="${escape(shot.alt)}" loading="lazy" decoding="async">`;
+  return shot.night ? one(false) + one(true) : `<img src="${escape(shot.src)}" width="${shot.width}" height="${shot.height}" alt="${escape(shot.alt)}" loading="${loading}" decoding="async">`;
 }
 
 function header(site, to, current) {
@@ -28,6 +28,7 @@ function header(site, to, current) {
   <div class="site-header-row">
   <a class="site-brand" href="${to("")}" aria-label="${escape(site.name)}, home"><img class="site-wordmark" src="${to("assets/wordmark-dark.svg")}" alt="${escape(site.name)}" height="34"></a>
   <nav class="site-nav" aria-label="Site">
+    ${link("apps", "#apps", "Apps")}
     ${link("docs", "docs/", "Documentation")}
     ${link("releases", "releases/", "Releases")}
     ${link("help", "help/", "Help")}
@@ -39,6 +40,16 @@ function header(site, to, current) {
 </header>`;
 }
 
+/** The apps' pages, as the footer lists them. */
+const APP_LINKS = [
+  { path: "apps/chat/", title: "Chat" },
+  { path: "apps/mail/", title: "Mail" },
+  { path: "apps/docs/", title: "Docs" },
+  { path: "apps/issues/", title: "Issues" },
+  { path: "apps/home/", title: "Home and Search" },
+  { path: "apps/admin/", title: "Admin" },
+];
+
 function footer(site, to, sections) {
   const docs = sections.map((s) => `<li><a href="${to(s.pages[0].path)}">${escape(s.title)}</a></li>`).join("\n      ");
   return `<footer class="site-footer">
@@ -47,6 +58,10 @@ function footer(site, to, sections) {
       <img class="site-wordmark-small" src="${to("assets/wordmark-dark.svg")}" alt="${escape(site.name)}" height="26">
       <p>${escape(site.about)}</p>
     </div>
+    <ul class="site-footer-links" aria-label="Apps">
+      <li class="site-footer-heading">Apps</li>
+      ${APP_LINKS.map(({ path, title }) => `<li><a href="${to(path)}">${title}</a></li>`).join("\n      ")}
+    </ul>
     <ul class="site-footer-links" aria-label="Documentation">
       <li class="site-footer-heading">Documentation</li>
       ${docs}
@@ -105,12 +120,12 @@ export const TOUR = [
  * drawn, and `x` and `y` where the part begins, in hundredths of the picture.
  */
 export const APPS = [
-  { glyph: "message-circle", tone: "chat", guide: "docs/using/chat/", picture: "ipad-chat-feedback.png", scale: 1.8, x: 34.5, y: 45, alt: "A channel in Chat where people post what customers told them" },
-  { glyph: "mail", tone: "mail", guide: "docs/using/mail/", picture: "ipad-mail-note.png", scale: 1.85, x: 46, y: 9, alt: "A support ticket in Mail, with a private note between two of the customer’s messages" },
-  { glyph: "file-text", tone: "docs", guide: "docs/using/docs/", picture: "ipad-docs-comments.png", scale: 1.13, x: 11, y: 3, alt: "A document in Docs, with a comment and its reply in the margin" },
-  { glyph: "bug", tone: "issues", guide: "docs/using/issues/", picture: "ipad-issues-board.png", scale: 1.28, x: 21.4, y: 9, alt: "Issues as a board, with columns for open, in progress and fixed" },
-  { glyph: "search", tone: "home", guide: "docs/using/home-and-search/", picture: "ipad-search.png", scale: 1.28, x: 21.8, y: 3, alt: "Search, with what it found across the apps" },
-  { glyph: "shield-check", tone: "admin", guide: "docs/administering/console/", picture: "ipad-admin-people.png", scale: 1.28, x: 21.4, y: 3, alt: "Admin, with the people of an organisation and one person’s devices" },
+  { glyph: "message-circle", tone: "chat", page: "apps/chat/", picture: "ipad-chat-feedback.png", scale: 1.8, x: 34.5, y: 45, alt: "A channel in Chat where people post what customers told them" },
+  { glyph: "mail", tone: "mail", page: "apps/mail/", picture: "ipad-mail-note.png", scale: 1.85, x: 46, y: 9, alt: "A support ticket in Mail, with a private note between two of the customer’s messages" },
+  { glyph: "file-text", tone: "docs", page: "apps/docs/", picture: "ipad-docs-comments.png", scale: 1.13, x: 11, y: 3, alt: "A document in Docs, with a comment and its reply in the margin" },
+  { glyph: "bug", tone: "issues", page: "apps/issues/", picture: "ipad-issues-board.png", scale: 1.28, x: 21.4, y: 9, alt: "Issues as a board, with columns for open, in progress and fixed" },
+  { glyph: "search", tone: "home", page: "apps/home/", picture: "ipad-search.png", scale: 1.28, x: 21.8, y: 3, alt: "Search, with what it found across the apps" },
+  { glyph: "shield-check", tone: "admin", page: "apps/admin/", picture: "ipad-admin-people.png", scale: 1.28, x: 21.4, y: 3, alt: "Admin, with the people of an organisation and one person’s devices" },
 ];
 
 /** The home page: what it is, a tour of it, the apps, why to run it, what is coming, and how to start. */
@@ -120,10 +135,10 @@ export function home({ site, to, words, tour, apps, command }) {
   );
   const panels = tour.map(({ wide, narrow }, i) => `<div class="site-tour-panel" role="tabpanel" id="tour-${i}" aria-labelledby="tour-tab-${i}"${i === 0 ? " data-current" : ""}>${picture(wide, narrow)}</div>`);
   const cards = words.apps.items.map((item, i) => {
-    const { glyph, tone, guide, scale, x, y } = APPS[i];
+    const { glyph, tone, page, scale, x, y } = APPS[i];
     return `<li class="site-app">
         <a class="site-app-picture" href="${to(`pictures/${APPS[i].picture}`)}" data-larger aria-label="See a larger picture of ${escape(item.title)}" style="--scale: ${scale}; --x: ${x}; --y: ${y}">${picture(apps[i])}<span class="site-larger">${icon("expand")}</span></a>
-        <h3 class="site-app-title"><span class="site-glyph" data-tone="${tone}">${icon(glyph)}</span><a href="${to(guide)}">${escape(item.title)}</a></h3>
+        <h3 class="site-app-title"><span class="site-glyph" data-tone="${tone}">${icon(glyph)}</span><a href="${to(page)}">${escape(item.title)}</a></h3>
         <p>${escape(item.text)}</p>
       </li>`;
   });
@@ -183,15 +198,171 @@ export function home({ site, to, words, tour, apps, command }) {
       </div>
     </div>
   </section>
-  <dialog class="site-viewer" data-viewer aria-label="A larger picture">
-    <div class="site-viewer-picture" tabindex="0"><img src="${escape(apps[0].src)}" alt="" loading="lazy"></div>
+  ${viewer(apps[0].src)}
+</main>`;
+}
+
+/** The larger view of a page's pictures, which assets/home.js opens. */
+function viewer(first) {
+  return `<dialog class="site-viewer" data-viewer aria-label="A larger picture">
+    <div class="site-viewer-picture" tabindex="0"><img src="${escape(first)}" alt="" loading="lazy"></div>
     <div class="site-viewer-bar">
       <p data-viewer-caption></p>
       <button class="site-round" type="button" data-viewer-back aria-label="The picture before">${icon("arrow-left")}</button>
       <button class="site-round" type="button" data-viewer-next aria-label="The next picture">${icon("arrow-right")}</button>
       <button class="site-round" type="button" data-viewer-close aria-label="Close" autofocus>${icon("x")}</button>
     </div>
-  </dialog>
+  </dialog>`;
+}
+
+/**
+ * How each app's page looks: its picture at the head, wide and on a narrow window, and one
+ * for each thing content/apps/<app>.md says it does best, in that order. An iPad's picture
+ * shows a part, as APPS says; an iPhone's shows the phone from its top.
+ */
+export const APP_PAGES = {
+  chat: {
+    glyph: "message-circle",
+    tone: "chat",
+    guide: "docs/using/chat/",
+    wide: "ipad-chat-thread.png",
+    narrow: "iphone-chat.png",
+    alt: "Chat, with a channel open and a thread beside it",
+    shots: [
+      { picture: "ipad-chat.png", scale: 1.35, x: 0, y: 6, alt: "Chat’s sidebar, with a space’s channels, and the engineers’ channel open" },
+      { picture: "iphone-chat-thread.png", alt: "A thread on the iPhone, with four replies to a proposal" },
+      { picture: "ipad-chat-thread.png", scale: 2.04, x: 23.4, y: 18, alt: "Pinned messages in a channel" },
+      { picture: "iphone-chat-list.png", alt: "The conversations on the iPhone, with their unread messages counted" },
+    ],
+  },
+  mail: {
+    glyph: "mail",
+    tone: "mail",
+    guide: "docs/using/mail/",
+    wide: "ipad-mail-ticket.png",
+    narrow: "iphone-mail-ticket.png",
+    alt: "Mail, with a customer’s question open as a ticket",
+    shots: [
+      { picture: "ipad-mail-note.png", scale: 1.85, x: 46, y: 24, alt: "A support ticket, with a private note between two of the customer’s messages" },
+      { picture: "ipad-mail-ticket.png", scale: 1.9, x: 47.3, y: 27, alt: "A message from outside the team, with what was found out about its sender" },
+      { picture: "ipad-mail.png", scale: 2.16, x: 0, y: 8, alt: "The Inbox beside the mailboxes, folders and labels" },
+      { picture: "iphone-mail.png", alt: "The Inbox on the iPhone, where one mail asks for a reply by a date" },
+    ],
+  },
+  docs: {
+    glyph: "file-text",
+    tone: "docs",
+    guide: "docs/using/docs/",
+    wide: "ipad-docs-file.png",
+    narrow: "iphone-docs.png",
+    alt: "Docs, with a team’s folders and a file’s details",
+    shots: [
+      { picture: "iphone-docs.png", alt: "A document on the iPhone" },
+      { picture: "ipad-docs-comments.png", scale: 1.13, x: 11, y: 3, alt: "A document with a comment and its reply in the margin" },
+      { picture: "ipad-docs-folder.png", scale: 2, x: 0, y: 6, alt: "The folders of a space, with one open" },
+      { picture: "ipad-docs-file.png", scale: 2, x: 50, y: 45, alt: "A file’s versions, and who has access to it" },
+    ],
+  },
+  issues: {
+    glyph: "bug",
+    tone: "issues",
+    guide: "docs/using/issues/",
+    wide: "ipad-issues.png",
+    narrow: "iphone-issue.png",
+    alt: "Issues, with a bug open beside the list",
+    shots: [
+      { picture: "ipad-issues.png", scale: 2.05, x: 0, y: 11, alt: "The views, with two reports that need triage, and the open issues" },
+      { picture: "ipad-issues-board.png", scale: 1.28, x: 21.4, y: 9, alt: "The board, with columns for open, in progress and fixed" },
+      { picture: "ipad-mail-ticket.png", scale: 1.9, x: 47.3, y: 8, alt: "A customer’s ticket in Mail, linked to the issue it reports" },
+      { picture: "iphone-issue.png", alt: "An issue on the iPhone, with its fields and its history" },
+    ],
+  },
+  home: {
+    glyph: "house",
+    tone: "home",
+    guide: "docs/using/home-and-search/",
+    wide: "ipad-home.png",
+    narrow: "iphone-home.png",
+    alt: "Home, with what needs you today across the apps",
+    shots: [
+      { picture: "iphone-home.png", alt: "Home on the iPhone, with three things that need the person" },
+      { picture: "ipad-home.png", scale: 1.28, x: 21.8, y: 34.5, alt: "Home’s lists: unread conversations, mail to answer, recent documents and starred items" },
+      { picture: "ipad-search.png", scale: 1.28, x: 21.8, y: 3, alt: "Search, with what it found across the apps" },
+    ],
+  },
+  admin: {
+    glyph: "shield-check",
+    tone: "admin",
+    guide: "docs/administering/console/",
+    wide: "ipad-admin-people.png",
+    narrow: "iphone-admin.png",
+    alt: "Admin, with the people of an organisation and one person’s account",
+    shots: [
+      { picture: "ipad-admin-people.png", scale: 2.1, x: 52.3, y: 50, alt: "One person’s device and account, with the buttons to help them recover, disable them or offboard them" },
+      { picture: "ipad-admin-policies.png", scale: 1.28, x: 21.8, y: 5, alt: "The policies for devices, sharing and mail" },
+      { picture: "ipad-admin-mailboxes.png", scale: 1.28, x: 21.8, y: 3, alt: "The shared mailboxes, with the group that answers one and its address" },
+      { picture: "ipad-admin-audit.png", scale: 2.2, x: 21.8, y: 5, alt: "The audit log, whose chain was checked and is unbroken" },
+      { picture: "iphone-admin.png", alt: "Admin on the iPhone, where Health has one thing to look at" },
+    ],
+  },
+};
+
+/** An app's own page: what it does best, with pictures, then all the rest, and the other apps. */
+export function app({ site, to, entry, apps, wide, narrow, shots }) {
+  const { glyph, tone, guide } = APP_PAGES[entry.slug];
+  const features = entry.features.map((feature, i) => {
+    const { picture: name, scale, x, y } = APP_PAGES[entry.slug].shots[i];
+    const shot = scale
+      ? `<a class="site-app-picture" href="${to(`pictures/${name}`)}" data-larger aria-label="See a larger picture: ${escape(shots[i].alt)}" style="--scale: ${scale}; --x: ${x}; --y: ${y}">${picture(shots[i])}<span class="site-larger">${icon("expand")}</span></a>`
+      : `<div class="site-feature-phone">${picture(shots[i])}</div>`;
+    return `<li class="site-feature">
+        <div>
+          <h2>${escape(feature.title)}</h2>
+          <p>${escape(feature.text)}</p>
+          ${feature.points.length > 0 ? `<ul class="site-points">${feature.points.map((point) => `<li>${icon("check")}<span>${escape(point)}</span></li>`).join("")}</ul>` : ""}
+        </div>
+        ${shot}
+      </li>`;
+  });
+  const also = entry.also.items.map((item) => `<li><h3>${escape(item.title)}</h3><p>${escape(item.text)}</p></li>`);
+  const others = apps
+    .filter((other) => other !== entry)
+    .map((other) => `<li><a href="${to(other.path)}"><span class="site-glyph" data-tone="${APP_PAGES[other.slug].tone}">${icon(APP_PAGES[other.slug].glyph)}</span>${escape(other.title)}</a></li>`);
+  return `<main id="content">
+  <section class="site-hero">
+    <div class="site-hero-text">
+      <p class="site-hero-app"><span class="site-glyph" data-tone="${tone}">${icon(glyph)}</span>${escape(entry.title)}</p>
+      <h1 class="site-hero-title">${escape(entry.headline)}</h1>
+      <p class="site-hero-lead">${escape(entry.lead)}</p>
+      <div class="site-actions">
+        <a class="site-button" data-variant="gold" href="${to("try/")}">Try a demo</a>
+        <a class="site-button" data-variant="light" href="${to(guide)}">Read the guide</a>
+      </div>
+    </div>
+    <div class="site-app-stage"><div class="site-tour-stage">${picture(wide, narrow, "eager")}</div></div>
+  </section>
+  <section class="site-section">
+    <ul class="site-features">
+      ${features.join("\n      ")}
+    </ul>
+  </section>
+  <section class="site-section" data-band aria-labelledby="also">
+    <h2 class="site-section-title" id="also">${escape(entry.also.title)}</h2>
+    <ul class="site-also">
+      ${also.join("\n      ")}
+    </ul>
+  </section>
+  <section class="site-section" aria-labelledby="others">
+    <h2 class="site-section-title" id="others">The rest of ${escape(site.name)}</h2>
+    <ul class="site-others">
+      ${others.join("\n      ")}
+    </ul>
+    <div class="site-actions">
+      <a class="site-button" data-variant="primary" href="${to("docs/getting-started/installing/")}">Install ${escape(site.name)}</a>
+      <a class="site-button" href="${to("try/")}">Try a demo</a>
+    </div>
+  </section>
+  ${viewer(wide.src)}
 </main>`;
 }
 

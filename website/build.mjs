@@ -21,9 +21,9 @@ import { fileURLToPath } from "node:url";
 
 import { BRAND, DAY, NIGHT } from "./lib/brand.mjs";
 
-import { check } from "./lib/check.mjs";
+import { check, versioned } from "./lib/check.mjs";
 import { fill, render } from "./lib/markdown.mjs";
-import { firstCommand, readDocs, readHome, readPages, readPicture, readReleases, readSite, words } from "./lib/site.mjs";
+import { firstCommand, readApps, readDocs, readHome, readPages, readPicture, readReleases, readSite, words } from "./lib/site.mjs";
 import * as templates from "./lib/templates.mjs";
 
 const root = dirname(fileURLToPath(import.meta.url));
@@ -75,10 +75,13 @@ function from(path) {
   return (target) => (up + target === "" ? "./" : up + target);
 }
 
+/** The mark of each file that pages load, once it is known. */
+const marks = new Map();
+
 function write(path, html) {
   const file = join(dist, path.endsWith("/") || path === "" ? `${path}index.html` : path);
   mkdirSync(dirname(file), { recursive: true });
-  writeFileSync(file, html);
+  writeFileSync(file, versioned(html, dist, marks));
 }
 
 /** The pictures that some page shows. */
@@ -143,7 +146,7 @@ function main() {
   const folders = readdirSync(join(root, "content", "docs"), { withFileTypes: true })
     .filter((section) => section.isDirectory())
     .map((section) => `docs/${section.name}`);
-  for (const folder of [...folders, "pages"]) {
+  for (const folder of [...folders, "apps", "pages"]) {
     for (const file of readdirSync(join(root, "content", folder))) {
       if (namedIn(site, readFileSync(join(root, "content", folder, file), "utf8"))) {
         throw new Error(`content/${folder}/${file} writes the product's name: write {{name}}, so that it is in site.json alone`);
@@ -192,6 +195,34 @@ function main() {
     }),
   );
 
+  // Each app's own page.
+  const apps = readApps(root, site);
+  for (const entry of apps) {
+    const { wide, narrow, alt, shots } = templates.APP_PAGES[entry.slug];
+    if (shots.length !== entry.features.length) {
+      throw new Error(`${entry.where} says ${entry.features.length} things that the app does best, and lib/templates.mjs has ${shots.length} pictures for them`);
+    }
+    const to = from(entry.path);
+    write(
+      entry.path,
+      page(entry.path, {
+        title: entry.title,
+        description: entry.lead,
+        current: "apps",
+        scripts: ["assets/home.js"],
+        body: templates.app({
+          site,
+          to,
+          entry,
+          apps,
+          wide: { ...pictured(wide, to), alt },
+          narrow: pictured(narrow, to),
+          shots: shots.map((shot) => ({ ...pictured(shot.picture, to), alt: shot.alt })),
+        }),
+      }),
+    );
+  }
+
   // The documentation.
   const scripts = ["assets/site.js"];
   const all = sections.flatMap((section) => section.pages.map((entry) => ({ section, entry })));
@@ -235,7 +266,7 @@ function main() {
   const rooted = (target) => `/${target}`;
   write("404.html", templates.page({ site, sections, to: rooted, path: "404.html", title: "This page does not exist", description: "The address is wrong, or the page moved.", body: templates.missing({ to: rooted }) }));
 
-  const paths = ["", "docs/", ...all.map(({ entry }) => entry.path), "releases/", ...releases.map((r) => r.path), "help/", "try/", ...pages.map((p) => p.path)];
+  const paths = ["", ...apps.map((entry) => entry.path), "docs/", ...all.map(({ entry }) => entry.path), "releases/", ...releases.map((r) => r.path), "help/", "try/", ...pages.map((p) => p.path)];
   writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>https://${site.domain}/${p}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: https://${site.domain}/sitemap.xml\n`);
 

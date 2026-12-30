@@ -608,6 +608,142 @@ body {
   font-size: 0.9rem;
 }
 
+/* An app's own page: its name over the headline, then what it does best, each beside its
+   picture and on the other side from the one before. */
+.site-hero-app {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--gap) * 0.7);
+  margin: 0 0 calc(var(--gap) * 1.2);
+  font-size: 1.2rem;
+  font-weight: var(--strong);
+}
+
+.site-app-stage {
+  padding-block-start: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.site-app-stage img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.site-features,
+.site-points,
+.site-also,
+.site-others {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-features {
+  display: grid;
+  gap: clamp(3rem, 7vw, 5.5rem);
+}
+
+.site-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: calc(var(--gap) * 2) clamp(2rem, 5vw, 4.5rem);
+}
+
+.site-feature:nth-child(even) {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.site-feature:nth-child(even) > :first-child {
+  order: 1;
+}
+
+.site-feature h2 {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  font-weight: var(--heading-weight);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.site-feature > div > p {
+  margin: var(--gap) 0 0;
+  font-size: 1.08rem;
+}
+
+.site-feature > .site-app-picture {
+  margin: 0;
+}
+
+.site-points {
+  display: grid;
+  gap: calc(var(--gap) * 0.6);
+  margin-block-start: calc(var(--gap) * 1.4);
+}
+
+.site-points > li {
+  display: flex;
+  gap: calc(var(--gap) * 0.7);
+}
+
+.site-points .site-inline-icon {
+  margin-block-start: 0.22em;
+  color: var(--green);
+}
+
+/* The iPhone stands on the band's colour, and its foot is out of sight. */
+.site-feature-phone {
+  overflow: hidden;
+  aspect-ratio: 10 / 9;
+  border-radius: 12px;
+  background: var(--band);
+  box-shadow: 0 0 0 1px var(--edge);
+}
+
+.site-feature-phone img {
+  display: block;
+  inline-size: 50%;
+  block-size: auto;
+  margin: 7% auto 0;
+  border-radius: clamp(20px, 3vw, 34px);
+  box-shadow:
+    0 0 0 1px var(--edge),
+    0 18px 40px rgb(20 8 26 / 22%);
+}
+
+.site-also {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--gap) * 2.4) calc(var(--gap) * 2.4);
+}
+
+.site-section .site-also h3 {
+  font-size: 1.2rem;
+}
+
+.site-others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--gap) * 1.2) calc(var(--gap) * 2.6);
+  margin-block-end: calc(var(--gap) * 2.6);
+}
+
+.site .site-others a {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--gap) * 0.7);
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: var(--strong);
+  text-decoration: none;
+}
+
+.site .site-others a:hover {
+  text-decoration: underline;
+}
+
 /* A picture, larger: over the page, as wide as the window lets it be. On a narrow window it
    keeps a size at which it can be read, and scrolls. */
 .site-viewer {
@@ -658,7 +794,7 @@ body {
 
 .site-footer-columns {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
   gap: calc(var(--gap) * 2);
   padding: calc(var(--gap) * 3.5) max(var(--gutter), calc((100% - var(--column)) / 2));
   font-size: var(--small);
@@ -1236,6 +1372,7 @@ body {
   gap: calc(var(--gap) * 0.5);
   margin: 0;
   padding-inline-start: 1.2em;
+  color: var(--soft);
 }
 
 .site-help-list code {
@@ -1382,15 +1519,27 @@ body {
   }
 }
 
+@media (max-width: 1000px) {
+  .site-also {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 760px) {
   .site-apps,
   .site-reasons,
+  .site-feature,
+  .site-feature:nth-child(even),
   .site-start {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .site-apps {
     gap: calc(var(--gap) * 3);
+  }
+
+  .site-feature:nth-child(even) > :first-child {
+    order: 0;
   }
 
   /* The tour shows the iPhone, at an iPhone's width. */

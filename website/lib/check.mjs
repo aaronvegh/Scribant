@@ -1,6 +1,7 @@
 // Checks a built site (decision 0193): every link from a page to another page, picture or
 // file of the site leads somewhere, and every `#part` it names is on the page it leads to.
 
+import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, posix, relative } from "node:path";
 
@@ -12,6 +13,23 @@ function htmlFiles(dir) {
       return entry.name === "pagefind" ? [] : htmlFiles(path);
     }
     return entry.name.endsWith(".html") ? [path] : [];
+  });
+}
+
+/**
+ * The page with a mark of what is in each stylesheet, script and picture it loads after the
+ * file's address, as `site.css?v=3f2a9c01d4`. A browser keeps such files for days without asking
+ * again: with the mark, a page from a new release never gets a file kept from an old one. The
+ * typefaces have none, since the stylesheet names them too and they do not change.
+ */
+export function versioned(html, dist, marks = new Map()) {
+  return html.replace(/(\s(?:href|src|srcset)=")((?:\.\.\/)*\/?)((?:assets|pictures)\/[^"/?#]+)(")/g, (_, before, up, file, after) => {
+    if (!marks.has(file)) {
+      const path = join(dist, file);
+      // A file that is missing is left for the check to name.
+      marks.set(file, existsSync(path) ? `?v=${createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 10)}` : "");
+    }
+    return `${before}${up}${file}${marks.get(file)}${after}`;
   });
 }
 
@@ -40,7 +58,8 @@ export function check(dist) {
       if (/^(https?:|mailto:|data:)/.test(reference)) {
         continue;
       }
-      const [path, part] = reference.split("#");
+      const [address, part] = reference.split("#");
+      const [path] = address.split("?");
       if (path.startsWith("/") !== rooted && path !== "") {
         mistakes.push(`${from}: "${reference}" is written ${rooted ? "from the page" : "from the root"}, and must be ${rooted ? "from the root" : "from the page"}`);
         continue;

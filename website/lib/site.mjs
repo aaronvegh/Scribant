@@ -92,6 +92,58 @@ export function readPages(root, site) {
     });
 }
 
+/** The apps' own pages, in the order the site shows them, each content/apps/<app>.md. */
+export const APP_SLUGS = ["chat", "mail", "docs", "issues", "home", "admin"];
+
+/**
+ * An app's page, at /apps/<app>/: its headline and lead in its front matter, then what it does
+ * best, each with a paragraph and a list (##), and last a part whose title begins with "Also",
+ * which holds everything else in a line or two each (###).
+ */
+export function readApps(root, site) {
+  const dir = join(root, "content", "apps");
+  const stray = readdirSync(dir).find((file) => !APP_SLUGS.includes(file.replace(/\.md$/, "")));
+  if (stray !== undefined) {
+    throw new Error(`content/apps/${stray} is not one of the apps: ${APP_SLUGS.join(", ")}`);
+  }
+  return APP_SLUGS.map((slug) => {
+    const where = `content/apps/${slug}.md`;
+    const { data, body } = frontMatter(fill(readFileSync(join(dir, `${slug}.md`), "utf8"), words(site), where), where);
+    for (const key of ["title", "headline", "lead"]) {
+      if (!data[key]) {
+        throw new Error(`${where}: its front matter has no ${key}`);
+      }
+    }
+    const features = [];
+    let also;
+    for (const line of body.split("\n").map((text) => text.trim()).filter((text) => text !== "")) {
+      const [, marks, text] = /^(##|###|-) (.+)$/.exec(line) ?? [undefined, "", line];
+      const item = also ? also.items.at(-1) : features.at(-1);
+      if (marks === "##" && !also && text.startsWith("Also ")) {
+        also = { title: curl(text), items: [] };
+      } else if (marks === "##" && !also) {
+        features.push({ title: curl(text), text: "", points: [] });
+      } else if (marks === "###" && also) {
+        also.items.push({ title: curl(text), text: "" });
+      } else if (marks === "-" && !also && item?.text) {
+        item.points.push(curl(text));
+      } else if (marks === "" && !text.startsWith("#") && item?.text === "") {
+        item.text = curl(text);
+      } else {
+        throw new Error(`${where}: "${line.slice(0, 40)}" has no place on the page`);
+      }
+    }
+    const empty = [...features, ...(also?.items ?? [])].find((item) => item.text === "");
+    if (empty) {
+      throw new Error(`${where}: "${empty.title}" has no text under it`);
+    }
+    if (features.length === 0 || !also?.items.length) {
+      throw new Error(`${where} needs what the app does best (##), then a part that begins "Also" with its items (###)`);
+    }
+    return { slug, where, path: `apps/${slug}/`, title: curl(data.title), headline: curl(data.headline), lead: curl(data.lead), features, also };
+  });
+}
+
 /**
  * The home page's words, from content/home.md: the headline with two paragraphs, then four
  * parts, each with a title and its items. The page's layout has a place for each, so their
