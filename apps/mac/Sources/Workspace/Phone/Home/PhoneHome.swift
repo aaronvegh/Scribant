@@ -328,6 +328,7 @@ private struct PhoneHomeTop: View {
                         .font(.system(size: 15, weight: .medium))
                         .foregroundStyle(.secondary)
                 }
+                DemoLine(account: org.account)
                 Text(verbatim: HomeWords.greeting(at: time.date, name: org.home.account?.userName ?? org.account.userName))
                     .font(.heading(roomy ? 44 : 34))
                     .fixedSize(horizontal: false, vertical: true)

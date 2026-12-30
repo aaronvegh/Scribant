@@ -11,7 +11,7 @@ import { curl, fill, frontMatter } from "./markdown.mjs";
 /** The site's own words, with the newest release's version among them. */
 export function readSite(root, releases) {
   const site = JSON.parse(readFileSync(join(root, "site.json"), "utf8"));
-  for (const key of ["name", "tagline", "about", "domain", "source", "image", "mac", "form"]) {
+  for (const key of ["name", "tagline", "about", "domain", "source", "image", "mac", "form", "demo"]) {
     if (typeof site[key] !== "string" || site[key] === "") {
       throw new Error(`site.json: ${key} is missing`);
     }

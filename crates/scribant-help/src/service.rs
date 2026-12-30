@@ -15,7 +15,6 @@
 //! The service speaks plain HTTP and keeps nothing. It logs what was refused and why, and
 //! never who asked or what.
 
-use std::collections::HashMap;
 use std::net::{IpAddr, SocketAddr};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
@@ -31,6 +30,7 @@ use axum::routing::get;
 use serde::Deserialize;
 use tokio::sync::Semaphore;
 
+use crate::limits::{self, Buckets};
 use crate::mail::{MailConfig, Mailer, SetupError};
 use crate::question::{self, Form, MAX_BODY};
 use crate::token::Tokens;
@@ -96,68 +96,6 @@ impl Default for Limits {
     }
 }
 
-/// A bucket that fills at a steady rate up to its burst, and is emptied one at a time.
-#[derive(Debug, Clone, Copy)]
-struct Bucket {
-    level: f64,
-    at: Instant,
-}
-
-/// Buckets by key.
-struct Buckets<K> {
-    burst: f64,
-    per_second: f64,
-    held: HashMap<K, Bucket>,
-}
-
-impl<K: std::hash::Hash + Eq + Clone> Buckets<K> {
-    fn hourly(burst: u32, per_hour: u32) -> Self {
-        Self {
-            burst: f64::from(burst.max(1)),
-            per_second: f64::from(per_hour) / 3600.0,
-            held: HashMap::new(),
-        }
-    }
-
-    /// Takes one for `key`, or gives the seconds until there is one.
-    fn take(&mut self, key: &K, now: Instant) -> Result<(), u64> {
-        // Buckets full again are forgotten, so the map holds only who sent lately.
-        let (burst, rate) = (self.burst, self.per_second);
-        if self.held.len() > 10_000 {
-            self.held
-                .retain(|_, b| b.level + now.duration_since(b.at).as_secs_f64() * rate < burst);
-        }
-        let bucket = self.held.entry(key.clone()).or_insert(Bucket {
-            level: burst,
-            at: now,
-        });
-        bucket.level =
-            (bucket.level + now.duration_since(bucket.at).as_secs_f64() * rate).min(burst);
-        bucket.at = now;
-        if bucket.level >= 1.0 {
-            bucket.level -= 1.0;
-            Ok(())
-        } else if rate > 0.0 {
-            #[allow(
-                clippy::cast_possible_truncation,
-                clippy::cast_sign_loss,
-                reason = "a small positive number of seconds"
-            )]
-            let wait = ((1.0 - bucket.level) / rate).ceil() as u64;
-            Err(wait.max(1))
-        } else {
-            Err(3600)
-        }
-    }
-
-    /// Gives back the one taken for `key`, when nothing came of it.
-    fn give_back(&mut self, key: &K) {
-        if let Some(bucket) = self.held.get_mut(key) {
-            bucket.level = (bucket.level + 1.0).min(self.burst);
-        }
-    }
-}
-
 /// The service's state.
 struct Help {
     origin: String,
@@ -185,20 +123,9 @@ fn now() -> u64 {
 }
 
 impl Help {
-    /// The address a request came from: the connection's, or what the web server in front
-    /// says it took it from.
+    /// The address a request came from.
     fn address(&self, peer: SocketAddr, headers: &HeaderMap) -> IpAddr {
-        if !self.forwarded_for {
-            return peer.ip();
-        }
-        headers
-            .get_all("x-forwarded-for")
-            .iter()
-            .filter_map(|v| v.to_str().ok())
-            .flat_map(|v| v.split(','))
-            .filter_map(|a| a.trim().parse().ok())
-            .next_back()
-            .unwrap_or_else(|| peer.ip())
+        limits::address(self.forwarded_for, peer, headers)
     }
 
     /// An answer, as the page reads it. The site may be served from somewhere else than

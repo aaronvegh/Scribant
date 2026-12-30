@@ -113,12 +113,12 @@ private final class FakeCore: Withdrawing {
             try await eventually("the account's removal") { session.orgs.isEmpty }
             // Back to joining, but first the page that says so, with the org and the name.
             #expect(session.state == .joining)
-            let turnedDown = NotApproved(id: "a1", org: "Northwind", device: "Ada’s Mac")
-            #expect(session.notApproved == [turnedDown])
+            let turnedDown = OrgGone(id: "a1", org: "Northwind", device: "Ada’s Mac")
+            #expect(session.gone == [turnedDown])
             #expect(defaults.dictionary(forKey: Session.joinedAsKey) == nil)
             // Start Again: joining shows.
             session.told(turnedDown)
-            #expect(session.notApproved.isEmpty)
+            #expect(session.gone.isEmpty)
             #expect(session.state == .joining)
         }
     }
@@ -130,16 +130,45 @@ private final class FakeCore: Withdrawing {
             await session.left("a2", because: "turnedDown")
             #expect(session.state == .ready)
             #expect(session.orgs.map(\.id) == ["a1"])
-            let turnedDown = NotApproved(id: "a2", org: "Harbour Studio", device: "Ada’s Mac")
-            #expect(session.notApproved == [turnedDown])
+            let turnedDown = OrgGone(id: "a2", org: "Harbour Studio", device: "Ada’s Mac")
+            #expect(session.gone == [turnedDown])
             // The window that says so is brought forward once, and not again.
-            #expect(session.turnedDownToShow() == turnedDown)
-            #expect(session.turnedDownToShow() == nil)
-            #expect(session.notApproved == [turnedDown])
+            #expect(session.goneToShow() == turnedDown)
+            #expect(session.goneToShow() == nil)
+            #expect(session.gone == [turnedDown])
             session.told(turnedDown)
-            #expect(session.notApproved.isEmpty && session.turnedDownToShow() == nil)
+            #expect(session.gone.isEmpty && session.goneToShow() == nil)
             #expect(session.state == .ready)
         }
+    }
+
+    @Test func aDemoThatEndedSaysSoAndKeepsNothing() async throws {
+        try await withSession { session, _ in
+            var demo = account("a1", "live", org: "Foundation Inc.")
+            demo.endsAt = .now
+            session.joined(demo)
+            let core = try #require(session.core)
+            core.receive(Data(#"{"event":"change","change":{"kind":"accountRemoved","account":"a1","reason":"demoEnded"}}"#.utf8))
+            try await eventually("the account's removal") { session.orgs.isEmpty }
+            #expect(session.state == .joining)
+            let gone = try #require(session.gone.first)
+            #expect(gone.org == "Foundation Inc." && gone.why == .demoEnded && session.gone.count == 1)
+            session.told(gone)
+            #expect(session.gone.isEmpty)
+        }
+    }
+
+    @Test func aDemoSaysWhenItEnds() throws {
+        let read = try Core.decoder.decode(Account.self, from: Data("""
+        {"id": "a1", "connection": {"kind": "live"}, "orgName": "Foundation Inc.", "user": "u1", "userName": "Ada", "device": "d1", "orgFingerprint": "ab", "pending": 0, "endsAt": "2027-01-05T14:10:00Z"}
+        """.utf8))
+        let at = try #require(read.endsAt)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try #require(TimeZone(identifier: "UTC"))
+        let hour = 3600.0
+        #expect(DemoWords.ends(at, now: at.addingTimeInterval(-24 * hour), calendar: calendar).hasPrefix("Demo · ends tomorrow at 2:10"))
+        #expect(DemoWords.ends(at, now: at.addingTimeInterval(-2 * hour), calendar: calendar).hasPrefix("Demo · ends today at 2:10"))
+        #expect(account("a1", "live").endsAt == nil)
     }
 
     @Test func aRequestTakenBackOrADeviceRevokedNeedsNoPage() async throws {
@@ -150,7 +179,7 @@ private final class FakeCore: Withdrawing {
             core.receive(Data(#"{"event":"change","change":{"kind":"accountRemoved","account":"a1","reason":"withdrawn"}}"#.utf8))
             try await eventually("the account's removal") { session.orgs.isEmpty }
             #expect(session.state == .joining)
-            #expect(session.notApproved.isEmpty)
+            #expect(session.gone.isEmpty)
             #expect(defaults.dictionary(forKey: Session.joinedAsKey) == nil)
 
             // With another org, only the one withdrawn goes, as one removed does.
@@ -158,15 +187,15 @@ private final class FakeCore: Withdrawing {
             session.joined(account("a2", "waitingForApproval", org: "Harbour Studio"), as: "Ada’s Mac")
             await session.left("a2", because: "withdrawn")
             #expect(session.state == .ready && session.orgs.map(\.id) == ["a1"])
-            #expect(session.notApproved.isEmpty)
+            #expect(session.gone.isEmpty)
 
             // Revoked, or removed here, as before: gone, with no page.
             core.receive(Data(#"{"event":"change","change":{"kind":"accountRemoved","account":"a1","reason":"revoked"}}"#.utf8))
             try await eventually("the account's removal") { session.orgs.isEmpty }
-            #expect(session.state == .joining && session.notApproved.isEmpty)
+            #expect(session.state == .joining && session.gone.isEmpty)
             // An account this Mac does not hold is nobody's to remove.
             await session.left("nobody", because: "turnedDown")
-            #expect(session.notApproved.isEmpty)
+            #expect(session.gone.isEmpty)
         }
     }
 

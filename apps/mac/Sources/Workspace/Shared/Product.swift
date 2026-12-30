@@ -2,4 +2,8 @@
 /// is a code name (0175). `build.sh` reads it from here for the app's bundle.
 public enum Product {
     public static let name = "Scribant"
+    /// The public website, as people read it, and the pages the app opens there.
+    static let site = "scribant.app"
+    static let tryPage = "https://scribant.app/try/"
+    static let installPage = "https://scribant.app/docs/getting-started/installing/"
 }

@@ -1,0 +1,46 @@
+# The demo servers' settings (decision 0198), for our machine. README.md says how to set it up.
+
+# Plain HTTP, which the site's web server passes the Try page's requests on to.
+listen = "0.0.0.0:8080"
+# The site. Only its pages may start or end a demo.
+origin = "https://scribant.app"
+# The site's web server adds the address each request came from.
+forwarded_for = true
+
+# Each place is at this name, on a port of its own from `first_port` up. compose.yaml has as
+# many places, and publishes as many ports.
+host = "demo.scribant.app"
+first_port = 9001
+places = 10
+place = "place-{n}:8443"
+dir = "/places"
+# Of the places that are ready, these are kept for Apple's reviewers, whose link has the key.
+reserved = 2
+review_key_file = "/run/secrets/review_key"
+
+# How long a demo lasts, and how long a place waits before its org is built anew.
+minutes = 1440
+fresh_minutes = 1440
+
+database = "postgres:5432"
+database_password_file = "/run/secrets/postgres_password"
+
+# The made-up company, and who the visitor is in it.
+org_name = "Foundation Inc."
+owner_name = "Ada"
+
+[tls]
+mode = "acme"
+domains = ["demo.scribant.app"]
+challenge = "http-01"
+http_listen = "0.0.0.0:8081"
+state_dir = "/var/lib/scribant-demo/acme"
+
+[limits]
+# Demos one address may have at once, may start one after another, and then each hour.
+at_once = 2
+burst = 4
+per_hour = 2
+# What one demo may keep before it is ended, and the connections it may have.
+megabytes = 1024
+connections = 64

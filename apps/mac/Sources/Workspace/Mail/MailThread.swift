@@ -35,7 +35,7 @@ final class MailThread: Identifiable {
     private var marked: Set<String> = []
     /// The reply's draft, once it is kept; what was last kept of it; and the keeping and
     /// sending, one after another.
-    private var replyDraft: String?
+    private(set) var replyDraft: String?
     private var replyKept = ""
     private var replyWork: Task<Void, Never>?
     private var replyPause: Task<Void, Never>?
@@ -385,6 +385,10 @@ final class MailThread: Identifiable {
         replyDraft = draft.id
         Task {
             guard let text: String = try? await core.request("toMarkdown", ["body": body.any]), !stopped, replyText.isEmpty else { return }
+            // A window may have opened on the draft meanwhile, and the box let go of it. Reply
+            // opens one on a draft that holds the quoted mail, which the box must not keep
+            // (Aaron, 2026-12-29).
+            guard replyDraft == draft.id else { return }
             replyText = text.trimmed
             replyKept = replyText
         }

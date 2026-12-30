@@ -71,6 +71,8 @@ pub(crate) struct Shared {
     pub(crate) releases: crate::releases::Watch,
     /// Whether Owners and Admins see and set the instance's backups (decision 0190).
     pub(crate) backups_in_console: bool,
+    /// When this server ends, if it is a demo (decision 0198).
+    pub(crate) ends_at: Option<time::OffsetDateTime>,
 }
 
 /// What one connection knows about itself.

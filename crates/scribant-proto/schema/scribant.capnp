@@ -816,6 +816,8 @@ struct Directory {
   homeChannel @8 :Data;        # (decision 0061)
   wipeDays    @9 :UInt32;      # days without connecting after which a device wipes what it
                                # holds of the org (spec 5.11); 0 is never
+  endsAt      @10 :Int64;      # when this server ends, and every device wipes what it holds of
+                               # the org: a demo (decision 0198); 0 is never
 
   struct Person {
     id     @0 :Data;

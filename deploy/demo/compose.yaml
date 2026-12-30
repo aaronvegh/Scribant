@@ -1,0 +1,191 @@
+# The demo servers (decision 0198), on our machine alone: someone who wants to try the apps
+# gets a server of their own for a day, from the website's Try page. README.md beside this file
+# says how to set it up. It is an install of its own, apart from our real one.
+#
+# `desk` answers the Try page, builds the made-up orgs, and passes each demo's port on to its
+# place. `place-1` to `place-10` each run one demo's server while someone has it. They are on
+# `inside`, a network with no way out: to the internet, to this machine, or to anything else on
+# it. The desk alone is on both, and nothing here is given Docker's socket.
+
+name: scribant-demo
+
+x-logging: &logging
+  driver: local
+  options:
+    max-size: 10m
+    max-file: "3"
+
+# A place runs what a visitor uploads and writes, so it has nothing to break out with, and
+# little to use up. `cpu_shares` gives way to everything else on the machine.
+x-place: &place
+  image: ${SCRIBANT_IMAGE:-ghcr.io/aaronvegh/scribant-server:latest}
+  restart: unless-stopped
+  depends_on:
+    desk:
+      condition: service_healthy
+  user: "10001:10001"
+  networks: [inside]
+  # Names of the services here are found; no other name is asked for anywhere.
+  dns: ["127.0.0.1"]
+  read_only: true
+  tmpfs: ["/tmp:size=64m,mode=1777"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 256
+  mem_limit: 512m
+  memswap_limit: 512m
+  cpus: 1
+  cpu_shares: 128
+  stop_grace_period: 5s
+  logging: *logging
+
+services:
+  desk:
+    image: ${SCRIBANT_IMAGE:-ghcr.io/aaronvegh/scribant-server:latest}
+    command: ["demo-desk"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [inside, outside]
+    ports:
+      # The Try page's requests, and Let's Encrypt's, from this machine's web server.
+      - "127.0.0.1:8092:8080"
+      - "127.0.0.1:8093:8081"
+      # A port for each place.
+      - "9001-9010:9001-9010"
+    volumes:
+      - ./demo.toml:/etc/scribant-demo/demo.toml:ro
+      - ./places:/places
+      - desk-data:/var/lib/scribant-demo
+    secrets:
+      - postgres_password
+      - review_key
+    read_only: true
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    cap_drop: [ALL]
+    # To own its folders, and then to be nobody.
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID, SETPCAP]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    mem_limit: 1g
+    memswap_limit: 1g
+    cpus: 2
+    cpu_shares: 256
+    # The places start once it has made their folders.
+    healthcheck:
+      test: ["CMD", "test", "-e", "/tmp/scribant-demo.open"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+    logging: *logging
+
+  postgres:
+    image: postgres:18.7-trixie@sha256:9f4fd4aa918f52ae3d6f3b687f1de90d8f867cd4d520021545a9a50c120eae3b
+    restart: unless-stopped
+    command: ["postgres", "-c", "max_connections=200", "-c", "shared_buffers=256MB"]
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    networks: [inside]
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    secrets:
+      - postgres_password
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+    cpu_shares: 256
+    healthcheck:
+      test: ["CMD", "pg_isready", "--username=postgres", "--dbname=postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    logging: *logging
+
+  place-1:
+    <<: *place
+    command: ["demo-place", "/places/1"]
+    volumes:
+      - ./places/1/config:/places/1/config:ro
+      - ./places/1/data:/places/1/data
+
+  place-2:
+    <<: *place
+    command: ["demo-place", "/places/2"]
+    volumes:
+      - ./places/2/config:/places/2/config:ro
+      - ./places/2/data:/places/2/data
+
+  place-3:
+    <<: *place
+    command: ["demo-place", "/places/3"]
+    volumes:
+      - ./places/3/config:/places/3/config:ro
+      - ./places/3/data:/places/3/data
+
+  place-4:
+    <<: *place
+    command: ["demo-place", "/places/4"]
+    volumes:
+      - ./places/4/config:/places/4/config:ro
+      - ./places/4/data:/places/4/data
+
+  place-5:
+    <<: *place
+    command: ["demo-place", "/places/5"]
+    volumes:
+      - ./places/5/config:/places/5/config:ro
+      - ./places/5/data:/places/5/data
+
+  place-6:
+    <<: *place
+    command: ["demo-place", "/places/6"]
+    volumes:
+      - ./places/6/config:/places/6/config:ro
+      - ./places/6/data:/places/6/data
+
+  place-7:
+    <<: *place
+    command: ["demo-place", "/places/7"]
+    volumes:
+      - ./places/7/config:/places/7/config:ro
+      - ./places/7/data:/places/7/data
+
+  place-8:
+    <<: *place
+    command: ["demo-place", "/places/8"]
+    volumes:
+      - ./places/8/config:/places/8/config:ro
+      - ./places/8/data:/places/8/data
+
+  place-9:
+    <<: *place
+    command: ["demo-place", "/places/9"]
+    volumes:
+      - ./places/9/config:/places/9/config:ro
+      - ./places/9/data:/places/9/data
+
+  place-10:
+    <<: *place
+    command: ["demo-place", "/places/10"]
+    volumes:
+      - ./places/10/config:/places/10/config:ro
+      - ./places/10/data:/places/10/data
+
+networks:
+  outside:
+  inside:
+    internal: true
+    driver_opts:
+      # Not even this machine is on it (Docker 28 and later).
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+
+volumes:
+  desk-data:
+  postgres-data:
+
+secrets:
+  postgres_password:
+    file: ./secrets/postgres_password
+  review_key:
+    file: ./secrets/review_key

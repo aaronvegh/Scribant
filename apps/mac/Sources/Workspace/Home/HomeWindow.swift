@@ -141,6 +141,7 @@ struct HomeWindow: View {
                         .foregroundStyle(.secondary)
                 }
                 .accessibilityElement(children: .combine)
+                DemoLine(account: org.account, size: 12.5)
                 Text(verbatim: HomeWords.greeting(at: time.date, name: org.home.account?.userName ?? ""))
                     .font(.system(size: 32, weight: .bold, design: .serif))
                     .accessibilityAddTraits(.isHeader)

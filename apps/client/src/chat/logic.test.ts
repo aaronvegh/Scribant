@@ -159,6 +159,7 @@ test("mentions offer active people, groups, and @here and @channel where allowed
     navigation: [],
     home: null,
     wipeDays: null,
+  endsAt: null,
   };
   assert.deepEqual(
     mentionCandidates(directory, "jo", ME, false).map((c) => c.label),

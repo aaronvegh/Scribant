@@ -5,15 +5,23 @@ import UIKit
 #endif
 import Observation
 
-/// An org that turned this Mac down while it waited to be approved (spec 5.3, 10.2): what is
-/// still known of it once its account has gone.
-struct NotApproved: Equatable, Identifiable {
+/// An org whose account has gone from this Mac in a way the person is told of, and what is
+/// still known of it.
+struct OrgGone: Equatable, Identifiable {
+    enum Why: Equatable {
+        /// The org turned this Mac down while it waited to be approved (spec 5.3, 10.2).
+        case turnedDown
+        /// It was a demo, and its time came (decision 0198).
+        case demoEnded
+    }
+
     /// The account's id, which the org's windows were opened with.
     let id: String
     /// The org's name.
     let org: String
     /// The name this Mac asked to join with.
     let device: String
+    var why = Why.turnedDown
 }
 
 /// The app's one core, and the orgs this Mac has joined (spec 9.4): a separate account for
@@ -35,9 +43,9 @@ final class Session {
     private(set) var state = State.starting
     /// Every org on this Mac, in the order the core lists them.
     private(set) var orgs: [Org] = []
-    /// The orgs that turned this Mac down while it waited to be approved, until the person
-    /// has been told of each: their accounts have gone.
-    private(set) var notApproved: [NotApproved] = []
+    /// The orgs that turned this Mac down while it waited to be approved, and the demos that
+    /// ended, until the person has been told of each: their accounts have gone.
+    private(set) var gone: [OrgGone] = []
     /// The core, about no account: joining, and the updater, ask it.
     private(set) var core: Core?
     /// The app's updater, as Settings shows it. It belongs to this Mac, not to an org.
@@ -52,7 +60,7 @@ final class Session {
 
     private let settings: Settings
     private let defaults: UserDefaults
-    /// The orgs that turned this Mac down whose page has been brought forward.
+    /// The orgs in `gone` whose page has been brought forward.
     @ObservationIgnored private var brought: Set<String> = []
     /// Where the org whose window was last in front is remembered.
     static let frontKey = "frontOrg"
@@ -193,16 +201,16 @@ final class Session {
         await left(org.id, because: "withdrawn")
     }
 
-    /// The person has read that an org turned this Mac down.
-    func told(_ turnedDown: NotApproved) {
-        notApproved.removeAll { $0.id == turnedDown.id }
+    /// The person has read why an org has gone.
+    func told(_ turnedDown: OrgGone) {
+        gone.removeAll { $0.id == turnedDown.id }
         brought.remove(turnedDown.id)
     }
 
-    /// An org that turned this Mac down, for a window in front to bring the page that says so
+    /// An org that has gone, for a window in front to bring the page that says so
     /// forward: each is given once, so the page comes forward once.
-    func turnedDownToShow() -> NotApproved? {
-        guard let next = notApproved.first(where: { !brought.contains($0.id) }) else { return nil }
+    func goneToShow() -> OrgGone? {
+        guard let next = gone.first(where: { !brought.contains($0.id) }) else { return nil }
         brought.insert(next.id)
         return next
     }
@@ -224,13 +232,16 @@ final class Session {
     }
 
     /// An account left this Mac, and why: `removed` here, `revoked` by the server, `turnedDown`
-    /// by an org that approves each new device, or its request to join `withdrawn` here. Its
-    /// data is gone. One turned down is kept to tell the person of; one the person withdrew
-    /// they know of.
+    /// by an org that approves each new device, its request to join `withdrawn` here, or
+    /// `demoEnded` once a demo's time came. Its data is gone. One turned down, and a demo that
+    /// ended, are kept to tell the person of; one the person withdrew they know of.
     func left(_ id: String, because reason: String?) async {
         guard let org = org(id) else { return }
         if reason == "turnedDown" {
-            notApproved.append(NotApproved(id: id, org: org.name, device: deviceName(in: org)))
+            gone.append(OrgGone(id: id, org: org.name, device: deviceName(in: org)))
+        }
+        if reason == "demoEnded" {
+            gone.append(OrgGone(id: id, org: org.name, device: deviceName(in: org), why: .demoEnded))
         }
         if joinedAs[id] != nil { joinedAs[id] = nil }
         orgs.removeAll { $0.id == id }

@@ -49,6 +49,7 @@ pub(crate) async fn start(
         .await
         .map_err(events_error)?;
     let control = subscription.control();
+    let ends_at = conn.shared.ends_at;
     let (stop, mut stopped) = oneshot::channel::<()>();
     let mut closed = conn.closed();
     let mut revoked = conn.revoked();
@@ -73,7 +74,7 @@ pub(crate) async fn start(
                             tracing::debug!(%error, "subscription failed");
                             end(&listener, "the subscription has ended; sync again").await
                         }
-                        Some(Ok(delivery)) => deliver(&listener, delivery).await.map(|()| true),
+                        Some(Ok(delivery)) => deliver(&listener, delivery, ends_at).await.map(|()| true),
                     };
                     match result {
                         Ok(true) => {}
@@ -174,13 +175,17 @@ fn runs<T>(items: &[T], size: impl Fn(&T) -> usize) -> Vec<&[T]> {
     runs
 }
 
-async fn deliver(listener: &sync_listener::Client, delivery: Delivery) -> Result<(), Error> {
+async fn deliver(
+    listener: &sync_listener::Client,
+    delivery: Delivery,
+    ends_at: Option<time::OffsetDateTime>,
+) -> Result<(), Error> {
     match delivery {
         Delivery::Directory { seq, directory } => {
             let mut request = listener.directory_request();
             let mut p = request.get();
             p.set_seq(seq);
-            write_directory(p.init_directory(), &directory);
+            write_directory(p.init_directory(), &directory, ends_at);
             request.send().await
         }
         Delivery::Resync {

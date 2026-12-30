@@ -202,11 +202,11 @@ A person asks a question on the public website, and it arrives in our support ma
    sudo chown 10001:10001 secrets/help_dkim_key.pem && sudo chmod 0400 secrets/help_dkim_key.pem
    ```
 
-3. In the DNS of the form's domain, `scribant.app`, publish two TXT records. The first holds the public half that step 2 printed. Publish no SPF record for the domain: the gateway sees the service at a private address.
+3. The form sends from a domain of its own, `site.scribant.app`. It must not be one of the org's mail domains, because the gateway refuses mail from outside that says it is from one. Publish two TXT records. The first holds the public half that step 2 printed. Publish no SPF record for `site.scribant.app`: the gateway sees the service at a private address.
 
    ```
-   form._domainkey.scribant.app   v=DKIM1; k=rsa; p=<the public half>
-   _dmarc.scribant.app            v=DMARC1; p=reject
+   form._domainkey.site.scribant.app   v=DKIM1; k=rsa; p=<the public half>
+   _dmarc.scribant.app                 v=DMARC1; p=reject
    ```
 
 4. Copy `help/help.toml` from this directory to `config/help/help.toml`. Its `to` is the support mailbox's address, and its `origin` is the website.

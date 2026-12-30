@@ -1,0 +1,43 @@
+[package]
+name = "scribant-demo"
+description = "Demo servers for the public website (decision 0198): the desk, which builds small orgs of made-up people and gives each visitor one for a day, and the place, which runs one's server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[[bin]]
+name = "scribant-demo"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+base64.workspace = true
+getrandom = { version = "0.4", features = ["sys_rng"] }
+qrcodegen.workspace = true
+ring.workspace = true
+# How often one address may ask, as the help form counts it.
+scribant-help.workspace = true
+scribant-model.workspace = true
+# The master key, and the certificate from Let's Encrypt, as a server has them.
+scribant-server.workspace = true
+# The places' databases, made and removed.
+scribant-store.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true
+tokio = { workspace = true, features = ["fs", "io-util", "net", "process", "rt-multi-thread", "signal", "sync", "time"] }
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+[dev-dependencies]
+testcontainers.workspace = true
+testcontainers-modules.workspace = true
+tower = { version = "0.5", features = ["util"] }
+
+[lints]
+workspace = true

@@ -60,10 +60,16 @@ pub(crate) fn write_scope(mut b: scope::Builder<'_>, s: Scope) {
     }
 }
 
-pub(crate) fn write_directory(mut b: directory::Builder<'_>, d: &Directory) {
+/// Writes the directory; `ends_at` is when this server ends, if it is a demo (decision 0198).
+pub(crate) fn write_directory(
+    mut b: directory::Builder<'_>,
+    d: &Directory,
+    ends_at: Option<time::OffsetDateTime>,
+) {
     b.set_org_id(d.org.as_uuid().as_bytes());
     b.set_org_name(d.org_name.as_str());
     b.set_wipe_days(d.wipe_days.unwrap_or(0));
+    b.set_ends_at(ends_at.map_or(0, convert::micros));
     if let Some(home) = d.home {
         b.set_home_space(home.space.as_uuid().as_bytes());
         b.set_home_channel(home.channel.as_uuid().as_bytes());

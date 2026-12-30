@@ -19,6 +19,10 @@ struct PhoneSettings: View {
     @Environment(\.dismiss) private var dismiss
     /// The org whose settings show: the window's, until another is chosen.
     @State private var chosen: String?
+    /// The person is asked whether to take the org off this device.
+    @State private var removing = false
+    /// Why it could not be taken off.
+    @State private var failure: String?
 
     private var org: Org {
         chosen.flatMap { id in session.entered.first { $0.id == id } } ?? shown
@@ -67,7 +71,18 @@ struct PhoneSettings: View {
                 } footer: {
                     Text("Updates come from the App Store.")
                 }
+                Section {
+                    Button(role: .destructive) { removing = true } label: {
+                        Text(verbatim: OrgRemoval.command(org: org.name))
+                    }
+                    .foregroundStyle(.red)
+                    .accessibilityIdentifier("remove-org")
+                }
             }
+            .modifier(RemovesOrg(org: org, asking: $removing, failure: $failure) {
+                // The window's own org gone, the sheet over it goes too.
+                if org.id == shown.id { dismiss() } else { chosen = nil }
+            })
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -118,6 +133,41 @@ struct PhoneSettings: View {
         let version = info?["CFBundleShortVersionString"] as? String ?? "?"
         let build = info?["CFBundleVersion"] as? String ?? "?"
         return "\(version) (\(build))"
+    }
+}
+
+/// Asks before an org is taken off this device, and says so if it could not be.
+private struct RemovesOrg: ViewModifier {
+    let org: Org
+    @Binding var asking: Bool
+    @Binding var failure: String?
+    /// It is about to go.
+    let leaving: () -> Void
+    @Environment(Session.self) private var session
+
+    func body(content: Content) -> some View {
+        let said = OrgRemoval.words(org: org.name, pending: org.account.pending)
+        content
+            .alert(Text(verbatim: said.title), isPresented: $asking) {
+                Button("Remove", role: .destructive) {
+                    Task {
+                        do {
+                            try await session.remove(org)
+                            leaving()
+                        } catch {
+                            failure = error.said
+                        }
+                    }
+                }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text(verbatim: said.body)
+            }
+            .alert("“\(org.name)” Couldn’t Be Removed", isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(verbatim: failure ?? "")
+            }
     }
 }
 

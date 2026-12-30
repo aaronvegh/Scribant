@@ -1242,6 +1242,130 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* The Try page: starting a demo, and the demo that was started. */
+.site-try {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(var(--gap) * 1.2);
+}
+
+.site-try[hidden] {
+  display: none;
+}
+
+.site-try p {
+  margin: 0;
+}
+
+.site-try-shot {
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+
+.site-try-shot img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.site-try .site-try-shot .only-night,
+.site-try .site-try-shot .only-day {
+  line-height: 0;
+}
+
+.site-try-ends {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: var(--strong);
+}
+
+.site-try-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding: calc(var(--gap) * 1.4);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--band);
+}
+
+.site-try-card h2 {
+  margin: 0;
+  font-family: var(--heading-font);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.site-try-ways {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--gap) * 2);
+}
+
+.site-try-way {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--gap) * 0.7);
+}
+
+/* Dark on light by night too: many cameras read a code no other way. */
+.site-try-qr {
+  inline-size: 180px;
+  block-size: 180px;
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.site-try summary {
+  margin-block-end: calc(var(--gap) * 0.7);
+  font-weight: var(--strong);
+  cursor: pointer;
+}
+
+.site-try-details {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  margin: 0;
+}
+
+.site-try-details dt {
+  color: var(--soft);
+}
+
+.site-try-details dd {
+  margin: 0;
+  font-family: var(--mono-font);
+  overflow-wrap: anywhere;
+}
+
+.site-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .site-try-ways {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The phone in hand cannot scan its own screen. */
+  .site-try-scan {
+    display: none;
+  }
+}
+
 /* A narrow window: one column, the list of pages behind its button. */
 @media (max-width: 1100px) {
   .site-docs {

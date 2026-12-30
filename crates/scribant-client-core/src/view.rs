@@ -39,6 +39,10 @@ pub struct DirectoryView {
     /// (spec 5.11, 10.2); none is never, and so is a directory kept before it was sent.
     #[serde(default)]
     pub wipe_days: Option<u32>,
+    /// When the org's server ends, if it is a demo (decision 0198): this device then deletes
+    /// what it holds of the org. None is never.
+    #[serde(default)]
+    pub ends_at: Option<String>,
 }
 
 /// The org's home: an open space named for the org, and its #home channel, which every member
@@ -596,6 +600,8 @@ pub struct AccountView {
     /// How far the device has got in taking a snapshot of the org, while one arrives
     /// (decision 0172); none otherwise.
     pub getting: Option<Getting>,
+    /// When the org's server ends, if it is a demo (decision 0198).
+    pub ends_at: Option<String>,
 }
 
 /// Whether a place a screen shows is on the device (decision 0184): a channel, folder, list
@@ -867,8 +873,9 @@ pub enum Change {
         account: String,
         /// Why: `revoked` when the server revoked this device, `removed` when the user
         /// removed the account, `turnedDown` when the org did not approve this device,
-        /// `withdrawn` when the user took back its request to join, and `awayTooLong` when
-        /// the device stayed away for longer than the org lets one (spec 5.11).
+        /// `withdrawn` when the user took back its request to join, `awayTooLong` when the
+        /// device stayed away for longer than the org lets one (spec 5.11), and `demoEnded`
+        /// when the org was a demo and its time came (decision 0198).
         reason: String,
     },
 }

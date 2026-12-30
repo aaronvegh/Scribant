@@ -48,10 +48,11 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked \
         cargo fetch --locked --target "$target"; \
     fi; \
     cargo build --locked --release --target "$target" -p scribant-server -p scribant-cli \
-        -p scribant-push --features scribant-push/relay -p scribant-help; \
+        -p scribant-push --features scribant-push/relay -p scribant-help -p scribant-demo; \
     mkdir -p /out; \
     cp "target/$target/release/scribant-server" "target/$target/release/scribant" \
-        "target/$target/release/scribant-push" "target/$target/release/scribant-help" /out/
+        "target/$target/release/scribant-push" "target/$target/release/scribant-help" \
+        "target/$target/release/scribant-demo" /out/
 
 FROM ${RUNTIME_IMAGE}
 ARG SCRIBANT_REVISION=unknown
@@ -104,9 +105,10 @@ RUN set -eu; \
     groupadd --system --gid 10001 scribant; \
     useradd --system --uid 10001 --gid 10001 --home-dir /var/lib/scribant --no-create-home --shell /usr/sbin/nologin scribant; \
     install --directory --owner=scribant --group=scribant --mode=0700 /var/lib/scribant
-# scribant-push is the push relay (decision 0143) and scribant-help the website's help form
-# (decision 0194), which run on our instance alone.
-COPY --from=build /out/scribant-server /out/scribant /out/scribant-push /out/scribant-help /usr/local/bin/
+# scribant-push is the push relay (decision 0143), scribant-help the website's help form
+# (decision 0194) and scribant-demo the demo servers' desk and places (decision 0198), which
+# run on our machine alone.
+COPY --from=build /out/scribant-server /out/scribant /out/scribant-push /out/scribant-help /out/scribant-demo /usr/local/bin/
 COPY deploy/entrypoint.sh /usr/local/bin/scribant-entrypoint
 ENV SCRIBANT_CONFIG=/etc/scribant/server.toml
 # The preview converter's socket, on the volume Compose shares with the `converter` service

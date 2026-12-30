@@ -23,6 +23,10 @@ The app needs iOS 26 or iPadOS 26 or later. It comes through TestFlight, the app
 
 TestFlight installs each new version by itself.
 
+## Trying it without a server
+
+If you have no server and no invitation, start a demo. On the app's first screen, choose **Try a Demo**, or open [the demo page](/try/). You get a server of your own for 24 hours, with a made-up company in it. Home shows when the demo ends. At that time, the app deletes what it holds of the demo.
+
 ## Joining with an invitation
 
 An Owner or an Admin of your organisation gives you an invitation: a link and a QR code. The invitation works for one device, for 72 hours.
@@ -73,3 +77,10 @@ One app can hold several organisations.
 
 - **On the Mac:** choose **Go**, then **Add Organisation…**, or open an invitation link. Each organisation has its own windows, and its own menu under **Go**.
 - **On the iPhone or the iPad:** tap the organisation's name at the top of an app, then **Add Organisation…**.
+
+To take an organisation off the device that you hold:
+
+1. On the Mac, open the organisation's menu under **Go**, and choose the command that begins with **Remove**. On the iPhone or the iPad, open **Settings**, choose the organisation at the top, and tap the same command at the end.
+2. Read what is deleted, then click or tap **Remove**.
+
+The app deletes the organisation's data and key from the device. The device stays in the organisation's list of devices until you sign it out from another device, or an Owner or an Admin removes it.

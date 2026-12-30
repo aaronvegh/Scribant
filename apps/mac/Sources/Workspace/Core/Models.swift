@@ -265,6 +265,8 @@ struct Account: Decodable, Equatable, Identifiable {
     var orgFingerprint = ""
     /// Changes made here that the server does not have yet.
     var pending = 0
+    /// When the org goes, if it is a demo (decision 0198).
+    var endsAt: Date?
 }
 
 /// Why the server would not make a change of the user's.

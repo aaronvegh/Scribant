@@ -111,6 +111,10 @@ pub(crate) fn directory(r: directory::Reader<'_>) -> Result<DirectoryView> {
         navigation,
         home,
         wipe_days: Some(r.get_wipe_days()).filter(|days| *days != 0),
+        ends_at: match r.get_ends_at() {
+            0 => None,
+            at => Some(convert::from_micros(at).map(rfc3339).map_err(protocol)?),
+        },
     })
 }
 

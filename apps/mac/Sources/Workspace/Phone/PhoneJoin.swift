@@ -170,11 +170,57 @@ struct PhoneWaiting: View {
     }
 }
 
+/// What a window shows once its org has gone: why, and what the person can do next.
+struct PhoneOrgGone: View {
+    let gone: OrgGone
+    /// The person has read it.
+    let done: () -> Void
+
+    var body: some View {
+        switch gone.why {
+        case .turnedDown: PhoneNotApproved(turnedDown: gone, startAgain: done)
+        case .demoEnded: PhoneDemoEnded(org: gone.org, join: done)
+        }
+    }
+}
+
+/// What a window shows once a demo has ended (decision 0198): nothing of it is kept.
+private struct PhoneDemoEnded: View {
+    let org: String
+    let join: () -> Void
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    JoinHeading(title: DemoWords.ended, text: DemoWords.deleted(org: org))
+                }
+                Section {
+                    Button("Start Another Demo") { opens(Product.tryPage, with: openURL) }
+                    Button("Set Up Your Own Server") { opens(Product.installPage, with: openURL) }
+                } footer: {
+                    Text(verbatim: DemoWords.opensSite)
+                }
+                Section {
+                    Button("Join a Team", action: join)
+                } footer: {
+                    Text("If someone sent you an invitation.")
+                }
+            }
+            .modifier(ReadableForm())
+            .navigationTitle(org)
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .tint(Brand.tint)
+    }
+}
+
 /// What a window shows once an org has turned this device down (spec 5.3, 10.2): the account
 /// has gone, and nothing of the org is kept. Start Again leads back to joining, or to the
 /// device's other orgs.
-struct PhoneNotApproved: View {
-    let turnedDown: NotApproved
+private struct PhoneNotApproved: View {
+    let turnedDown: OrgGone
     let startAgain: () -> Void
 
     var body: some View {
@@ -260,6 +306,7 @@ private struct JoinDetails: View {
     @Bindable var model: JoinModel
     let scan: () -> Void
     @OrgSidebarColour private var colour
+    @Environment(\.openURL) private var openURL
 
     var body: some View {
         Form {
@@ -320,6 +367,15 @@ private struct JoinDetails: View {
             }
             if let failure = model.failure {
                 Section { JoinFailure(text: failure) }
+            }
+            if !model.adding {
+                Section {
+                    Button("Try a Demo", systemImage: "play.circle") { opens(Product.tryPage, with: openURL) }
+                } header: {
+                    Text("No Invitation?")
+                } footer: {
+                    Text(verbatim: DemoWords.gives)
+                }
             }
         }
         .modifier(ReadableForm())
@@ -429,7 +485,8 @@ private struct ReadableForm: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .contentMargins(.horizontal, max(0, (width - 640) / 2), for: .scrollContent)
+            // None of its own in a narrow window, where the system's margins are right.
+            .contentMargins(.horizontal, width > 680 ? (width - 640) / 2 : nil, for: .scrollContent)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     }
 }

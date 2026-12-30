@@ -310,6 +310,20 @@ pub struct Config {
     /// The instance's own backups, as its orgs set them (decision 0190).
     #[serde(default)]
     pub backups: BackupsConfig,
+    /// A demo, which ends (decision 0198). Only our demo servers set it.
+    #[serde(default)]
+    pub demo: Option<DemoConfig>,
+}
+
+/// A demo server (decision 0198).
+#[derive(Clone, Debug, Deserialize, PartialEq, Eq)]
+#[serde(deny_unknown_fields)]
+pub struct DemoConfig {
+    /// When it ends, such as `"2027-01-05T14:10:00Z"`. Every device is told, and at that time
+    /// deletes what it holds of the org, whether or not it is online. What runs the demo
+    /// stops the server.
+    #[serde(with = "time::serde::rfc3339")]
+    pub ends_at: time::OffsetDateTime,
 }
 
 /// Who sets the instance's backups (decision 0190).
@@ -1023,6 +1037,19 @@ key = "/etc/scribant/key.pem"
         assert!(matches!(config.tls, Tls::Builtin { .. }));
         assert_eq!(config.mail, MailConfig::default());
         assert_eq!(config.smtp, None);
+    }
+
+    #[test]
+    fn only_a_demo_ends() {
+        assert_eq!(Config::parse(FILE, env(&[])).unwrap().demo, None);
+        let ends = |at: &str| Config::parse(&format!("{FILE}[demo]\nends_at = {at:?}\n"), env(&[]));
+        assert_eq!(
+            ends("2027-01-05T14:10:00Z").unwrap().demo,
+            Some(DemoConfig {
+                ends_at: time::macros::datetime!(2027-01-05 14:10 UTC)
+            })
+        );
+        assert!(ends("tomorrow").is_err());
     }
 
     #[test]

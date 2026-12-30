@@ -276,6 +276,8 @@ struct RealServerTests {
         #expect(Block.blocks(of: answer.body?.node).count == 1)
         try await eventually("no draft left") { mail.thread?.conversation?.drafts.isEmpty == true }
 
+        try await aReplysWindowLeavesTheBoxEmpty(mail)
+
         // A reply to everyone is written in a window of its own. The reply box under the
         // conversation leaves that draft to its window.
         let thread = try #require(mail.thread)
@@ -328,9 +330,12 @@ struct RealServerTests {
         await compose.attach([notes])
         #expect(compose.files.map(\.name) == ["notes.txt"])
         try await eventually("the draft, kept") { mail.navigation.drafts == 1 }
-        // It is in Drafts, worded for the list; Mail goes back to the Inbox.
+        // It is in Drafts, worded for the list; Mail goes back to the Inbox. It may be kept once
+        // before the file is attached, and again with it, so the file is waited for too.
         mail.choose(.drafts)
-        try await eventually("the draft, in Drafts") { mail.draftsShown.first?.id == begun && mail.draftsShown.first?.mail.subject == "Minutes" }
+        try await eventually("the draft, in Drafts, with its file") {
+            mail.draftsShown.first?.id == begun && mail.draftsShown.first?.mail.subject == "Minutes" && mail.draftsShown.first?.files.isEmpty == false
+        }
         let listed = try #require(mail.draftsShown.first)
         #expect(listed.words == "One Two" && listed.files.map(\.name) == ["notes.txt"] && listed.sendAt == nil)
         #expect(MailDraftWords.to(listed, names: joined.names) == "To \(joined.names.name(of: account.user))")
@@ -1288,6 +1293,30 @@ struct RealServerTests {
         await admin.show(.gettingStarted)
         await admin.hideStarted()
         #expect(admin.policies?.startedHidden == true && !admin.showsStarted && admin.area == .people && admin.failure == nil)
+    }
+
+    /// Reply opens a window on a draft that holds the mail it answers, quoted. The box under
+    /// the conversation can take that draft up before the window opens: it lets go of it, and
+    /// the words it was reading do not come back to it (Aaron, 2026-12-29).
+    private func aReplysWindowLeavesTheBoxEmpty(_ mail: MailModel) async throws {
+        let thread = try #require(mail.thread)
+        var taken = 0
+        for _ in 0..<5 {
+            let quoted = try #require(await mail.begin(.reply, in: thread))
+            let end = ContinuousClock.now + .seconds(5)
+            while thread.replyDraft != quoted, ContinuousClock.now < end { await Task.yield() }
+            if thread.replyDraft == quoted, thread.replyText.isEmpty { taken += 1 }
+            let window = try #require(mail.compose(quoted))
+            await window.load()
+            #expect(window.fresh && window.text.contains("> "))
+            try await Task.sleep(for: .milliseconds(300))
+            #expect(thread.replyText.isEmpty && thread.replyDraft == nil)
+            await window.discard()
+            window.close()
+            try await eventually("no draft left") { thread.conversation?.drafts.isEmpty == true }
+        }
+        // It was between the two at least once, or this has shown nothing.
+        #expect(taken > 0)
     }
 
     private func eventually(_ what: String, _ check: () async -> Bool) async throws {

@@ -56,9 +56,9 @@ struct AppWindow<Content: View>: View {
                 ContentUnavailableView("\(Product.name) Could Not Start", systemImage: "exclamationmark.triangle", description: Text(why))
                     .background(Brand.paper)
             case .joining:
-                if let turnedDown = session.notApproved.first {
-                    // The org this Mac asked to join turned it down: said before joining again.
-                    NotApprovedScreen(turnedDown: turnedDown) { session.told(turnedDown) }
+                if let gone = session.gone.first {
+                    // The org turned this Mac down, or was a demo that ended: said before joining again.
+                    OrgGoneScreen(gone: gone) { session.told(gone) }
                 } else if let core = session.core {
                     JoinScreen(session: session, core: core, joined: { joined in org = joined.id })
                 }
@@ -72,12 +72,12 @@ struct AppWindow<Content: View>: View {
                     } else {
                         content.modifier(InOrg(org: shown, uses: uses))
                     }
-                } else if let turnedDown = session.notApproved.first(where: { $0.id == org }) {
-                    // The window's org turned this Mac down: the window says so, and closes
+                } else if let gone = session.gone.first(where: { $0.id == org }) {
+                    // The window's org turned this Mac down, or ended: the window says so, and closes
                     // once that is read. Closing it is reading it.
-                    NotApprovedScreen(turnedDown: turnedDown) { session.told(turnedDown) }
+                    OrgGoneScreen(gone: gone) { session.told(gone) }
                         .onWindowClosing {
-                            session.told(turnedDown)
+                            session.told(gone)
                             return true
                         }
                 } else {
@@ -86,7 +86,7 @@ struct AppWindow<Content: View>: View {
             }
         }
         .task { await session.start() }
-        .task(id: Placing(state: session.state, org: org, orgs: session.orgs.map(\.id), turnedDown: session.notApproved.map(\.id))) { place() }
+        .task(id: Placing(state: session.state, org: org, orgs: session.orgs.map(\.id), gone: session.gone.map(\.id))) { place() }
         .onOpenURL { url in
             Task { await session.open(url) }
         }
@@ -96,16 +96,16 @@ struct AppWindow<Content: View>: View {
         let state: Session.State
         let org: String?
         let orgs: [String]
-        let turnedDown: [String]
+        let gone: [String]
     }
 
     /// A window for no org takes the one last in front; one for an org that has gone closes,
-    /// once it has said so if the org turned this Mac down.
+    /// once it has said so if the org turned this Mac down or was a demo that ended.
     private func place() {
         guard session.state == .ready else { return }
         if org == nil {
             org = session.front?.id
-        } else if session.org(org) == nil, !session.notApproved.contains(where: { $0.id == org }) {
+        } else if session.org(org) == nil, !session.gone.contains(where: { $0.id == org }) {
             dismiss()
         }
     }
@@ -186,11 +186,11 @@ struct InOrg: ViewModifier {
             .onChange(of: active, initial: true) { _, active in
                 if active { session.cameForward(org) }
             }
-            // Another org turned this Mac down while it waited: the window that says so comes
+            // Another org turned this Mac down, or ended: the window that says so comes
             // forward, once, or opens if that org's had been closed.
-            .task(id: Telling(turnedDown: session.notApproved.map(\.id), active: active)) {
-                guard active, let turnedDown = session.turnedDownToShow() else { return }
-                openWindow(.home, of: turnedDown.id)
+            .task(id: Telling(gone: session.gone.map(\.id), active: active)) {
+                guard active, let gone = session.goneToShow() else { return }
+                openWindow(.home, of: gone.id)
             }
             .modifier(AddsFromLink())
     }
@@ -214,9 +214,9 @@ private struct AddsFromLink: ViewModifier {
 }
 
 
-/// What the window that tells of an org turning this Mac down is brought forward for.
+/// What the window that tells of an org that has gone is brought forward for.
 private struct Telling: Equatable {
-    let turnedDown: [String]
+    let gone: [String]
     let active: Bool
 }
 

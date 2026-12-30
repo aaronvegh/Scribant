@@ -122,6 +122,8 @@ pub struct Shared {
     /// The scopes whose first snapshot is arriving, with how far each has come (decisions
     /// 0172 and 0184), so a screen can show something opened for the first time filling in.
     filling: RefCell<HashMap<Scope, crate::view::Getting>>,
+    /// When the org's server ends, if it is a demo (decision 0198), as the directory last said.
+    ends_at: tokio::sync::watch::Sender<Option<time::OffsetDateTime>>,
     wipe: Wipe,
 }
 
@@ -172,6 +174,7 @@ impl Shared {
             cursor,
             pending,
             getting: self.getting.get(),
+            ends_at: self.ends_at.borrow().map(crate::outbox::rfc3339),
         })
     }
 
@@ -601,6 +604,7 @@ pub(crate) fn spawn(
     wipe: Wipe,
     on_change: Arc<dyn Fn(Change) + Send + Sync>,
 ) -> Result<(AccountHandle, std::sync::mpsc::Receiver<()>)> {
+    let ends_at = store.directory()?.as_ref().and_then(demo_end);
     let (commands, receiver) = mpsc::unbounded_channel();
     let (ended_tx, ended) = std::sync::mpsc::channel();
     let thread_id = id.clone();
@@ -641,6 +645,7 @@ pub(crate) fn spawn(
                 given: RefCell::new(Vec::new()),
                 wanted: RefCell::new(None),
                 filling: RefCell::new(HashMap::new()),
+                ends_at: tokio::sync::watch::Sender::new(ends_at),
                 wipe,
             });
             // The device key is loaded here and never leaves this thread.
@@ -665,6 +670,8 @@ enum End {
     Refused(String),
     /// The server says this device is revoked.
     Revoked,
+    /// The org was a demo, and its time came (decision 0198).
+    DemoOver,
     /// Every handle has been dropped.
     Stopped,
 }
@@ -672,7 +679,7 @@ enum End {
 async fn run(
     shared: Rc<Shared>,
     key: Result<Option<Box<dyn DeviceKey>>>,
-    mut commands: mpsc::UnboundedReceiver<Command>,
+    commands: mpsc::UnboundedReceiver<Command>,
 ) {
     // Refusals kept by an earlier version of the app, which showed them all, are undone as
     // they would be now (decision 0148).
@@ -684,28 +691,13 @@ async fn run(
     let (stopped_tx, stopped) = tokio::sync::watch::channel(false);
     tokio::task::spawn_local(crate::live::run(Rc::clone(&shared)));
     // Jobs and reconnect requests run beside the connection.
-    {
-        let shared = Rc::clone(&shared);
-        let reconnect = Rc::clone(&reconnect);
-        let resumed = Rc::clone(&resumed);
-        tokio::task::spawn_local(async move {
-            while let Some(command) = commands.recv().await {
-                match command {
-                    Command::Run(job) => job(&shared),
-                    Command::Spawn(job) => {
-                        tokio::task::spawn_local(job(Rc::clone(&shared)));
-                    }
-                    Command::Reconnect => reconnect.notify_one(),
-                    Command::Resumed => {
-                        resumed.notify_one();
-                        reconnect.notify_one();
-                    }
-                    Command::Stop => break,
-                }
-            }
-            stopped_tx.send_replace(true);
-        });
-    }
+    tokio::task::spawn_local(obey(
+        Rc::clone(&shared),
+        commands,
+        Rc::clone(&reconnect),
+        Rc::clone(&resumed),
+        stopped_tx,
+    ));
     let key = match key {
         Ok(Some(key)) => key,
         problem => {
@@ -728,6 +720,10 @@ async fn run(
         if away_too_long(&shared) {
             return;
         }
+        if demo_ended(&shared) {
+            removed(&shared, "demoEnded");
+            return;
+        }
         // Where the org approves each new device (spec 10.2), this one asks how it stands
         // until it is approved, and only then signs in. It holds nothing of the org yet.
         if shared.record().is_ok_and(|record| record.pending) {
@@ -742,6 +738,7 @@ async fn run(
         shared.set_status(ConnectionView::Connecting);
         let end = tokio::select! {
             end = session(&shared, key.as_ref(), &mut attempt, &resumed) => end,
+            () = demo_over(&shared) => End::DemoOver,
             _ = stop.wait_for(|s| *s) => End::Stopped,
         };
         let end = refused_or_revoked(&shared, key.as_ref(), &mut stop, end).await;
@@ -749,6 +746,10 @@ async fn run(
             End::Stopped => return,
             End::Revoked => {
                 removed(&shared, "revoked");
+                return;
+            }
+            End::DemoOver => {
+                removed(&shared, "demoEnded");
                 return;
             }
             End::OrgKeyMismatch => {
@@ -776,9 +777,35 @@ async fn run(
         tokio::select! {
             () = tokio::time::sleep(wait) => {}
             () = reconnect.notified() => {}
+            () = demo_over(&shared) => {}
             _ = stop.wait_for(|s| *s) => return,
         }
     }
+}
+
+/// Does what the account's handles ask, until the last is dropped or one says to stop.
+async fn obey(
+    shared: Rc<Shared>,
+    mut commands: mpsc::UnboundedReceiver<Command>,
+    reconnect: Rc<Notify>,
+    resumed: Rc<Notify>,
+    stopped: tokio::sync::watch::Sender<bool>,
+) {
+    while let Some(command) = commands.recv().await {
+        match command {
+            Command::Run(job) => job(&shared),
+            Command::Spawn(job) => {
+                tokio::task::spawn_local(job(Rc::clone(&shared)));
+            }
+            Command::Reconnect => reconnect.notify_one(),
+            Command::Resumed => {
+                resumed.notify_one();
+                reconnect.notify_one();
+            }
+            Command::Stop => break,
+        }
+    }
+    stopped.send_replace(true);
 }
 
 /// The wait before attempt `attempt + 1`: doubling from 1 second to at most 60, then a random
@@ -972,6 +999,43 @@ fn away_too_long(shared: &Shared) -> bool {
         removed(shared, "awayTooLong");
     }
     away
+}
+
+/// When a demo's server ends, as its directory says (decision 0198).
+fn demo_end(directory: &crate::view::DirectoryView) -> Option<time::OffsetDateTime> {
+    let at = directory.ends_at.as_deref()?;
+    time::OffsetDateTime::parse(at, &time::format_description::well_known::Rfc3339).ok()
+}
+
+/// Whether the org was a demo whose time has come.
+fn demo_ended(shared: &Shared) -> bool {
+    shared
+        .ends_at
+        .borrow()
+        .is_some_and(|at| at <= time::OffsetDateTime::now_utc())
+}
+
+/// Waits until the org's time as a demo has come: for ever, for any other org. The device's
+/// clock is read again each minute, since it goes on while the device sleeps.
+async fn demo_over(shared: &Shared) {
+    let mut ends_at = shared.ends_at.subscribe();
+    while !demo_ended(shared) {
+        let left = ends_at.borrow_and_update().map(|at| {
+            Duration::try_from(at - time::OffsetDateTime::now_utc())
+                .unwrap_or_default()
+                .min(Duration::from_mins(1))
+        });
+        tokio::select! {
+            () = async {
+                match left {
+                    Some(left) => tokio::time::sleep(left).await,
+                    None => std::future::pending().await,
+                }
+            } => {}
+            // The sender is the account's own, which outlives this.
+            _ = ends_at.changed() => {}
+        }
+    }
 }
 
 /// Wipes the account, which the server has revoked or turned down, and says so.
@@ -1859,7 +1923,13 @@ impl sync_listener::Server for Listener {
                 })
                 .map_err(failed)?;
             let (replaced, renamed) = replaced;
-            if renamed {
+            let ends_at = demo_end(&directory);
+            let ends = replaced
+                && self
+                    .shared
+                    .ends_at
+                    .send_if_modified(|known| std::mem::replace(known, ends_at) != ends_at);
+            if renamed || ends {
                 self.shared.changed(Change::Account {
                     account: self.shared.id.clone(),
                 });

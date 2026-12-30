@@ -22,6 +22,11 @@
 //! signed with another key changes nothing. A release that will not start says how to go
 //! back, and going back that way works.
 //!
+//! The demo servers (decision 0198): with `deploy/demo`, a visitor starts a demo as the Try page
+//! does, and joins it from the link as the Owner of a company with work in it. The place it runs
+//! in reaches nothing outside. Ended, nothing answers there, and the next visitor to have the
+//! place finds another company.
+//!
 //! It drives Docker Compose with `deploy/compose.yaml` and needs images built already, so it
 //! is ignored by default. CI runs it with:
 //!
@@ -1749,4 +1754,231 @@ async fn an_install_from_before_the_rename_moves_across() {
         .args(["--non-interactive", "rm", "-rf", "--"])
         .arg(scratch.path())
         .output();
+}
+
+/// The demo servers' package, with two places at free ports, and a certificate of the test's.
+struct Demos {
+    install: Install,
+    desk: u16,
+    root: Vec<u8>,
+}
+
+/// The site the demos' desk takes requests from.
+const SITE: &str = "http://site.test";
+
+impl Demos {
+    fn new(dir: &Path) -> Self {
+        let from = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../deploy/demo");
+        let compose = std::fs::read_to_string(from.join("compose.yaml")).unwrap();
+        let install = Install::of(dir, "demo", &compose, "SCRIBANT".into(), "unused".into());
+        // Three ports side by side: one for each place, and the desk's.
+        let first = std::iter::repeat_with(free_port)
+            .find(|p| {
+                *p < 65000
+                    && (1..=2).all(|n| std::net::TcpListener::bind(("127.0.0.1", p + n)).is_ok())
+            })
+            .unwrap();
+        let desk = first + 2;
+        let settings = std::fs::read_to_string(from.join("demo.toml")).unwrap();
+        let (head, tail) = settings.split_once("[tls]").unwrap();
+        let limits = tail.split_once("[limits]").unwrap().1;
+        let mut settings = format!(
+            "{head}[tls]\nmode = \"builtin\"\ncert = \"/tls/cert.pem\"\nkey = \"/tls/key.pem\"\n[limits]{limits}"
+        );
+        for (was, now) in [
+            ("https://scribant.app", SITE.to_owned()),
+            ("host = \"demo.scribant.app\"", format!("host = \"{HOST}\"")),
+            ("first_port = 9001", format!("first_port = {first}")),
+            ("places = 10", "places = 2".to_owned()),
+            ("reserved = 2", "reserved = 0".to_owned()),
+        ] {
+            assert_eq!(settings.matches(was).count(), 1, "{was} in demo.toml");
+            settings = settings.replace(was, &now);
+        }
+        let generated = rcgen::generate_simple_self_signed(vec![HOST.to_owned()]).unwrap();
+        for folder in ["secrets", "tls"] {
+            std::fs::create_dir(install.dir.join(folder)).unwrap();
+        }
+        for (file, contents) in [
+            ("demo.toml", settings),
+            (
+                "secrets/postgres_password",
+                "a-password-for-the-test".into(),
+            ),
+            ("secrets/review_key", "a-review-key-for-the-test".into()),
+            ("tls/cert.pem", generated.cert.pem()),
+            ("tls/key.pem", generated.signing_key.serialize_pem()),
+            (
+                "compose.override.yaml",
+                format!(
+                    "services:\n  desk:\n    ports: !override\n      - \"127.0.0.1:{desk}:8080\"\n      - \"127.0.0.1:{first}-{last}:{first}-{last}\"\n    volumes:\n      - ./tls:/tls:ro\n",
+                    last = first + 1
+                ),
+            ),
+        ] {
+            std::fs::write(install.dir.join(file), contents).unwrap();
+        }
+        Self {
+            install,
+            desk,
+            root: generated.cert.der().to_vec(),
+        }
+    }
+
+    /// Asks the desk as the Try page does; none while it does not answer.
+    async fn ask(&self, method: &str, token: Option<&str>) -> Option<serde_json::Value> {
+        use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
+        let mut stream = tokio::net::TcpStream::connect(("127.0.0.1", self.desk))
+            .await
+            .ok()?;
+        let token = token.map_or_else(String::new, |t| format!("Authorization: Bearer {t}\r\n"));
+        let request = format!(
+            "{method} /try/demo HTTP/1.1\r\nHost: site.test\r\nOrigin: {SITE}\r\n{token}Connection: close\r\nContent-Length: 0\r\n\r\n"
+        );
+        stream.write_all(request.as_bytes()).await.ok()?;
+        let mut answer = String::new();
+        stream.read_to_string(&mut answer).await.ok()?;
+        serde_json::from_str(answer.split_once("\r\n\r\n")?.1).ok()
+    }
+
+    /// A demo, as soon as there is one to have.
+    async fn start(&self) -> (scribant_model::EnrolmentLink, String, String) {
+        let deadline = tokio::time::Instant::now() + Duration::from_mins(8);
+        let given = loop {
+            if let Some(answer) = self.ask("POST", None).await
+                && answer["demo"].is_object()
+            {
+                break answer;
+            }
+            assert!(tokio::time::Instant::now() < deadline, "no demo was ready");
+            tokio::time::sleep(Duration::from_secs(3)).await;
+        };
+        let text = |v: &serde_json::Value| v.as_str().unwrap().to_owned();
+        let link = scribant_model::EnrolmentLink::parse(&text(&given["demo"]["link"])).unwrap();
+        (link, text(&given["demo"]["endsAt"]), text(&given["token"]))
+    }
+
+    /// Joins the demo `link` leads to, as the app does.
+    async fn join(&self, device: &Device, link: &scribant_model::EnrolmentLink) -> Account {
+        let port = link.address().rsplit_once(':').unwrap().1.parse().unwrap();
+        let view = device
+            .client
+            .enrol(EnrolRequest {
+                address: link.address().to_owned(),
+                fingerprint: link.fingerprint_hex(),
+                code: link.code().to_string(),
+                device_name: "A phone".into(),
+                extra_roots: vec![self.root.clone()],
+                connect_to: Some(SocketAddr::from(([127, 0, 0, 1], port))),
+            })
+            .await
+            .unwrap();
+        let account = device.client.account(&view.id).unwrap();
+        settled(&account).await;
+        account
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+#[ignore = "needs Docker and the package's images; CI runs it"]
+async fn a_visitor_has_a_demo_of_their_own_which_reaches_nothing_and_leaves_nothing() {
+    let image = std::env::var("SCRIBANT_PACKAGE_IMAGE").unwrap();
+    let dir = std::env::temp_dir().join(format!("scribant-demos-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let demos = Demos::new(&dir);
+    demos.install.compose(
+        &image,
+        &["up", "--detach", "desk", "postgres", "place-1", "place-2"],
+    );
+
+    // A visitor joins: the company is there, with work in it, and they own it.
+    let (link, ends_at, token) = demos.start().await;
+    let device = Device::start(dir.join("visitor"));
+    let account = demos.join(&device, &link).await;
+    let view = account.view().await.unwrap();
+    assert_eq!(view.org_name, "Foundation Inc.");
+    assert_eq!(view.user_name, "Ada");
+    let told = eventually("the app to know when it ends", || async {
+        account.view().await.unwrap().ends_at
+    })
+    .await;
+    let read = |at: &str| {
+        time::OffsetDateTime::parse(at, &time::format_description::well_known::Rfc3339).unwrap()
+    };
+    assert_eq!(read(&told), read(&ends_at));
+    let directory = account.directory().await.unwrap().unwrap();
+    assert!(directory.my_org_roles.contains(&"owner".to_owned()));
+    assert!(directory.people.len() > 5 && directory.navigation.len() > 5);
+    account.create_space("Theirs", None, false).await.unwrap();
+    settled(&account).await;
+    space(&account, "Theirs").await;
+
+    // The place that runs it reaches the desk's network, and nothing past it.
+    let port: u16 = link.address().rsplit_once(':').unwrap().1.parse().unwrap();
+    let place = (1..=2)
+        .map(|n| format!("place-{n}"))
+        .find(|place| {
+            demos
+                .install
+                .compose(
+                    &image,
+                    &["exec", "-T", place, "sh", "-c", "ls /places/*/data"],
+                )
+                .contains("running")
+        })
+        .expect("a place that runs a server");
+    let reach = |target: &str| {
+        let script =
+            format!("timeout 5 bash -c 'exec 3<>/dev/tcp/{target}' && echo yes || echo no");
+        demos
+            .install
+            .compose(&image, &["exec", "-T", &place, "sh", "-c", &script])
+            .trim()
+            .to_owned()
+    };
+    assert_eq!(reach("postgres/5432"), "yes");
+    for outside in ["1.1.1.1/443", "host.docker.internal/80", "172.17.0.1/22"] {
+        assert_eq!(reach(outside), "no", "a place reaches {outside}");
+    }
+
+    // Ended, nothing answers for it any more.
+    let ended = demos.ask("DELETE", Some(&token)).await.unwrap();
+    assert_eq!(ended["ended"], true);
+    assert_eq!(
+        demos.ask("GET", Some(&token)).await.unwrap()["reason"],
+        "ended"
+    );
+    eventually("the visitor's app to be cut off", || async {
+        matches!(
+            account.view().await.unwrap().connection,
+            ConnectionView::Offline { .. }
+        )
+        .then_some(())
+    })
+    .await;
+
+    // The place is given out again with another company in it. The other place goes first.
+    let next = loop {
+        let (next, _, _) = demos.start().await;
+        if next.address() == link.address() {
+            break next;
+        }
+    };
+    assert_eq!(next.address().rsplit_once(':').unwrap().1, port.to_string());
+    assert_ne!(next.fingerprint_hex(), link.fingerprint_hex());
+    let device = Device::start(dir.join("next"));
+    let account = demos.join(&device, &next).await;
+    let names: Vec<String> = named_spaces(&account)
+        .await
+        .unwrap()
+        .into_iter()
+        .map(|(_, name)| name)
+        .collect();
+    assert!(
+        !names.is_empty() && !names.contains(&"Theirs".to_owned()),
+        "{names:?}"
+    );
+    drop(demos);
+    // What the containers wrote is theirs: it is left for the runner's own cleaning.
+    let _ = std::fs::remove_dir_all(&dir);
 }

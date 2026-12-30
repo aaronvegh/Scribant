@@ -382,6 +382,83 @@ export function help({ site, to }) {
 </div>`;
 }
 
+/**
+ * What the Try page says when it cannot give a demo, for each reason the demo servers' desk
+ * gives (crates/scribant-demo). TIME is when the next is likely to be free.
+ */
+const DEMO_WORDS = {
+  starting: "Starting your demo…",
+  full: "Every demo is in use right now. The next one is free TIME.",
+  enough: "You’ve started a few demos already. Finish with one of those, or try again in an hour.",
+  failed: "That demo didn’t start. Please try again in a minute.",
+  network: "We couldn’t reach the demo servers. Check that you’re online, then try again.",
+  ended: "Your demo has ended, and everything in it is deleted.",
+  ends: "It ends TIME.",
+  today: "today at TIME",
+  tomorrow: "tomorrow at TIME",
+  about: "about TIME",
+  confirm: "Delete this demo, with everything you’ve put in it?",
+};
+
+/**
+ * The Try page (decision 0198): someone starts a demo, a server of their own for a day, and
+ * is given what the app joins it with. The page's script asks the service at `site.demo`.
+ */
+export function demo({ site, to, shot }) {
+  const name = escape(site.name);
+  const get = `<p class="site-small">You need the app first: <a href="${escape(site.mac)}">for the Mac</a>, or <a href="${escape(site.testflight)}">for iPhone and iPad</a> through TestFlight.</p>`;
+  return `<div class="site-help" data-demo data-endpoint="${escape(site.demo)}">
+  <main class="site-help-main" id="content">
+    <div class="site-try" data-demo-start>
+      <h1 class="site-article-title">Try ${name}</h1>
+      <p class="site-lead">Get a server of your own for a day, already full of a team’s work. There’s nothing to install except the app, and nothing to sign up for.</p>
+      <noscript><p class="site-form-status" data-tone="warning">This page needs JavaScript. Turn it on for this site, then load the page again.</p></noscript>
+      <p class="site-form-status" data-demo-status role="status" hidden></p>
+      <div class="site-actions"><button class="site-button" data-variant="primary" type="button" data-demo-button disabled>Start a demo</button></div>
+      ${get}
+      <div class="site-try-shot">${picture(shot)}</div>
+    </div>
+    <div class="site-try" data-demo-ready hidden>
+      <h1 class="site-article-title" tabindex="-1">Your demo is ready</h1>
+      <p class="site-try-ends">${icon("info")}<span data-demo-ends></span></p>
+      <div class="site-try-card">
+        <div class="site-try-ways">
+          <div class="site-try-way">
+            <h2>On this device</h2>
+            <p>Opens the app, which asks you to join Foundation Inc.</p>
+            <a class="site-button" data-variant="primary" data-demo-link href="${to("try/")}">Open in ${name}</a>
+          </div>
+          <div class="site-try-way site-try-scan">
+            <svg class="site-try-qr" role="img" aria-label="The demo’s QR code" shape-rendering="crispEdges" data-demo-qr><path fill="currentColor" d=""/></svg>
+            <p class="site-small">Or scan it with an iPhone or iPad</p>
+          </div>
+        </div>
+        ${get}
+      </div>
+      <details open>
+        <summary>Type it in yourself</summary>
+        <dl class="site-try-details"><dt>Address</dt><dd data-demo-address></dd><dt>Code</dt><dd data-demo-code></dd></dl>
+      </details>
+      <p class="site-small">The code works for one device. To add another, open Settings in the app, then Devices, and choose Add a Device.</p>
+      <p class="site-small">Finished already? <button class="site-link-button" type="button" data-demo-end>Delete this demo now</button></p>
+    </div>
+    <script type="application/json" id="demo-words">${JSON.stringify(DEMO_WORDS).replaceAll("<", "\\u003c")}</script>
+  </main>
+  <aside class="site-help-aside" aria-label="About the demo">
+    <h2 class="site-docs-group-title">What’s in it</h2>
+    <p class="site-small">Three months of work by a made-up company called Foundation Inc. You’re Ada, who owns the place, so you can open Admin too.</p>
+    <h2 class="site-docs-group-title">What’s different</h2>
+    <ul class="site-help-list">
+      <li>Mail stays inside the demo. Nothing you send reaches a real address.</li>
+      <li>Notifications don’t arrive while the app is closed.</li>
+      <li>Everyone else in it is made up, so nobody will write back.</li>
+    </ul>
+    <h2 class="site-docs-group-title">What happens to it</h2>
+    <p class="site-small">Nobody else can get into your demo. We delete it after 24 hours with everything you put in it. We don’t ask who you are. See <a href="${to("privacy/")}">Privacy</a>.</p>
+  </aside>
+</div>`;
+}
+
 /** A page of words that stands alone, such as Privacy. */
 export function plain({ entry, html }) {
   return `<main class="site-plain site-article" id="content">

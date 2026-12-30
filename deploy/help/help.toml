@@ -11,14 +11,16 @@ forwarded_for = true
 [mail]
 # The support mailbox the questions arrive in, as tickets.
 to = "help@mail.example.org"
-# The form's own address. The asker's address is where answers go (Reply-To).
-from = "form@scribant.app"
+# The form's own address. The asker's address is where answers go (Reply-To). Its domain must
+# not be one of the org's mail domains: the gateway refuses mail from outside that says it is
+# from one.
+from = "form@site.scribant.app"
 # The server's mail gateway, on the install's private network.
 host = "scribant"
 port = 2525
 
 [mail.dkim]
 # The key the form's mail is signed with, as a Docker secret. Its public half is published
-# in DNS at form._domainkey.scribant.app.
+# in DNS at form._domainkey.site.scribant.app.
 selector = "form"
 key = "/run/secrets/help_dkim_key"

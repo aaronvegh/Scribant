@@ -1302,6 +1302,15 @@
     "A customer" : {
 
     },
+    "A demo lasts 24 hours. %@ and everything you added to it are deleted, on the server and on this Mac." : {
+
+    },
+    "A demo lasts 24 hours. %@ and everything you added to it are deleted, on the server and on this iPad." : {
+
+    },
+    "A demo lasts 24 hours. %@ and everything you added to it are deleted, on the server and on this iPhone." : {
+
+    },
     "A device that has not connected for this long deletes what it holds of the org." : {
 
     },
@@ -1825,6 +1834,9 @@
     "Bold" : {
 
     },
+    "Both open %@." : {
+
+    },
     "Bring Back" : {
 
     },
@@ -2306,6 +2318,22 @@
 
     },
     "Delete…" : {
+
+    },
+    "Demo · ends %@ at %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Demo · ends %1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "Demo · ends today at %@" : {
+
+    },
+    "Demo · ends tomorrow at %@" : {
 
     },
     "Descending" : {
@@ -2912,6 +2940,12 @@
     "Icons" : {
 
     },
+    "If someone sent you an invitation." : {
+
+    },
+    "If someone sent you an invitation:" : {
+
+    },
     "If this is a mistake, ask an Owner or Admin for a new invitation, then join again." : {
 
     },
@@ -3128,6 +3162,12 @@
     "Its messages, mail and files on this Mac are deleted, with this Mac’s key for it." : {
 
     },
+    "Its messages, mail and files on this iPad are deleted, with this iPad’s key for it." : {
+
+    },
+    "Its messages, mail and files on this iPhone are deleted, with this iPhone’s key for it." : {
+
+    },
     "Its name in Mail" : {
 
     },
@@ -3162,6 +3202,9 @@
 
     },
     "Join Channel" : {
+
+    },
+    "Join a Team" : {
 
     },
     "Join it to post, and to have it in your list and hear of what’s new." : {
@@ -3810,6 +3853,9 @@
     "No Due Date" : {
 
     },
+    "No Invitation?" : {
+
+    },
     "No Issue Selected" : {
 
     },
@@ -3871,6 +3917,9 @@
 
     },
     "No good backup has been made." : {
+
+    },
+    "No invitation?" : {
 
     },
     "No issue lists yet. Someone who can make one in a space will set one up." : {
@@ -4242,6 +4291,9 @@
     "Opening the link on their Mac, iPhone or iPad joins that device as theirs. A code made for them before and not yet used no longer works." : {
 
     },
+    "Opens %@, which gives you a server of your own for a day, with a made-up team in it." : {
+
+    },
     "Opens in %@" : {
 
     },
@@ -4549,6 +4601,18 @@
 
     },
     "Remove “%@” from This Mac…" : {
+
+    },
+    "Remove “%@” from This iPad?" : {
+
+    },
+    "Remove “%@” from This iPad…" : {
+
+    },
+    "Remove “%@” from This iPhone?" : {
+
+    },
+    "Remove “%@” from This iPhone…" : {
 
     },
     "Remove “%@”?" : {
@@ -4885,6 +4949,9 @@
     "Set Up Backups…" : {
 
     },
+    "Set Up Your Own Server" : {
+
+    },
     "Set a Due Date" : {
 
     },
@@ -5128,6 +5195,9 @@
 
     },
     "Start Again" : {
+
+    },
+    "Start Another Demo" : {
 
     },
     "Starts" : {
@@ -5612,6 +5682,9 @@
     "This iPad keeps your direct conversations. You can read this one when the iPad is online." : {
 
     },
+    "This iPad stays on %@’s list of devices until it is signed out from another of your devices, or by an admin." : {
+
+    },
     "This iPad’s name" : {
 
     },
@@ -5637,6 +5710,9 @@
 
     },
     "This iPhone keeps your direct conversations. You can read this one when the iPhone is online." : {
+
+    },
+    "This iPhone stays on %@’s list of devices until it is signed out from another of your devices, or by an admin." : {
 
     },
     "This iPhone’s name" : {
@@ -5791,6 +5867,9 @@
 
     },
     "Try Uploading Again" : {
+
+    },
+    "Try a Demo" : {
 
     },
     "Turn Down" : {
@@ -6228,6 +6307,9 @@
 
     },
     "You: %@" : {
+
+    },
+    "Your Demo Has Ended" : {
 
     },
     "Your Devices in %@" : {

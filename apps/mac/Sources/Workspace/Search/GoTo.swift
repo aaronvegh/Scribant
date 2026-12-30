@@ -418,19 +418,7 @@ private struct OrgMenu: View {
     }
 }
 
-/// Taking an org off this Mac, asked first (spec 5.11): its data and key are deleted here,
-/// and the Mac stays on the org's list of devices until it is signed out there.
-enum OrgRemoval {
-    /// What the alert says.
-    static func words(org: String, pending: Int) -> (title: String, body: String) {
-        var body = String(localized: "Its messages, mail and files on this Mac are deleted, with this Mac’s key for it.")
-        if pending > 0 {
-            body += " " + String(localized: "\(pending) changes you made haven’t been sent and will be lost.")
-        }
-        body += "\n\n" + String(localized: "This Mac stays on \(org)’s list of devices until it is signed out from another of your devices, or by an admin.")
-        return (String(localized: "Remove “\(org)” from This Mac?"), body)
-    }
-
+extension OrgRemoval {
     static func ask(_ org: Org, session: Session) {
         let said = words(org: org.name, pending: org.account.pending)
         let alert = NSAlert()

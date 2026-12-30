@@ -123,10 +123,67 @@ struct WaitingScreen: View {
     }
 }
 
+/// What a window shows once its org has gone: why, and what the person can do next.
+struct OrgGoneScreen: View {
+    let gone: OrgGone
+    /// The person has read it.
+    let done: () -> Void
+
+    var body: some View {
+        switch gone.why {
+        case .turnedDown: NotApprovedScreen(turnedDown: gone, startAgain: done)
+        case .demoEnded: DemoEndedScreen(org: gone.org, join: done)
+        }
+    }
+}
+
+/// What a window shows once a demo has ended (decision 0198): nothing of it is kept.
+private struct DemoEndedScreen: View {
+    let org: String
+    let join: () -> Void
+    @Environment(\.openURL) private var openURL
+
+    var body: some View {
+        JoinFrame {
+            JoinPage {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(verbatim: DemoWords.ended)
+                        .font(.system(size: 30, weight: .bold, design: .serif))
+                        .accessibilityAddTraits(.isHeader)
+                    Text(verbatim: DemoWords.deleted(org: org))
+                        .font(.system(size: 14))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                VStack(alignment: .leading, spacing: 12) {
+                    Button("Start Another Demo") { opens(Product.tryPage, with: openURL) }
+                    Button("Set Up Your Own Server") { opens(Product.installPage, with: openURL) }
+                    Text(verbatim: DemoWords.opensSite)
+                        .font(.system(size: 12.5))
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(Brand.tint)
+                .padding(18)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .card()
+                HStack {
+                    Text("If someone sent you an invitation:")
+                        .font(.system(size: 13))
+                        .foregroundStyle(.secondary)
+                    Spacer()
+                    Button("Join a Team", action: join)
+                        .controlSize(.large)
+                }
+            }
+        }
+    }
+}
+
 /// What a window shows once an org has turned this Mac down (spec 5.3, 10.2): the account has
 /// gone, and nothing of the org is kept. Start Again leads back to joining.
-struct NotApprovedScreen: View {
-    let turnedDown: NotApproved
+private struct NotApprovedScreen: View {
+    let turnedDown: OrgGone
     let startAgain: () -> Void
 
     var body: some View {
@@ -239,6 +296,7 @@ private struct JoinDetails: View {
     @Bindable var model: JoinModel
     @FocusState private var focused: Field?
     @Environment(\.joinCancel) private var cancel
+    @Environment(\.openURL) private var openURL
 
     private enum Field { case address, code }
 
@@ -305,6 +363,20 @@ private struct JoinDetails: View {
                 .controlSize(.large)
                 .keyboardShortcut(.defaultAction)
                 .disabled(!model.canContinue)
+            }
+            if !model.adding {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 6) {
+                        Text("No invitation?").fontWeight(.semibold)
+                        Button("Try a Demo") { opens(Product.tryPage, with: openURL) }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(Brand.tint)
+                    }
+                    Text(verbatim: DemoWords.gives)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .font(.system(size: 13))
             }
         }
         .onAppear { focused = .address }

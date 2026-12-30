@@ -5,8 +5,8 @@
 # `scribant` user. `serve` (the default) makes the server's role and database if they are
 # missing, installs or upgrades the audit schema, makes the master key of an install the
 # installer has just written (decision 0188), then starts the server. `push-relay` starts
-# the push relay, and `help-form` the website's help form, which run on our instance alone
-# (decisions 0143, 0194). `backups` is the backup service, which takes the instance's
+# the push relay, `help-form` the website's help form, and `demo-desk` and `demo-place` the
+# demo servers, which run on our machine alone (decisions 0143, 0194, 0198). `backups` is the backup service, which takes the instance's
 # backups on the schedule set in the console (decision 0190). Any other word is a `scribant`
 # command, such as `setup`, `backup` or `restore`.
 set -eu
@@ -25,7 +25,7 @@ fi
 
 if [ "$(id -u)" = 0 ]; then
     # PostgreSQL's administrator, whose password only root can read, for the steps below.
-    if [ -r /run/secrets/postgres_password ]; then
+    if [ -r /run/secrets/postgres_password ] && [ "$command" != demo-desk ]; then
         password=$(head -n 1 /run/secrets/postgres_password)
         case "$password" in
             "" | *[!A-Za-z0-9._~-]*)
@@ -40,6 +40,8 @@ if [ "$(id -u)" = 0 ]; then
     # the server's data, so it leaves that volume to the server.
     dirs="/var/lib/scribant /var/lib/scribant-push /backups"
     [ "$command" = backups ] && dirs=/backups
+    # The desk makes the places' folders, and nobody else is to open them.
+    [ "$command" = demo-desk ] && dirs="/places /places/* /places/*/config /places/*/data /var/lib/scribant-demo"
     for dir in $dirs; do
         if [ -d "$dir" ] && [ "$(stat -c %u "$dir")" != "$SCRIBANT_UID" ]; then
             chown "$SCRIBANT_UID:$SCRIBANT_UID" "$dir"
@@ -74,6 +76,12 @@ case "$command" in
         ;;
     help-form)
         exec scribant-help --config "${SCRIBANT_HELP_CONFIG:-/etc/scribant-help/help.toml}"
+        ;;
+    demo-desk)
+        exec scribant-demo desk --config "${SCRIBANT_DEMO_CONFIG:-/etc/scribant-demo/demo.toml}"
+        ;;
+    demo-place)
+        exec scribant-demo place "$@"
         ;;
     master-key | probe | compose-file | feed-check | help | --help | --version)
         exec scribant "$command" "$@"

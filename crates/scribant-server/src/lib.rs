@@ -29,6 +29,7 @@ pub mod setup;
 pub mod telemetry;
 
 use std::net::SocketAddr;
+use std::path::PathBuf;
 use std::sync::Arc;
 
 use scribant_events::Hub;
@@ -66,6 +67,45 @@ fn mail_dns(config: &Config) -> domains::MailDns {
         spf_include: config.mail.spf_include.clone(),
         nameservers: config.mail.nameservers.clone(),
     }
+}
+
+/// Keeps a certificate from an ACME authority current until `stopping` turns true, for a
+/// service that is not this server: the demo servers' desk (decision 0198). Gives the files
+/// the chain and its key are in once there is one, and the tasks that keep them.
+///
+/// # Errors
+/// If the state directory cannot be used, or the challenge's address cannot be listened on.
+pub async fn keep_certificate(
+    acme: &config::AcmeConfig,
+    stopping: &watch::Receiver<bool>,
+) -> anyhow::Result<(PathBuf, PathBuf, Vec<tokio::task::JoinHandle<()>>)> {
+    let (_, tasks) = keep_acme(acme, stopping).await?;
+    let (chain, key) = acme::files(&acme.state_dir);
+    Ok((chain, key, tasks))
+}
+
+/// Starts the tasks that keep `acme`'s certificate, and gives the certificates they serve.
+async fn keep_acme(
+    acme: &config::AcmeConfig,
+    stopping: &watch::Receiver<bool>,
+) -> anyhow::Result<(Arc<acme::Certificates>, Vec<tokio::task::JoinHandle<()>>)> {
+    let mut tasks = Vec::new();
+    let certs = Arc::new(acme::Certificates::default());
+    let manager = acme::Acme::new(acme.clone(), Arc::clone(&certs))?;
+    if let (Challenge::Http01, Some(addr)) = (acme.challenge, acme.http_listen) {
+        let (bound, task) =
+            acme::serve_http_challenges(addr, Arc::clone(&certs), stopping.clone()).await?;
+        tracing::info!(addr = %bound, "answering HTTP-01 challenges");
+        tasks.push(task);
+    }
+    tasks.push(tokio::spawn(manager.run(stopping.clone())));
+    Ok((certs, tasks))
+}
+
+/// The push relay's front, if this instance has it (decision 0143).
+fn relay_front(config: &Config) -> Option<Arc<push_front::PushFront>> {
+    let front = config.push_front.as_ref()?;
+    Some(Arc::new(push_front::PushFront::new(front)))
 }
 
 /// Starts reading the releases feed, if this instance does (decision 0189).
@@ -163,15 +203,8 @@ async fn tls_acceptor(
     let acceptor = match &config.tls {
         Tls::Builtin { cert, key } => Some(net::file_acceptor(cert, key)?),
         Tls::Acme(acme) => {
-            let certs = Arc::new(acme::Certificates::default());
-            let manager = acme::Acme::new(acme.clone(), Arc::clone(&certs))?;
-            if let (Challenge::Http01, Some(addr)) = (acme.challenge, acme.http_listen) {
-                let (bound, task) =
-                    acme::serve_http_challenges(addr, Arc::clone(&certs), stopping.clone()).await?;
-                tracing::info!(addr = %bound, "answering HTTP-01 challenges");
-                certificates.push(task);
-            }
-            certificates.push(tokio::spawn(manager.run(stopping.clone())));
+            let (certs, tasks) = keep_acme(acme, stopping).await?;
+            certificates = tasks;
             acme_certs = Some(Arc::clone(&certs));
             Some(net::acme_acceptor(certs)?)
         }
@@ -246,11 +279,9 @@ impl Server {
         let shared = Arc::new(rpc::Shared {
             releases: known,
             backups_in_console: config.backups.console,
+            ends_at: config.demo.as_ref().map(|demo| demo.ends_at),
             mailgun,
-            push_front: config
-                .push_front
-                .as_ref()
-                .map(|front| Arc::new(push_front::PushFront::new(front))),
+            push_front: relay_front(config),
             sessions: rpc::Sessions::new(store.clone()),
             store,
             hub,

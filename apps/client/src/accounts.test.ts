@@ -39,6 +39,7 @@ function account(id: string, over: Partial<AccountView> = {}): AccountView {
     cursor: 1,
     pending: 0,
     getting: null,
+    endsAt: null,
     ...over,
   };
 }

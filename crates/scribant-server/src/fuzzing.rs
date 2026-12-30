@@ -172,6 +172,7 @@ async fn shared(store: Store, master: Arc<MasterKey>) -> Arc<Shared> {
     Arc::new(Shared {
         releases: crate::releases::Watch::default(),
         backups_in_console: true,
+        ends_at: None,
         mailgun: None,
         push_front: None,
         search: search(&store),

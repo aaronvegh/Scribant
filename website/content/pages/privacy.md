@@ -1,6 +1,6 @@
 ---
 title: Privacy
-lead: What this website, the help form and {{name}} itself send to us. It is little, and this page lists all of it.
+lead: What this website, the help form, the demo and {{name}} itself send to us. It is little, and this page lists all of it.
 ---
 
 ## This website
@@ -30,6 +30,17 @@ We keep your question and our answer with our support mail. To have them deleted
 
 > [!WARNING]
 > Do not put a master key's passphrase or an enrolment code in a question or in a file.
+
+## The demo
+
+When you [start a demo](/try/), you get a {{name}} server of your own, on our machine, for 24 hours. You give us no name and no email address.
+
+What you write in the demo and the files that you add to it are on that server only. We do not read them. After 24 hours, or when you end the demo, we delete the server with everything in it. We keep no copy.
+
+Your browser keeps a key to your demo in its own storage, so that the page can show the demo again. While the demo runs, we hold your internet address in memory, so that one person cannot take every demo. We do not write it down.
+
+> [!NOTE]
+> A demo is for trying the apps. Do not put real passwords or private files in it.
 
 ## Your server
 

@@ -12,11 +12,12 @@
 //!   before a person could have written anything.
 //! - [`mail`] writes the question as a message, from the form's own address, with the
 //!   asker's address as where answers go.
-//! - [`service`] is the HTTP service, with its limits on how much anyone may send.
+//! - [`service`] is the HTTP service, and [`limits`] how much anyone may send.
 //!
 //! Nothing is kept: a question is in memory until its mail is taken, and the limits count
 //! addresses, which are forgotten once they are quiet.
 
+pub mod limits;
 pub mod mail;
 pub mod question;
 pub mod service;

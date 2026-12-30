@@ -67,7 +67,11 @@ pending: number,
  * How far the device has got in taking a snapshot of the org, while one arrives
  * (decision 0172); none otherwise.
  */
-getting: Getting | null, };
+getting: Getting | null, 
+/**
+ * When the org's server ends, if it is a demo (decision 0198).
+ */
+endsAt: string | null, };
 
 /**
  * An annotation on an object (decision 0028), with the user's changes that are not final
@@ -244,8 +248,9 @@ account: string,
 /**
  * Why: `revoked` when the server revoked this device, `removed` when the user
  * removed the account, `turnedDown` when the org did not approve this device,
- * `withdrawn` when the user took back its request to join, and `awayTooLong` when
- * the device stayed away for longer than the org lets one (spec 5.11).
+ * `withdrawn` when the user took back its request to join, `awayTooLong` when the
+ * device stayed away for longer than the org lets one (spec 5.11), and `demoEnded`
+ * when the org was a demo and its time came (decision 0198).
  */
 reason: string, };
 
@@ -626,7 +631,12 @@ home: HomeView | null,
  * After how many days without connecting this device deletes what it holds of the org
  * (spec 5.11, 10.2); none is never, and so is a directory kept before it was sent.
  */
-wipeDays: number | null, };
+wipeDays: number | null, 
+/**
+ * When the org's server ends, if it is a demo (decision 0198): this device then deletes
+ * what it holds of the org. None is never.
+ */
+endsAt: string | null, };
 
 /**
  * Who can reach an item, as its row says it.

@@ -94,8 +94,8 @@ final class Core {
         set { link.onAccountChange = newValue }
     }
     /// Called when an account has left this device, with its id and why: `removed` here,
-    /// `revoked` by the server, `turnedDown` by an org that approves each new device, or its
-    /// request to join `withdrawn` here.
+    /// `revoked` by the server, `turnedDown` by an org that approves each new device, its
+    /// request to join `withdrawn` here, or `demoEnded` once a demo's time came (0198).
     var onAccountRemoved: ((String, String?) -> Void)? {
         get { link.onAccountRemoved }
         set { link.onAccountRemoved = newValue }

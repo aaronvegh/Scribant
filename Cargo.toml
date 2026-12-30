@@ -4,7 +4,7 @@ members = ["crates/*", "apps/client/src-tauri"]
 exclude = ["third_party/sqlx-sqlite-stub", "third_party/yrs"]
 
 [workspace.package]
-version = "0.5.2"
+version = "0.6.0"
 edition = "2024"
 rust-version = "1.98"
 license = "AGPL-3.0-or-later"
@@ -50,6 +50,7 @@ capnp-rpc = "0.27"
 scribant-authz = { path = "crates/scribant-authz" }
 scribant-bridge = { path = "crates/scribant-bridge" }
 scribant-client-core = { path = "crates/scribant-client-core" }
+scribant-demo = { path = "crates/scribant-demo" }
 scribant-docs = { path = "crates/scribant-docs" }
 scribant-events = { path = "crates/scribant-events" }
 scribant-files = { path = "crates/scribant-files" }

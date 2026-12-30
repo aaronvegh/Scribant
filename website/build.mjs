@@ -8,7 +8,8 @@
 //
 // The pages are Markdown in website/content, the releases' notes are docs/releases, and the
 // look is website/assets/site.css with the brand's colours from website/lib/brand.mjs. The Help
-// page's form posts to the service that site.json names (decision 0194). The build stops,
+// page's form posts to the service that site.json names (decision 0194), and the Try page asks
+// another for a demo (0198). The build stops,
 // saying why, for a link that leads nowhere, a picture that is missing or that no page
 // shows, a page the list of pages does not name, or the product's name written in a page (it
 // is in site.json alone, decision 0175).
@@ -160,7 +161,7 @@ function main() {
 
   // What every page loads.
   writeFileSync(join(dist, "assets", "site.css"), fonts() + brand() + readFileSync(join(root, "assets", "site.css"), "utf8"));
-  for (const file of ["icon.svg", "theme.js", "site.js", "home.js", "help.js"]) {
+  for (const file of ["icon.svg", "theme.js", "site.js", "home.js", "help.js", "try.js"]) {
     cpSync(join(root, "assets", file), join(dist, "assets", file));
   }
   for (const file of ["wordmark-dark.svg"]) {
@@ -220,6 +221,9 @@ function main() {
 
   // The Help page, with its form, and the pages that stand alone.
   write("help/", page("help/", { title: "Help", description: `Ask a question about installing, running or using ${site.name}.`, current: "help", scripts: [...scripts, "assets/help.js"], body: templates.help({ site, to: from("help/") }) }));
+  // The Try page, where someone starts a demo (decision 0198).
+  const trying = from("try/");
+  write("try/", page("try/", { title: `Try ${site.name}`, description: `Get a ${site.name} server of your own for a day, with a made-up team in it.`, scripts: ["assets/try.js"], body: templates.demo({ site, to: trying, shot: { ...pictured("ipad-home.png", trying), alt: "Home in the demo, with what needs you today" } }) }));
   const pages = readPages(root, site);
   for (const entry of pages) {
     const to = from(entry.path);
@@ -231,7 +235,7 @@ function main() {
   const rooted = (target) => `/${target}`;
   write("404.html", templates.page({ site, sections, to: rooted, path: "404.html", title: "This page does not exist", description: "The address is wrong, or the page moved.", body: templates.missing({ to: rooted }) }));
 
-  const paths = ["", "docs/", ...all.map(({ entry }) => entry.path), "releases/", ...releases.map((r) => r.path), "help/", ...pages.map((p) => p.path)];
+  const paths = ["", "docs/", ...all.map(({ entry }) => entry.path), "releases/", ...releases.map((r) => r.path), "help/", "try/", ...pages.map((p) => p.path)];
   writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((p) => `  <url><loc>https://${site.domain}/${p}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: https://${site.domain}/sitemap.xml\n`);
 

@@ -80,12 +80,16 @@ touch "$work/before.txt"
 
 batch=$work/batch
 : > "$batch"
-# Each folder, a parent before what is in it. One that is there already is left as it is.
+# Each folder, a parent before what is in it. What is put is made readable by everyone, or the
+# web server could not serve it: the release's job runs with a umask that keeps its key, and so
+# all it builds, to its owner (0.5.2 was put unreadable).
 (cd "$dist" && find . -mindepth 1 -type d | sed 's|^\./||' | LC_ALL=C sort) | while read -r dir; do
   echo "-mkdir $dir" >> "$batch"
+  echo "chmod 755 $dir" >> "$batch"
 done
 while read -r file; do
   echo "put $dist/$file $file" >> "$batch"
+  echo "chmod 644 $file" >> "$batch"
 done < "$list"
 # What the site had and has no longer. Only names a list of ours could hold are removed.
 LC_ALL=C sort "$list" > "$work/now.txt"
@@ -103,3 +107,23 @@ cp "$list" "$work/site-files.txt"
 sftp_batch < "$batch" > /dev/null
 gone=$(wc -l < "$work/gone.txt" | tr -d ' ')
 echo "Published the site: $count files put, $gone removed."
+
+# Put is not served: the home page and the last file put are read back as anyone reads them.
+site=${SITE_URL:-https://scribant.app}
+last=$(tail -n 1 "$list")
+for page in "index.html=$site/" "$last=$site/$last"; do
+  file=${page%%=*}
+  served=false
+  for _ in 1 2 3 4 5; do
+    if curl -fsSL --max-time 20 "${page#*=}" -o "$work/served" && cmp -s "$work/served" "$dist/$file"; then
+      served=true
+      break
+    fi
+    sleep 3
+  done
+  if ! $served; then
+    echo "${page#*=} did not serve the $file that was put: the web server cannot read it, or serves another folder." >&2
+    exit 1
+  fi
+done
+echo "$site serves it."

@@ -27,6 +27,7 @@ The build stops, saying why, for a link or a `#part` that leads nowhere, a missi
 | `assets/theme.js` | Day or night: the reader's system decides until they press the button in the header |
 | `assets/home.js` | The home page's tour of the apps, and the larger view of a picture. `lib/templates.mjs` names the pictures of both (`TOUR`, `APPS`) |
 | `assets/help.js`, `lib/templates.mjs` | The Help page's form, and its words. It posts to the service that `site.json` names as `form` ([decision 0194](../docs/decisions/0194-the-help-form.md), `crates/scribant-help`) |
+| `assets/try.js`, `lib/templates.mjs` | The Try page, and its words. It asks the service that `site.json` names as `demo` for a demo ([decision 0198](../docs/decisions/0198-demo-servers.md), `crates/scribant-demo`) |
 | `lib/` | The build's parts, with their tests |
 | `../docs/releases/` | Each release's notes, which are its page (decision 0191) |
 

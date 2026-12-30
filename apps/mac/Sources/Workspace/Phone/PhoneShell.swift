@@ -29,9 +29,9 @@ struct PhoneRoot: View {
                 ContentUnavailableView("\(Product.name) Could Not Start", systemImage: "exclamationmark.triangle", description: Text(why))
                     .background(Brand.paper)
             case .joining:
-                if let turnedDown = session.notApproved.first {
-                    // The org this device asked to join turned it down: said before joining again.
-                    PhoneNotApproved(turnedDown: turnedDown) { session.told(turnedDown) }
+                if let gone = session.gone.first {
+                    // The org turned this device down, or was a demo that ended: said before joining again.
+                    PhoneOrgGone(gone: gone) { session.told(gone) }
                 } else if let core = session.core {
                     PhoneJoin(session: session, core: core, joined: { joined in chosen = joined.id })
                 }
@@ -65,10 +65,10 @@ struct PhoneRoot: View {
             session.addingFromLink = false
             adding = true
         }
-        // One of this device's orgs turned it down while it waited: said over the others, until
-        // Start Again says it has been read.
-        .sheet(item: Binding(get: { session.state == .ready ? session.notApproved.first : nil }, set: { _ in })) { turnedDown in
-            PhoneNotApproved(turnedDown: turnedDown) { session.told(turnedDown) }
+        // One of this device's orgs turned it down, or was a demo that ended: said over the
+        // others, until it has been read.
+        .sheet(item: Binding(get: { session.state == .ready ? session.gone.first : nil }, set: { _ in })) { gone in
+            PhoneOrgGone(gone: gone) { session.told(gone) }
                 .interactiveDismissDisabled()
         }
         .sheet(isPresented: $adding) {

@@ -276,6 +276,11 @@ struct StoredAccount {
     credentials: AccountCredentials,
 }
 
+/// The files in `state_dir` that the certificate's chain and its key are kept in.
+pub(crate) fn files(state_dir: &Path) -> (PathBuf, PathBuf) {
+    (state_dir.join(CERT_FILE), state_dir.join(KEY_FILE))
+}
+
 /// Keeps the certificate for `config`'s domains current.
 pub(crate) struct Acme {
     config: AcmeConfig,

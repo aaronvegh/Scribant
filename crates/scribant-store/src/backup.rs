@@ -292,10 +292,7 @@ pub async fn prepare_database(
 ) -> Result<()> {
     // CREATE DATABASE cannot run inside the database it makes, so this runs from the
     // maintenance database.
-    let options: PgConnectOptions = admin_url
-        .parse()
-        .map_err(|_| StoreError::Backup("the administrator's URL does not parse".into()))?;
-    let mut conn = PgConnection::connect_with(&options.database("postgres")).await?;
+    let mut conn = maintenance(admin_url).await?;
     let unsafe_role: Option<bool> =
         sqlx::query_scalar("SELECT rolsuper OR rolbypassrls FROM pg_roles WHERE rolname = $1")
             .bind(role)
@@ -335,6 +332,50 @@ pub async fn prepare_database(
     }
     conn.close().await?;
     Ok(())
+}
+
+/// Removes `database` and everything in it, if it is there, ending any connections to it, as
+/// the administrator at `admin_url`: how a demo's place is emptied (decision 0198).
+///
+/// # Errors
+/// If the administrator cannot connect, or the database cannot be removed.
+pub async fn remove_database(admin_url: &str, database: &str) -> Result<()> {
+    let mut conn = maintenance(admin_url).await?;
+    let statement: String =
+        sqlx::query_scalar("SELECT format('DROP DATABASE IF EXISTS %I WITH (FORCE)', $1::text)")
+            .bind(database)
+            .fetch_one(&mut conn)
+            .await?;
+    sqlx::raw_sql(sqlx::AssertSqlSafe(statement))
+        .execute(&mut conn)
+        .await?;
+    conn.close().await?;
+    Ok(())
+}
+
+/// How many bytes `database` takes, as the administrator at `admin_url`; none if it is not
+/// there.
+///
+/// # Errors
+/// If the administrator cannot connect.
+pub async fn database_size(admin_url: &str, database: &str) -> Result<Option<u64>> {
+    let mut conn = maintenance(admin_url).await?;
+    let size: Option<i64> =
+        sqlx::query_scalar("SELECT pg_database_size(oid) FROM pg_database WHERE datname = $1")
+            .bind(database)
+            .fetch_optional(&mut conn)
+            .await?;
+    conn.close().await?;
+    Ok(size.and_then(|bytes| u64::try_from(bytes).ok()))
+}
+
+/// The administrator's connection to the maintenance database, from which others are made and
+/// removed.
+async fn maintenance(admin_url: &str) -> Result<PgConnection> {
+    let options: PgConnectOptions = admin_url
+        .parse()
+        .map_err(|_| StoreError::Backup("the administrator's URL does not parse".into()))?;
+    Ok(PgConnection::connect_with(&options.database("postgres")).await?)
 }
 
 /// The role, password and database a server's URL names.
