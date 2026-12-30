@@ -22,13 +22,14 @@ docker run --rm -it -v "$PWD:/install" \
 
 The installer keeps the server's settings and secrets in this directory. Do not delete the directory: upgrades and backups use it.
 
-## 2. Answer its five questions
+## 2. Answer its six questions
 
 1. **The server's address.** Type the domain name only, such as `scribant.example.org`. The installer makes sure that the name points at this machine.
 2. **Its certificate.** Choose **1**, Let's Encrypt on port 443, unless you have a reason to choose differently. Then type an email address for the warnings of Let's Encrypt. For the other choices, see [Certificates](/docs/running/certificates/).
 3. **Where files are kept.** Choose **1** to keep files on this machine. Choose **2** to keep them in an S3 bucket of your own. The bucket must exist.
 4. **Your organisation's name, and your name.** You become the first Owner.
-5. **The master key's passphrase.** The installer makes the passphrase and shows it one time.
+5. **Upgrades.** Choose **1** to install new versions on this machine only. Choose **2** if an Owner can also do it from Admin, in the app. See [Upgrading](/docs/running/upgrading/#upgrade-from-admin).
+6. **The master key's passphrase.** The installer makes the passphrase and shows it one time.
 
 > [!WARNING]
 > **Store the passphrase in a password manager before you continue.** No backup can be restored without it, and nobody, including us, can recover it. Keep it apart from your backups.

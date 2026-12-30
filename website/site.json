@@ -5,7 +5,7 @@
   "domain": "scribant.app",
   "source": "https://github.com/aaronvegh/Scribant",
   "image": "ghcr.io/aaronvegh/scribant-server",
-  "mac": "https://updates.anilineapplications.com/coldline/Scribant.dmg",
+  "mac": "https://updates.scribant.app/Scribant.dmg",
   "testflight": "https://testflight.apple.com/join/YVD2SJ9Q",
   "form": "https://scribant.app/help/ask",
   "demo": "https://scribant.app/try/demo",

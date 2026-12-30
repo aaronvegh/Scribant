@@ -43,6 +43,10 @@ pub struct DirectoryView {
     /// what it holds of the org. None is never.
     #[serde(default)]
     pub ends_at: Option<String>,
+    /// The org's main address, with no port (decision 0199): this device moves to it if it uses
+    /// another. None says nothing, as from a server that does not send it.
+    #[serde(default)]
+    pub address: Option<String>,
 }
 
 /// The org's home: an open space named for the org, and its #home channel, which every member

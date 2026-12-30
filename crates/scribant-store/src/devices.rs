@@ -216,7 +216,7 @@ impl Store {
         Ok(org.map(OrgId::from_uuid))
     }
 
-    /// The host name `org` is reached at (spec 5.2): where its mail domains' MX records point
+    /// The main address of `org` (spec 5.2, decision 0199): where its mail domains' MX records point
     /// (spec 6.8). Host names are public.
     ///
     /// # Errors
@@ -224,12 +224,11 @@ impl Store {
     #[tracing::instrument(skip(self))]
     pub async fn host_of_org(&self, org: OrgId) -> Result<String> {
         let mut tx = self.begin(org).await?;
-        let host: Option<String> = sqlx::query_scalar(
-            "SELECT host FROM org_hosts WHERE org_id = $1 ORDER BY host LIMIT 1",
-        )
-        .bind(org.as_uuid())
-        .fetch_optional(&mut *tx)
-        .await?;
+        let host: Option<String> =
+            sqlx::query_scalar("SELECT host FROM org_hosts WHERE org_id = $1 AND main")
+                .bind(org.as_uuid())
+                .fetch_optional(&mut *tx)
+                .await?;
         tx.commit().await?;
         host.ok_or(StoreError::OrgNotFound)
     }
@@ -424,20 +423,23 @@ impl Store {
     /// Records a sign-in whose signature has been checked, and returns the permission context
     /// for the session. Checks again, in the same transaction, that the device and its user are
     /// still active, so that a revocation between challenge and answer holds. Sign-in is
-    /// audited, but makes no event: nothing anyone sees has changed (decision 0010).
+    /// audited, but makes no event: nothing anyone sees has changed (decision 0010). `host` is
+    /// the name it signed in at, kept so that an address left behind can be removed once no
+    /// device uses it (decision 0199).
     ///
     /// # Errors
     /// [`StoreError::DeviceRefused`] if the device or its user is no longer active, or if the
     /// store fails.
     #[tracing::instrument(skip(self))]
-    pub async fn signed_in(&self, org: OrgId, device: DeviceId) -> Result<SignedIn> {
+    pub async fn signed_in(&self, org: OrgId, device: DeviceId, host: &str) -> Result<SignedIn> {
         let mut tx = self.begin(org).await?;
         let user: Option<uuid::Uuid> = sqlx::query_scalar(
-            "UPDATE devices d SET last_seen_at = coldline_now() FROM users u \
+            "UPDATE devices d SET last_seen_at = coldline_now(), host = lower($2) FROM users u \
              WHERE d.id = $1 AND d.state = 'active' AND u.id = d.user_id AND u.active \
              RETURNING d.user_id",
         )
         .bind(device.as_uuid())
+        .bind(host)
         .fetch_optional(&mut *tx)
         .await?;
         let user = PrincipalId::from_uuid(user.ok_or(StoreError::DeviceRefused)?);

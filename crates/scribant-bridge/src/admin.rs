@@ -185,6 +185,8 @@ enum Request {
     AdminHealth { account: String },
     /// The server's version, and the release that waits for it.
     AdminVersion { account: String },
+    /// Has the server upgraded to `version` (decision 0200).
+    AdminUpgrade { account: String, version: String },
     /// The instance's backups: their settings, the newest, and what needs someone.
     AdminBackups { account: String },
     /// Changes the backups' settings. `secret` is the bucket's, when it changes.
@@ -649,6 +651,10 @@ pub(crate) async fn answer(client: &Client, request: Value) -> Result<Value, Fai
         } => said(&account(&id)?.end_emergency(&request).await?),
         Request::AdminHealth { account: id } => said(&account(&id)?.health().await?),
         Request::AdminVersion { account: id } => said(&account(&id)?.server_version().await?),
+        Request::AdminUpgrade {
+            account: id,
+            version,
+        } => said(&account(&id)?.upgrade_server(&version).await?),
         Request::AdminBackups { account: id } => {
             let backups = account(&id)?.backups().await?;
             // Whether its service runs and what needs someone are worked out from the rest.

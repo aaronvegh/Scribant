@@ -127,7 +127,10 @@ async fn people_are_listed_with_what_an_admin_acts_on() {
 
     // Ben signs in an hour later, and offers a code for his phone: his own, not an Admin's.
     o.clock.set(start + Duration::hours(1));
-    o.store.signed_in(o.id, o.laptop).await.unwrap();
+    o.store
+        .signed_in(o.id, o.laptop, "acme.example")
+        .await
+        .unwrap();
     o.store
         .offer_device_code(&o.ben, o.laptop, &code(2))
         .await

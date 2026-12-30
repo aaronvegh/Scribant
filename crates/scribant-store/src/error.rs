@@ -34,6 +34,25 @@ pub enum StoreError {
     /// The host name is already used by another org.
     #[error("the host name `{0}` is already in use")]
     HostTaken(String),
+    /// A newer release has taken something from the database that this one needs.
+    #[error(
+        "the database is newer than this server: it needs Scribant {0} or later. Restore the backup taken before the upgrade, or install that version"
+    )]
+    DatabaseTooNew(String),
+    /// The org has no such host name.
+    #[error("the org has no host name `{0}`")]
+    HostNotFound(String),
+    /// The host name is the org's main address, which it cannot be without.
+    #[error("`{0}` is the org's main address: move the org to another first")]
+    HostIsMain(String),
+    /// Devices still sign in at the host name.
+    #[error("{devices} device(s) still use `{host}`, and would have to be enrolled again")]
+    HostInUse {
+        /// The host name.
+        host: String,
+        /// How many devices signed in there last.
+        devices: u64,
+    },
     /// No object with this id in the org.
     #[error("no object {0}")]
     NotFound(ObjectId),

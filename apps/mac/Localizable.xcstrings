@@ -39,6 +39,12 @@
     "%@ Was Offboarded" : {
 
     },
+    "%@ You can close this window. While the new version starts, the apps show that they are offline, and then connect again." : {
+
+    },
+    "%@ You can leave this page. While the new version starts, the apps show that they are offline, and then connect again." : {
+
+    },
     "%@ actions" : {
 
     },
@@ -140,6 +146,26 @@
     "%@ couldn’t check for updates. It will try again later." : {
 
     },
+    "%@ did not start, and neither did %@ at first." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ did not start, and neither did %2$@ at first."
+          }
+        }
+      }
+    },
+    "%@ did not start, so this server went back to %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ did not start, so this server went back to %2$@."
+          }
+        }
+      }
+    },
     "%@ enrolled it with a code. Approve it only if you know it is theirs." : {
 
     },
@@ -168,6 +194,9 @@
           }
         }
       }
+    },
+    "%@ is away for a minute or so." : {
+
     },
     "%@ is on this Mac already. Choose it in the Go menu." : {
 
@@ -1359,6 +1388,9 @@
     "A secure workspace for your team: chat, mail, documents and issues, on your own server." : {
 
     },
+    "A server upgrade ended" : {
+
+    },
     "A space holds a team’s channels, documents, files and issue lists. Its Managers decide who is in it." : {
 
     },
@@ -1551,6 +1583,9 @@
     "Always for %@" : {
 
     },
+    "An Owner can install it from here." : {
+
+    },
     "An Owner or Admin approves each device before it can connect. Off, an invitation is enough." : {
 
     },
@@ -1723,6 +1758,9 @@
     "Asked for a backup" : {
 
     },
+    "Asked for a server upgrade" : {
+
+    },
     "Asked for emergency access" : {
 
     },
@@ -1801,6 +1839,9 @@
     "Back up" : {
 
     },
+    "Backup" : {
+
+    },
     "Backup Settings" : {
 
     },
@@ -1854,6 +1895,9 @@
 
     },
     "Bulleted List" : {
+
+    },
+    "By" : {
 
     },
     "Camera" : {
@@ -2653,6 +2697,9 @@
     "Everyone with access to what it is in can reach it" : {
 
     },
+    "Everyone’s apps show that they are offline while the new version starts, and then connect again. What people write meanwhile is kept, and sent then." : {
+
+    },
     "Everything" : {
 
     },
@@ -2671,7 +2718,13 @@
     "Export…" : {
 
     },
+    "Failed" : {
+
+    },
     "Failed its sender’s checks" : {
+
+    },
+    "Fetch %@" : {
 
     },
     "File" : {
@@ -2828,6 +2881,9 @@
     "Go To…" : {
 
     },
+    "Go back to %@" : {
+
+    },
     "Go to Message" : {
 
     },
@@ -2937,6 +2993,9 @@
     "Home Could Not Be Shown for %@" : {
 
     },
+    "How to Turn It On" : {
+
+    },
     "Icons" : {
 
     },
@@ -2944,6 +3003,9 @@
 
     },
     "If someone sent you an invitation:" : {
+
+    },
+    "If the new version does not start, the server goes back to %@. The upgrade is recorded in the audit log." : {
 
     },
     "If this is a mistake, ask an Owner or Admin for a new invitation, then join again." : {
@@ -3649,6 +3711,9 @@
     "Moved something to the Trash" : {
 
     },
+    "Moved the org to a new address" : {
+
+    },
     "Move…" : {
 
     },
@@ -4112,6 +4177,16 @@
     "Nothing saved" : {
 
     },
+    "Nothing was lost. The server was away from %@ to %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Nothing was lost. The server was away from %1$@ to %2$@."
+          }
+        }
+      }
+    },
     "Nothing you can see matches. Try fewer words, or fewer filters." : {
 
     },
@@ -4189,9 +4264,6 @@
       }
     },
     "On the new device, open %@ and choose Scan an Invitation, then point its camera at this code." : {
-
-    },
-    "On the server’s machine, in its folder:" : {
 
     },
     "One new message" : {
@@ -4540,6 +4612,9 @@
     "Release Channel" : {
 
     },
+    "Release Notes" : {
+
+    },
     "Release channel" : {
 
     },
@@ -4622,6 +4697,9 @@
 
     },
     "Removed a mail domain" : {
+
+    },
+    "Removed an old address" : {
 
     },
     "Removes your reaction" : {
@@ -5200,6 +5278,35 @@
     "Start Another Demo" : {
 
     },
+    "Start the new version" : {
+
+    },
+    "Started %@." : {
+
+    },
+    "Started at %@." : {
+
+    },
+    "Started by %@ at %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Started by %1$@ at %2$@."
+          }
+        }
+      }
+    },
+    "Started by %@, %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Started by %1$@, %2$@."
+          }
+        }
+      }
+    },
     "Starts" : {
 
     },
@@ -5295,6 +5402,9 @@
 
     },
     "Take Off the Schedule" : {
+
+    },
+    "Take a backup and check it" : {
 
     },
     "Take it off the schedule" : {
@@ -5479,6 +5589,9 @@
     "The server at this address doesn’t hold the key in the code, so it isn’t the organisation you were sent to. Nothing was joined. Check the address with whoever gave you the code." : {
 
     },
+    "The server can also be upgraded from here, once that is turned on at its machine." : {
+
+    },
     "The server could not be reached. %@" : {
 
     },
@@ -5491,6 +5604,19 @@
     "The server refused: %@" : {
 
     },
+    "The server takes a backup and checks it, then starts the new version. %@ is away for a minute or so. What people write meanwhile is kept, and sent when their apps connect again.\n\nIf the new version does not start, the server goes back to %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The server takes a backup and checks it, then starts the new version. %1$@ is away for a minute or so. What people write meanwhile is kept, and sent when their apps connect again.\n\nIf the new version does not start, the server goes back to %2$@."
+          }
+        }
+      }
+    },
+    "The server takes a backup and checks it. Then it fetches the new version and starts it." : {
+
+    },
     "The server takes its own backups and checks each one after it is made. The newest good backup is never removed." : {
 
     },
@@ -5498,6 +5624,9 @@
 
     },
     "The subject it fills in, if any" : {
+
+    },
+    "The upgrade to %@ stopped. Nothing was changed." : {
 
     },
     "The whole database" : {
@@ -5751,6 +5880,19 @@
     "This server runs %@." : {
 
     },
+    "This server runs %@. The new version works with the apps from %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "This server runs %1$@. The new version works with the apps from %2$@."
+          }
+        }
+      }
+    },
+    "This server still runs %@." : {
+
+    },
     "This week" : {
 
     },
@@ -5797,6 +5939,9 @@
 
     },
     "To hurry it along, ask an Owner or Admin to open Admin, then Devices, where this iPhone waits at the top." : {
+
+    },
+    "To upgrade, run this on the server’s machine, in its folder:" : {
 
     },
     "To:" : {
@@ -5864,6 +6009,9 @@
       }
     },
     "Try Again" : {
+
+    },
+    "Try Again…" : {
 
     },
     "Try Uploading Again" : {
@@ -5955,6 +6103,24 @@
 
     },
     "Updates come from the App Store." : {
+
+    },
+    "Upgrade" : {
+
+    },
+    "Upgrade This Server to %@?" : {
+
+    },
+    "Upgraded" : {
+
+    },
+    "Upgrade…" : {
+
+    },
+    "Upgrading" : {
+
+    },
+    "Upgrading to %@." : {
 
     },
     "Upload" : {
@@ -6090,6 +6256,9 @@
     "What the list is for" : {
 
     },
+    "What the new version said is in upgrade.log, in the server’s folder." : {
+
+    },
     "What you changed here has not been saved." : {
 
     },
@@ -6199,9 +6368,6 @@
 
     },
     "Word…" : {
-
-    },
-    "Works with the apps from version %@. On the server’s machine, in its folder:" : {
 
     },
     "Worth a look" : {

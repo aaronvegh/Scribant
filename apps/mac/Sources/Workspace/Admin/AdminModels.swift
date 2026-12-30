@@ -285,6 +285,55 @@ struct AdminServerVersion: Decodable, Equatable {
     let waiting: Release?
     /// When the server last read its releases feed, if it has.
     let readAt: Date?
+    /// Whether an Owner can have the server upgraded from here (decision 0200).
+    var canUpgrade: Bool?
+    /// The newest upgrade asked for from here.
+    var upgrade: AdminUpgrade?
+}
+
+/// An upgrade of the server that an Owner asked for from Admin (decision 0200), as the helper on
+/// the server's machine records it.
+struct AdminUpgrade: Decodable, Equatable {
+    /// Who asked, if they are of this org.
+    let askedBy: String?
+    let askedAt: Date
+    /// The version that ran, and the one asked for.
+    let from: String
+    let version: String
+    let startedAt: Date?
+    /// What is being done, or was last: `backup`, `fetch`, `start` or `back`.
+    let step: String?
+    let backupAt: Date?
+    /// From when the server was away.
+    let awayFrom: Date?
+    let finishedAt: Date?
+    /// `done`; `stopped`, with nothing changed; `undone`, when the version before runs again; or
+    /// `stuck`, when neither did.
+    let outcome: String?
+    let error: String?
+}
+
+/// What Health's Server Version card is about.
+enum AdminUpgradeStage: Equatable {
+    /// Nothing newer waits, and no upgrade is worth telling of.
+    case current
+    /// A release waits, and this install is upgraded at its machine.
+    case command
+    /// A release waits, and an Owner can install it from here.
+    case ready
+    case running(AdminUpgrade)
+    /// The version that runs was installed from here.
+    case done(AdminUpgrade)
+    /// It failed: nothing was changed, or the version before runs again.
+    case failed(AdminUpgrade)
+}
+
+/// A step of an upgrade under way.
+struct AdminUpgradeStep: Identifiable, Equatable {
+    enum State { case done, now, next }
+    let name: String
+    let state: State
+    var id: String { name }
 }
 
 /// The server's backups (spec 6.9, decision 0190): their settings, the newest, and what needs

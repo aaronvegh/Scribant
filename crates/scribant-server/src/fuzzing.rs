@@ -321,8 +321,13 @@ pub fn rpc_connection(data: &[u8]) {
         let incoming = futures::stream::iter(frames).chain(
             futures::stream::once(tokio::time::sleep(LINGER)).filter_map(|()| async { None }),
         );
-        let (mut outgoing, run) =
-            rpc::serve_with(Arc::clone(&h.shared), h.org, None, incoming, bootstrap);
+        let (mut outgoing, run) = rpc::serve_with(
+            Arc::clone(&h.shared),
+            (h.org, "fuzz.example".to_owned()),
+            None,
+            incoming,
+            bootstrap,
+        );
         tokio::task::spawn_local(async move { while outgoing.next().await.is_some() {} });
         assert!(
             tokio::time::timeout(LIMIT, run).await.is_ok(),
@@ -519,7 +524,7 @@ pub fn seeds() -> Vec<Vec<u8>> {
                 Bootstrap::Gate
             };
             let (mut server_out, run) =
-                rpc::serve_with(Arc::clone(&h.shared), h.org, None, from_client, bootstrap);
+                rpc::serve_with(Arc::clone(&h.shared), (h.org, "fuzz.example".to_owned()), None, from_client, bootstrap);
             tokio::task::spawn_local(run);
             tokio::task::spawn_local(async move {
                 while let Some(frame) = server_out.next().await {
@@ -822,6 +827,7 @@ pub fn mail_records(data: &[u8]) {
     let answer = Answer::Records(records);
     let domain = Domain {
         host: "acme.scribant.example",
+        hosts: &[],
         name: "acme.example",
         selector: "scribant-202612",
         public_key: &[0x30, 0x0d, 0x06],

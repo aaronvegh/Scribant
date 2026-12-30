@@ -104,6 +104,8 @@ struct PhoneAdminPolicies: View {
 /// the search index and what it stores.
 struct PhoneAdminHealth: View {
     @Environment(AdminModel.self) private var model
+    /// Whether the person is asked if they want the server upgraded.
+    @State private var asking = false
 
     var body: some View {
         if !model.healthRead {
@@ -134,49 +136,146 @@ struct PhoneAdminHealth: View {
 
     @ViewBuilder private var version: some View {
         if let version = model.version {
+            let stage = AdminRules.upgradeStage(version)
             card("Server Version", "shippingbox", .version) {
-                if let waiting = version.waiting {
-                    lead(String(localized: "Version \(waiting.version) is ready to install."))
-                    caption(Text("This server runs \(version.version)."))
-                    if !waiting.summary.isEmpty {
-                        Text(verbatim: waiting.summary).font(.system(size: 15)).fixedSize(horizontal: false, vertical: true)
-                    }
-                    VStack(alignment: .leading, spacing: 3) {
-                        ForEach(Array(waiting.changes.enumerated()), id: \.offset) { _, change in
-                            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                                Text(verbatim: "•").foregroundStyle(.secondary).accessibilityHidden(true)
-                                Text(verbatim: change).fixedSize(horizontal: false, vertical: true)
-                            }
-                        }
-                    }
-                    .font(.system(size: 15))
-                    if let apps = waiting.apps {
-                        caption(Text("Works with the apps from version \(apps). On the server’s machine, in its folder:"))
-                    } else {
-                        caption(Text("On the server’s machine, in its folder:"))
-                    }
-                    Text(verbatim: "./upgrade")
-                        .font(.system(size: 15, design: .monospaced))
-                        .textSelection(.enabled)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Brand.paper, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Brand.line))
-                    if let notes = waiting.notes.flatMap(URL.init(string:)) {
-                        Button("Read the Release Notes", systemImage: "arrow.up.right") { Outside.open(notes) }
-                            .buttonStyle(.bordered)
-                    }
-                } else {
-                    lead(String(localized: "This server runs \(version.version)."))
-                    if let read = version.readAt {
-                        caption(Text("No newer release, when it last looked: \(AdminWords.moment(read))."))
-                    } else {
-                        caption(Text("It has not read its releases feed yet."))
+                lead(AdminWords.upgrade(stage, version))
+                about(stage, version)
+            }
+            .task(id: model.upgrading != nil) { await model.followUpgrade() }
+            .alert("Upgrade This Server to \(target(version))?", isPresented: $asking) {
+                Button("Cancel", role: .cancel) {}
+                Button("Upgrade") {
+                    let to = target(version)
+                    Task { await model.upgrade(to: to) }
+                }
+            } message: {
+                Text("The server takes a backup and checks it, then starts the new version. \(Product.name) is away for a minute or so. What people write meanwhile is kept, and sent when their apps connect again.\n\nIf the new version does not start, the server goes back to \(version.version).")
+            }
+        }
+    }
+
+    @ViewBuilder private func about(_ stage: AdminUpgradeStage, _ version: AdminServerVersion) -> some View {
+        switch stage {
+        case .current:
+            if let read = version.readAt {
+                caption(Text("No newer release, when it last looked: \(AdminWords.moment(read))."))
+            } else {
+                caption(Text("It has not read its releases feed yet."))
+            }
+        case .command: command(version)
+        case .ready:
+            waiting(version)
+            if model.givesRoles {
+                Button { asking = true } label: {
+                    Text("Upgrade…").fontWeight(.semibold).foregroundStyle(.white).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+                .tint(Brand.plum)
+                .disabled(model.busy)
+            } else {
+                caption(Text("An Owner can install it from here."))
+            }
+            releaseNotes(version.waiting?.notes.flatMap(URL.init(string:)))
+        case .running(let upgrade):
+            VStack(alignment: .leading, spacing: 10) {
+                ForEach(AdminRules.steps(of: upgrade, away: model.serverAway)) { step($0) }
+            }
+            caption(Text("\(AdminWords.began(upgrade, who: upgrade.askedBy.map(model.name(of:)))) You can leave this page. While the new version starts, the apps show that they are offline, and then connect again."))
+        case .done(let upgrade):
+            facts(AdminWords.facts(of: upgrade, who: upgrade.askedBy.map(model.name(of:))))
+            releaseNotes(URL(string: Product.releasePage(upgrade.version)))
+        case .failed(let upgrade): failed(upgrade, version)
+        }
+    }
+
+    /// A release waits, and this install is upgraded at its machine.
+    @ViewBuilder private func command(_ version: AdminServerVersion) -> some View {
+        waiting(version)
+        caption(Text("To upgrade, run this on the server’s machine, in its folder:"))
+        Text(verbatim: "./upgrade")
+            .font(.system(size: 15, design: .monospaced))
+            .textSelection(.enabled)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Brand.paper, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(Brand.line))
+        caption(Text("The server can also be upgraded from here, once that is turned on at its machine."))
+        releaseNotes(version.waiting?.notes.flatMap(URL.init(string:)))
+        if let how = URL(string: Product.upgradePage) {
+            Button("How to Turn It On", systemImage: "arrow.up.right") { Outside.open(how) }
+                .buttonStyle(.bordered)
+        }
+    }
+
+    @ViewBuilder private func failed(_ upgrade: AdminUpgrade, _ version: AdminServerVersion) -> some View {
+        if let error = upgrade.error {
+            Text(verbatim: error)
+                .font(.system(size: 15))
+                .foregroundStyle(AdminTone.wrong)
+                .fixedSize(horizontal: false, vertical: true)
+                .textSelection(.enabled)
+        }
+        caption(Text(verbatim: AdminWords.after(upgrade, who: upgrade.askedBy.map(model.name(of:)))))
+        if model.givesRoles, version.canUpgrade == true {
+            Button("Try Again…") { asking = true }
+                .buttonStyle(.bordered)
+                .disabled(model.busy)
+        }
+        releaseNotes(URL(string: Product.releasePage(upgrade.version)))
+    }
+
+    /// The version an upgrade is asked for: the one that waits, or the one that failed.
+    private func target(_ version: AdminServerVersion) -> String {
+        version.waiting?.version ?? version.upgrade?.version ?? ""
+    }
+
+    /// The release that waits, and what is new in it.
+    @ViewBuilder private func waiting(_ version: AdminServerVersion) -> some View {
+        if let waiting = version.waiting {
+            if let apps = waiting.apps {
+                caption(Text("This server runs \(version.version). The new version works with the apps from \(apps)."))
+            } else {
+                caption(Text("This server runs \(version.version)."))
+            }
+            if !waiting.summary.isEmpty {
+                Text(verbatim: waiting.summary).font(.system(size: 15)).fixedSize(horizontal: false, vertical: true)
+            }
+            VStack(alignment: .leading, spacing: 3) {
+                ForEach(Array(waiting.changes.enumerated()), id: \.offset) { _, change in
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(verbatim: "•").foregroundStyle(.secondary).accessibilityHidden(true)
+                        Text(verbatim: change).fixedSize(horizontal: false, vertical: true)
                     }
                 }
             }
+            .font(.system(size: 15))
         }
+    }
+
+    @ViewBuilder private func releaseNotes(_ page: URL?) -> some View {
+        if let page {
+            Button("Read the Release Notes", systemImage: "arrow.up.right") { Outside.open(page) }
+                .buttonStyle(.bordered)
+        }
+    }
+
+    private func step(_ step: AdminUpgradeStep) -> some View {
+        HStack(spacing: 10) {
+            Group {
+                switch step.state {
+                case .done: Image(systemName: "checkmark.circle.fill").foregroundStyle(AdminTone.good).accessibilityLabel("Done")
+                case .now: ProgressView()
+                case .next: Image(systemName: "circle").foregroundStyle(.tertiary).accessibilityHidden(true)
+                }
+            }
+            .frame(width: 24)
+            Text(verbatim: step.name)
+                .font(.system(size: 16, weight: step.state == .now ? .semibold : .regular))
+                .foregroundStyle(step.state == .next ? AnyShapeStyle(.secondary) : AnyShapeStyle(Brand.text))
+        }
+        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder private var jobs: some View {
@@ -302,7 +401,7 @@ struct PhoneAdminHealth: View {
                     .font(.heading(19))
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: 6)
-                if let status = standing.status { PhoneAdminPill(status: status) }
+                if let status = model.status(of: card) { PhoneAdminPill(status: status) }
             }
             content()
         }

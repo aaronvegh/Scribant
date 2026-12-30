@@ -1,11 +1,11 @@
 # The push relay's settings (decision 0143), for our instance. Copy this to `config/push/` in the
 # install, and fill in the key's id and the team's from Apple's developer site.
 
-# Plain HTTP on the install's private network: the server is its front, with the TLS.
+# Plain HTTP: the web server in front has the TLS.
 listen = "0.0.0.0:8080"
 # The registered servers' keys.
 data_dir = "/var/lib/scribant-push"
-# The server adds the address each request came from.
+# The web server in front adds the address each request came from.
 forwarded_for = true
 
 [apns]

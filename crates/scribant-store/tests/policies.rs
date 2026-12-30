@@ -453,7 +453,10 @@ async fn a_device_away_longer_than_the_org_allows_is_revoked_as_it_comes_back() 
         .await
         .unwrap()
         .id;
-    w.store.signed_in(org, laptop).await.unwrap();
+    w.store
+        .signed_in(org, laptop, "acme.example")
+        .await
+        .unwrap();
     let mut admin = sqlx::PgConnection::connect(&w.admin_url).await.unwrap();
     let mut away = async |device: scribant_model::DeviceId, days: i32| {
         sqlx::query(

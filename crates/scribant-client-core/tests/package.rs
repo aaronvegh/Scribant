@@ -11,7 +11,7 @@
 //! (decision 0110).
 //!
 //! Phase 4 step 6: the installer (decisions 0163, 0188). Run from this build's image with
-//! Docker's socket and its five questions answered, it writes an install, starts the server and
+//! Docker's socket and its six questions answered, it writes an install, starts the server and
 //! creates the org, and a device enrols as the first Owner from the link on its last screen.
 //! Run without the socket, it writes the install and stops, and the two commands it names do
 //! the rest.
@@ -19,8 +19,9 @@
 //! Phase 4 step 7: the upgrade (decision 0189). An install is upgraded with `./upgrade` to a
 //! release that a feed the test signs names by digest, in a registry of the test's own: a
 //! backup is taken and checked first, the device reconnects, and its data is there. A feed
-//! signed with another key changes nothing. A release that will not start says how to go
-//! back, and going back that way works.
+//! signed with another key changes nothing. A release that will not start is undone, and the
+//! version before runs again. The same goes for an Owner who asks from Admin (decision 0200):
+//! the helper installs the release the feed names, and undoes one that does not start.
 //!
 //! The demo servers (decision 0198): with `deploy/demo`, a visitor starts a demo as the Try page
 //! does, and joins it from the link as the Owner of a company with work in it. The place it runs
@@ -906,15 +907,16 @@ async fn the_installer_sets_up_a_server_and_its_first_owner() {
         // The address, which has no DNS record, so twice; a certificate of our own, by the
         // names the installer offers, on a free port; files in the volume; the org and its
         // Owner. The passphrase's last word follows, once it is shown.
-        let answers = format!("{HOST}\n{HOST}\n3\n\n\n{port}\n1\nPackage\nAda\n");
+        let answers = format!("{HOST}\n{HOST}\n3\n\n\n{port}\n1\nPackage\nAda\n1\n");
         let screen = tokio::task::block_in_place(|| {
             install(&image, &installed.dir, &installed.project, socket, &answers)
         });
         for said in [
-            "It asks five questions.",
+            "It asks six questions.",
             "1. The server's address",
             "! Going on without a DNS record for scribant.test.",
-            "5. The master key's passphrase",
+            "5. Upgrades",
+            "6. The master key's passphrase",
             "Writing the settings",
         ] {
             assert!(screen.contains(said), "{said:?} in:\n{screen}");
@@ -1010,7 +1012,7 @@ async fn an_install_backs_itself_up_and_is_restored_with_one_command() {
         project: format!("scribant-backups-first-{}", std::process::id()),
     };
     own_certificate(&first.dir);
-    let answers = format!("{HOST}\n{HOST}\n3\n\n\n{port}\n1\nPackage\nAda\n");
+    let answers = format!("{HOST}\n{HOST}\n3\n\n\n{port}\n1\nPackage\nAda\n1\n");
     let screen =
         tokio::task::block_in_place(|| install(&image, &first.dir, &first.project, true, &answers));
     let words = shown_passphrase(&screen);
@@ -1302,7 +1304,7 @@ fn upgrade(dir: &Path, args: &[&str]) -> (bool, String, String) {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 #[ignore = "needs Docker and the package's images; CI runs it"]
-async fn an_install_is_upgraded_with_one_command_and_says_how_to_go_back() {
+async fn an_install_is_upgraded_at_its_machine_and_from_admin_and_goes_back_when_it_must() {
     use p256::pkcs8::EncodePublicKey as _;
     let image = std::env::var("SCRIBANT_PACKAGE_IMAGE")
         .expect("set SCRIBANT_PACKAGE_IMAGE to the image of this build");
@@ -1323,7 +1325,7 @@ async fn an_install_is_upgraded_with_one_command_and_says_how_to_go_back() {
     .unwrap();
 
     // An install of this build, by the installer, with a device and something in it.
-    let answers = format!("{HOST}\n{HOST}\n3\n\n\n{port}\n1\nPackage\nAda\n");
+    let answers = format!("{HOST}\n{HOST}\n3\n\n\n{port}\n1\nPackage\nAda\n2\n");
     let screen = tokio::task::block_in_place(|| {
         install(&image, &installed.dir, &installed.project, true, &answers)
     });
@@ -1469,7 +1471,7 @@ async fn an_install_is_upgraded_with_one_command_and_says_how_to_go_back() {
         "{names:?}"
     );
 
-    // A release that will not start: the upgrade says so, and how to go back.
+    // A release that will not start is undone: the version before runs again, by itself.
     write_feed(
         &installed.dir,
         "broken.json",
@@ -1486,27 +1488,195 @@ async fn an_install_is_upgraded_with_one_command_and_says_how_to_go_back() {
     for said in [
         "Starting 9.1.0",
         "failed",
-        "Scribant 9.1.0 did not answer.",
-        "cp .env.before-9.1.0 .env",
-        "docker compose up -d",
-        "backups/scribant-backup-",
+        "Going back to",
+        "Scribant 9.1.0 did not start, so this server runs",
     ] {
         assert!(out.contains(said), "{said:?} in:\n{out}\n{err}");
     }
-    // Going back as it says: the settings from before, and up.
-    std::fs::copy(
-        installed.dir.join(".env.before-9.1.0"),
-        installed.dir.join(".env"),
-    )
-    .unwrap();
-    installed.compose(&["up", "--detach", "--wait"]);
+    assert_eq!(env(), after);
+    let log = std::fs::read_to_string(installed.dir.join("upgrade.log")).unwrap();
+    assert!(log.contains("Scribant 9.1.0 did not start"), "{log}");
     account
         .create_space("After going back", None, false)
         .await
         .unwrap();
     settled(&account).await;
-    let names = spaces(&account, 3).await;
+
+    // From Admin, the server and the helper each read the feed at the address in the settings.
+    let feed_at = serve_directory(&installed.dir);
+    std::fs::write(
+        installed.dir.join("more.toml"),
+        format!(
+            "\n[releases]\nfeed = \"http://{feed_at}/releases.json\"\nkey_file = \"/etc/scribant/ours.pub\"\ndelay_seconds = 0\n"
+        ),
+    )
+    .unwrap();
+    // The settings are the server's own user's.
+    let appended = tokio::task::block_in_place(|| {
+        Command::new("docker")
+            .args(["run", "--rm", "--volume"])
+            .arg(format!("{}:/install", installed.dir.display()))
+            .args(["--entrypoint", "sh", &image, "-c"])
+            .arg("cat /install/more.toml >> /install/config/server.toml && install -m 0644 /install/ours.pub /install/config/ours.pub")
+            .output()
+            .unwrap()
+    });
+    assert!(appended.status.success(), "{appended:?}");
+    write_feed(
+        &installed.dir,
+        "releases.json",
+        &ours,
+        "9.1.0",
+        &broken,
+        &converter,
+    );
+    installed.compose(&["restart", "scribant"]);
+
+    // An Owner asks for the one that will not start. It is undone, and Admin says so.
+    waits(&account, "9.1.0").await;
+    account.upgrade_server("9.1.0").await.unwrap();
+    // What the server finds when it starts again.
+    let run = ended(&account, "9.1.0").await;
+    assert_eq!(run.outcome.as_deref(), Some("undone"), "{run:?}");
+    assert!(
+        run.error
+            .unwrap()
+            .starts_with("The new version did not answer")
+    );
+    assert!(run.backup_at.is_some() && run.away_from.is_some());
+    assert_eq!(env(), after);
+
+    // Then one that starts.
+    write_feed(
+        &installed.dir,
+        "releases.json",
+        &ours,
+        "9.2.0",
+        &server,
+        &converter,
+    );
+    installed.compose(&["restart", "scribant"]);
+    waits(&account, "9.2.0").await;
+    account.upgrade_server("9.2.0").await.unwrap();
+    let run = ended(&account, "9.2.0").await;
+    assert_eq!(run.outcome.as_deref(), Some("done"), "{run:?}");
+    assert_eq!(run.error, None);
+    account
+        .create_space("After Admin's upgrade", None, false)
+        .await
+        .unwrap();
+    settled(&account).await;
+    let names = spaces(&account, 4).await;
     assert!(names.contains(&"After going back".to_owned()), "{names:?}");
+
+    // The helper takes nothing but a version: what a server taken over might write in the
+    // database is refused, and nothing is run.
+    let forged = "9.3.0 --feed http://evil.example";
+    installed.compose(&[
+        "exec",
+        "-T",
+        "postgres",
+        "psql",
+        "--username=postgres",
+        "--dbname=scribant",
+        "--command",
+        &format!(
+            "INSERT INTO upgrades (id, org_id, asked_by, asked_at, from_version, version) \
+             SELECT gen_random_uuid(), org_id, asked_by, now(), from_version, '{forged}' FROM upgrades LIMIT 1"
+        ),
+    ]);
+    let run = ended(&account, forged).await;
+    assert_eq!(run.outcome.as_deref(), Some("stopped"), "{run:?}");
+    assert_eq!(
+        run.error.as_deref(),
+        Some("What was asked for is not a version.")
+    );
+}
+
+/// Waits until the server says that `version` waits, and that it can be upgraded from Admin.
+async fn waits(account: &Account, version: &str) {
+    let deadline = tokio::time::Instant::now() + PATIENCE;
+    loop {
+        let said = account.server_version().await;
+        if let Ok(said) = &said
+            && said.can_upgrade
+            && said.waiting.as_ref().is_some_and(|w| w.version == version)
+        {
+            return;
+        }
+        assert!(
+            tokio::time::Instant::now() < deadline,
+            "{version} is not waiting: {said:?}"
+        );
+        tokio::time::sleep(Duration::from_millis(500)).await;
+    }
+}
+
+/// Waits until the upgrade to `version` that was asked for has ended, through the server's
+/// being away.
+async fn ended(account: &Account, version: &str) -> scribant_client_core::admin::UpgradeRun {
+    let deadline = tokio::time::Instant::now() + PATIENCE * 5;
+    loop {
+        let said = account.server_version().await;
+        if let Ok(said) = &said
+            && let Some(run) = &said.upgrade
+            && run.version == version
+            && run.outcome.is_some()
+        {
+            return run.clone();
+        }
+        assert!(
+            tokio::time::Instant::now() < deadline,
+            "the upgrade to {version} has not ended: {said:?}"
+        );
+        tokio::time::sleep(Duration::from_millis(500)).await;
+    }
+}
+
+/// Serves the feed in `dir` over plain HTTP, as it is when it is asked for. Returns the
+/// address that containers reach it at.
+fn serve_directory(dir: &Path) -> String {
+    use std::io::{Read as _, Write as _};
+    let listener = std::net::TcpListener::bind("0.0.0.0:0").unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let dir = dir.to_owned();
+    std::thread::spawn(move || {
+        for stream in listener.incoming() {
+            let Ok(mut stream) = stream else { continue };
+            let mut request = [0u8; 2048];
+            let read = stream.read(&mut request).unwrap_or(0);
+            let request = String::from_utf8_lossy(&request[..read]).into_owned();
+            let name = if request.starts_with("GET /releases.json.sig ") {
+                "releases.json.sig"
+            } else {
+                "releases.json"
+            };
+            let content = std::fs::read(dir.join(name)).unwrap_or_default();
+            let head = format!(
+                "HTTP/1.1 200 OK\r\ncontent-length: {}\r\nconnection: close\r\n\r\n",
+                content.len()
+            );
+            let _ = stream.write_all(head.as_bytes());
+            let _ = stream.write_all(&content);
+        }
+    });
+    // Docker Desktop's containers know this machine by a name; on Linux it is their gateway.
+    let host = if cfg!(target_os = "macos") {
+        "host.docker.internal".to_owned()
+    } else {
+        let gateway = Command::new("docker")
+            .args([
+                "network",
+                "inspect",
+                "bridge",
+                "--format",
+                "{{(index .IPAM.Config 0).Gateway}}",
+            ])
+            .output()
+            .unwrap();
+        String::from_utf8_lossy(&gateway.stdout).trim().to_owned()
+    };
+    format!("{host}:{port}")
 }
 
 /// Runs `deploy/move-install` as root in `new`'s directory, moving `old` across, and

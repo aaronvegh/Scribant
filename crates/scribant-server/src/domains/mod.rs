@@ -123,14 +123,25 @@ pub(crate) struct Wanted {
 /// instance's mail settings.
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct Domain<'a> {
-    /// The org's host name, which mail to the domain reaches and comes from.
+    /// The org's main address, which mail to the domain reaches and comes from.
     pub(crate) host: &'a str,
+    /// Every host name the server answers at for the org: a record that names an old address
+    /// is right for as long as it answers (decision 0199).
+    pub(crate) hosts: &'a [String],
     /// The domain.
     pub(crate) name: &'a str,
     /// Its DKIM key's selector.
     pub(crate) selector: &'a str,
     /// Its DKIM public key, as a DER `SubjectPublicKeyInfo`.
     pub(crate) public_key: &'a [u8],
+}
+
+impl Domain<'_> {
+    /// Whether `name` is one of the org's own host names.
+    fn is_ours(&self, name: &str) -> bool {
+        let name = bare(name);
+        name == bare(self.host) || self.hosts.iter().any(|h| bare(h) == name)
+    }
 }
 
 /// The instance's mail settings for domains (spec 6.8).
@@ -222,7 +233,7 @@ impl MailDns {
             txt_records(&resolver, &dkim_name),
             txt_records(&resolver, &dmarc_name),
         );
-        let mx = judge_mx(domain.host, &mx);
+        let mx = judge_mx(domain, &mx);
         let mx_ok = mx.status == Status::Ok;
         Ok(vec![
             mx,
@@ -360,8 +371,8 @@ fn bare(name: &str) -> String {
     name.trim_end_matches('.').to_ascii_lowercase()
 }
 
-/// MX: one of the domain's mail exchangers is the org's host.
-pub(crate) fn judge_mx(host: &str, answer: &Answer<(u16, String)>) -> Found {
+/// MX: one of the domain's mail exchangers is the org's host, by any of its names.
+pub(crate) fn judge_mx(domain: &Domain<'_>, answer: &Answer<(u16, String)>) -> Found {
     let records = match answer {
         Answer::Records(r) if !r.is_empty() => r,
         Answer::Records(_) | Answer::None => {
@@ -370,10 +381,10 @@ pub(crate) fn judge_mx(host: &str, answer: &Answer<(u16, String)>) -> Found {
         Answer::Failed(why) => return Found::new(Kind::Mx, Status::Failed, Vec::new(), why),
     };
     let found: Vec<String> = records.iter().map(|(p, e)| format!("{p} {e}")).collect();
-    let host = bare(host);
+    let host = bare(domain.host);
     let ours: Vec<u16> = records
         .iter()
-        .filter(|(_, e)| bare(e) == host)
+        .filter(|(_, e)| domain.is_ours(e))
         .map(|(p, _)| *p)
         .collect();
     let Some(&best_ours) = ours.iter().min() else {
@@ -386,7 +397,7 @@ pub(crate) fn judge_mx(host: &str, answer: &Answer<(u16, String)>) -> Found {
     };
     if records
         .iter()
-        .any(|(p, e)| *p < best_ours && bare(e) != host)
+        .any(|(p, e)| *p < best_ours && !domain.is_ours(e))
     {
         return Found::new(
             Kind::Mx,
@@ -432,7 +443,7 @@ pub(crate) fn judge_spf(
     let host = bare(domain.host);
     let name = bare(domain.name);
     let lets_us_send = |m: &tags::Mechanism| match m.name.as_str() {
-        "a" => m.domain().is_some_and(|d| d == host),
+        "a" => m.domain().is_some_and(|d| domain.is_ours(&d)),
         "mx" => mx_ok && m.domain().is_none_or(|d| d.is_empty() || d == name),
         "include" => m
             .domain()
@@ -570,6 +581,7 @@ mod tests {
     fn domain(public_key: &[u8]) -> Domain<'_> {
         Domain {
             host: HOST,
+            hosts: &[],
             name: "acme.com",
             selector: "scribant-202612",
             public_key,
@@ -637,17 +649,18 @@ mod tests {
 
     #[test]
     fn mx_must_name_the_host() {
+        let d = domain(&[1]);
         let mx = |r: &[(u16, &str)]| {
             Answer::Records(r.iter().map(|(p, e)| (*p, (*e).to_owned())).collect())
         };
-        let ok = judge_mx(HOST, &mx(&[(10, "ACME.scribant.example.")]));
+        let ok = judge_mx(&d, &mx(&[(10, "ACME.scribant.example.")]));
         assert_eq!(
             (ok.status, ok.records),
             (Status::Ok, vec!["10 ACME.scribant.example.".into()])
         );
         assert_eq!(
             judge_mx(
-                HOST,
+                &d,
                 &mx(&[(10, "acme.scribant.example."), (20, "backup.example.")])
             )
             .status,
@@ -655,22 +668,37 @@ mod tests {
         );
         assert_eq!(
             judge_mx(
-                HOST,
+                &d,
                 &mx(&[(5, "other.example."), (10, "acme.scribant.example.")])
             )
             .status,
             Status::Warning
         );
         assert_eq!(
-            judge_mx(HOST, &mx(&[(10, "other.example.")])).status,
+            judge_mx(&d, &mx(&[(10, "other.example.")])).status,
             Status::Wrong
         );
-        assert_eq!(judge_mx(HOST, &mx(&[])).status, Status::Missing);
-        assert_eq!(judge_mx(HOST, &Answer::None).status, Status::Missing);
+        assert_eq!(judge_mx(&d, &mx(&[])).status, Status::Missing);
+        assert_eq!(judge_mx(&d, &Answer::None).status, Status::Missing);
         assert_eq!(
-            judge_mx(HOST, &Answer::Failed("timeout".into())).status,
+            judge_mx(&d, &Answer::Failed("timeout".into())).status,
             Status::Failed
         );
+    }
+
+    #[test]
+    fn records_that_name_an_address_left_behind_are_right_while_it_answers() {
+        let hosts = [HOST.to_owned(), "old.example".to_owned()];
+        let d = Domain {
+            hosts: &hosts,
+            ..domain(&[1])
+        };
+        let mx = |e: &str| judge_mx(&d, &Answer::Records(vec![(10, e.to_owned())])).status;
+        assert_eq!(mx("old.example."), Status::Ok);
+        assert_eq!(mx("other.example."), Status::Wrong);
+        let spf = |r: &str| judge_spf(&d, &[], false, &txt(&[r])).status;
+        assert_eq!(spf("v=spf1 a:old.example ~all"), Status::Ok);
+        assert_eq!(spf("v=spf1 a:other.example ~all"), Status::Wrong);
     }
 
     #[test]

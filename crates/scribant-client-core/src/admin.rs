@@ -401,6 +401,43 @@ pub struct ServerVersion {
     /// When the server last read its releases feed, if it has.
     #[serde(with = "time::serde::rfc3339::option")]
     pub read_at: Option<OffsetDateTime>,
+    /// Whether an Owner can have the server upgraded from here (decision 0200).
+    pub can_upgrade: bool,
+    /// The newest upgrade asked for from here.
+    pub upgrade: Option<UpgradeRun>,
+}
+
+/// An upgrade of the server that an Owner asked for (decision 0200).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct UpgradeRun {
+    /// Who asked, if they are of this org.
+    pub asked_by: Option<String>,
+    /// When.
+    #[serde(with = "time::serde::rfc3339")]
+    pub asked_at: OffsetDateTime,
+    /// The version that ran.
+    pub from: String,
+    /// The version asked for.
+    pub version: String,
+    /// When it began.
+    #[serde(with = "time::serde::rfc3339::option")]
+    pub started_at: Option<OffsetDateTime>,
+    /// What is being done, or was last: `backup`, `fetch`, `start` or `back`.
+    pub step: Option<String>,
+    /// When the backup taken first was made.
+    #[serde(with = "time::serde::rfc3339::option")]
+    pub backup_at: Option<OffsetDateTime>,
+    /// From when the server was away.
+    #[serde(with = "time::serde::rfc3339::option")]
+    pub away_from: Option<OffsetDateTime>,
+    /// When it ended.
+    #[serde(with = "time::serde::rfc3339::option")]
+    pub finished_at: Option<OffsetDateTime>,
+    /// How: `done`; `stopped`, with nothing changed; `undone`, when the version before runs
+    /// again; or `stuck`, when neither did.
+    pub outcome: Option<String>,
+    /// Why it failed.
+    pub error: Option<String>,
 }
 
 /// A release newer than the server's own.
@@ -738,6 +775,25 @@ fn role(value: &str) -> Result<&str> {
 
 fn protocol(error: impl std::fmt::Display) -> ClientError {
     ClientError::Protocol(error.to_string())
+}
+
+/// An upgrade as the server sent it.
+fn upgrade_run(r: scribant_proto::scribant_capnp::upgrade_run::Reader<'_>) -> Result<UpgradeRun> {
+    let some = |at: i64| (at != 0).then(|| time_of(at)).transpose();
+    let who = convert::optional_uuid(r.get_asked_by()?).map_err(protocol)?;
+    Ok(UpgradeRun {
+        asked_by: who.map(|id| id.to_string()),
+        asked_at: time_of(r.get_asked_at())?,
+        from: convert::text(r.get_from()?).map_err(protocol)?,
+        version: convert::text(r.get_version()?).map_err(protocol)?,
+        started_at: some(r.get_started_at())?,
+        step: convert::optional_text(r.get_step()?).map_err(protocol)?,
+        backup_at: some(r.get_backup_at())?,
+        away_from: some(r.get_away_from())?,
+        finished_at: some(r.get_finished_at())?,
+        outcome: convert::optional_text(r.get_outcome()?).map_err(protocol)?,
+        error: convert::optional_text(r.get_error()?).map_err(protocol)?,
+    })
 }
 
 fn time_of(micros: i64) -> Result<OffsetDateTime> {
@@ -1796,7 +1852,37 @@ impl Account {
                         0 => None,
                         at => Some(time_of(at)?),
                     },
+                    can_upgrade: r.get_can_upgrade(),
+                    upgrade: if r.get_has_upgrade() {
+                        Some(upgrade_run(r.get_upgrade()?)?)
+                    } else {
+                        None
+                    },
                 })
+            })
+            .await
+    }
+
+    /// Has the server upgraded to `version`, the release someone read about. For Owners, on a
+    /// server whose helper runs (decision 0200). [`Account::server_version`] says how it goes.
+    ///
+    /// # Errors
+    /// As [`Account::invite`]; or if the helper does not run, the version is not waiting, or
+    /// an upgrade is under way.
+    pub async fn upgrade_server(&self, version: &str) -> Result<()> {
+        let version = version.to_owned();
+        self.handle
+            .call_async(move |shared| async move {
+                let admin = shared
+                    .session_online()?
+                    .admin_request()
+                    .send()
+                    .pipeline
+                    .get_admin();
+                let mut request = admin.upgrade_server_request();
+                request.get().set_version(version.as_str());
+                request.send().promise.await?;
+                Ok(())
             })
             .await
     }

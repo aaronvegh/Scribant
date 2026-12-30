@@ -11,9 +11,10 @@
 //! runs. Otherwise it says what is new and asks. Then it takes a backup and checks it, pulls
 //! the release's images by the digests the feed names, writes them into `.env`, starts the new
 //! version and waits for it to answer. The settings it replaces are kept beside the new ones.
-//! If the new version does not answer, it says how to go back.
+//! If the new version does not answer, it goes back to the one before (decision 0200).
 //!
-//! It is never run from an app: that would give the server Docker's socket.
+//! An Owner may also ask for it from Admin, where that is turned on: then the helper
+//! ([`crate::upgrade_helper`]) runs it, never the server, which is not given Docker's socket.
 
 use std::path::{Path, PathBuf};
 
@@ -25,9 +26,13 @@ use crate::docker::Docker;
 use crate::first;
 use crate::init::give_to_owner_of;
 use crate::install::{COMPOSE, Console, Terminal, UPGRADE};
+use crate::upgrade_helper::Follow;
 
 /// Where a server's container sees its settings' directory.
 const SETTINGS: &str = "/etc/scribant";
+
+/// What a version that did not start had said, in the install's directory.
+const LOG: &str = "upgrade.log";
 
 /// What `scribant upgrade` is told.
 #[derive(Debug, clap::Args)]
@@ -56,6 +61,12 @@ pub(crate) struct Upgrade {
     /// The server's image, when Docker cannot say which this is.
     #[arg(long, env = "SCRIBANT_UPGRADE_IMAGE", hide = true)]
     image: Option<String>,
+    /// Upgrade to this version and no other: the one an Owner read about and asked for.
+    #[arg(long)]
+    to: Option<Version>,
+    /// The upgrade's id, when the helper runs it: how it goes is written for the helper.
+    #[arg(long, hide = true)]
+    follow: Option<uuid::Uuid>,
 }
 
 /// A file of the install the person named: in the directory, by a name relative to it.
@@ -219,23 +230,17 @@ fn describe(console: &mut dyn Console, release: &Release, now: Version) {
     console.say("");
 }
 
-/// How to go back, said when the new version did not answer.
-fn way_back(release: &Release, was: Version, backup: &str, compose_changed: bool) -> String {
+/// How to go on, said when neither version answered.
+fn way_on(release: &Release, was: Version, backup: &str) -> String {
     let version = release.version;
-    let compose = if compose_changed {
-        format!("    cp compose.yaml.before-{version} compose.yaml\n")
-    } else {
-        String::new()
-    };
     format!(
-        "Scribant {version} did not answer. `docker compose logs scribant` says why.\n\n\
-         To go back to {was}, in this directory:\n\n\
-         \x20   cp .env.before-{version} .env\n\
-         {compose}\
-         \x20   docker compose up -d\n\n\
-         A release may add to the database. If {was} then says the database is newer than it,\n\
-         restore the backup taken just now, backups/{backup}, into a new install: see Restore\n\
-         in the documentation. Nothing in that backup has been touched.\n"
+        "Scribant {version} did not start, and neither did {was} when this went back to it.\n\
+         {LOG} has what they said, and so does `docker compose logs scribant`.\n\n\
+         The settings are as they were before the upgrade. When what is wrong is put right,\n\
+         start the server in this directory with `docker compose up -d`.\n\n\
+         If {was} says the database is newer than it, restore the backup taken just now,\n\
+         backups/{backup}, into a new install: see Restore in the documentation. Nothing in\n\
+         that backup has been touched.\n"
     )
 }
 
@@ -274,25 +279,36 @@ fn back_up(docker: &Docker, dir: &Path) -> anyhow::Result<String> {
     Ok(backup)
 }
 
-/// Fetches the release's images and writes them into the install, with the release's own
-/// Compose file and the `upgrade` command. Says whether `compose.yaml` changed.
-fn write_release(dir: &Path, release: &Release) -> anyhow::Result<bool> {
-    let version = release.version;
-    first::step(&format!("Fetching {version}"));
+/// Fetches the release's images. Returns the release's own Compose file, which its image
+/// carries.
+fn fetch(release: &Release) -> anyhow::Result<String> {
+    first::step(&format!("Fetching {}", release.version));
     for image in [&release.server, &release.converter] {
         Docker::docker(&["pull", "--quiet", image])?;
     }
-    println!("done");
-
-    first::step("Writing the settings");
-    // The release's own Compose file, which its image carries.
     let compose = Docker::docker(&["run", "--rm", &release.server, "compose-file"])
         .context("reading the release's compose.yaml from its image")?;
     ensure!(
         compose.contains("services:"),
         "the release's image did not give its compose.yaml"
     );
-    let compose_changed = replace(dir, "compose.yaml", &compose, version)?;
+    println!("done");
+    Ok(compose)
+}
+
+/// Writes the release into the install: its Compose file, its images in `.env`, and the
+/// `upgrade` command.
+fn write_release(dir: &Path, release: &Release, compose: &str) -> anyhow::Result<()> {
+    let version = release.version;
+    first::step("Writing the settings");
+    // What was kept by an earlier try at this version is not this one's to go back to.
+    for name in KEPT {
+        let kept = dir.join(format!("{name}.before-{version}"));
+        if kept.exists() {
+            std::fs::remove_file(&kept).with_context(|| format!("removing {}", kept.display()))?;
+        }
+    }
+    replace(dir, "compose.yaml", compose, version)?;
     let env = std::fs::read_to_string(dir.join(".env")).unwrap_or_default();
     if env.is_empty() {
         // Kept all the same, for the way back to be the same whatever the install.
@@ -308,26 +324,116 @@ fn write_release(dir: &Path, release: &Release) -> anyhow::Result<bool> {
         give_to_owner_of(dir, &command)?;
     }
     println!("done");
-    Ok(compose_changed)
+    Ok(())
+}
+
+/// The files an upgrade replaces, each kept beside its replacement.
+const KEPT: [&str; 2] = ["compose.yaml", ".env"];
+
+/// Puts back the files an upgrade to `version` replaced. The copies stay.
+fn put_back(dir: &Path, version: Version) -> anyhow::Result<()> {
+    for name in KEPT {
+        let kept = dir.join(format!("{name}.before-{version}"));
+        // One the release left as it was has no copy.
+        if !kept.exists() {
+            continue;
+        }
+        let new = dir.join(format!("{name}.new"));
+        std::fs::copy(&kept, &new).with_context(|| format!("reading {}", kept.display()))?;
+        give_to_owner_of(dir, &new)?;
+        std::fs::rename(&new, dir.join(name)).with_context(|| format!("putting {name} back"))?;
+    }
+    Ok(())
 }
 
 /// Starts what `.env` now names, and waits for the server to listen.
 fn start(docker: &Docker, dir: &Path) -> anyhow::Result<()> {
-    docker.compose(dir, &["up", "--detach", "--quiet-pull"], false)?;
-    docker.compose(
+    docker
+        .compose(dir, &["up", "--detach", "--quiet-pull"], false)
+        .context("The new version could not be started")?;
+    docker
+        .compose(
+            dir,
+            &[
+                "--progress",
+                "quiet",
+                "run",
+                "--rm",
+                "--no-TTY",
+                "scribant",
+                "server-answers",
+            ],
+            false,
+        )
+        .context("The new version did not answer")?;
+    Ok(())
+}
+
+/// Adds what the server has just said to the install's `upgrade.log`, under `heading`.
+fn keep_log(docker: &Docker, dir: &Path, heading: &str) -> anyhow::Result<()> {
+    let said = docker.compose(
         dir,
-        &[
-            "--progress",
-            "quiet",
-            "run",
-            "--rm",
-            "--no-TTY",
-            "scribant",
-            "server-answers",
-        ],
+        &["logs", "--no-color", "--tail", "200", "scribant"],
         false,
     )?;
-    Ok(())
+    log(dir, &format!("== {heading}\n{said}\n"))
+}
+
+/// Adds `text` to the install's `upgrade.log`.
+fn log(dir: &Path, text: &str) -> anyhow::Result<()> {
+    use std::io::Write as _;
+    let path = dir.join(LOG);
+    let mut file = std::fs::OpenOptions::new()
+        .create(true)
+        .append(true)
+        .open(&path)?;
+    file.write_all(text.as_bytes())?;
+    give_to_owner_of(dir, &path)
+}
+
+/// Goes back to the version before, once the new one did not start for `why`. The settings
+/// are put back whatever happens after.
+fn go_back(
+    docker: &Docker,
+    dir: &Path,
+    release: &Release,
+    was: Version,
+    backup: &str,
+    follow: &mut Follow,
+    why: anyhow::Error,
+) -> anyhow::Error {
+    use scribant_store::{UpgradeOutcome, UpgradeStep};
+    let version = release.version;
+    follow.step(UpgradeStep::Back);
+    // The logs go with the containers, so they are kept first.
+    if let Err(error) = keep_log(docker, dir, &format!("Scribant {version} did not start")) {
+        println!("What it said could not be kept in {LOG}: {error:#}");
+    }
+    first::step(&format!("Going back to {was}"));
+    let back = put_back(dir, version).and_then(|()| start(docker, dir));
+    match back {
+        Ok(()) => {
+            println!("done");
+            println!();
+            println!("Scribant {version} did not start, so this server runs {was} again.");
+            println!("What {version} said is in {LOG}.");
+            follow.end(UpgradeOutcome::Undone, Some(&why));
+        }
+        Err(error) => {
+            println!("failed");
+            println!();
+            // Said here, and kept: asked for from Admin, nobody reads this screen.
+            let on = way_on(release, was, backup);
+            println!("{on}");
+            let kept =
+                keep_log(docker, dir, &format!("Scribant {was} did not start")).and(log(dir, &on));
+            if let Err(error) = kept {
+                println!("What it said could not be kept in {LOG}: {error:#}");
+            }
+            follow.end(UpgradeOutcome::Stuck, Some(&error));
+        }
+    }
+    why.context(format!("Scribant {version} did not start"))
 }
 
 /// Runs the upgrade. See the module's documentation.
@@ -336,6 +442,18 @@ fn start(docker: &Docker, dir: &Path) -> anyhow::Result<()> {
 /// If the directory holds no install, Docker cannot be driven, the feed is not ours, or a
 /// step fails. Nothing is changed before the backup is taken and checked.
 pub(crate) async fn run(upgrade: &Upgrade) -> anyhow::Result<()> {
+    let mut follow = Follow::new(&upgrade.dir, upgrade.follow);
+    let result = steps(upgrade, &mut follow).await;
+    if let Err(why) = &result {
+        // Unless it has said already how it ended, it stopped before it changed anything.
+        follow.end(scribant_store::UpgradeOutcome::Stopped, Some(why));
+    }
+    result
+}
+
+/// The upgrade's steps, each told to `follow`.
+async fn steps(upgrade: &Upgrade, follow: &mut Follow) -> anyhow::Result<()> {
+    use scribant_store::{UpgradeOutcome, UpgradeStep};
     let dir = &upgrade.dir;
     let settings = dir.join("config/server.toml");
     ensure!(
@@ -358,7 +476,19 @@ pub(crate) async fn run(upgrade: &Upgrade) -> anyhow::Result<()> {
 
     let releases = read_feed(upgrade, &config).await?;
     let was = running(&docker, dir)?;
-    let Some(release) = releases::newer(&releases, &was) else {
+    let found = match upgrade.to {
+        // Only what the feed names, and only forward.
+        Some(to) => {
+            let found = releases.iter().find(|r| r.version == to && to > was);
+            ensure!(
+                found.is_some(),
+                "The releases feed names no Scribant {to} newer than the {was} this server runs."
+            );
+            found
+        }
+        None => releases::newer(&releases, &was),
+    };
+    let Some(release) = found else {
         console.say(&format!(
             "This server runs Scribant {was}, the newest release. There is nothing to do."
         ));
@@ -376,15 +506,24 @@ pub(crate) async fn run(upgrade: &Upgrade) -> anyhow::Result<()> {
     }
     console.say("");
 
-    let backup = back_up(&docker, dir)?;
-    let compose_changed = write_release(dir, release)?;
+    follow.step(UpgradeStep::Backup);
+    let backup = back_up(&docker, dir).context("The backup could not be taken")?;
+    follow.backed_up(&backup);
+    follow.step(UpgradeStep::Fetch);
+    let compose =
+        fetch(release).with_context(|| format!("Scribant {version} could not be fetched"))?;
+    if let Err(why) = write_release(dir, release, &compose) {
+        // Half written is not a state to leave an install in.
+        put_back(dir, version).context("the settings could not be put back")?;
+        return Err(why.context("The new version's settings could not be written"));
+    }
+    follow.away();
     first::step(&format!("Starting {version}"));
     if let Err(why) = start(&docker, dir) {
         println!("failed");
-        println!();
-        println!("{}", way_back(release, was, &backup, compose_changed));
-        return Err(why.context(format!("Scribant {version} did not start")));
+        return Err(go_back(&docker, dir, release, was, &backup, follow, why));
     }
+    follow.end(UpgradeOutcome::Done, None);
     println!("done");
     println!();
     println!("Scribant {version} is running.");
@@ -469,25 +608,38 @@ mod tests {
     }
 
     #[test]
-    fn the_way_back_names_the_files_and_the_backup() {
-        let text = way_back(
-            &a_release(),
-            "0.4.2".parse().unwrap(),
-            "scribant-backup-x",
-            true,
-        );
+    fn the_files_replaced_are_put_back() {
+        let dir = tempfile::tempdir().unwrap();
+        let read = |name: &str| std::fs::read_to_string(dir.path().join(name)).unwrap();
+        std::fs::write(dir.path().join("compose.yaml"), COMPOSE).unwrap();
+        std::fs::write(dir.path().join(".env"), "A=1\n").unwrap();
+        // A copy an earlier try left, of a compose.yaml long gone.
+        std::fs::write(dir.path().join("compose.yaml.before-0.5.0"), "old").unwrap();
+        let release = a_release();
+        write_release(dir.path(), &release, COMPOSE).unwrap();
+        assert!(read(".env").contains(&release.server));
+        assert!(!dir.path().join("compose.yaml.before-0.5.0").exists());
+        put_back(dir.path(), release.version).unwrap();
+        assert_eq!(read(".env"), "A=1\n");
+        assert_eq!(read("compose.yaml"), COMPOSE);
+
+        write_release(dir.path(), &release, "services: {}\n").unwrap();
+        assert_eq!(read("compose.yaml"), "services: {}\n");
+        put_back(dir.path(), release.version).unwrap();
+        assert_eq!(read("compose.yaml"), COMPOSE);
+    }
+
+    #[test]
+    fn when_neither_version_starts_it_says_how_to_go_on() {
+        let text = way_on(&a_release(), "0.4.2".parse().unwrap(), "scribant-backup-x");
         for said in [
-            "Scribant 0.5.0 did not answer.",
-            "To go back to 0.4.2",
-            "cp .env.before-0.5.0 .env",
-            "cp compose.yaml.before-0.5.0 compose.yaml",
+            "Scribant 0.5.0 did not start, and neither did 0.4.2",
+            "upgrade.log",
             "docker compose up -d",
             "backups/scribant-backup-x",
         ] {
             assert!(text.contains(said), "{said:?} in:\n{text}");
         }
-        let unchanged = way_back(&a_release(), "0.4.2".parse().unwrap(), "b", false);
-        assert!(!unchanged.contains("compose.yaml.before"), "{unchanged}");
     }
 
     #[test]

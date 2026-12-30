@@ -105,6 +105,8 @@ final class AdminModel {
     private(set) var account: Account?
     private(set) var names = Names()
     private var core: (any AdminAsking)?
+    /// Whether the server did not answer when an upgrade was last asked after.
+    private(set) var serverAway = false
     /// The roles whose areas were last read.
     private var followed: [String]?
     private var readingMore = false
@@ -788,6 +790,29 @@ final class AdminModel {
     }
 
     // MARK: Health
+
+    /// Asks for the server to be upgraded to `release`, the one that was read about.
+    func upgrade(to release: String) async {
+        serverAway = false
+        await act([.version]) { try await send("adminUpgrade", ["version": release]) }
+    }
+
+    /// Follows an upgrade while it is under way and Health is shown. The server is away for part
+    /// of it, which is no failure to tell of: it is asked again until it answers.
+    func followUpgrade() async {
+        while upgrading != nil, !Task.isCancelled {
+            try? await Task.sleep(for: .seconds(2))
+            if Task.isCancelled { return }
+            do {
+                try await read(.version)
+                serverAway = false
+            } catch is Gone {
+                return
+            } catch {
+                serverAway = true
+            }
+        }
+    }
 
     /// Asks the backup service for a backup now.
     func backUpNow() async {

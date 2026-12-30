@@ -1,6 +1,6 @@
 //! `scribant`: setup commands, run on the server's machine (spec 6.9, 10.1, decision 0011).
 //!
-//! - `scribant install` sets a server up with one command, from its image: it asks five
+//! - `scribant install` sets a server up with one command, from its image: it asks six
 //!   questions, writes the install, and with Docker's socket starts it (decisions 0163, 0188).
 //! - `scribant init` writes a Compose install's settings, secrets and master key (decision
 //!   0040); `scribant prepare-database` makes the server's role and database.
@@ -35,9 +35,11 @@
 //! - `scribant mcp` serves the Model Context Protocol on stdio, so Claude, or another MCP
 //!   client, takes part in Chat as the device's member (spec 8.7, decision 0063).
 
+mod address;
 mod admin;
 mod device;
 mod docker;
+mod env_file;
 mod first;
 mod fixtures;
 mod init;
@@ -48,6 +50,7 @@ mod mcp;
 mod measure;
 mod probe;
 mod upgrade;
+mod upgrade_helper;
 
 use std::path::{Path, PathBuf};
 
@@ -72,7 +75,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// Sets a server up in the directory mounted at /install: asks five questions, writes the
+    /// Sets a server up in the directory mounted at /install: asks six questions, writes the
     /// install, and, given Docker's socket, starts it and creates the org (decisions 0163,
     /// 0188). Runs once, as root, from the image.
     Install(Box<install::Install>),
@@ -130,6 +133,13 @@ enum Command {
     /// whose mail goes out through Mailgun (decision 0102). Runs once, as root, in the image's
     /// `setup` service, after `init-mail`.
     InitMailgun(Box<init_mailgun::InitMailgun>),
+    /// Lets an Owner upgrade the server from Admin, in an existing install (decision 0200). Run
+    /// it in the `setup` service, as `init-mail`.
+    InitUpgrades(upgrade_helper::InitUpgrades),
+    /// Upgrades the server when an Owner asks for it in Admin: the package's `upgrades`
+    /// service (decision 0200).
+    #[command(hide = true)]
+    UpgradeHelper(upgrade_helper::UpgradeHelper),
     /// Makes the server's role and empty database, if they are missing, from the database URL
     /// in the configuration. Connects as an administrator, from `SCRIBANT_ADMIN_DATABASE_URL`.
     PrepareDatabase {
@@ -179,6 +189,9 @@ enum Command {
         #[arg(long)]
         owner: PrincipalId,
     },
+    /// The addresses an org is reached at, and moving it to a new one (decision 0199).
+    #[command(subcommand)]
+    Address(address::AddressCommand),
     /// The instance's own background jobs that failed too often and stopped (decision 0026).
     /// An org's own are listed by `scribant admin jobs`.
     InstanceJobs {
@@ -572,6 +585,8 @@ async fn run_install(command: Command) -> anyhow::Result<Option<Command>> {
     match command {
         Command::Install(choices) => install::run(&choices)?,
         Command::Upgrade(choices) => upgrade::run(&choices).await?,
+        Command::InitUpgrades(choices) => upgrade_helper::init(&choices)?,
+        Command::UpgradeHelper(helper) => upgrade_helper::run(&helper).await?,
         Command::ComposeFile => upgrade::compose_file(),
         Command::FeedCheck { feed, key } => upgrade::feed_check(&feed, key.as_deref())?,
         Command::ServerAnswers { config } => upgrade::server_answers(&config).await?,
@@ -603,6 +618,8 @@ async fn run(command: Command) -> anyhow::Result<()> {
     match command {
         Command::Install(_)
         | Command::Upgrade(_)
+        | Command::InitUpgrades(_)
+        | Command::UpgradeHelper(_)
         | Command::ComposeFile
         | Command::FeedCheck { .. }
         | Command::ServerAnswers { .. }
@@ -657,6 +674,7 @@ async fn run(command: Command) -> anyhow::Result<()> {
                 .await?;
             show_code("owner", owner, &code, &issued);
         }
+        Command::Address(command) => address::run(&command).await?,
         Command::Backup {
             config,
             to,

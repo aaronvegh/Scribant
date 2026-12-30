@@ -169,13 +169,13 @@ fn compose_yaml(choices: &InitMail, password: bool) -> String {
     text
 }
 
-/// `.env` with the Compose files and profile added, refusing if it names either already.
+/// `.env` with the Compose files and profile added, refusing if it names files already.
 fn env_with(existing: &str, clamav: bool) -> anyhow::Result<String> {
     for line in existing.lines() {
         let name = line.split('=').next().unwrap_or("").trim();
         ensure!(
-            name != "COMPOSE_FILE" && name != "COMPOSE_PROFILES",
-            ".env sets {name} already: add compose.mail.yaml to COMPOSE_FILE and `mail` to COMPOSE_PROFILES by hand"
+            name != "COMPOSE_FILE",
+            ".env sets COMPOSE_FILE already: add compose.mail.yaml to it, and `mail` to COMPOSE_PROFILES, by hand"
         );
     }
     let mut text = existing.to_owned();
@@ -185,7 +185,7 @@ fn env_with(existing: &str, clamav: bool) -> anyhow::Result<String> {
     text.push_str("# Added by `scribant init-mail` (decision 0101).\n");
     text.push_str("COMPOSE_FILE=compose.yaml:compose.override.yaml:compose.mail.yaml\n");
     if clamav {
-        text.push_str("COMPOSE_PROFILES=mail\n");
+        text = crate::env_file::with_profile(&text, "mail", true);
     }
     Ok(text)
 }
@@ -511,10 +511,10 @@ pub(crate) mod tests {
                 .contains("install directory")
         );
         // Compose's settings already set by the operator.
-        std::fs::write(dir.path().join(".env"), "COMPOSE_PROFILES=other\n").unwrap();
+        std::fs::write(dir.path().join(".env"), "COMPOSE_FILE=other.yaml\n").unwrap();
         std::fs::write(dir.path().join("relay-password.txt"), "s3cret").unwrap();
         let env = init_mail(&choices(dir.path())).unwrap_err().to_string();
-        assert!(env.contains("COMPOSE_PROFILES"), "{env}");
+        assert!(env.contains("COMPOSE_FILE"), "{env}");
         // An install whose compose.yaml is from before ClamAV.
         std::fs::write(dir.path().join(".env"), "").unwrap();
         let old: String = COMPOSE

@@ -7,6 +7,9 @@
 //! release, once nothing uses it, and says so on the line before it with `-- contract:` and the
 //! release that stopped using it. Migrations from before the first deployment are exempt.
 //!
+//! It also raises `schema_floor`, the oldest release that can use the database, so that an
+//! older one refuses it (decision 0200).
+//!
 //! sqlx itself refuses a released migration that was changed, by its checksum.
 
 #![allow(
@@ -113,6 +116,10 @@ fn migrations_are_ordered_and_only_expand() {
             assert!(
                 found.is_empty(),
                 "{name} contracts the schema without a `-- contract:` note (spec 6.10): {found:?}"
+            );
+            assert!(
+                !sql.contains("-- contract:") || sql.contains("UPDATE schema_floor SET release"),
+                "{name} contracts the schema and does not raise `schema_floor` (decision 0200)"
             );
         }
     }

@@ -425,13 +425,35 @@ extension AdminModel {
 
     func standing(of card: AdminHealthCard) -> AdminStanding {
         switch card {
-        case .version: version?.waiting == nil ? .good : .look
+        case .version:
+            switch version.map(AdminRules.upgradeStage) {
+            case .failed: .wrong
+            case .running, .ready, .command: .look
+            case .current, .done, nil: .good
+            }
         case .jobs: jobs?.isEmpty == false ? .wrong : .good
         case .backups: AdminRules.backupsWarn(backups) ? .wrong : .good
         case .chain: AdminRules.chainBroken(chain) ? .wrong : .good
         case .index: health?.indexBehind == 0 ? .good : .plain
         case .storage: .plain
         }
+    }
+
+    /// The label a card wears: its standing's, but for an upgrade, which says how it goes.
+    func status(of card: AdminHealthCard) -> AdminStatus? {
+        if card == .version, let version {
+            switch AdminRules.upgradeStage(version) {
+            case .running: return AdminStatus(text: String(localized: "Upgrading"), tone: Brand.tint, symbol: "arrow.up")
+            case .failed: return AdminStatus(text: String(localized: "Failed"), tone: AdminTone.wrong, symbol: "xmark")
+            default: break
+            }
+        }
+        return standing(of: card).status
+    }
+
+    /// The upgrade under way, if one is.
+    var upgrading: AdminUpgrade? {
+        if case .running(let upgrade) = version.map(AdminRules.upgradeStage) { upgrade } else { nil }
     }
 
     /// Whether any of Health has been read.

@@ -5339,7 +5339,7 @@ checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
 
 [[package]]
 name = "scribant-app"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -5368,7 +5368,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-authz"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "proptest",
  "scribant-model",
@@ -5379,7 +5379,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-bridge"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "base64 0.22.1",
  "hickory-proto",
@@ -5408,7 +5408,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-chat"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "scribant-sdk",
  "time",
@@ -5417,7 +5417,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-cli"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -5453,7 +5453,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-client-core"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "base64 0.22.1",
  "capnp",
@@ -5509,7 +5509,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-converter"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "anyhow",
  "nix",
@@ -5522,7 +5522,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-demo"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -5548,7 +5548,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-docs"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "proptest",
  "scribant-model",
@@ -5559,7 +5559,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-docs-app"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "scribant-sdk",
  "tracing",
@@ -5567,7 +5567,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-events"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "proptest",
  "scribant-authz",
@@ -5586,7 +5586,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-files"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "bytes",
  "futures",
@@ -5616,7 +5616,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-formats"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "image",
  "proptest",
@@ -5631,7 +5631,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-help"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -5654,7 +5654,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-issues"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "scribant-sdk",
  "tracing",
@@ -5662,7 +5662,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-mail"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "scribant-sdk",
  "time",
@@ -5671,7 +5671,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-model"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "p256",
  "proptest",
@@ -5688,7 +5688,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-plugin-host"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "futures",
  "ring",
@@ -5714,7 +5714,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-proto"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "capnp",
  "capnp-rpc",
@@ -5731,7 +5731,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-push"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -5763,7 +5763,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-push-extension"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "fluent-bundle",
  "scribant-client-core",
@@ -5776,7 +5776,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-sdk"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "futures",
  "scribant-model",
@@ -5789,7 +5789,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-search"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "proptest",
  "scribant-model",
@@ -5809,7 +5809,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-server"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "anyhow",
  "argon2",
@@ -5888,7 +5888,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-smtp"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "ammonia",
  "base64 0.22.1",
@@ -5911,7 +5911,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-store"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "base64 0.22.1",
  "jiff",
@@ -5938,7 +5938,7 @@ dependencies = [
 
 [[package]]
 name = "scribant-test-app"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "scribant-sdk",
 ]

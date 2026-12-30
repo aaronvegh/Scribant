@@ -6,4 +6,6 @@ public enum Product {
     static let site = "scribant.app"
     static let tryPage = "https://scribant.app/try/"
     static let installPage = "https://scribant.app/docs/getting-started/installing/"
+    static let upgradePage = "https://scribant.app/docs/running/upgrading/#upgrade-from-admin"
+    static func releasePage(_ version: String) -> String { "https://scribant.app/releases/\(version)/" }
 }

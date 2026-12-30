@@ -30,9 +30,11 @@ mod everyone;
 mod feed;
 mod field_grants;
 mod files;
+mod floor;
 mod grants;
 mod health;
 mod home;
+mod hosts;
 mod jobs;
 mod journal;
 mod library;
@@ -58,6 +60,7 @@ mod search;
 mod settings;
 mod shared;
 mod templates;
+mod upgrades;
 mod write;
 
 use scribant_authz::OrgAction;
@@ -104,6 +107,7 @@ pub use files::{
 pub use grants::{Grant, MAX_REASON_CHARS};
 pub use health::{HealthNumbers, JobBacklog, Stored};
 pub use home::{Home, HomeState};
+pub use hosts::OrgHost;
 pub use jobs::{
     EVENT_LOG_DAYS, JOBS_CHANNEL, Job, JobId, JobKind, JobListener, MAX_ATTEMPTS, ParkedJob,
     backoff,
@@ -137,6 +141,9 @@ pub use received::{Named, QUARANTINE_DAYS, Quarantine, Received, ReceivedFile, R
 pub use search::{IndexChanges, IndexItem, SearchHit, SearchScope};
 pub use settings::{MAX_SETTING_KEY_CHARS, MAX_SETTINGS_BYTES, StoredSetting};
 pub use shared::SHARED_PAGE;
+pub use upgrades::{
+    HELPER_SEEN, Upgrade, UpgradeAsked, UpgradeOutcome, UpgradeProgress, UpgradeStatus, UpgradeStep,
+};
 
 /// A newly created org.
 #[derive(Debug, Clone)]
@@ -233,7 +240,14 @@ impl Store {
             return Err(StoreError::UnsafeRole(name));
         }
         audit::check(&pool).await?;
-        sqlx::migrate!("./migrations").run(&pool).await?;
+        floor::check(&pool).await?;
+        // A database that a newer release has added to is still this one's to use, if the
+        // release says so: the version before runs again when the new one does not start
+        // (decision 0200).
+        sqlx::migrate!("./migrations")
+            .set_ignore_missing(true)
+            .run(&pool)
+            .await?;
         Ok(Self {
             pool,
             partitions: Arc::new(Mutex::new(BTreeSet::new())),
@@ -558,11 +572,12 @@ impl Store {
             .bind(root.as_uuid())
             .execute(&mut **tx)
             .await?;
-        let inserted = sqlx::query("INSERT INTO org_hosts (host, org_id) VALUES ($1, $2)")
-            .bind(host)
-            .bind(org.as_uuid())
-            .execute(&mut **tx)
-            .await;
+        let inserted =
+            sqlx::query("INSERT INTO org_hosts (host, org_id, main) VALUES ($1, $2, true)")
+                .bind(host)
+                .bind(org.as_uuid())
+                .execute(&mut **tx)
+                .await;
         if let Err(sqlx::Error::Database(e)) = &inserted
             && e.is_unique_violation()
         {

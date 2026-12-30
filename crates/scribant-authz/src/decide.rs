@@ -60,6 +60,9 @@ pub enum OrgAction {
     ManagePolicies,
     /// Give or take away an org role, or disable an Owner.
     AssignOrgRoles,
+    /// Have the server upgraded to a new release from the console (spec 6.9): it interrupts
+    /// everyone.
+    UpgradeServer,
     /// See the org's background jobs that have failed too often, and run them again (spec 6.4,
     /// 10.1 "Health").
     ManageJobs,
@@ -571,7 +574,9 @@ pub fn org_can(subject: &Subject, action: OrgAction) -> bool {
         return false;
     }
     match action {
-        OrgAction::AssignOrgRoles => subject.org_roles.contains(&OrgRole::Owner),
+        OrgAction::AssignOrgRoles | OrgAction::UpgradeServer => {
+            subject.org_roles.contains(&OrgRole::Owner)
+        }
         OrgAction::RegisterTypes
         | OrgAction::ManagePeople
         | OrgAction::ManageGroups

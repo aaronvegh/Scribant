@@ -315,6 +315,10 @@ enum AdminWords {
         case "audit_exported": String(localized: "Exported the audit log")
         case "backups_changed": String(localized: "Changed the backup settings")
         case "backup_asked": String(localized: "Asked for a backup")
+        case "upgrade_asked": String(localized: "Asked for a server upgrade")
+        case "upgrade_ended": String(localized: "A server upgrade ended")
+        case "address_moved": String(localized: "Moved the org to a new address")
+        case "address_removed": String(localized: "Removed an old address")
         case "job_retried": String(localized: "Ran a stopped job again")
         case "mail_domain_added": String(localized: "Added a mail domain")
         case "mail_domain_removed": String(localized: "Removed a mail domain")
@@ -539,5 +543,55 @@ enum AdminWords {
         case .mail: String(localized: "Add a Domain…")
         case .policies: String(localized: "See the Policies")
         }
+    }
+}
+
+// MARK: Upgrading the server (decision 0200)
+
+extension AdminWords {
+    /// What the Server Version card says first.
+    static func upgrade(_ stage: AdminUpgradeStage, _ version: AdminServerVersion) -> String {
+        switch stage {
+        case .current, .done: String(localized: "This server runs \(version.version).")
+        case .command, .ready: String(localized: "Version \(version.waiting?.version ?? "") is ready to install.")
+        case .running(let upgrade): String(localized: "Upgrading to \(upgrade.version).")
+        case .failed(let upgrade):
+            switch upgrade.outcome {
+            case "stopped": String(localized: "The upgrade to \(upgrade.version) stopped. Nothing was changed.")
+            case "undone": String(localized: "\(upgrade.version) did not start, so this server went back to \(upgrade.from).")
+            default: String(localized: "\(upgrade.version) did not start, and neither did \(upgrade.from) at first.")
+            }
+        }
+    }
+
+    /// Who began an upgrade, and when. `who` is their name, if they are of this org.
+    static func began(_ upgrade: AdminUpgrade, who: String?) -> String {
+        let at = upgrade.startedAt ?? upgrade.askedAt
+        guard Calendar.current.isDateInToday(at) else {
+            return who.map { String(localized: "Started by \($0), \(moment(at)).") } ?? String(localized: "Started \(moment(at)).")
+        }
+        return who.map { String(localized: "Started by \($0) at \(clock(at)).") } ?? String(localized: "Started at \(clock(at)).")
+    }
+
+    /// What came of an upgrade that failed, under why it did.
+    static func after(_ upgrade: AdminUpgrade, who: String?) -> String {
+        guard upgrade.outcome != "stopped" else {
+            return String(localized: "This server still runs \(upgrade.from).") + " " + began(upgrade, who: who)
+        }
+        let log = String(localized: "What the new version said is in upgrade.log, in the server’s folder.")
+        guard let from = upgrade.awayFrom, let to = upgrade.finishedAt else { return log }
+        return String(localized: "Nothing was lost. The server was away from \(clock(from)) to \(clock(to)).") + " " + log
+    }
+
+    static func facts(of upgrade: AdminUpgrade, who: String?) -> [AdminFact] {
+        var facts = [AdminFact(name: String(localized: "Upgraded"), value: moment(upgrade.finishedAt ?? upgrade.askedAt))]
+        if let who { facts.append(AdminFact(name: String(localized: "By"), value: who)) }
+        facts.append(AdminFact(name: String(localized: "From"), value: upgrade.from))
+        if let at = upgrade.backupAt { facts.append(AdminFact(name: String(localized: "Backup"), value: moment(at))) }
+        return facts
+    }
+
+    private static func clock(_ date: Date) -> String {
+        date.formatted(date: .omitted, time: .shortened)
     }
 }

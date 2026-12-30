@@ -245,11 +245,49 @@ enum AdminRules {
     }
 
     /// How many of Health's cards need looking at. It is urgent when something has gone
-    /// wrong: a job stopped, the backups warn, or the audit chain is broken. A release that
+    /// wrong: a job stopped, the backups warn, the audit chain is broken, or an upgrade failed. A release that
     /// waits is only worth a look.
     static func health(_ read: Read) -> AdminCount {
-        let wrong = [!read.jobs.isEmpty, backupsWarn(read.backups), chainBroken(read.chain)].count { $0 }
-        return AdminCount(count: wrong + (read.version?.waiting == nil ? 0 : 1), urgent: wrong > 0)
+        let failed = upgradeFailed(read.version)
+        let wrong = [!read.jobs.isEmpty, backupsWarn(read.backups), chainBroken(read.chain), failed].count { $0 }
+        let waits = read.version?.waiting != nil && !failed
+        return AdminCount(count: wrong + (waits ? 1 : 0), urgent: wrong > 0)
+    }
+
+    /// What the Server Version card is about. An upgrade under way comes first. One that failed is
+    /// told of until a later release waits, and one that worked until the next one does.
+    static func upgradeStage(_ version: AdminServerVersion) -> AdminUpgradeStage {
+        if let upgrade = version.upgrade {
+            switch upgrade.outcome {
+            case nil:
+                return .running(upgrade)
+            case "done":
+                if version.waiting == nil, upgrade.version == version.version { return .done(upgrade) }
+            default:
+                // The server has just started again, and may not have read its feed yet.
+                if version.version == upgrade.from, version.waiting.map({ $0.version == upgrade.version }) ?? true { return .failed(upgrade) }
+            }
+        }
+        guard version.waiting != nil else { return .current }
+        return version.canUpgrade == true ? .ready : .command
+    }
+
+    static func upgradeFailed(_ version: AdminServerVersion?) -> Bool {
+        if case .failed = version.map(upgradeStage) { true } else { false }
+    }
+
+    /// The steps of an upgrade under way. The server is away only while a version starts, so one
+    /// that does not answer (`away`) has come that far, whatever was last heard of it.
+    static func steps(of upgrade: AdminUpgrade, away: Bool) -> [AdminUpgradeStep] {
+        var at = ["backup": 0, "fetch": 1, "start": 2, "back": 3][upgrade.step ?? ""] ?? 0
+        if away { at = max(at, 2) }
+        var names = [
+            String(localized: "Take a backup and check it"),
+            String(localized: "Fetch \(upgrade.version)"),
+            String(localized: "Start the new version"),
+        ]
+        if at == 3 { names.append(String(localized: "Go back to \(upgrade.from)")) }
+        return names.enumerated().map { AdminUpgradeStep(name: $1, state: $0 < at ? .done : $0 == at ? .now : .next) }
     }
 
     /// A count of what has gone wrong: urgent, if there is any.

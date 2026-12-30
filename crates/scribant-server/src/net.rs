@@ -58,6 +58,7 @@ impl ConnInfo {
 struct Job {
     socket: WebSocket,
     org: OrgId,
+    host: String,
     exporter: Option<[u8; EXPORTER_LEN]>,
 }
 
@@ -118,7 +119,8 @@ impl Workers {
 
 async fn run_socket(shared: Arc<Shared>, job: Job, ping: Duration) {
     let (mut frames_in, incoming) = futures::channel::mpsc::channel::<Vec<u8>>(INCOMING_FRAMES);
-    let (mut outgoing, connection) = rpc::serve(shared, job.org, job.exporter, incoming);
+    let (mut outgoing, connection) =
+        rpc::serve(shared, (job.org, job.host), job.exporter, incoming);
     let rpc = tokio::task::spawn_local(connection);
     let (mut sink, mut stream) = job.socket.split();
     let mut ticker = tokio::time::interval(ping);
@@ -190,12 +192,14 @@ async fn upgrade(
             return StatusCode::SERVICE_UNAVAILABLE.into_response();
         }
     };
+    let host = host.to_owned();
     ws.max_message_size(MAX_FRAME_BYTES)
         .max_frame_size(MAX_FRAME_BYTES)
         .on_upgrade(move |socket| async move {
             state.workers.dispatch(Job {
                 socket,
                 org,
+                host,
                 exporter: info.exporter,
             });
         })

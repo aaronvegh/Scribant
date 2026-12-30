@@ -30,11 +30,41 @@ The server stops for a moment while the new version starts. The apps connect aga
 
 To upgrade without the question, run `./upgrade --yes`.
 
+## Upgrade from Admin
+
+An Owner can also install a new version from the app, on a Mac, an iPhone or an iPad:
+
+1. Open **Admin**, then **Health**.
+2. On the **Server Version** card, choose **Upgrade…**.
+3. Read what happens, and choose **Upgrade**.
+
+The card shows each step. While the new version starts, the apps show that they are offline for a minute or so. Then they connect again. The upgrade is recorded in the audit log.
+
+This is off until you turn it on. The installer asks about it. To turn it on for a server that you already have, run these commands in the server's directory:
+
+```sh
+docker compose run --rm setup init-upgrades
+docker compose up -d
+```
+
+> [!NOTE]
+> This starts a small helper beside the server. The helper can control Docker, and thus the machine. The server cannot: it can only give the helper the number of a version. The helper reads our signed list itself, and installs only a newer version that is on it.
+
+To turn it off again:
+
+```sh
+docker compose run --rm setup init-upgrades --off
+docker compose --profile upgrades rm --stop --force upgrades
+```
+
 ## If the new version does not start
 
-The upgrade tells you, and prints the commands that go back to the version before. It also names the backup that it took.
+The upgrade goes back to the version before by itself. Your data stays as it is. In the server's directory, the file `upgrade.log` shows what the new version said.
 
-A release can add to the database. If the earlier version then refuses the database, restore that backup into a new install. See [Backing up and restoring](/docs/running/backups/#restore-a-backup-onto-a-new-machine).
+If the version before does not start again either, the upgrade tells you what to do, and names the backup that it took. To restore that backup, see [Backing up and restoring](/docs/running/backups/#restore-a-backup-onto-a-new-machine).
+
+> [!NOTE]
+> Versions up to 0.6.1 do not go back by themselves. They print the commands that do.
 
 ## The apps and the server
 

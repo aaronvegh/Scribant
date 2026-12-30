@@ -70,6 +70,7 @@ pub(crate) fn write_directory(
     b.set_org_name(d.org_name.as_str());
     b.set_wipe_days(d.wipe_days.unwrap_or(0));
     b.set_ends_at(ends_at.map_or(0, convert::micros));
+    b.set_address(d.address.as_str());
     if let Some(home) = d.home {
         b.set_home_space(home.space.as_uuid().as_bytes());
         b.set_home_channel(home.channel.as_uuid().as_bytes());

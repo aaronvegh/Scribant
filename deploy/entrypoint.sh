@@ -18,8 +18,9 @@ command="${1:-serve}"
 # `init`, `init-mail` and `init-mailgun` write the install, each part owned by whoever reads it, so they stay
 # root; they run in the `setup` service, which mounts the install directory, not the settings.
 # `install` writes an install too, in the directory mounted at /install, and with Docker's
-# socket starts it (decisions 0163, 0188). `upgrade` changes one there, the same way (0189).
-if [ "$command" = init ] || [ "$command" = init-mail ] || [ "$command" = init-mailgun ] || [ "$command" = install ] || [ "$command" = upgrade ]; then
+# socket starts it (decisions 0163, 0188). `upgrade` changes one there, the same way (0189);
+# `init-upgrades` lets an Owner ask for that in Admin, and `upgrade-helper` does it (0200).
+if [ "$command" = init ] || [ "$command" = init-mail ] || [ "$command" = init-mailgun ] || [ "$command" = install ] || [ "$command" = upgrade ] || [ "$command" = init-upgrades ] || [ "$command" = upgrade-helper ]; then
     exec scribant "$command" "$@"
 fi
 

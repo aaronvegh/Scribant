@@ -1,6 +1,6 @@
 [
   { "slug": "getting-started", "title": "Getting started", "pages": ["what-it-is", "what-you-need", "installing", "getting-the-apps"] },
-  { "slug": "running", "title": "Running it", "pages": ["upgrading", "backups", "mail", "notifications", "certificates", "behind-a-web-server", "troubleshooting"] },
+  { "slug": "running", "title": "Running it", "pages": ["upgrading", "backups", "mail", "notifications", "certificates", "behind-a-web-server", "a-new-address", "troubleshooting"] },
   { "slug": "administering", "title": "Administering it", "pages": ["console", "people-and-devices", "spaces", "policies", "mail-domains", "audit", "emergency-access", "health"] },
   { "slug": "using", "title": "Using it", "pages": ["chat", "mail", "docs", "issues", "home-and-search"] }
 ]

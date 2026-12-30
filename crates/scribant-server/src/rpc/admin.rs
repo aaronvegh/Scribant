@@ -65,6 +65,32 @@ struct LastCheck {
     records: Vec<Found>,
 }
 
+fn write_upgrade(
+    mut b: scribant_proto::scribant_capnp::upgrade_run::Builder<'_>,
+    upgrade: &scribant_store::Upgrade,
+) {
+    if let Some(who) = upgrade.asked_by {
+        b.set_asked_by(who.as_uuid().as_bytes());
+    }
+    b.set_asked_at(micros(upgrade.asked_at));
+    b.set_from(upgrade.from.as_str());
+    b.set_version(upgrade.version.as_str());
+    let Some(progress) = &upgrade.progress else {
+        return;
+    };
+    b.set_started_at(micros(progress.started_at));
+    b.set_step(progress.step.as_str());
+    b.set_backup_at(progress.backup_at.map_or(0, micros));
+    b.set_away_from(progress.away_from.map_or(0, micros));
+    b.set_finished_at(progress.finished_at.map_or(0, micros));
+    b.set_outcome(
+        progress
+            .outcome
+            .map_or("", scribant_store::UpgradeOutcome::as_str),
+    );
+    b.set_error(progress.error.as_deref().unwrap_or_default());
+}
+
 /// Writes `domain`, with the records it needs and what its last check found of each.
 fn write_domain(mut b: mail_domain::Builder<'_>, conn: &Conn, host: &str, domain: &MailDomain) {
     b.set_id(domain.id.as_bytes());
@@ -85,6 +111,7 @@ fn write_domain(mut b: mail_domain::Builder<'_>, conn: &Conn, host: &str, domain
         .unwrap_or_default();
     let wanted = conn.shared.mail.wanted(&Domain {
         host,
+        hosts: &[],
         name: &domain.name,
         selector: &domain.dkim_selector,
         public_key: &domain.dkim_public_key,
@@ -690,10 +717,19 @@ impl admin::Server for AdminImpl {
             .host_of_org(self.ctx.org())
             .await
             .map_err(refused)?;
+        let hosts: Vec<String> = shared
+            .store
+            .org_hosts(self.ctx.org())
+            .await
+            .map_err(refused)?
+            .into_iter()
+            .map(|h| h.host)
+            .collect();
         let found = shared
             .mail
             .check(&Domain {
                 host: &host,
+                hosts: &hosts,
                 name: &domain.name,
                 selector: &domain.dkim_selector,
                 public_key: &domain.dkim_public_key,
@@ -786,7 +822,7 @@ impl admin::Server for AdminImpl {
         out.set_read_at(known.read_at.map_or(0, micros));
         out.set_has_waiting(known.waiting.is_some());
         if let Some(release) = &known.waiting {
-            let mut b = out.init_waiting();
+            let mut b = out.reborrow().init_waiting();
             b.set_version(release.version.to_string());
             b.set_published(release.published.as_str());
             b.set_summary(release.summary.as_str());
@@ -797,7 +833,52 @@ impl admin::Server for AdminImpl {
                 changes.set(len(i), change.as_str());
             }
         }
+        let status = shared
+            .store
+            .upgrade_status(&self.ctx)
+            .await
+            .map_err(refused)?;
+        out.set_can_upgrade(status.helper);
+        out.set_has_upgrade(status.last.is_some());
+        if let Some(upgrade) = &status.last {
+            write_upgrade(out.init_upgrade(), upgrade);
+        }
         Ok(())
+    }
+
+    async fn upgrade_server(
+        self: Rc<Self>,
+        params: admin::UpgradeServerParams,
+        _results: admin::UpgradeServerResults,
+    ) -> Result<(), Error> {
+        use crate::releases::Version;
+        let _call = self.conn.begin_call()?;
+        let shared = &self.conn.shared;
+        let asked = convert::text(params.get()?.get_version()?).map_err(bad)?;
+        let version: Version = asked
+            .parse()
+            .map_err(|_| Error::failed("that is not a version".into()))?;
+        // The helper judges for itself what may be installed. This only tells someone sooner
+        // that what they ask for is not there.
+        let known = shared.releases.known();
+        let there = match &known.waiting {
+            Some(release) => release.version == version,
+            None => known.read_at.is_none() && version > Version::current(),
+        };
+        if !there {
+            return Err(Error::failed(format!(
+                "Scribant {version} is not waiting for this server"
+            )));
+        }
+        shared
+            .store
+            .ask_for_upgrade(
+                &self.ctx,
+                &Version::current().to_string(),
+                &version.to_string(),
+            )
+            .await
+            .map_err(refused)
     }
 
     async fn backups(

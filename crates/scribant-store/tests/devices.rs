@@ -110,7 +110,11 @@ async fn an_invitation_enrols_one_device_once() {
 
     // Signing in is audited, makes no event, and gives Ben's context and the org's last event.
     let events = w.count_in(org, "SELECT count(*) AS n FROM events").await;
-    let signed_in = w.store.signed_in(org, device.id).await.unwrap();
+    let signed_in = w
+        .store
+        .signed_in(org, device.id, "acme.example")
+        .await
+        .unwrap();
     assert_eq!(signed_in.ctx, as_ben);
     assert_eq!(
         w.count_in(org, "SELECT count(*) AS n FROM events").await,
@@ -242,7 +246,12 @@ async fn a_revoked_device_never_signs_in_again() {
         .unwrap();
     assert_eq!(ada_code.user, w.ctx.actor());
     let ada_device = w.store.enrol(org, &code(3), laptop(9)).await.unwrap().id;
-    let before = w.store.signed_in(org, laptop_id).await.unwrap().seq;
+    let before = w
+        .store
+        .signed_in(org, laptop_id, "acme.example")
+        .await
+        .unwrap()
+        .seq;
     let all = [laptop_id, phone, ada_device];
     assert_eq!(
         w.store.revoked_among(org, before, &all).await.unwrap(),
@@ -267,7 +276,7 @@ async fn a_revoked_device_never_signs_in_again() {
         None
     );
     assert!(matches!(
-        w.store.signed_in(org, laptop_id).await,
+        w.store.signed_in(org, laptop_id, "acme.example").await,
         Err(StoreError::DeviceRefused)
     ));
     let revoked = w.store.revoked_among(org, before, &all).await.unwrap();
@@ -321,7 +330,12 @@ async fn disabling_a_user_revokes_every_device() {
         .await
         .unwrap();
     let phone = w.store.enrol(org, &code(2), laptop(8)).await.unwrap().id;
-    let before = w.store.signed_in(org, phone).await.unwrap().seq;
+    let before = w
+        .store
+        .signed_in(org, phone, "acme.example")
+        .await
+        .unwrap()
+        .seq;
 
     w.store.set_user_active(&w.ctx, ben, false).await.unwrap();
     let revoked = w
@@ -359,7 +373,7 @@ async fn devices_belong_to_their_org() {
         None
     );
     assert!(matches!(
-        w.store.signed_in(other.org, device).await,
+        w.store.signed_in(other.org, device, "acme.example").await,
         Err(StoreError::DeviceRefused)
     ));
     let olu = scribant_store::PermissionContext::new(other.org, other.owner);
@@ -434,4 +448,73 @@ async fn the_host_can_let_an_owner_back_in() {
     .await
     .unwrap();
     assert_eq!(actor, None);
+}
+
+#[tokio::test]
+async fn an_org_moves_to_a_new_address_and_leaves_the_old_one_once_nobody_uses_it() {
+    let w = world().await;
+    let org = w.ctx.org();
+    let old = w.host.clone();
+    let new = format!("new.{old}");
+    let (_, device) = ben_with_a_device(&w).await;
+    w.store.signed_in(org, device, &old).await.unwrap();
+    let hosts = async || -> Vec<(String, bool, u64)> {
+        let hosts = w.store.org_hosts(org).await.unwrap();
+        hosts
+            .into_iter()
+            .map(|h| (h.host, h.main, h.devices))
+            .collect()
+    };
+    assert_eq!(hosts().await, [(old.clone(), true, 1)]);
+
+    // The old address still answers, and the device is still there.
+    assert!(w.store.move_org(org, &new.to_uppercase()).await.unwrap());
+    assert!(!w.store.move_org(org, &new).await.unwrap());
+    assert_eq!(
+        hosts().await,
+        [(new.clone(), true, 0), (old.clone(), false, 1)]
+    );
+    assert_eq!(w.store.org_for_host(&old).await.unwrap(), Some(org));
+    assert_eq!(w.store.org_for_host(&new).await.unwrap(), Some(org));
+    assert_eq!(w.store.host_of_org(org).await.unwrap(), new);
+    assert!(
+        w.audit_actions(org)
+            .await
+            .contains(&"address_moved".to_owned())
+    );
+
+    // Neither the main address nor one in use is removed.
+    assert!(matches!(
+        w.store.remove_org_host(org, &new, true).await,
+        Err(StoreError::HostIsMain(_))
+    ));
+    assert!(matches!(
+        w.store.remove_org_host(org, &old, false).await,
+        Err(StoreError::HostInUse { devices: 1, .. })
+    ));
+    assert!(matches!(
+        w.store.remove_org_host(org, "nowhere.example", false).await,
+        Err(StoreError::HostNotFound(_))
+    ));
+    w.store.signed_in(org, device, &new).await.unwrap();
+    w.store.remove_org_host(org, &old, false).await.unwrap();
+    assert_eq!(hosts().await, [(new, true, 1)]);
+    assert_eq!(w.store.org_for_host(&old).await.unwrap(), None);
+}
+
+#[tokio::test]
+async fn an_org_cannot_take_anothers_address() {
+    let w = world().await;
+    let theirs = "other.example";
+    let other = w
+        .store
+        .create_test_org(theirs, "Other", "Olu")
+        .await
+        .unwrap();
+    assert!(matches!(
+        w.store.move_org(w.ctx.org(), theirs).await,
+        Err(StoreError::HostTaken(_))
+    ));
+    assert_eq!(w.store.host_of_org(w.ctx.org()).await.unwrap(), w.host);
+    assert_eq!(w.store.org_for_host(theirs).await.unwrap(), Some(other.org));
 }

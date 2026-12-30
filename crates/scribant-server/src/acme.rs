@@ -302,9 +302,11 @@ impl Acme {
             .create(&config.state_dir)
             .with_context(|| format!("tls state_dir {}", config.state_dir.display()))?;
         let acme = Self { config, certs };
-        if let Some((chain, key)) = acme.stored()? {
+        // One that lacks a name just added is served at the names it has, so that the others go
+        // on working while another is ordered, however long that takes (decision 0199).
+        if let Some((chain, key, names)) = acme.kept()? {
             match certified(&chain, &key) {
-                Ok(served) => acme.certs.install(&acme.config.domains, served),
+                Ok(served) => acme.certs.install(&names, served),
                 Err(error) => tracing::warn!(%error, "the stored certificate cannot be used"),
             }
         }
@@ -315,8 +317,9 @@ impl Acme {
         self.config.state_dir.join(name)
     }
 
-    /// The stored chain and key, if both are there and the chain covers every domain.
-    fn stored(&self) -> anyhow::Result<Option<(String, String)>> {
+    /// The stored chain and key, if both are there and can be read, and which of the domains
+    /// the chain covers.
+    fn kept(&self) -> anyhow::Result<Option<(String, String, Vec<String>)>> {
         let (cert, key) = (self.path(CERT_FILE), self.path(KEY_FILE));
         if !cert.exists() || !key.exists() {
             return Ok(None);
@@ -324,20 +327,32 @@ impl Acme {
         let chain = std::fs::read_to_string(&cert)?;
         let key = std::fs::read_to_string(&key)?;
         match leaf(&chain) {
-            Ok(l) if self.config.domains.iter().all(|d| l.names.contains(d)) => {
-                Ok(Some((chain, key)))
-            }
-            Ok(_) => {
-                tracing::info!(
-                    "the stored certificate does not cover every domain; ordering another"
-                );
-                Ok(None)
+            Ok(l) => {
+                let mut covered = self.config.domains.clone();
+                covered.retain(|d| l.names.contains(d));
+                Ok(Some((chain, key, covered)))
             }
             Err(error) => {
                 tracing::warn!(%error, "the stored certificate cannot be read; ordering another");
                 Ok(None)
             }
         }
+    }
+
+    /// The stored chain and key, if both are there and the chain covers every domain.
+    fn stored(&self) -> anyhow::Result<Option<(String, String)>> {
+        Ok(match self.kept()? {
+            Some((chain, key, names)) if names.len() == self.config.domains.len() => {
+                Some((chain, key))
+            }
+            Some(_) => {
+                tracing::info!(
+                    "the stored certificate does not cover every domain; ordering another"
+                );
+                None
+            }
+            None => None,
+        })
     }
 
     /// The failures kept from before a restart. A file that cannot be read counts as none.
@@ -651,6 +666,29 @@ mod tests {
         assert_eq!(once.not_before, Some(now + time::Duration::minutes(1)));
         let (twice, wait) = once.failed(now);
         assert_eq!((twice.failures, wait), (2, FIRST_RETRY * 2));
+    }
+
+    #[test]
+    fn a_name_just_added_leaves_the_others_served() {
+        let dir = tempfile::tempdir().unwrap();
+        let made = rcgen::generate_simple_self_signed(vec!["old.example".into()]).unwrap();
+        std::fs::write(dir.path().join(CERT_FILE), made.cert.pem()).unwrap();
+        std::fs::write(dir.path().join(KEY_FILE), made.signing_key.serialize_pem()).unwrap();
+        let config = AcmeConfig {
+            domains: vec!["old.example".into(), "new.example".into()],
+            contact: Vec::new(),
+            directory: "https://acme.example.org/directory".into(),
+            directory_ca: None,
+            challenge: crate::config::Challenge::TlsAlpn01,
+            http_listen: None,
+            state_dir: dir.path().to_owned(),
+        };
+        let certs = Arc::new(Certificates::default());
+        let acme = Acme::new(config, Arc::clone(&certs)).unwrap();
+        let served = certs.current.read().unwrap();
+        assert_eq!(served.keys().collect::<Vec<_>>(), ["old.example"]);
+        // Another, with both names, is still ordered at once.
+        assert!(acme.stored().unwrap().is_none());
     }
 
     #[test]

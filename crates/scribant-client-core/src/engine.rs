@@ -39,6 +39,10 @@ const LAST_RETRY: Duration = Duration::from_mins(1);
 /// How long the server has to answer when the app comes back, before the connection is taken
 /// for dead. On a working connection the answer takes a round trip.
 const RESUME_CHECK: Duration = Duration::from_secs(5);
+/// How long the org's new address may take to answer, and how soon it is tried again after it
+/// did not (decision 0199).
+const MOVE_TRY: Duration = Duration::from_secs(30);
+const MOVE_AGAIN: Duration = Duration::from_mins(10);
 
 /// What the engine needs to wipe the account (spec 5.11).
 pub(crate) struct Wipe {
@@ -124,6 +128,8 @@ pub struct Shared {
     filling: RefCell<HashMap<Scope, crate::view::Getting>>,
     /// When the org's server ends, if it is a demo (decision 0198), as the directory last said.
     ends_at: tokio::sync::watch::Sender<Option<time::OffsetDateTime>>,
+    /// The org's main address (decision 0199), as the directory last said.
+    address: tokio::sync::watch::Sender<Option<String>>,
     wipe: Wipe,
 }
 
@@ -604,7 +610,9 @@ pub(crate) fn spawn(
     wipe: Wipe,
     on_change: Arc<dyn Fn(Change) + Send + Sync>,
 ) -> Result<(AccountHandle, std::sync::mpsc::Receiver<()>)> {
-    let ends_at = store.directory()?.as_ref().and_then(demo_end);
+    let directory = store.directory()?;
+    let ends_at = directory.as_ref().and_then(demo_end);
+    let address = directory.and_then(|d| d.address);
     let (commands, receiver) = mpsc::unbounded_channel();
     let (ended_tx, ended) = std::sync::mpsc::channel();
     let thread_id = id.clone();
@@ -646,6 +654,7 @@ pub(crate) fn spawn(
                 wanted: RefCell::new(None),
                 filling: RefCell::new(HashMap::new()),
                 ends_at: tokio::sync::watch::Sender::new(ends_at),
+                address: tokio::sync::watch::Sender::new(address),
                 wipe,
             });
             // The device key is loaded here and never leaves this thread.
@@ -672,6 +681,8 @@ enum End {
     Revoked,
     /// The org was a demo, and its time came (decision 0198).
     DemoOver,
+    /// The org moved to a new address, which this device now uses (decision 0199).
+    Moved,
     /// Every handle has been dropped.
     Stopped,
 }
@@ -752,6 +763,8 @@ async fn run(
                 removed(&shared, "demoEnded");
                 return;
             }
+            // The new address has just been tried: there is nothing to wait for.
+            End::Moved => continue,
             End::OrgKeyMismatch => {
                 tracing::error!(account = %shared.id, "the server does not hold the pinned org key");
                 (Some(ConnectionView::OrgKeyMismatch), String::new())
@@ -1076,6 +1089,73 @@ async fn sign_in(
     Ok((record, endpoint, connection, session))
 }
 
+/// Waits until the org has moved to an address other than the one this device uses, and the
+/// device can sign in there; from then on it uses that one (decision 0199). The server there
+/// proves that it holds the pinned org key, as at every sign-in, so a wrong address, or one that
+/// does not answer yet, changes nothing: the device stays where it is, and tries again.
+async fn moved(shared: &Shared, key: &dyn DeviceKey) {
+    let mut address = shared.address.subscribe();
+    loop {
+        let told = address.borrow_and_update().clone();
+        let again = match told {
+            Some(to) => match move_to(shared, key, &to).await {
+                Ok(true) => return,
+                Ok(false) => false,
+                Err(error) => {
+                    tracing::warn!(account = %shared.id, to, %error, "the org's new address cannot be used yet");
+                    true
+                }
+            },
+            None => false,
+        };
+        tokio::select! {
+            changed = address.changed() => if changed.is_err() {
+                return std::future::pending().await;
+            },
+            () = tokio::time::sleep(MOVE_AGAIN), if again => {}
+        }
+    }
+}
+
+/// Signs in at `to` as this device, and keeps it as the org's address if that works. Says
+/// whether the address changed.
+async fn move_to(shared: &Shared, key: &dyn DeviceKey, to: &str) -> Result<bool> {
+    let record = shared.record()?;
+    if record.host.eq_ignore_ascii_case(to) {
+        return Ok(false);
+    }
+    let endpoint = Endpoint {
+        host: to.to_ascii_lowercase(),
+        ..shared.endpoint()?
+    };
+    tokio::time::timeout(MOVE_TRY, async {
+        let connection = Connection::open(&endpoint).await?;
+        connection
+            .sign_in(&record.org_key()?, record.device, key)
+            .await
+    })
+    .await
+    .map_err(|_| ClientError::Network(format!("{to} did not answer in time")))??;
+    let record = shared.with_store(|s| {
+        let mut record = s.account()?.ok_or(ClientError::NoAccount)?;
+        record.host = endpoint.host;
+        s.set_account(&record)?;
+        Ok(record)
+    })?;
+    tracing::info!(account = %shared.id, to, "the org has moved, and this device with it");
+    // The extension that words a push signs in at the same address.
+    if let Some((push, _)) = &shared.wipe.push
+        && let Err(error) = push.put(&crate::push::PushAccount {
+            account: shared.id.clone(),
+            record,
+        })
+    {
+        tracing::warn!(%error, account = %shared.id, "keeping the account for push");
+    }
+    shared.account_changed();
+    Ok(true)
+}
+
 /// One connection: sign in, sync, send the outbox, until something ends it.
 async fn session(
     shared: &Rc<Shared>,
@@ -1143,16 +1223,18 @@ async fn session(
         return lost(error);
     }
     crate::documents::start(shared, &objects_for_documents);
-    let end = Running {
+    let running = Running {
         shared,
         session: &session,
         handle,
         resumed,
         caught_up,
         resyncing,
-    }
-    .run(keeping, held, signalled, connection.closed())
-    .await;
+    };
+    let end = tokio::select! {
+        end = running.run(keeping, held, signalled, connection.closed()) => end,
+        () = moved(shared, key) => End::Moved,
+    };
     sender.abort();
     uploads.abort();
     forget_session(shared);
@@ -1923,6 +2005,14 @@ impl sync_listener::Server for Listener {
                 })
                 .map_err(failed)?;
             let (replaced, renamed) = replaced;
+            if replaced {
+                let address = directory.address.clone();
+                self.shared.address.send_if_modified(|known| {
+                    let new = *known != address;
+                    *known = address;
+                    new
+                });
+            }
             let ends_at = demo_end(&directory);
             let ends = replaced
                 && self

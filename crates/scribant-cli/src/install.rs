@@ -6,9 +6,9 @@
 //! docker run --rm -it -v "$PWD:/install" -v /var/run/docker.sock:/var/run/docker.sock <image> install
 //! ```
 //!
-//! It asks five questions: the server's address, its certificate, where files are kept, the
-//! org's name and its first Owner's, and that the master key's passphrase, which it makes
-//! and shows once, was kept. Then it writes the install: `compose.yaml`, what `scribant init`
+//! It asks six questions: the server's address, its certificate, where files are kept, the
+//! org's name and its first Owner's, whether an Owner may upgrade it from Admin, and that the
+//! master key's passphrase, which it makes and shows once, was kept. Then it writes the install: `compose.yaml`, what `scribant init`
 //! writes, `.env` with the images, and `config/first-org.toml`.
 //!
 //! Given Docker's socket, it then starts the server and creates the org, and the screen ends
@@ -143,7 +143,7 @@ pub(crate) enum Port {
     Taken,
 }
 
-/// The answers to the five questions.
+/// The answers to the six questions.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Answers {
     domain: String,
@@ -162,6 +162,8 @@ pub(crate) struct Answers {
     org: String,
     owner: String,
     passphrase: String,
+    /// Whether an Owner may upgrade the server from Admin (decision 0200).
+    upgrades: bool,
     /// For a restore: no org is made, since the backup brings its own.
     restore: bool,
 }
@@ -526,7 +528,7 @@ fn ask_files(console: &mut dyn Console, machine: &dyn Machine) -> anyhow::Result
 fn ask_passphrase(console: &mut dyn Console) -> anyhow::Result<String> {
     let passphrase = new_passphrase()?;
     let last = passphrase.rsplit('-').next().unwrap_or_default().to_owned();
-    console.say("5. The master key's passphrase");
+    console.say("6. The master key's passphrase");
     console.say("   Everything the server keeps is sealed with a key that this passphrase opens.");
     console
         .say("   No backup can be restored without it, and nobody, including us, can recover it.");
@@ -551,7 +553,23 @@ fn ask_passphrase(console: &mut dyn Console) -> anyhow::Result<String> {
     Ok(passphrase)
 }
 
-/// Asks the five questions.
+/// Asks whether the server may be upgraded from Admin.
+///
+/// # Errors
+/// If the answers stop coming.
+fn ask_upgrades(console: &mut dyn Console) -> anyhow::Result<bool> {
+    console.say("5. Upgrades");
+    console.say(
+        "   A new version is installed with ./upgrade, on this machine. An Owner can also do it",
+    );
+    console
+        .say("   from Admin, in the app. That runs a small helper here that can control Docker.");
+    console.say("   1) On this machine only");
+    console.say("   2) From Admin too");
+    Ok(choice(console, 2)? == 2)
+}
+
+/// Asks the six questions.
 ///
 /// # Errors
 /// If the answers stop coming.
@@ -565,6 +583,8 @@ pub(crate) fn ask(console: &mut dyn Console, machine: &dyn Machine) -> anyhow::R
     console.say("4. Your org");
     let org = ask_until(console, "   Its name › ", not_empty("The org's name"))?;
     let owner = ask_until(console, "   Your name › ", not_empty("Your name"))?;
+    console.say("");
+    let upgrades = ask_upgrades(console)?;
     console.say("");
     let passphrase = ask_passphrase(console)?;
     console.say("");
@@ -585,6 +605,7 @@ pub(crate) fn ask(console: &mut dyn Console, machine: &dyn Machine) -> anyhow::R
         org,
         owner,
         passphrase,
+        upgrades,
         restore: false,
     })
 }
@@ -628,6 +649,7 @@ pub(crate) fn ask_restore(
         org: String::new(),
         owner: String::new(),
         passphrase,
+        upgrades: false,
         restore: true,
     })
 }
@@ -716,12 +738,11 @@ pub(crate) fn write(
     let converter = converter
         .map(str::to_owned)
         .or_else(|| image.and_then(converter_of));
-    init::write_new(
-        &env,
-        env_file(image, converter.as_deref(), project).as_bytes(),
-        0o644,
-        None,
-    )?;
+    let mut named = env_file(image, converter.as_deref(), project);
+    if answers.upgrades {
+        named = crate::env_file::with_profile(&named, "upgrades", true);
+    }
+    init::write_new(&env, named.as_bytes(), 0o644, None)?;
     // These three are the person's own, to read and change: not root's, who wrote them.
     for theirs in [&compose, &env, &command] {
         init::give_to_owner_of(dir, theirs)?;
@@ -824,7 +845,7 @@ pub(crate) fn run(install: &Install) -> anyhow::Result<()> {
         return restore(install, docker.as_ref(), &place, &mut console, &host);
     }
     console.say(&format!(
-        "This sets up a Scribant server in {place}. It asks five questions."
+        "This sets up a Scribant server in {place}. It asks six questions."
     ));
     console.say("");
     let answers = ask(&mut console, &host)?;
@@ -1093,7 +1114,7 @@ mod tests {
     }
 
     #[test]
-    fn the_five_questions_as_drawn() {
+    fn the_six_questions_as_drawn() {
         let mut script = Script::of(&[
             "scribant.northwind.example",
             "1",
@@ -1101,6 +1122,7 @@ mod tests {
             "1",
             "Northwind",
             "Sam Ortiz",
+            "1",
             "<last word>",
         ]);
         let answers = ask(&mut script, &northwind()).unwrap();
@@ -1122,7 +1144,8 @@ mod tests {
             "   ✓ Port 443 is free, and scribant.northwind.example reaches this machine on it.",
             "3. Where files are kept",
             "4. Your org",
-            "5. The master key's passphrase",
+            "5. Upgrades",
+            "6. The master key's passphrase",
             "   Store it in a password manager now, apart from your backups.",
         ] {
             assert!(shown.contains(line), "{line:?} in:\n{shown}");
@@ -1162,6 +1185,7 @@ mod tests {
             "",
             "Northwind",
             "Sam Ortiz",
+            "1",
             "wrong",
             "<last word>",
         ]);
@@ -1199,6 +1223,7 @@ mod tests {
             "1",
             "Northwind",
             "Sam",
+            "1",
             "<last word>",
         ]);
         let answers = ask(&mut script, &Pretend::default()).unwrap();
@@ -1242,6 +1267,7 @@ mod tests {
             "s3-secret",
             "Northwind",
             "Sam",
+            "1",
             "<last word>",
         ]);
         let answers = ask(&mut script, &machine).unwrap();
@@ -1348,6 +1374,7 @@ mod tests {
             "1",
             "Northwind",
             "Sam Ortiz",
+            "1",
             "<last word>",
         ]);
         let answers = ask(&mut script, &northwind()).unwrap();

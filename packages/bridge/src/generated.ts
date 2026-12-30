@@ -636,7 +636,12 @@ wipeDays: number | null,
  * When the org's server ends, if it is a demo (decision 0198): this device then deletes
  * what it holds of the org. None is never.
  */
-endsAt: string | null, };
+endsAt: string | null, 
+/**
+ * The org's main address, with no port (decision 0199): this device moves to it if it uses
+ * another. None says nothing, as from a server that does not send it.
+ */
+address: string | null, };
 
 /**
  * Who can reach an item, as its row says it.

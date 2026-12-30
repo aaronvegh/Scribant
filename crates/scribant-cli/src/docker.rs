@@ -126,6 +126,46 @@ impl Docker {
         Ok(String::from_utf8_lossy(&output.stdout).into_owned())
     }
 
+    /// Starts `scribant upgrade` with `args` in a container of its own, named `name`, as the
+    /// `upgrade` command does, and does not wait for it: it outlives this container, which the
+    /// upgrade replaces (decision 0200).
+    ///
+    /// # Errors
+    /// If Docker does not start it.
+    pub(crate) fn start_upgrade(
+        &self,
+        dir: &Path,
+        name: &str,
+        args: &[&str],
+    ) -> anyhow::Result<()> {
+        let image = self
+            .image
+            .as_deref()
+            .context("Docker did not say which image this is")?;
+        ensure!(
+            self.host_dir != dir,
+            "Docker did not say where the install is on the machine"
+        );
+        let install = format!("{}:/install", self.host_dir.display());
+        let socket = format!("{}:/var/run/docker.sock", self.host_socket.display());
+        let mut all = vec![
+            "run", "--detach", "--rm", "--name", name, "--volume", &install, "--volume", &socket,
+            image, "upgrade",
+        ];
+        all.extend(args);
+        Self::docker(&all)?;
+        Ok(())
+    }
+
+    /// Whether the container `name` runs.
+    ///
+    /// # Errors
+    /// If Docker does not answer: then nobody knows.
+    pub(crate) fn runs(name: &str) -> anyhow::Result<bool> {
+        let running = Self::docker(&["ps", "--format", "{{.Names}}"])?;
+        Ok(running.lines().any(|line| line.trim() == name))
+    }
+
     /// Runs `docker` with `args`, and returns what it printed.
     ///
     /// # Errors

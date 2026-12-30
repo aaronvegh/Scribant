@@ -112,8 +112,15 @@ enum Task {
     #[command(subcommand)]
     Address(AddressTask),
     /// The server's version, and the release that waits for it, if its feed names one
-    /// (decision 0189). The upgrade is run on the server's machine.
+    /// (decision 0189), and how the last upgrade asked for from Admin went.
     Version,
+    /// Has the server upgraded to the release that waits. For Owners, on a server that lets
+    /// them (decision 0200). `version` says how it goes.
+    Upgrade {
+        /// The release to upgrade to, as `version` names it.
+        #[arg(long)]
+        to: String,
+    },
     /// The org's health in numbers: its jobs that wait, how far the search index is behind,
     /// and what it stores. `version`, `backups` and `jobs` say the rest.
     Health,
@@ -734,6 +741,7 @@ pub(crate) async fn run(device: &Device, admin: &AdminArgs) -> anyhow::Result<()
         Task::Domain(task) => domain(&cx, task).await,
         Task::Address(task) => address(&cx, task).await,
         Task::Version => version(&cx).await,
+        Task::Upgrade { to } => ask_to_upgrade(&cx, to).await,
         Task::Health => health(&cx).await,
         Task::Audit(task) => audit(&cx, task).await,
         Task::Emergency(task) => emergency(&cx, task).await,
@@ -1565,13 +1573,60 @@ async fn version(cx: &Ctx) -> anyhow::Result<()> {
             }
             println!();
             println!("To upgrade, on the server's machine, in its directory: ./upgrade");
+            if server.can_upgrade {
+                println!(
+                    "Or, as an Owner: scribant admin upgrade --to {}",
+                    release.version
+                );
+            }
         }
         (None, Some(at)) => println!("No newer release is waiting, as of {}.", when(at)),
         (None, None) => println!(
             "It has not read its releases feed: it has only just started, cannot reach the feed, or was told not to."
         ),
     }
+    if let Some(run) = &server.upgrade {
+        println!();
+        println!("{}", upgraded(run));
+    }
     Ok(())
+}
+
+/// Asks for the upgrade to `to`.
+async fn ask_to_upgrade(cx: &Ctx, to: &str) -> anyhow::Result<()> {
+    cx.account.upgrade_server(to).await?;
+    cx.done(&format!(
+        "asked for. `scribant admin version` says how the upgrade to {to} goes"
+    ))
+}
+
+/// How the last upgrade asked for from Admin went, in a line.
+fn upgraded(run: &scribant_client_core::admin::UpgradeRun) -> String {
+    let (from, to) = (&run.from, &run.version);
+    let at = run.finished_at.map_or_else(|| when(run.asked_at), when);
+    let why = run.error.as_deref().unwrap_or("No reason was given.");
+    match run.outcome.as_deref() {
+        Some("done") => format!("It was upgraded from {from} to {to}, {at}."),
+        Some("stopped") => {
+            format!("The upgrade to {to} stopped, {at}, and nothing was changed. {why}")
+        }
+        Some("undone") => {
+            format!("{to} did not start, so the server went back to {from}, {at}. {why}")
+        }
+        Some(_) => {
+            format!("The upgrade to {to} failed, {at}, and {from} did not start again. {why}")
+        }
+        None => format!(
+            "It is being upgraded from {from} to {to}: {}.",
+            match run.step.as_deref() {
+                Some("backup") => "taking a backup",
+                Some("fetch") => "fetching the new version",
+                Some("start") => "starting the new version",
+                Some("back") => "going back",
+                _ => "waiting to begin",
+            }
+        ),
+    }
 }
 
 /// A size in words, as 1.4 GB.

@@ -119,6 +119,29 @@ services:
       - clamav-data:/var/lib/clamav
     logging: *logging
 
+  # Upgrades the server when an Owner asks for it in Admin (decision 0200). It holds Docker's
+  # socket, which is control of this machine, so it is a service of its own, listens on nothing,
+  # and runs only on an install that turns it on, with the `upgrades` profile:
+  # `docker compose run --rm setup init-upgrades`. It takes a version from the database and
+  # nothing else, and installs only a newer release that the signed feed names.
+  upgrades:
+    profiles: [upgrades]
+    image: ${SCRIBANT_IMAGE:-ghcr.io/aaronvegh/scribant-server:latest}
+    command: ["upgrade-helper"]
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    # It reads the install, whose settings belong to other users.
+    cap_drop: [ALL]
+    cap_add: [DAC_OVERRIDE]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - .:/install:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    logging: *logging
+
   # Runs only when asked: `docker compose run --rm setup init …`.
   setup:
     profiles: [setup]

@@ -80,6 +80,8 @@ pub(crate) struct Conn {
     pub(crate) shared: Arc<Shared>,
     /// The org the connection was opened to, from its host name.
     pub(crate) org: OrgId,
+    /// The host name it was opened to.
+    pub(crate) host: String,
     /// The TLS exporter value, when TLS ends at this server (spec 5.3).
     pub(crate) exporter: Option<[u8; scribant_proto::signin::EXPORTER_LEN]>,
     calls: Arc<Semaphore>,
@@ -178,17 +180,17 @@ pub(crate) enum Bootstrap {
 /// does. Must run on a `LocalSet`.
 pub(crate) fn serve(
     shared: Arc<Shared>,
-    org: OrgId,
+    (org, host): (OrgId, String),
     exporter: Option<[u8; scribant_proto::signin::EXPORTER_LEN]>,
     incoming: impl Stream<Item = Vec<u8>> + 'static,
 ) -> (OutgoingFrames, impl Future<Output = ()>) {
-    serve_with(shared, org, exporter, incoming, Bootstrap::Gate)
+    serve_with(shared, (org, host), exporter, incoming, Bootstrap::Gate)
 }
 
 /// [`serve`], starting with `bootstrap`.
 pub(crate) fn serve_with(
     shared: Arc<Shared>,
-    org: OrgId,
+    (org, host): (OrgId, String),
     exporter: Option<[u8; scribant_proto::signin::EXPORTER_LEN]>,
     incoming: impl Stream<Item = Vec<u8>> + 'static,
     bootstrap: Bootstrap,
@@ -198,6 +200,7 @@ pub(crate) fn serve_with(
     let conn = std::rc::Rc::new(Conn {
         shared,
         org,
+        host,
         exporter,
         calls,
         closed: watch::channel(false).0,

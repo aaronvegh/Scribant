@@ -115,6 +115,7 @@ pub(crate) fn directory(r: directory::Reader<'_>) -> Result<DirectoryView> {
             0 => None,
             at => Some(convert::from_micros(at).map(rfc3339).map_err(protocol)?),
         },
+        address: Some(text(r.get_address()?)?).filter(|address| !address.is_empty()),
     })
 }
 

@@ -399,7 +399,7 @@ impl ReleasesConfig {
 }
 
 /// Our push relay, which every server uses unless told otherwise (spec 5.10, decision 0143).
-pub const OUR_PUSH_RELAY: &str = "https://push.coldline.anilineapplications.com:8443";
+pub const OUR_PUSH_RELAY: &str = "https://push.scribant.app";
 
 /// How the server sends pushes to phones (decision 0144).
 #[derive(Clone, Debug, Deserialize, PartialEq, Eq)]

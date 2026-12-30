@@ -370,11 +370,14 @@ interface Admin {
   # Turns mobile push on or off for the org (spec 10.2, decision 0144). Off, no push is sent
   # for anyone in it; notifications still sync and alert in the apps.
 
-  serverVersion @21 () -> (version :Text, waiting :Release, hasWaiting :Bool, readAt :Int64);
+  serverVersion @21 () -> (version :Text, waiting :Release, hasWaiting :Bool, readAt :Int64,
+    canUpgrade :Bool, hasUpgrade :Bool, upgrade :UpgradeRun);
   # The server's version, and the newest release after it that its signed feed names, if the
   # feed has been read and has one (spec 6.9, decision 0189). `readAt` is when the feed was
   # last read, or 0 if it has not been: an instance may not read it at all. For Owners and
-  # Admins. The upgrade itself is run on the server's machine, never from an app.
+  # Admins. `canUpgrade` says that the helper that upgrades the server runs, so that an Owner
+  # may ask for it with `upgradeServer`; `upgrade` is the newest one asked for, if there is one
+  # (decision 0200).
 
   backups @22 () -> (status :BackupStatus);
   # The instance's own backups (spec 6.9, decision 0190): when they are taken, where they go,
@@ -468,6 +471,11 @@ interface Admin {
   # takes up the mail they had claimed in role mailboxes where the successor reads them. With
   # `handOver`, the successor also reads their personal mailbox and views their My files.
   # `successor` is empty for none. Audited. Safe to do again.
+
+  upgradeServer @43 (version :Text) -> ();
+  # Asks the helper to upgrade the server to `version`, the one the asker read about (spec 6.9,
+  # decision 0200). For Owners, while the helper runs and no upgrade is under way. Audited.
+  # `serverVersion` says how it goes, and how it ended.
 }
 
 struct EmergencyRequest {
@@ -619,6 +627,20 @@ struct BackupStatus {
   lastGood      @11 :BackupRun;
   hasLast       @12 :Bool;
   last          @13 :BackupRun;
+}
+
+struct UpgradeRun {
+  askedBy    @0 :Data;         # empty if someone of another org on this server
+  askedAt    @1 :Int64;
+  from       @2 :Text;         # the version that ran
+  version    @3 :Text;         # the version asked for
+  startedAt  @4 :Int64;        # 0 until the helper begins
+  step       @5 :Text;         # backup, fetch, start or back; empty until it begins
+  backupAt   @6 :Int64;        # when the backup taken first was made; 0 if none was
+  awayFrom   @7 :Int64;        # from when the server was away; 0 if it was not
+  finishedAt @8 :Int64;        # 0 while it is under way
+  outcome    @9 :Text;         # done, stopped, undone or stuck; empty while it is under way
+  error      @10 :Text;        # why it failed; empty if it did not
 }
 
 struct Release {
@@ -818,6 +840,8 @@ struct Directory {
                                # holds of the org (spec 5.11); 0 is never
   endsAt      @10 :Int64;      # when this server ends, and every device wipes what it holds of
                                # the org: a demo (decision 0198); 0 is never
+  address     @11 :Text;       # the org's main host name, with no port: a device that uses
+                               # another moves to it (decision 0199); empty says nothing
 
   struct Person {
     id     @0 :Data;

@@ -139,7 +139,7 @@ impl gate::Server for GateImpl {
             return Err(self.refuse("bad signature"));
         }
         // Checks again that the device and user are active, and audits the sign-in.
-        let signed_in = match store.signed_in(org, device).await {
+        let signed_in = match store.signed_in(org, device, &self.conn.host).await {
             Ok(signed_in) => signed_in,
             Err(StoreError::DeviceRefused) => {
                 return Err(self.refuse("revoked during sign-in"));

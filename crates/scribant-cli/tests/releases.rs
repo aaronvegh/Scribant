@@ -140,6 +140,24 @@ async fn the_server_tells_its_admins_of_a_release_its_signed_feed_names() {
     assert_eq!(json["waiting"]["apps"], "99.0.0");
     assert!(json["read_at"].is_string());
 
+    // Without the helper there is nobody to upgrade the server; with it, an Owner asks for
+    // what waits, and for nothing else (decision 0200).
+    assert_eq!(json["can_upgrade"], false);
+    let refused = admin(&ada, &["upgrade", "--to", "99.1.0"]).refused();
+    assert!(refused.contains("not turned on"), "{refused}");
+    w.store.upgrade_helper_looks().await.unwrap();
+    let refused = admin(&ada, &["upgrade", "--to", "99.0.0"]).refused();
+    assert!(refused.contains("not waiting"), "{refused}");
+    admin(&ada, &["upgrade", "--to", "99.1.0"]).ok();
+    let json = admin(&ada, &["--json", "version"]).json();
+    assert_eq!(json["can_upgrade"], true);
+    assert_eq!(json["upgrade"]["version"], "99.1.0");
+    assert_eq!(json["upgrade"]["from"], env!("CARGO_PKG_VERSION"));
+    assert!(json["upgrade"]["asked_by"].is_string());
+    assert!(json["upgrade"]["outcome"].is_null());
+    let said = admin(&ada, &["version"]).ok();
+    assert!(said.contains("waiting to begin"), "{said}");
+
     // Someone who is no Owner or Admin is not told the server's version.
     let invited = admin(&ada, &["--json", "invite", "Ben"]).json();
     let ben = w.enrol("ben", invited["code"].as_str().unwrap());

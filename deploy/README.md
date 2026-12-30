@@ -14,13 +14,14 @@ docker run --rm -it -v "$PWD:/install" -v /var/run/docker.sock:/var/run/docker.s
     ghcr.io/aaronvegh/scribant-server:latest install
 ```
 
-It asks five questions:
+It asks six questions:
 
 1. **The server's address,** such as `scribant.example.org`. It must have a DNS record that points at the machine.
 2. **Its certificate:** from Let's Encrypt with Scribant on port 443 (the simplest), from Let's Encrypt with another web server holding port 80 (see "Behind another web server"), or your own. For your own, put `cert.pem` and `key.pem` in the directory first.
 3. **Where files are kept:** in a Docker volume on the machine, or in an S3 bucket of your own, which must exist.
 4. **Your org's name, and yours.** You become its first Owner.
-5. **The master key's passphrase.** The installer makes it and shows it once. **Store it in a password manager, apart from your backups.** No backup can be restored without it, and nobody, including us, can recover it.
+5. **Upgrades:** with `./upgrade` on this machine only, or from Admin too (see "Upgrade from Admin").
+6. **The master key's passphrase.** The installer makes it and shows it once. **Store it in a password manager, apart from your backups.** No backup can be restored without it, and nobody, including us, can recover it.
 
 Then it writes the settings, starts the server, and creates the org. It ends with the first Owner's code, as a QR code and a link:
 
@@ -117,6 +118,41 @@ http://scribant.example.org {
 
 Clients then use the org address `scribant.example.org:8443`.
 
+## Move to a new address
+
+An org can move to a new address, and its people's devices follow by themselves (decision 0199). The port stays the same. In this example, `old.example.org` becomes `new.example.org`.
+
+1. In DNS, point the new name at the server, beside the old one. If another web server forwards Let's Encrypt's challenge, have it forward the new name's too.
+2. Add the new name to the server's certificate, and keep the old one. With Let's Encrypt, that is `domains` under `[tls]` in `config/server.toml`:
+
+   ```toml
+   domains = ["new.example.org", "old.example.org"]
+   ```
+
+   With your own certificate, replace `config/tls/cert.pem` and its key with ones that name both.
+3. `docker compose restart scribant`. Then `curl https://new.example.org/healthz`, with the port if it is not 443, answers `ok`. Do not go on until it does. The old address works throughout.
+4. Move the org:
+
+   ```sh
+   docker compose run --rm scribant address move --host old.example.org --to new.example.org
+   ```
+
+   Connected devices move within seconds, and others when they next connect. An app or a CLI from before this version stays at the old address until it is updated.
+5. If the server receives mail, point each mail domain's MX record at the new name, and name it in the SPF record in place of the old one. `scribant admin domain check` accepts both names while both answer. If `config/server.toml` names the old address as `hostname`, under `[smtp]` or `[mail]`, change it there. Change the address in Mailgun's webhooks too, if you use them.
+6. See who still uses the old address:
+
+   ```sh
+   docker compose run --rm scribant address list --host new.example.org
+   ```
+
+   When no device does, remove it. The server refuses while one does, as that device would have to be enrolled again.
+
+   ```sh
+   docker compose run --rm scribant address remove --host old.example.org
+   ```
+
+   Then take the old name out of `domains`, and restart as in step 3.
+
 ## Mail with the outside world
 
 Scribant receives mail from the internet on port 25 and sends mail out, through a relay or directly (spec 6.8). `scribant init-mail` turns it on, in a new install or one that has run for a while. An install from before mail first copies the release's `compose.yaml` over its own, which brings the `clamav` service; `init-mail` refuses until it has.
@@ -154,7 +190,7 @@ It adds `[mail.relay.mailgun]` to `config/server.toml`, keeps the key in `secret
 
 ## Push to phones
 
-Every server sends pushes to its people's iPhones and iPads through our push relay, at `https://push.coldline.anilineapplications.com:8443`, with no setting needed (spec 5.10, decision 0144). A push names a phone's token, the phone's device id and a notification's id, never content. The phone's app fetches the notification from this server itself. The server makes a key of its own for the relay the first time it sends a push, sealed with the master key, and registers it.
+Every server sends pushes to its people's iPhones and iPads through our push relay, at `https://push.scribant.app`, with no setting needed (spec 5.10, decision 0144). A push names a phone's token, the phone's device id and a notification's id, never content. The phone's app fetches the notification from this server itself. The server makes a key of its own for the relay the first time it sends a push, sealed with the master key, and registers it.
 
 - **An org** turns mobile push off, or on again, from an Owner's or Admin's device: `scribant admin policy mobile-push off`. Notifications still arrive in the apps.
 - **An instance** that should send none at all says so at the end of `config/server.toml`:
@@ -168,26 +204,31 @@ Every server sends pushes to its people's iPhones and iPads through our push rel
 
 ## The push relay (our instance only)
 
-Apple sends pushes only for the app's publisher, so every Scribant server sends its pushes through one relay, which we run (spec 5.10, decision 0143). It is given a device's token and two ids, never content. It runs on our instance beside the server, in a container of its own from the same image, and the server is its front: requests for the relay's host name go to it, with the server's own TLS. Only our instance runs it.
+Apple sends pushes only for the app's publisher, so every Scribant server sends its pushes through one relay, which we run (spec 5.10, decision 0143). It is given a device's token and two ids, never content. It runs on our instance beside the server, in a container of its own from the same image. The machine's web server holds the TLS for the relay's name, and passes its requests on. Only our instance runs it.
 
-1. In DNS, point the relay's name, such as `push.coldline.anilineapplications.com`, at the instance, as the org's address is.
-2. Add the name to the server's certificate: in `config/server.toml`, add it to `[tls] domains`.
-   Where Let's Encrypt's HTTP challenge comes through another web server on port 80, as on our instance (decision 0041), have it pass on the relay's name too.
-3. Tell the server where the relay is, at the end of `config/server.toml`. `[push_front]` passes what is sent to the relay's name on to it; `[push]` has this server send its own pushes to it directly, on the install's network:
+1. In DNS, point `push.scribant.app` at the machine.
+2. Have this server send its own pushes to the relay directly, on the install's network, at the end of `config/server.toml`:
 
    ```toml
-   [push_front]
-   host = "push.coldline.anilineapplications.com"
-   relay = "http://push:8080"
-
    [push]
    relay = "http://push:8080"
    ```
 
-4. Put Apple's push key, the `.p8` file from Apple's developer site, at `secrets/apns_key.p8`, readable by the server's user only: `sudo chown 10001:10001 secrets/apns_key.p8 && sudo chmod 0400 secrets/apns_key.p8`.
-5. Copy `push/relay.toml` from this directory to `config/push/relay.toml`, and fill in the key's id and the team's.
-6. Copy `compose.push.yaml` here, and add it to `COMPOSE_FILE` in `.env`, after the others, such as `COMPOSE_FILE=compose.yaml:compose.override.yaml:compose.push.yaml`.
-7. `docker compose up -d`. `curl -s -o /dev/null -w '%{http_code}\n' -X POST https://push.coldline.anilineapplications.com:8443/v1/push` then answers `400`: the relay is there, and the request was not signed. The port is the server's own, 8443 on our instance.
+3. Put Apple's push key, the `.p8` file from Apple's developer site, at `secrets/apns_key.p8`, readable by the server's user only: `sudo chown 10001:10001 secrets/apns_key.p8 && sudo chmod 0400 secrets/apns_key.p8`.
+4. Copy `push/relay.toml` from this directory to `config/push/relay.toml`, and fill in the key's id and the team's.
+5. Copy `compose.push.yaml` here, and add it to `COMPOSE_FILE` in `.env`, after the others, such as `COMPOSE_FILE=compose.yaml:compose.override.yaml:compose.push.yaml`.
+6. `docker compose up -d`. `curl -s -o /dev/null -w '%{http_code}\n' -X POST http://127.0.0.1:8094/v1/push` then answers `400`: the relay is there, and the request was not signed.
+7. Have the web server pass the relay's name on. With Caddy:
+
+   ```
+   push.scribant.app {
+           reverse_proxy 127.0.0.1:8094
+   }
+   ```
+
+   After Caddy reads its settings again, `curl -s -o /dev/null -w '%{http_code}\n' -X POST https://push.scribant.app/v1/push` answers `400` from anywhere.
+
+The relay's first name was `push.coldline.anilineapplications.com:8443`, and servers up to 0.6.1 send to it. Our instance's own server still passes that name on, with `[push_front]` in `config/server.toml` and the name in `[tls] domains`, until those servers are upgraded.
 
 ## The website's help form (our instance only)
 
@@ -240,7 +281,7 @@ It reads our feed of releases, which is signed with the key that signs the image
 
 The server stops for a moment as the new version starts. It applies new migrations as it starts.
 
-**If the new version does not start,** the upgrade says so and prints the commands that go back to the version before. It also names the backup it took: a release may add to the database, and if the earlier version then refuses the database, that backup is restored into a new install (see "Restore").
+**If the new version does not start,** the upgrade goes back: it puts `.env` and `compose.yaml` as they were, and starts the version before. A release only adds to the database, so the version before can use it. What the new version said is in `upgrade.log`. If neither version starts, the upgrade says how to go on, and names the backup it took. Versions up to 0.6.1 do not go back by themselves: they print the commands that do.
 
 `./upgrade --yes` does not ask. On a machine that cannot reach the feed, download `releases.json` and `releases.json.sig` into the directory from one that can, and run `./upgrade --feed releases.json`.
 
@@ -259,6 +300,24 @@ enabled = false
 ```
 
 `[releases] feed` names another feed, and `key_file` another public key to check it with, for a build of your own.
+
+### Upgrade from Admin
+
+An Owner can upgrade the server in the app: in **Admin**, on the **Health** page, when a release waits (decision 0200). It is off unless you turn it on, here:
+
+```sh
+docker compose run --rm setup init-upgrades
+docker compose up -d
+```
+
+This adds `upgrades` to `COMPOSE_PROFILES` in `.env`, and starts the helper, the `upgrades` service. The helper holds Docker's socket, which is control of the machine. That is why it is not part of the server, listens on nothing, and is yours to choose. The server gives it a version number and nothing else. The helper reads the signed feed itself, and installs only a newer release that the feed names. It runs the same upgrade as `./upgrade`, in a container of its own, and Admin shows how it goes.
+
+To turn it off:
+
+```sh
+docker compose run --rm setup init-upgrades --off
+docker compose --profile upgrades rm --stop --force upgrades
+```
 
 ### By hand
 
@@ -583,6 +642,7 @@ If backups are also pulled by another machine, set that up again from `backup/` 
 | --- | --- |
 | `scribant` | The server, on port 8443 in the container. It runs as an unprivileged user. |
 | `backups` | Takes the install's backups as they are set, checks each and removes old ones (decision 0190). It alone holds PostgreSQL's administrator's password, reads the server's data without writing to it, and listens on nothing. Missing from an older `compose.yaml`, no backup is taken, and `scribant admin backups` says so. |
+| `upgrades` | Only if you turn it on: upgrades the server when an Owner asks in Admin (decision 0200). It holds Docker's socket and listens on nothing. |
 | `postgres` | PostgreSQL 18. The server connects as an ordinary role, which cannot bypass row-level security. |
 | `converter` | Makes previews of PDFs, Office files and videos (decision 0110). It has no network, a read-only filesystem and almost no privileges, and refuses to start with a network. It holds nothing of the server's, which sends it one file at a time over a socket on a shared volume. Stopped, or missing from an older `compose.yaml`, files other than images simply have no preview. |
 | `setup` | Runs only for `init`. |

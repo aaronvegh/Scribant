@@ -6,7 +6,7 @@
 # <release dir> holds the notarized Scribant-<version>.zip (what Sparkle installs) and
 # Scribant-<version>.dmg (for a first install), and release.json, which describes them as
 # scripts/release/appcast.mjs reads it. The account UPDATES_SSH_TARGET (user@host) logs in to
-# the folder https://updates.anilineapplications.com/coldline/ serves; UPDATES_SSH_KEY_PATH is
+# the folder https://updates.scribant.app/ serves; UPDATES_SSH_KEY_PATH is
 # its private key, and UPDATES_SSH_KNOWN_HOSTS_PATH the host's key.
 #
 # The order keeps the appcast true at every moment: the files go up first, then the list and
@@ -20,7 +20,7 @@ if [ $# -ne 1 ]; then
   exit 2
 fi
 dir=$1
-base=https://updates.anilineapplications.com/coldline/
+base=https://updates.scribant.app/
 : "${UPDATES_SSH_TARGET:?user@host of the updates account}"
 : "${UPDATES_SSH_KEY_PATH:?its private key}"
 : "${UPDATES_SSH_KNOWN_HOSTS_PATH:?the host's key}"

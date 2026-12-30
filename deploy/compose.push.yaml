@@ -2,15 +2,18 @@
 # its pushes through it, and it sends them on through Apple. Add this file to `COMPOSE_FILE` in
 # `.env`; README.md says how to set it up.
 #
-# It runs from the server's image, on the install's private network, where the server reaches
-# it at http://push:8080 and passes it what is sent to its host name ([push_front] in
-# server.toml). Its port is not published. Apple's push key is given to it alone.
+# It runs from the server's image. The host's web server, which holds the TLS, passes what is
+# sent to push.scribant.app on to it at 127.0.0.1:8094; this install's own server reaches it at
+# http://push:8080, on the private network. Apple's push key is given to it alone.
 
 services:
   push:
     image: ${SCRIBANT_IMAGE:-ghcr.io/aaronvegh/scribant-server:latest}
     restart: unless-stopped
     command: ["push-relay"]
+    ports:
+      # The host's web server only: nothing outside this machine reaches it directly.
+      - "127.0.0.1:8094:8080"
     volumes:
       - push-data:/var/lib/scribant-push
       - ./config/push:/etc/scribant-push:ro

@@ -628,13 +628,14 @@ proptest! {
 
 /// Spec 4.11 and 10.1, as a table: which org roles may do each org action. Nobody else may,
 /// and a disabled user may do none.
-const ORG_TABLE: [(OrgAction, &[OrgRole]); 11] = [
+const ORG_TABLE: [(OrgAction, &[OrgRole]); 12] = [
     (OrgAction::RegisterTypes, &[OrgRole::Owner, OrgRole::Admin]),
     (OrgAction::ManagePeople, &[OrgRole::Owner, OrgRole::Admin]),
     (OrgAction::ManageGroups, &[OrgRole::Owner, OrgRole::Admin]),
     (OrgAction::ManageRoles, &[OrgRole::Owner, OrgRole::Admin]),
     (OrgAction::ManagePolicies, &[OrgRole::Owner, OrgRole::Admin]),
     (OrgAction::AssignOrgRoles, &[OrgRole::Owner]),
+    (OrgAction::UpgradeServer, &[OrgRole::Owner]),
     (OrgAction::ManageJobs, &[OrgRole::Owner, OrgRole::Admin]),
     (OrgAction::ManageMail, &[OrgRole::Owner, OrgRole::Admin]),
     (OrgAction::ManageSpaces, &[OrgRole::Owner, OrgRole::Admin]),

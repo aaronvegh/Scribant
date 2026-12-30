@@ -288,15 +288,16 @@ async fn wait(config: &Config, first: &FirstOrg, acme: bool) -> Result<(), Strin
 /// Waits for the server to be listening, as after an upgrade has started a new version.
 ///
 /// # Errors
-/// Why it is not, if it is not in two minutes.
+/// Why it is not, if it is not in five minutes: a new version may first change a large
+/// database.
 pub(crate) async fn listening(config: &Config) -> Result<(), String> {
     let server = server_address(config.listen.port()).await;
-    let deadline = tokio::time::Instant::now() + Duration::from_mins(2);
+    let deadline = tokio::time::Instant::now() + Duration::from_mins(5);
     loop {
         match tokio::net::TcpStream::connect(server).await {
             Ok(_) => return Ok(()),
             Err(e) if tokio::time::Instant::now() >= deadline => {
-                return Err(format!("nothing listens at {server}: {e}"));
+                return Err(format!("nothing listened at {server} for 5 minutes: {e}"));
             }
             Err(_) => tokio::time::sleep(Duration::from_secs(2)).await,
         }

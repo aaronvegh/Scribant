@@ -603,6 +603,80 @@ private final class FakeCore: AdminAsking {
         #expect(AdminWords.about(.server, version: "0.4.0") == "Version 0.4.0.")
     }
 
+    /// The Server Version card (decision 0200): what it is about, for each thing the server says.
+    @Test func theServersCardFollowsAnUpgrade() throws {
+        func said(_ outcome: String?, step: String = "start", runs: String = "0.6.1", waits: String? = "0.7.0", can: Bool = true) throws -> AdminServerVersion {
+            let waiting = waits.map { #"{"version": "\#($0)", "published": "2026-12-30", "summary": "", "changes": [], "notes": null, "apps": null}"# } ?? "null"
+            let ended = outcome.map { #""finishedAt": "2026-12-30T19:18:00Z", "outcome": "\#($0)", "error": "It failed.""# } ?? #""finishedAt": null, "outcome": null, "error": null"#
+            return try decode(AdminServerVersion.self, """
+            {"version": "\(runs)", "readAt": null, "waiting": \(waiting), "canUpgrade": \(can),
+             "upgrade": {"askedBy": "u-ada", "askedAt": "2026-12-30T19:10:00Z", "from": "0.6.1", "version": "0.7.0", "startedAt": "2026-12-30T19:10:02Z",
+                         "step": "\(step)", "backupAt": "2026-12-30T19:11:00Z", "awayFrom": "2026-12-30T19:12:00Z", \(ended)}}
+            """)
+        }
+        let running = try said(nil, step: "fetch")
+        let upgrade = try #require(running.upgrade)
+        #expect(AdminRules.upgradeStage(running) == .running(upgrade))
+        #expect(AdminRules.steps(of: upgrade, away: false).map(\.state) == [.done, .now, .next])
+        // The server is away only once the new version starts.
+        #expect(AdminRules.steps(of: upgrade, away: true).map(\.state) == [.done, .done, .now])
+        let back = try #require(try said(nil, step: "back").upgrade)
+        #expect(AdminRules.steps(of: back, away: true).map(\.state) == [.done, .done, .done, .now])
+
+        let undone = try said("undone")
+        let failed = try #require(undone.upgrade)
+        #expect(AdminRules.upgradeStage(undone) == .failed(failed) && AdminRules.upgradeFailed(undone))
+        #expect(AdminWords.upgrade(AdminRules.upgradeStage(undone), undone) == "0.7.0 did not start, so this server went back to 0.6.1.")
+        // Just started again, it has not read its feed; and a later release is what waits then.
+        let restarted = try said("stopped", waits: nil)
+        let later = try said("stopped", waits: "0.7.1")
+        let without = try said("stopped", waits: "0.7.1", can: false)
+        #expect(AdminRules.upgradeFailed(restarted) && AdminRules.upgradeStage(later) == .ready && AdminRules.upgradeStage(without) == .command)
+
+        let done = try said("done", runs: "0.7.0", waits: nil)
+        let worked = try #require(done.upgrade)
+        #expect(AdminRules.upgradeStage(done) == .done(worked))
+        #expect(AdminWords.began(upgrade, who: "Ada").hasPrefix("Started by Ada") && AdminWords.began(upgrade, who: nil).hasPrefix("Started "))
+        #expect(AdminWords.facts(of: upgrade, who: "Ada").map(\.name) == ["Upgraded", "By", "From", "Backup"])
+        // Upgraded again since, at the machine.
+        let since = try said("done", runs: "0.8.0", waits: nil)
+        #expect(AdminRules.upgradeStage(since) == .current)
+
+        // Of a server from before the helper, nothing is said of upgrading from here.
+        let old = try decode(AdminServerVersion.self, version)
+        #expect(AdminRules.upgradeStage(old) == .command)
+        var read = AdminRules.Read()
+        read.version = undone
+        #expect(AdminRules.health(read) == AdminCount(count: 1, urgent: true))
+    }
+
+    /// An Owner asks for the upgrade, and the card follows it through the server's being away.
+    @Test func anUpgradeIsAskedForAndFollowed() async throws {
+        func answer(_ version: String, _ step: String, _ outcome: String) -> String {
+            """
+            {"version": "\(version)", "readAt": null, "waiting": null, "canUpgrade": true,
+             "upgrade": {"askedBy": "u-ada", "askedAt": "2026-12-30T19:10:00Z", "from": "0.4.0", "version": "0.4.1", "startedAt": "2026-12-30T19:10:02Z",
+                         "step": "\(step)", "backupAt": null, "awayFrom": null, "finishedAt": \(outcome == "null" ? "null" : "\"2026-12-30T19:13:00Z\""), "outcome": \(outcome), "error": null}}
+            """
+        }
+        let (model, core) = try await started()
+        await model.show(.health)
+        core.answers["adminVersion"] = answer("0.4.0", "fetch", "null")
+        core.forget()
+        await model.upgrade(to: "0.4.1")
+        #expect(core.ops == ["adminUpgrade", "adminVersion"] && core.parameters(of: "adminUpgrade") == ["version": "0.4.1"])
+        #expect(model.upgrading?.version == "0.4.1" && model.status(of: .version)?.text == "Upgrading" && model.standing(of: .version) == .look)
+        // The server is away: nothing is told of but that.
+        core.failures["adminVersion"] = Core.Failure(kind: .unreachable, message: "offline")
+        let following = Task { await model.followUpgrade() }
+        for _ in 0..<100 where !model.serverAway { try await Task.sleep(for: .milliseconds(100)) }
+        #expect(model.serverAway && model.failure == nil && model.upgrading != nil)
+        core.failures = [:]
+        core.answers["adminVersion"] = answer("0.4.1", "start", "\"done\"")
+        await following.value
+        #expect(!model.serverAway && model.upgrading == nil && model.version?.version == "0.4.1" && model.standing(of: .version) == .good)
+    }
+
     // MARK: The model
 
     @Test func anOwnerSeesEveryAreaAndThePeopleFirst() async throws {

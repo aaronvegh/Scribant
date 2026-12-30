@@ -8,7 +8,7 @@
 	<!-- One appcast for every channel; each item names its channel, and the app chooses
 	     which it allows. -->
 	<key>SUFeedURL</key>
-	<string>https://updates.anilineapplications.com/coldline/appcast.xml</string>
+	<string>https://updates.scribant.app/appcast.xml</string>
 	<!-- The release key's public half. The appcast and every archive must be signed with it. -->
 	<key>SUPublicEDKey</key>
 	<string>k6D5JE1r2xoU9z8PvhG0myBE1XNxfbypHDjIBrhGvLY=</string>

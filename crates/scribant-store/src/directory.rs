@@ -38,6 +38,9 @@ pub struct Directory {
     /// After how many days without connecting a device deletes what it holds of the org
     /// (spec 5.11, 10.2): none is never. Every device is told, as it acts on it offline.
     pub wipe_days: Option<u32>,
+    /// The org's main address (spec 5.2, decision 0199), without a port: a device that uses
+    /// another moves to it. Empty for someone who may no longer sign in.
+    pub address: String,
 }
 
 /// A user, as the directory shows them.
@@ -107,6 +110,7 @@ impl Reader {
             navigation: Vec::new(),
             home: None,
             wipe_days: None,
+            address: String::new(),
         };
         if !self.active() {
             return Ok(directory);
@@ -131,6 +135,11 @@ impl Reader {
             .fetch_one(&mut *self.tx)
             .await?;
         directory.wipe_days = wipe_days.and_then(|days| u32::try_from(days).ok());
+        directory.address =
+            sqlx::query_scalar("SELECT host FROM org_hosts WHERE org_id = $1 AND main")
+                .bind(org.as_uuid())
+                .fetch_one(&mut *self.tx)
+                .await?;
         Ok(directory)
     }
 

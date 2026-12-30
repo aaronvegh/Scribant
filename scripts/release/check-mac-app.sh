@@ -33,7 +33,7 @@ is CFBundleShortVersionString "$2"
 is CFBundleVersion "$3"
 is LSMinimumSystemVersion 26.0
 # The updater: its feed, the release key, and nothing installed that the key did not sign.
-is SUFeedURL https://updates.anilineapplications.com/coldline/appcast.xml
+is SUFeedURL https://updates.scribant.app/appcast.xml
 [ "$(value SUPublicEDKey | wc -c)" -eq 45 ] || fail "it carries no release key"
 is SURequireSignedFeed true
 is SUVerifyUpdateBeforeExtraction true

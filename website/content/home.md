@@ -62,7 +62,7 @@ The networking, storage and encryption are written once, in Rust, and aren't tie
 
 ### Install the server
 
-Run this on your machine and answer five questions. It takes about fifteen minutes.
+Run this on your machine and answer six questions. It takes about fifteen minutes.
 
 ### Get the apps
 
