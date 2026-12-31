@@ -1264,6 +1264,8 @@ struct RealServerTests {
         let me = try #require(admin.people?.first { $0.id == account.user })
         #expect(await admin.addAddress(" Sam ", at: domain.name, to: .person(me)))
         #expect(admin.addresses(of: me).map(\.address) == ["sam@mail.example.test"] && admin.addresses.count == 2)
+        // With one address, or none on a verified domain, there is nothing to choose to send from.
+        #expect(AdminRules.sending(admin.addresses(of: me)).isEmpty)
         for address in admin.addresses { await admin.remove(address) }
         #expect(admin.addresses.isEmpty && admin.failure == nil)
 

@@ -228,7 +228,7 @@ Apple sends pushes only for the app's publisher, so every Scribant server sends 
 
    After Caddy reads its settings again, `curl -s -o /dev/null -w '%{http_code}\n' -X POST https://push.scribant.app/v1/push` answers `400` from anywhere.
 
-The relay's first name was `push.coldline.anilineapplications.com:8443`, and servers up to 0.6.1 send to it. Our instance's own server still passes that name on, with `[push_front]` in `config/server.toml` and the name in `[tls] domains`, until those servers are upgraded.
+The relay's first name was `push.coldline.anilineapplications.com:8443`, and servers up to 0.6.1 send to it. That name is gone since 2026-12-30: such a server sends no pushes until it is upgraded.
 
 ## The website's help form (our instance only)
 

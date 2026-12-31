@@ -355,8 +355,8 @@ impl Store {
         Ok(marked)
     }
 
-    /// The address mail from `mailbox` goes out from, if it has one (decision 0099): its first
-    /// address on a verified domain. For a member, as the directory shows addresses to all.
+    /// The address mail from `mailbox` goes out from, if it has one (decision 0099): the one
+    /// chosen for it, or else its oldest on a verified domain. For a member, as the directory shows addresses to all.
     ///
     /// # Errors
     /// If the actor is not an active member, or the database fails.
@@ -368,7 +368,7 @@ impl Store {
     ) -> Result<Option<EmailAddress>> {
         let mut tx = self.begin(ctx.org()).await?;
         Self::require_member(&mut tx, ctx).await?;
-        let found = mailbox_address(&mut tx, mailbox).await;
+        let found = mailbox_address(&mut tx, mailbox, None).await;
         tx.commit().await?;
         Ok(found?.map(|named| named.address))
     }
@@ -450,17 +450,39 @@ struct ContactRow {
     undeliverable_until: Option<OffsetDateTime>,
 }
 
-/// A mailbox's first external address on a verified domain, and its name.
+/// The address `item` went out from, if it was sent outside and that is known.
+async fn sent_from(
+    tx: &mut Transaction<'_, Postgres>,
+    item: ObjectId,
+) -> Result<Option<EmailAddress>> {
+    let address: Option<String> =
+        sqlx::query_scalar("SELECT address FROM mail_sent_from WHERE item_id = $1")
+            .bind(item.as_uuid())
+            .fetch_optional(&mut **tx)
+            .await?;
+    address
+        .map(|a| EmailAddress::parse(&a))
+        .transpose()
+        .map_err(|e| StoreError::Corrupt(format!("the address an item went out from: {e}")))
+}
+
+/// The external address `mailbox` sends from, on a verified domain, and its name: `written`,
+/// while it is still the mailbox's; otherwise the one chosen for it, or else its oldest.
 async fn mailbox_address(
     tx: &mut Transaction<'_, Postgres>,
     mailbox: ObjectId,
+    written: Option<&EmailAddress>,
 ) -> Result<Option<Named>> {
-    let row = sqlx::query(
+    let row = sqlx::query(sqlx::AssertSqlSafe(format!(
         "SELECT a.local_part || '@' || d.name AS address FROM mail_addresses a \
          JOIN mail_domains d ON d.id = a.domain_id AND d.org_id = a.org_id \
-         WHERE a.mailbox_id = $1 AND d.verified_at IS NOT NULL ORDER BY a.created_at, a.local_part LIMIT 1",
-    )
+         WHERE a.mailbox_id = $1 AND d.verified_at IS NOT NULL \
+         ORDER BY (a.local_part = $2 AND d.name = $3) IS TRUE DESC, {} LIMIT 1",
+        crate::mail_domains::SENDS_FIRST
+    )))
     .bind(mailbox.as_uuid())
+    .bind(written.map(EmailAddress::local))
+    .bind(written.map(EmailAddress::domain))
     .fetch_optional(&mut **tx)
     .await?;
     let Some(row) = row else {
@@ -561,7 +583,7 @@ async fn shown(
                 name: contact.name.clone(),
             });
         } else if let Some(mailbox) = crate::mail::mailbox_of(tx, id).await?
-            && let Some(named) = mailbox_address(tx, mailbox).await?
+            && let Some(named) = mailbox_address(tx, mailbox, None).await?
         {
             out.push(named);
         }
@@ -632,7 +654,12 @@ async fn conversation(
             Err(StoreError::NotFound(_)) => break,
             Err(e) => return Err(e),
         };
-        references.push(known_id(&parent, domain));
+        // At the domain it went out from, which is how those it was sent to know it.
+        let sent = sent_from(tx, id).await?;
+        references.push(known_id(
+            &parent,
+            sent.as_ref().map_or(domain, EmailAddress::domain),
+        ));
         up = refs(&parent, "reply_to").first().copied();
     }
     let in_reply_to = references.first().cloned();
@@ -675,10 +702,16 @@ async fn outgoing(
     let Some(mailbox) = crate::mail::mailbox_of(tx, sender).await? else {
         return Ok(None);
     };
-    let Some(from) = mailbox_address(tx, mailbox).await? else {
+    let written = sent_from(tx, item).await?;
+    let Some(from) = mailbox_address(tx, mailbox, written.as_ref()).await? else {
         return Ok(None);
     };
-    let domain = from.address.domain().to_owned();
+    // Its `Message-ID` is the same at every attempt, whatever becomes of the address.
+    let domain = written
+        .as_ref()
+        .unwrap_or(&from.address)
+        .domain()
+        .to_owned();
 
     let to_named = shown(tx, &to, &contacts).await?;
     let cc_named = shown(tx, &cc, &contacts).await?;
@@ -775,11 +808,19 @@ impl Write {
                 object: Some(mailbox.id),
             });
         }
-        if mailbox_address(&mut self.tx, mailbox.id).await?.is_none() {
-            return Err(refused(
-                "mail to outside addresses needs a mailbox with an external address on a verified domain",
-            ));
-        }
+        let from = mailbox_address(&mut self.tx, mailbox.id, None)
+            .await?
+            .ok_or_else(|| {
+                refused(
+                    "mail to outside addresses needs a mailbox with an external address on a verified domain",
+                )
+            })?;
+        sqlx::query("INSERT INTO mail_sent_from (org_id, item_id, address) VALUES ($1, $2, $3)")
+            .bind(self.ctx.org().as_uuid())
+            .bind(item.id.as_uuid())
+            .bind(from.address.as_str())
+            .execute(&mut *self.tx)
+            .await?;
         jobs::enqueue(
             &mut self.tx,
             Some(self.ctx.org()),

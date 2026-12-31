@@ -67,8 +67,8 @@ private let domains = """
 """
 
 private let addresses = """
-[{"address": "ada@northwind.example", "mailbox": "mb1", "user": "u-ada", "roleAddress": null, "createdAt": "2026-10-02T10:00:00Z"},
- {"address": "support@northwind.example", "mailbox": "mb2", "user": null, "roleAddress": "support", "createdAt": "2026-10-02T10:00:00Z"}]
+[{"address": "ada@northwind.example", "mailbox": "mb1", "user": "u-ada", "roleAddress": null, "createdAt": "2026-10-02T10:00:00Z", "verified": true, "sends": true},
+ {"address": "support@northwind.example", "mailbox": "mb2", "user": null, "roleAddress": "support", "createdAt": "2026-10-02T10:00:00Z", "verified": true, "sends": true}]
 """
 
 private let audit = """
@@ -231,6 +231,16 @@ private final class FakeCore: AdminAsking {
         let given = try decode([AdminMailAddress].self, addresses)
         #expect(given[0].user == "u-ada" && given[1].roleAddress == "support")
         #expect(AdminRules.addresses(given, on: listed[0]).count == 2 && AdminRules.addresses(given, on: listed[1]).isEmpty)
+    }
+
+    /// Which address to send from is asked only where there is a choice of those that can.
+    @Test func theAddressToSendFromIsAChoiceOfTheVerifiedOnes() throws {
+        func address(_ name: String, verified: Bool, sends: Bool = false) -> AdminMailAddress {
+            AdminMailAddress(address: name, mailbox: "mb1", user: nil, roleAddress: "support", createdAt: .now, verified: verified, sends: sends)
+        }
+        let (support, help, soon) = (address("support@a.example", verified: true), address("help@a.example", verified: true, sends: true), address("help@b.example", verified: false))
+        #expect(AdminRules.sending([support]).isEmpty && AdminRules.sending([support, soon]).isEmpty)
+        #expect(AdminRules.sending([support, help, soon]) == [support, help])
     }
 
     @Test func theAuditLogItsChainAndEmergencyRequestsAreRead() throws {
@@ -1017,7 +1027,7 @@ private final class FakeCore: AdminAsking {
         let ada = try #require(model.people?.first)
         core.forget()
         core.answers["adminAddAddress"] = """
-        {"address": "ada.l@northwind.example", "mailbox": "mb1", "user": "u-ada", "roleAddress": null, "createdAt": "2026-12-25T10:00:00Z"}
+        {"address": "ada.l@northwind.example", "mailbox": "mb1", "user": "u-ada", "roleAddress": null, "createdAt": "2026-12-25T10:00:00Z", "verified": true, "sends": false}
         """
         #expect(await model.addAddress(" Ada.L ", at: "northwind.example", to: .person(ada)))
         #expect(core.ops == ["adminAddAddress", "adminAddresses"])
@@ -1028,6 +1038,11 @@ private final class FakeCore: AdminAsking {
         // What could not be an address is not asked for.
         core.forget()
         #expect(await model.addAddress("a b", at: "northwind.example", to: .person(ada)) == false && core.ops.isEmpty)
+        // The one mail goes out from is chosen by its address.
+        core.forget()
+        await model.send(from: "ada.l@northwind.example")
+        #expect(core.ops == ["adminSendFrom", "adminAddresses"] && core.parameters(of: "adminSendFrom") == ["address": "ada.l@northwind.example"])
+        core.forget()
         // One is taken away by its address.
         let given = try #require(model.addresses(of: ada).first)
         await model.remove(given)

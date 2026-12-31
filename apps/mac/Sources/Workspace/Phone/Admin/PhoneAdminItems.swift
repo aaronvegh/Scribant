@@ -106,8 +106,7 @@ private struct PhoneAdminPerson: View {
             if scope != .left {
                 PhoneAdminAddresses(
                     addresses: model.addresses(of: person),
-                    target: .person(person),
-                    about: "Mail from outside to these arrives in their own mailbox, and they send outside the org from them."
+                    target: .person(person)
                 )
                 Section {
                     ForEach(devices) { device in row(device) }
@@ -290,13 +289,16 @@ private struct PhoneAdminGroups: View {
 
 // MARK: Mail addresses and a shared mailbox
 
-/// The addresses of a mailbox on the org's domains: swiped away, and added to.
+/// The addresses of a mailbox on the org's domains: swiped away, and added to. Where there is
+/// a choice, the one its mail goes out from is chosen here too (spec 8.3).
 private struct PhoneAdminAddresses: View {
     @Environment(AdminModel.self) private var model
     let addresses: [AdminMailAddress]
     let target: AdminAddressTarget
-    let about: LocalizedStringKey
     @State private var removing: AdminMailAddress?
+
+    /// The addresses to choose from to send, if there is a choice.
+    private var sending: [AdminMailAddress] { AdminRules.sending(addresses) }
 
     var body: some View {
         Section {
@@ -311,11 +313,21 @@ private struct PhoneAdminAddresses: View {
                 }
             }
             Button("Add Address…", systemImage: "plus") { model.sheet = .addAddress(target) }
+            if !sending.isEmpty {
+                Picker("Send from", selection: Binding(
+                    get: { sending.first(where: \.sends)?.address ?? "" },
+                    set: { address in Task { await model.send(from: address) } }
+                )) {
+                    ForEach(sending) { address in
+                        Text(verbatim: address.address).tag(address.address)
+                    }
+                }
+            }
         } header: {
             Text("Mail Addresses")
         } footer: {
             VStack(alignment: .leading, spacing: 4) {
-                Text(about)
+                Text(verbatim: AdminWords.aboutAddresses(of: target, choice: !sending.isEmpty))
                 if !addresses.isEmpty { Text("Swipe an address to remove it.") }
             }
         }
@@ -377,8 +389,7 @@ private struct PhoneAdminMailbox: View {
             }
             PhoneAdminAddresses(
                 addresses: model.addresses(of: mailbox),
-                target: .mailbox(mailbox),
-                about: "Mail from outside to these arrives here, and its people answer from them."
+                target: .mailbox(mailbox)
             )
             Section {
                 Toggle("Customers’ mail becomes tickets", isOn: Binding(get: { mailbox.tickets }, set: { on in

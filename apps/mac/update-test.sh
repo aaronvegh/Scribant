@@ -2,7 +2,8 @@
 # The native Mac app updates itself (spec 9.5, decisions 0050, 0180): builds the app twice as
 # it is published, an older build and a newer one, serves the newer from a signed appcast on
 # this Mac, opens the older in the background, waits for it to say the newer is ready, quits
-# it, and checks that Sparkle installed the newer in its place.
+# it, and checks that Sparkle installed the newer in its place. A third build, published while
+# the newer one waited, must then be found as soon as the newer one opens.
 #
 # The two builds are the published app in everything but what cannot be had here. They are
 # sandboxed, with Sparkle's installer reached as the published app reaches it. They are signed
@@ -22,13 +23,14 @@ work="$PWD/.update-test"
 identifier=dev.scribant.update-test
 older=(0.0.1 100)
 newer=(0.0.2 101)
+newest=(0.0.3 102)
 
 if pgrep -f "$work/run/" >/dev/null; then
   echo "an earlier run's app is still open: quit it first" >&2
   exit 1
 fi
 rm -rf "$work"
-mkdir -p "$work/feed" "$work/run" "$work/next"
+mkdir -p "$work/feed" "$work/run" "$work/next" "$work/last"
 
 # Each run starts as a first install does. Sparkle keeps when it last checked, and checks again
 # only hours later, so an earlier run's settings and downloads are cleared: the test identifier's
@@ -109,26 +111,37 @@ echo "Building the app twice: ${older[0]} and ${newer[0]}"
 app=$(make "${older[0]}" "${older[1]}" "$work/run")
 next=$(make "${newer[0]}" "${newer[1]}" "$work/next")
 
-# The newer build's archive and the appcast, signed as the release workflow signs them.
-zip="Scribant-${newer[0]}.zip"
-ditto -c -k --sequesterRsrc --keepParent "$next" "$work/feed/$zip"
-signature=$("$sparkle/bin/sign_update" --ed-key-file "$work/release.key" -p "$work/feed/$zip")
-(cd "$root" && node scripts/release/verify-signature.mjs "$work/feed/$zip" "$signature" "$work/Updates.plist") >/dev/null
-VERSION="${newer[0]}" BUILD="${newer[1]}" SIGNATURE="$signature" LENGTH=$(stat -f %z "$work/feed/$zip") node -e '
-  const e = process.env;
-  console.log(JSON.stringify({
-    channel: "stable", version: e.VERSION, build: e.BUILD, date: new Date().toISOString(),
-    minimumSystemVersion: "26.0",
-    archive: { file: `Scribant-${e.VERSION}.zip`, length: Number(e.LENGTH), signature: e.SIGNATURE },
-    dmg: `Scribant-${e.VERSION}.dmg`,
-  }));
-' > "$work/release.json"
-mkdir "$work/appcast"
-# The appcast is written for an HTTPS address, as every published one has; here it is this Mac's.
-(cd "$root" && node scripts/release/appcast.mjs "$work/appcast/none.json" "$work/release.json" https://updates.invalid/ "$work/appcast") >/dev/null
-sed "s#https://updates.invalid/#$base#g" "$work/appcast/appcast.xml" > "$work/feed/appcast.xml"
-"$sparkle/bin/sign_update" --ed-key-file "$work/release.key" "$work/feed/appcast.xml" >/dev/null
-"$sparkle/bin/sign_update" --verify --ed-key-file "$work/release.key" "$work/feed/appcast.xml"
+# The newest is the newer one under another version: only its version matters.
+last="$work/last/$(basename "$next")"
+ditto "$next" "$last"
+/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${newest[0]}" -c "Set :CFBundleVersion ${newest[1]}" "$last/Contents/Info.plist"
+codesign --force --sign - --entitlements "$work/Entitlements.plist" "$last" 2>>"$work/build-${newer[1]}.log"
+
+# publish VERSION BUILD APP: the build's archive and the appcast that offers it, signed as the
+# release workflow signs them.
+publish() {
+  local zip signature
+  zip="Scribant-$1.zip"
+  ditto -c -k --sequesterRsrc --keepParent "$3" "$work/feed/$zip"
+  signature=$("$sparkle/bin/sign_update" --ed-key-file "$work/release.key" -p "$work/feed/$zip")
+  (cd "$root" && node scripts/release/verify-signature.mjs "$work/feed/$zip" "$signature" "$work/Updates.plist") >/dev/null
+  VERSION="$1" BUILD="$2" SIGNATURE="$signature" LENGTH=$(stat -f %z "$work/feed/$zip") node -e '
+    const e = process.env;
+    console.log(JSON.stringify({
+      channel: "stable", version: e.VERSION, build: e.BUILD, date: new Date().toISOString(),
+      minimumSystemVersion: "26.0",
+      archive: { file: `Scribant-${e.VERSION}.zip`, length: Number(e.LENGTH), signature: e.SIGNATURE },
+      dmg: `Scribant-${e.VERSION}.dmg`,
+    }));
+  ' > "$work/release.json"
+  mkdir -p "$work/appcast"
+  # The appcast is written for an HTTPS address, as every published one has; here it is this Mac's.
+  (cd "$root" && node scripts/release/appcast.mjs "$work/appcast/none.json" "$work/release.json" https://updates.invalid/ "$work/appcast") >/dev/null
+  sed "s#https://updates.invalid/#$base#g" "$work/appcast/appcast.xml" > "$work/feed/appcast.xml"
+  "$sparkle/bin/sign_update" --ed-key-file "$work/release.key" "$work/feed/appcast.xml" >/dev/null
+  "$sparkle/bin/sign_update" --verify --ed-key-file "$work/release.key" "$work/feed/appcast.xml"
+}
+publish "${newer[@]}" "$next"
 
 server=""
 finish() {
@@ -174,7 +187,8 @@ said "$work/older.log" "the updater is ready: ${newer[0]}" 60 || {
   exit 1
 }
 
-echo "Quitting it, which installs ${newer[0]}"
+publish "${newest[@]}" "$last"
+echo "Quitting it, which installs ${newer[0]}, with ${newest[0]} published since"
 osascript -e "tell application id \"$identifier\" to quit"
 for _ in $(seq 60); do
   [ "$(installed)" = "${newer[1]}" ] && break
@@ -186,14 +200,14 @@ if [ "$(installed)" != "${newer[1]}" ]; then
 fi
 codesign --verify --deep --strict "$app"
 
-echo "Opening ${newer[0]}, which should start its updater in turn"
+echo "Opening ${newer[0]}, which should find ${newest[0]} at once"
 launch "$work/newer.log"
 started=""
-said "$work/newer.log" "the updater started" 30 && started=yes
+said "$work/newer.log" "the updater is ready: ${newest[0]}" 60 && started=yes
 osascript -e "tell application id \"$identifier\" to quit"
 [ -n "$started" ] || {
-  echo "${newer[0]} did not start its updater. What it logged:" >&2
+  echo "${newer[0]} did not find ${newest[0]}. What it logged:" >&2
   cat "$work/newer.log" >&2
   exit 1
 }
-echo "The app updated itself from ${older[0]} to ${newer[0]}, and the newer one runs."
+echo "The app updated itself from ${older[0]} to ${newer[0]}, which found ${newest[0]} as it opened."

@@ -451,6 +451,12 @@ enum AdminRules {
         addresses.filter { $0.address.lowercased().hasSuffix("@" + domain.name.lowercased()) }
     }
 
+    /// The addresses of a mailbox its mail could go out from, where there is a choice of them.
+    static func sending(_ addresses: [AdminMailAddress]) -> [AdminMailAddress] {
+        let able = addresses.filter(\.verified)
+        return able.count > 1 ? able : []
+    }
+
     // MARK: Audit
 
     /// The actions the audit log's filter offers: those an Owner, Admin or Auditor looks for.

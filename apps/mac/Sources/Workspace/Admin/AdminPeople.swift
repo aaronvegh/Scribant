@@ -127,8 +127,7 @@ private struct AdminPersonDetail: View {
                 AdminHeading("Mail Addresses")
                 AdminAddresses(
                     addresses: model.addresses(of: person),
-                    target: .person(person),
-                    about: "Mail from outside to these arrives in their own mailbox, and they send outside the org from them."
+                    target: .person(person)
                 )
                 AdminHeading(verbatim: AdminWords.devices(devices.count))
                 VStack(spacing: 10) {
@@ -319,13 +318,16 @@ private struct AdminPersonDetail: View {
     }
 }
 /// The addresses of a mailbox on the org's domains, each with the button that takes it away,
-/// and the button that gives it another.
+/// and the button that gives it another. Where there is a choice, the one its mail goes out
+/// from is chosen here too (spec 8.3).
 struct AdminAddresses: View {
     @Environment(AdminModel.self) private var model
     let addresses: [AdminMailAddress]
     let target: AdminAddressTarget
-    let about: LocalizedStringKey
     @State private var removing: AdminMailAddress?
+
+    /// The addresses to choose from to send, if there is a choice.
+    private var sending: [AdminMailAddress] { AdminRules.sending(addresses) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -347,7 +349,21 @@ struct AdminAddresses: View {
             }
             Button("Add Address…", systemImage: "plus") { model.sheet = .addAddress(target) }
                 .controlSize(.small)
-            AdminCaption(about)
+            if !sending.isEmpty {
+                Picker("Send from", selection: Binding(
+                    get: { sending.first(where: \.sends)?.address ?? "" },
+                    set: { address in Task { await model.send(from: address) } }
+                )) {
+                    ForEach(sending) { address in
+                        Text(verbatim: address.address).tag(address.address)
+                    }
+                }
+                .pickerStyle(.menu)
+                .font(.system(size: 13))
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 4)
+            }
+            AdminCaption(verbatim: AdminWords.aboutAddresses(of: target, choice: !sending.isEmpty))
         }
         .disabled(model.busy)
         .confirmationDialog(
@@ -431,8 +447,7 @@ private struct AdminMailboxDetail: View {
             AdminHeading("Mail Addresses")
             AdminAddresses(
                 addresses: model.addresses(of: mailbox),
-                target: .mailbox(mailbox),
-                about: "Mail from outside to these arrives here, and its people answer from them."
+                target: .mailbox(mailbox)
             )
             AdminHeading("Tickets")
             VStack(alignment: .leading, spacing: 8) {

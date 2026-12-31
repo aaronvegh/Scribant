@@ -2081,6 +2081,9 @@
     "Choose where backups go" : {
 
     },
+    "Chose the address a mailbox sends from" : {
+
+    },
     "Chosen Dates" : {
 
     },
@@ -3486,6 +3489,12 @@
 
     },
     "Mail from Outside" : {
+
+    },
+    "Mail from outside to any of these arrives here. New mail and replies go out from the one chosen." : {
+
+    },
+    "Mail from outside to any of these arrives in their own mailbox. New mail and replies go out from the one chosen." : {
 
     },
     "Mail from outside to it arrives in %@, and its people can answer outside %@ from it." : {
@@ -5004,6 +5013,9 @@
 
     },
     "Send and receive mail outside the org" : {
+
+    },
+    "Send from" : {
 
     },
     "Senders see when their mail was read." : {

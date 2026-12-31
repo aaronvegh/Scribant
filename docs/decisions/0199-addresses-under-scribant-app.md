@@ -14,9 +14,9 @@ The product's site is scribant.app, but the Mac app's updates, the push relay, a
 | What | Its address | The old one |
 | --- | --- | --- |
 | The Mac app's updates | `https://updates.scribant.app/` | Serves the same folder, for copies not yet updated |
-| The push relay | `https://push.scribant.app` | Passed on by our instance, for servers up to 0.6.1 |
-| Our instance | `hq.scribant.app:8443` | Answers until every device has moved |
-| Our instance's mail | `@scribant.app` | Keeps receiving |
+| The push relay | `https://push.scribant.app` | Gone since 2026-12-30: a server up to 0.6.1 must be upgraded |
+| Our instance | `hq.scribant.app:8443` | Gone since 2026-12-30, when every device had moved |
+| Our instance's mail | `@scribant.app` | Gone since 2026-12-30: mail to it is refused |
 
 - **Our instance is the Scribant project's own**, no longer Aniline Applications'.
 - **The relay's TLS is the machine's web server's**, on port 443. The relay's requests are signed inside, so nothing depends on which TLS carries them, and the address has no port. When the relay moves to its own host (0162), only DNS changes.

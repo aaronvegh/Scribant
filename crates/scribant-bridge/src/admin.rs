@@ -125,6 +125,8 @@ enum Request {
         user: Option<String>,
         mailbox: Option<String>,
     },
+    /// Chooses the outside address its mailbox's mail goes out from.
+    AdminSendFrom { account: String, address: String },
     /// Takes an outside address away.
     AdminRemoveAddress { account: String, address: String },
     /// Makes a shared mailbox, such as `support@`, which a group's members read and answer:
@@ -536,6 +538,10 @@ pub(crate) async fn answer(client: &Client, request: Value) -> Result<Value, Fai
             };
             said(&account(&id)?.add_mail_address(&address, target).await?)
         }
+        Request::AdminSendFrom {
+            account: id,
+            address,
+        } => said(&account(&id)?.send_mail_from(&address).await?),
         Request::AdminRemoveAddress {
             account: id,
             address,

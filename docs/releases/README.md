@@ -50,4 +50,4 @@ The feed reaches `scribant.app` over SFTP, by an account that lands in the folde
 gh workflow run "Site check"
 ```
 
-It puts a small file in the folder, reads it back from the site, and removes it.
+It puts a small file in the folder, reads it back from the site, and removes it. It also signs in to the account that publishes the Mac app, with the `UPDATES_SSH_*` secrets, and checks that its folder is the one `updates.scribant.app` serves.

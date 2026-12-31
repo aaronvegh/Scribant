@@ -2445,6 +2445,34 @@ async fn an_owner_runs_the_org_from_the_admin_app_and_a_member_does_not() {
     assert_eq!(own["user"], w.ada.actor().to_string(), "{own}");
     let addresses = ada.done("adminAddresses", json!({})).await;
     assert_eq!(addresses.as_array().unwrap().len(), 2, "{addresses}");
+    // The address her mail goes out from is chosen, once its domain is verified.
+    let from = json!({ "address": "ada.l@mail.example.test" });
+    ada.done(
+        "adminAddAddress",
+        json!({ "address": "ada.l@mail.example.test", "user": w.ada.actor().to_string() }),
+    )
+    .await;
+    let early = ada.ask("adminSendFrom", from.clone()).await;
+    assert_eq!(early["error"]["kind"], "refused", "{early}");
+    w.store
+        .record_mail_domain_check(&w.ada, "mail.example.test", &json!({}), true)
+        .await
+        .unwrap();
+    let chosen = ada.done("adminSendFrom", from.clone()).await;
+    assert_eq!(chosen["sends"], true, "{chosen}");
+    let addresses = ada.done("adminAddresses", json!({})).await;
+    let sends: Vec<&Value> = addresses
+        .as_array()
+        .unwrap()
+        .iter()
+        .filter(|a| a["sends"] == true)
+        .map(|a| &a["address"])
+        .collect();
+    assert_eq!(
+        sends,
+        ["ada.l@mail.example.test", "support@mail.example.test"]
+    );
+    ada.done("adminRemoveAddress", from).await;
     ada.done(
         "adminRemoveAddress",
         json!({ "address": "ada@mail.example.test" }),

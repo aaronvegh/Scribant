@@ -476,6 +476,10 @@ interface Admin {
   # Asks the helper to upgrade the server to `version`, the one the asker read about (spec 6.9,
   # decision 0200). For Owners, while the helper runs and no upgrade is under way. Audited.
   # `serverVersion` says how it goes, and how it ended.
+
+  sendMailFrom @44 (address :Text) -> (chosen :MailAddress);
+  # Chooses an external address as the one its mailbox's mail goes out from (spec 8.3). Its
+  # domain must be verified. Audited.
 }
 
 struct EmergencyRequest {
@@ -684,6 +688,8 @@ struct MailAddress {
   user        @2 :Data;   # for a personal mailbox, its user; empty otherwise
   roleAddress @3 :Text;   # for a role mailbox, its internal address without the @; empty otherwise
   createdAt   @4 :Int64;
+  verified    @5 :Bool;   # its domain is verified, so mail can go out from it
+  sends       @6 :Bool;   # its mailbox's mail goes out from it
 }
 
 struct OrgRoleHolder {

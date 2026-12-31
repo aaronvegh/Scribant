@@ -628,6 +628,11 @@ final class AdminModel {
         return added != nil
     }
 
+    /// Chooses the address its mailbox's mail goes out from.
+    func send(from address: String) async {
+        await act([.addresses]) { try await send("adminSendFrom", ["address": address]) }
+    }
+
     /// Takes an address away. Its mailbox, and the mail in it, stay.
     func remove(_ address: AdminMailAddress) async {
         await act([.addresses]) { try await send("adminRemoveAddress", ["address": address.address]) }

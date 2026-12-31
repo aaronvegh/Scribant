@@ -145,6 +145,8 @@ fn write_address(mut b: mail_address::Builder<'_>, a: &MailAddress) {
     }
     b.set_role_address(a.role_address.as_deref().unwrap_or_default());
     b.set_created_at(micros(a.created_at));
+    b.set_verified(a.verified);
+    b.set_sends(a.sends);
 }
 
 fn address_target(r: address_target::Reader<'_>) -> Result<AddressTarget, Error> {
@@ -1388,6 +1390,24 @@ impl admin::Server for AdminImpl {
             .set_mobile_push(&self.ctx, on)
             .await
             .map_err(refused)
+    }
+
+    async fn send_mail_from(
+        self: Rc<Self>,
+        params: admin::SendMailFromParams,
+        mut results: admin::SendMailFromResults,
+    ) -> Result<(), Error> {
+        let _call = self.conn.begin_call()?;
+        let address = convert::text(params.get()?.get_address()?).map_err(bad)?;
+        let chosen = self
+            .conn
+            .shared
+            .store
+            .send_mail_from(&self.ctx, &address)
+            .await
+            .map_err(refused)?;
+        write_address(results.get().init_chosen(), &chosen);
+        Ok(())
     }
 
     async fn remove_mail_address(

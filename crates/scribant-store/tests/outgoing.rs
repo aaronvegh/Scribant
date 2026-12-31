@@ -493,3 +493,174 @@ fn bounce_addresses_name_their_item() {
     assert_eq!(scribant_store::bounced_item("ben"), None);
     let _ = JobKind::SendMail { item, attempt: 0 };
 }
+
+/// The address a mailbox sends from (spec 8.3): the oldest until one is chosen. What was sent
+/// before keeps the address it went out from, so that a conversation holds together for those
+/// outside, who know each message by the `Message-ID` it came with.
+#[tokio::test]
+async fn a_mailbox_sends_from_the_address_chosen_and_conversations_hold() {
+    let w = world().await;
+    let o = org(&w).await;
+    mail_domain(&w, &w.ctx, "old.example", true).await;
+    mail_domain(&w, &w.ctx, "new.example", true).await;
+    mail_domain(&w, &w.ctx, "soon.example", false).await;
+    for given in ["ben@old.example", "ben@new.example", "ben@soon.example"] {
+        w.store
+            .add_mail_address(&w.ctx, given, AddressTarget::User(o.ben.actor()))
+            .await
+            .unwrap();
+    }
+    let sends = async || -> Vec<String> {
+        w.store
+            .mail_addresses(&w.ctx)
+            .await
+            .unwrap()
+            .into_iter()
+            .filter(|a| a.sends)
+            .map(|a| a.address)
+            .collect()
+    };
+    let out = async |item| {
+        w.store
+            .outgoing_mail(w.ctx.org(), item)
+            .await
+            .unwrap()
+            .unwrap()
+    };
+    let grace = w
+        .store
+        .find_contact(&o.ben, &address("grace@outside.example"), None)
+        .await
+        .unwrap();
+
+    // The oldest, until one is chosen.
+    assert_eq!(sends().await, ["ben@old.example"]);
+    let first = send(&w, &o.ben, json!({ "to": [grace.id] })).await;
+    assert_eq!(out(first).await.from.address, address("ben@old.example"));
+
+    // Not by a member, nor one that is not there, nor on a domain mail cannot go out from.
+    assert!(matches!(
+        w.store.send_mail_from(&o.ben, "ben@new.example").await,
+        Err(StoreError::Forbidden { .. })
+    ));
+    assert!(matches!(
+        w.store.send_mail_from(&w.ctx, "nobody@new.example").await,
+        Err(StoreError::NoSuchMailAddress(_))
+    ));
+    assert!(matches!(
+        w.store.send_mail_from(&w.ctx, "ben@soon.example").await,
+        Err(StoreError::MailRefused(why)) if why.contains("verified")
+    ));
+    assert_eq!(sends().await, ["ben@old.example"]);
+
+    let chosen = w
+        .store
+        .send_mail_from(&w.ctx, "Ben@New.example")
+        .await
+        .unwrap();
+    assert!(chosen.sends && chosen.verified && chosen.address == "ben@new.example");
+    assert_eq!(sends().await, ["ben@new.example"]);
+    assert_eq!(
+        w.audit_actions(w.ctx.org()).await.last().unwrap(),
+        "mail_address_chosen"
+    );
+
+    // What was sent, and may still be tried again, goes as it was written.
+    let again = out(first).await;
+    assert_eq!(again.from.address, address("ben@old.example"));
+    assert_eq!(again.message_id, format!("{first}@old.example"));
+
+    // What answers it goes from the new one, and names it as Grace knows it.
+    let answer = |to: ObjectId| json!({ "to": [grace.id], "reply_to": to, "conversation": first });
+    let second = send(&w, &o.ben, answer(first)).await;
+    let third = send(&w, &o.ben, answer(second)).await;
+    let last = out(third).await;
+    assert_eq!(last.from.address, address("ben@new.example"));
+    assert_eq!(last.message_id, format!("{third}@new.example"));
+    assert_eq!(last.in_reply_to, Some(format!("{second}@new.example")));
+    assert_eq!(
+        last.references,
+        [
+            format!("{first}@old.example"),
+            format!("{second}@new.example")
+        ]
+    );
+
+    // Its old address taken away, the first goes from what is left, still the same message.
+    w.store
+        .remove_mail_address(&w.ctx, "ben@old.example")
+        .await
+        .unwrap();
+    let again = out(first).await;
+    assert_eq!(again.from.address, address("ben@new.example"));
+    assert_eq!(again.message_id, format!("{first}@old.example"));
+    // The one chosen taken away, or its domain failing, mail goes from the oldest that can.
+    w.store
+        .add_mail_address(&w.ctx, "b@old.example", AddressTarget::User(o.ben.actor()))
+        .await
+        .unwrap();
+    assert_eq!(sends().await, ["ben@new.example"]);
+    w.store
+        .record_mail_domain_check(&w.ctx, "new.example", &json!({}), false)
+        .await
+        .unwrap();
+    assert_eq!(sends().await, ["b@old.example"]);
+    w.store
+        .record_mail_domain_check(&w.ctx, "new.example", &json!({}), true)
+        .await
+        .unwrap();
+    assert_eq!(sends().await, ["ben@new.example"]);
+    w.store
+        .remove_mail_address(&w.ctx, "ben@new.example")
+        .await
+        .unwrap();
+    assert_eq!(sends().await, ["b@old.example"]);
+}
+
+/// The migration that brings the choice records what was sent before it, from the address it
+/// would have gone from then.
+#[tokio::test]
+async fn what_was_sent_before_the_choice_keeps_its_address() {
+    let w = world().await;
+    let o = org(&w).await;
+    mail_domain(&w, &w.ctx, "old.example", true).await;
+    mail_domain(&w, &w.ctx, "new.example", true).await;
+    for given in ["ben@old.example", "ben@new.example"] {
+        w.store
+            .add_mail_address(&w.ctx, given, AddressTarget::User(o.ben.actor()))
+            .await
+            .unwrap();
+    }
+    let grace = w
+        .store
+        .find_contact(&o.ben, &address("grace@outside.example"), None)
+        .await
+        .unwrap();
+    let item = send(&w, &o.ben, json!({ "to": [grace.id] })).await;
+    let sent = Delivered {
+        contact: grace.id,
+        status: OutgoingStatus::Sent,
+        reply: None,
+    };
+    w.store
+        .record_outgoing(w.ctx.org(), item, 0, &[sent], None)
+        .await
+        .unwrap();
+
+    // As it was before the migration, whose own statement then fills the table.
+    let migration = include_str!("../migrations/20261231000001_sending_address.sql");
+    let from = migration.find("INSERT INTO mail_sent_from").unwrap();
+    let fill = &migration[from..=from + migration[from..].find(';').unwrap()];
+    let admin = sqlx::PgPool::connect(&w.admin_url).await.unwrap();
+    sqlx::query("DELETE FROM mail_sent_from")
+        .execute(&admin)
+        .await
+        .unwrap();
+    sqlx::raw_sql(fill).execute(&admin).await.unwrap();
+    let kept: Vec<(uuid::Uuid, String)> =
+        sqlx::query_as("SELECT item_id, address FROM mail_sent_from")
+            .fetch_all(&admin)
+            .await
+            .unwrap();
+    assert_eq!(kept, [(item.as_uuid(), "ben@old.example".to_owned())]);
+}

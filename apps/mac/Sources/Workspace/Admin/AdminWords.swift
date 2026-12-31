@@ -27,6 +27,16 @@ enum AdminWords {
     static func people(_ count: Int) -> String { String(localized: "\(count) people") }
     static func mailboxes(_ count: Int) -> String { String(localized: "\(count) shared mailboxes") }
 
+    /// What a mailbox's addresses are for, under them.
+    static func aboutAddresses(of target: AdminAddressTarget, choice: Bool) -> String {
+        switch (target, choice) {
+        case (.person, false): String(localized: "Mail from outside to these arrives in their own mailbox, and they send outside the org from them.")
+        case (.person, true): String(localized: "Mail from outside to any of these arrives in their own mailbox. New mail and replies go out from the one chosen.")
+        case (.mailbox, false): String(localized: "Mail from outside to these arrives here, and its people answer from them.")
+        case (.mailbox, true): String(localized: "Mail from outside to any of these arrives here. New mail and replies go out from the one chosen.")
+        }
+    }
+
     /// The title of the sheet that gives an address: whose it is to be.
     static func addAddress(for target: AdminAddressTarget) -> String {
         switch target {
@@ -323,6 +333,7 @@ enum AdminWords {
         case "mail_domain_added": String(localized: "Added a mail domain")
         case "mail_domain_removed": String(localized: "Removed a mail domain")
         case "mail_address_added": String(localized: "Gave a mail address")
+        case "mail_address_chosen": String(localized: "Chose the address a mailbox sends from")
         case "mail_address_removed": String(localized: "Took a mail address away")
         case "org_created": String(localized: "Made the org")
         default: readable(action)

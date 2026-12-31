@@ -37,6 +37,11 @@ public final class SparkleUpdater: NSObject, UpdateEngine {
         }
         self.updater = updater
         log.info("the updater started")
+        // Checked at every start, and not only when six hours have passed. While a release waits
+        // for the app to quit, Sparkle looks for no other, so the one just installed may be days
+        // old. Asked for here, straight after the start, it takes the place of Sparkle's own
+        // first check.
+        if updater.automaticallyChecksForUpdates { updater.checkForUpdatesInBackground() }
         return true
     }
 

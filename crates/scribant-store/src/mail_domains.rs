@@ -206,6 +206,11 @@ pub struct MailAddress {
     pub created_at: OffsetDateTime,
     /// Who added it.
     pub created_by: PrincipalId,
+    /// Whether its domain is verified, so that mail can go out from it.
+    pub verified: bool,
+    /// Whether its mailbox's mail goes out from it: the one chosen, or else the oldest on a
+    /// verified domain.
+    pub sends: bool,
 }
 
 const DOMAIN_COLUMNS: &str = "d.id, d.name, d.created_at, d.created_by, d.checked_at, \
@@ -229,11 +234,26 @@ fn domain_row(row: &sqlx::postgres::PgRow) -> Result<MailDomain> {
 }
 
 const ADDRESS_COLUMNS: &str = "a.local_part || '@' || d.name AS address, a.mailbox_id, \
-     o.body->>'user' AS user_id, o.body->>'address' AS role_address, a.created_at, a.created_by";
+     o.body->>'user' AS user_id, o.body->>'address' AS role_address, a.created_at, a.created_by, \
+     d.verified_at IS NOT NULL AS verified";
+
+/// The order of a mailbox's addresses `a` on verified domains by which its mail goes out from:
+/// the first is the one.
+pub(crate) const SENDS_FIRST: &str = "a.sends DESC, a.created_at, a.local_part, a.domain_id";
 
 const ADDRESS_FROM: &str = "mail_addresses a \
      JOIN mail_domains d ON d.id = a.domain_id AND d.org_id = a.org_id \
      JOIN objects o ON o.id = a.mailbox_id AND o.org_id = a.org_id";
+
+/// Every external address of the org, as `address_row` reads it.
+fn addresses_sql() -> String {
+    format!(
+        "SELECT {ADDRESS_COLUMNS}, d.name AS domain, a.local_part, \
+         d.verified_at IS NOT NULL AND row_number() OVER \
+         (PARTITION BY a.mailbox_id, d.verified_at IS NOT NULL ORDER BY {SENDS_FIRST}) = 1 AS sends \
+         FROM {ADDRESS_FROM}"
+    )
+}
 
 fn address_row(row: &sqlx::postgres::PgRow) -> Result<MailAddress> {
     let user = row
@@ -250,6 +270,8 @@ fn address_row(row: &sqlx::postgres::PgRow) -> Result<MailAddress> {
         role_address: row.try_get("role_address")?,
         created_at: row.try_get("created_at")?,
         created_by: PrincipalId::from_uuid(row.try_get("created_by")?),
+        verified: row.try_get("verified")?,
+        sends: row.try_get("sends")?,
     })
 }
 
@@ -271,7 +293,8 @@ async fn address_named(
     domain: &str,
 ) -> Result<Option<MailAddress>> {
     sqlx::query(sqlx::AssertSqlSafe(format!(
-        "SELECT {ADDRESS_COLUMNS} FROM {ADDRESS_FROM} WHERE a.local_part = $1 AND d.name = $2"
+        "SELECT * FROM ({}) every WHERE local_part = $1 AND domain = $2",
+        addresses_sql()
     )))
     .bind(local)
     .bind(domain)
@@ -572,12 +595,69 @@ impl Store {
     pub async fn mail_addresses(&self, ctx: &PermissionContext) -> Result<Vec<MailAddress>> {
         let mut tx = self.mail_admin_read(ctx).await?;
         let rows = sqlx::query(sqlx::AssertSqlSafe(format!(
-            "SELECT {ADDRESS_COLUMNS} FROM {ADDRESS_FROM} ORDER BY d.name, a.local_part"
+            "{} ORDER BY d.name, a.local_part",
+            addresses_sql()
         )))
         .fetch_all(&mut *tx)
         .await?;
         tx.commit().await?;
         rows.iter().map(address_row).collect()
+    }
+
+    /// Chooses `address` as the one its mailbox's mail goes out from, from now on (spec 8.3).
+    /// What was sent stays as it went. Needs an Owner or Admin.
+    ///
+    /// # Errors
+    /// If the actor may not, the org has no such address, its domain is not verified, or the
+    /// database fails.
+    #[tracing::instrument(skip(self), fields(org = %ctx.org()))]
+    pub async fn send_mail_from(
+        &self,
+        ctx: &PermissionContext,
+        address: &str,
+    ) -> Result<MailAddress> {
+        let (local, domain) = split_address(address)?;
+        let (mut tx, _) = self.org_write(ctx, OrgAction::ManageMail).await?;
+        let missing = || StoreError::NoSuchMailAddress(format!("{local}@{domain}"));
+        let found = address_named(&mut tx, &local, &domain)
+            .await?
+            .ok_or_else(missing)?;
+        if !found.verified {
+            return Err(StoreError::MailRefused(format!(
+                "mail cannot go out from {} until {domain} is verified",
+                found.address
+            )));
+        }
+        // One at a time, as the index asks: the one before lets go first.
+        sqlx::query("UPDATE mail_addresses SET sends = false WHERE mailbox_id = $1 AND sends")
+            .bind(found.mailbox.as_uuid())
+            .execute(&mut *tx)
+            .await?;
+        sqlx::query(
+            "UPDATE mail_addresses a SET sends = true FROM mail_domains d \
+             WHERE d.id = a.domain_id AND a.local_part = $1 AND d.name = $2",
+        )
+        .bind(&local)
+        .bind(&domain)
+        .execute(&mut *tx)
+        .await?;
+        audit::append(
+            &mut tx,
+            audit::Record {
+                org: ctx.org(),
+                actor: Some(ctx.actor()),
+                action: "mail_address_chosen",
+                object: Some(found.mailbox),
+                details: json!({ "address": found.address }),
+                event_seq: None,
+            },
+        )
+        .await?;
+        let chosen = address_named(&mut tx, &local, &domain)
+            .await?
+            .ok_or_else(missing)?;
+        tx.commit().await?;
+        Ok(chosen)
     }
 
     /// Takes an external address away; mail to it is then refused. Its mailbox stays. Needs an

@@ -19,7 +19,8 @@
 #
 # Admin (spec 10.1): the test finds no way into Admin while Sam holds no org role; when it asks,
 # the Owner makes Sam an Admin; the test opens Admin, and in Policies has new devices wait for
-# approval; the script finds the policy on the server.
+# approval, and in People chooses which of two addresses Sam's mail goes out from; the script
+# finds both on the server.
 #
 # Home, Search and Settings (spec 8.6): the test finds the document on Home and opens it, finds
 # the issue in a search and opens it over the results, and chooses to be notified of everything
@@ -171,6 +172,15 @@ TEST_RUNNER_SCRIBANT_ADDRESS=localhost:8447 TEST_RUNNER_SCRIBANT_CODE="$code" TE
   -resultBundlePath "$WORK/result-$(date +%s)" ARCHS=arm64 CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- \
   >"$WORK/test.log" 2>&1 &
 testing=$!
+# Two addresses for Sam, on domains taken as verified: no DNS here holds their records.
+sending_addresses() {
+  local name
+  for name in old new; do
+    cli admin domain add "$name.example" >/dev/null || return 1
+    cli admin address add "sam@$name.example" --user "Sam Ortiz" >/dev/null || return 1
+  done
+  sql "UPDATE mail_domains SET checked_at = now(), verified_at = now(), last_check = '{}'" >/dev/null
+}
 pushed=no
 mailed=no
 issued=no
@@ -179,7 +189,8 @@ while kill -0 "$testing" 2>/dev/null; do
   if [ "$adminned" = no ] && grep -qx "SCRIBANT-TEST: admin me" "$WORK/test.log"; then
     adminned=yes
     echo "Ada makes Sam an Admin"
-    cli admin role add "Sam Ortiz" admin >/dev/null || { echo "Sam could not be made an Admin" >&2; adminned=failed; }
+    { sending_addresses && cli admin role add "Sam Ortiz" admin >/dev/null; } ||
+      { echo "Sam could not be made an Admin" >&2; adminned=failed; }
   fi
   if [ "$mailed" = no ] && grep -qx "SCRIBANT-TEST: mail me" "$WORK/test.log"; then
     mailed=yes
@@ -251,6 +262,9 @@ approval=$(sql "SELECT device_approval FROM orgs")
   sql "SELECT policy, changed_at FROM policy_changes" >&2
   exit 1
 }
+# Sam chose the address to send from, in Admin's People.
+from=$(sql "SELECT d.name FROM mail_addresses a JOIN mail_domains d ON d.id = a.domain_id WHERE a.sends")
+[ "$from" = new.example ] || { echo "the address Sam chose to send from is not on the server: \"$from\"" >&2; exit 1; }
 # The app keeps Sam's unread count for the extension's badge, under the device (decision 0144).
 group=$(xcrun simctl get_app_container "$device_sim" com.innoveghtive.Coldline group.com.innoveghtive.coldline)
 read -r device_id _ <<<"$(sql "SELECT device_id, environment FROM push_tokens")"

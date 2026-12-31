@@ -63,6 +63,12 @@ Mail from outside to the address arrives in the person's own mailbox. A person c
 
 To take an address away, click **Remove…** beside it. On the iPhone and the iPad, swipe the address. The server then refuses mail from outside to that address. The mailbox, and the mail in it, stay.
 
+### Choose the address that mail goes out from
+
+When a person or a shared mailbox has more than one address, their mail goes out from one of them. At first, this is the oldest address on a verified domain.
+
+To choose a different address, open **Send from** under the addresses. New mail and replies then go out from it, also when a customer wrote to a different address. Mail to all the addresses continues to arrive.
+
 ## Shared mailboxes
 
 A shared mailbox, such as `support@`, belongs to a group. Everyone in the group reads its mail and answers from it. In Mail, it shows under **Shared**.

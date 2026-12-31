@@ -452,7 +452,8 @@ final class JoinAndReturn: XCTestCase {
     /// Admin (spec 10.1): someone with no org role has no way in. Made an Admin, which
     /// join-test.sh does when asked, Sam finds Admin: the shield in Home's bar where the apps
     /// are tabs, and the sixth app in the switcher beside a sidebar. Sam opens Policies and has
-    /// new devices wait for approval; join-test.sh finds the policy on the server.
+    /// new devices wait for approval, then chooses in People which of Sam's two addresses mail
+    /// goes out from; join-test.sh finds both on the server.
     private func admin(in app: XCUIApplication) {
         let layout = layout(of: app)
         appButton("Home", in: app, layout).tap()
@@ -473,9 +474,28 @@ final class JoinAndReturn: XCTestCase {
         let turnedOn = NSPredicate(format: "value == %@", "1")
         XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: turnedOn, object: approve)], timeout: 30), .completed, "the policy is on")
         picture("admin-2-policies")
+        if layout == .stack { back(in: app) }
+        let people = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "People")).firstMatch
+        XCTAssert(people.waitForExistence(timeout: 10), "Admin lists People")
+        people.tap()
+        let sam = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Sam Ortiz")).firstMatch
+        XCTAssert(sam.waitForExistence(timeout: 30), "People lists Sam")
+        sam.tap()
+        let sending = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Send from")).firstMatch
+        XCTAssert(sending.waitForExistence(timeout: 30), "with two addresses, Sam has a choice")
+        for _ in 0..<4 where !sending.isHittable { app.swipeUp() }
+        picture("admin-3-addresses")
+        sending.tap()
+        let second = app.buttons["sam@new.example"].firstMatch
+        XCTAssert(second.waitForExistence(timeout: 10), "the menu offers the other address")
+        second.tap()
+        let chosen = NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", "sam@new.example", "sam@new.example")
+        XCTAssertEqual(XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: chosen, object: sending)], timeout: 30), .completed, "the other address is chosen")
+        picture("admin-4-chosen")
         print("SCRIBANT-TEST: admin done")
         // Back among the apps: over the tabs Admin is closed; beside a sidebar Home is chosen.
         if layout == .stack {
+            back(in: app)
             back(in: app)
             let close = app.buttons["Close"].firstMatch
             XCTAssert(close.waitForExistence(timeout: 10), "Admin over the tabs has a way out")

@@ -147,6 +147,10 @@ struct AdminMailAddress: Decodable, Equatable, Identifiable {
     /// For a role mailbox, its address inside the org, without the `@`.
     let roleAddress: String?
     let createdAt: Date
+    /// Whether its domain is verified, so that mail can go out from it.
+    let verified: Bool
+    /// Whether its mailbox's mail goes out from it.
+    let sends: Bool
 
     var id: String { address }
 }

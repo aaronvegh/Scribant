@@ -249,6 +249,7 @@ async fn destroy_content(
         "DELETE FROM object_versions WHERE object_id = ANY($1)",
         "DELETE FROM object_fields WHERE object_id = ANY($1)",
         "DELETE FROM field_contacts WHERE object_id = ANY($1)",
+        "DELETE FROM mail_sent_from WHERE item_id = ANY($1)",
     ] {
         sqlx::query(sql).bind(set).execute(&mut **tx).await?;
     }

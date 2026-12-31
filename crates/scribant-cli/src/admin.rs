@@ -509,6 +509,11 @@ enum AddressTask {
     },
     /// The org's external addresses, and who each reaches.
     List,
+    /// Chooses the address its mailbox's mail goes out from, where it has more than one.
+    SendFrom {
+        /// The address, on a verified domain.
+        address: String,
+    },
     /// Takes an external address away. Mail to it is then refused; its mailbox stays.
     Remove {
         /// The address.
@@ -1470,6 +1475,7 @@ struct AddressRow {
     reaches: String,
     user: Option<String>,
     mailbox: String,
+    sends: bool,
 }
 
 impl AddressRow {
@@ -1484,6 +1490,7 @@ impl AddressRow {
             reaches,
             user: a.user,
             mailbox: a.mailbox,
+            sends: a.sends,
         }
     }
 }
@@ -1529,13 +1536,21 @@ async fn address(cx: &Ctx, task: &AddressTask) -> anyhow::Result<()> {
             let mut table_rows = vec![vec![
                 "ADDRESS".to_owned(),
                 "REACHES".to_owned(),
+                "SENDS".to_owned(),
                 "MAILBOX".to_owned(),
             ]];
-            table_rows.extend(
-                rows.into_iter()
-                    .map(|r| vec![r.address, r.reaches, r.mailbox]),
-            );
+            table_rows.extend(rows.into_iter().map(|r| {
+                let sends = if r.sends { "yes" } else { "" };
+                vec![r.address, r.reaches, sends.to_owned(), r.mailbox]
+            }));
             table(&table_rows);
+        }
+        AddressTask::SendFrom { address } => {
+            let chosen = AddressRow::of(cx, cx.account.send_mail_from(address).await?);
+            if cx.json {
+                return print_json(&chosen);
+            }
+            println!("{} now sends from {}", chosen.reaches, chosen.address);
         }
         AddressTask::Remove { address } => {
             cx.account.remove_mail_address(address).await?;

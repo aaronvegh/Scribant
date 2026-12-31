@@ -699,6 +699,11 @@ pub struct MailAddressEntry {
     /// When it was given.
     #[serde(with = "time::serde::rfc3339")]
     pub created_at: OffsetDateTime,
+    /// Whether its domain is verified, so that mail can go out from it. A server before 0.8.0
+    /// does not say.
+    pub verified: bool,
+    /// Whether its mailbox's mail goes out from it. A server before 0.8.0 does not say.
+    pub sends: bool,
 }
 
 /// Who an external address reaches.
@@ -750,6 +755,8 @@ fn read_address(a: mail_address::Reader<'_>) -> Result<MailAddressEntry> {
             .map(|u| u.to_string()),
         role_address: convert::optional_text(a.get_role_address()?).map_err(protocol)?,
         created_at: time_of(a.get_created_at())?,
+        verified: a.get_verified(),
+        sends: a.get_sends(),
     })
 }
 
@@ -2223,6 +2230,29 @@ impl Account {
                     .iter()
                     .map(read_address)
                     .collect()
+            })
+            .await
+    }
+
+    /// Chooses an external address as the one its mailbox's mail goes out from.
+    ///
+    /// # Errors
+    /// As [`Account::invite`]: also if the org has no such address, or its domain is not
+    /// verified.
+    pub async fn send_mail_from(&self, address: &str) -> Result<MailAddressEntry> {
+        let address = address.to_owned();
+        self.handle
+            .call_async(move |shared| async move {
+                let admin = shared
+                    .session_online()?
+                    .admin_request()
+                    .send()
+                    .pipeline
+                    .get_admin();
+                let mut request = admin.send_mail_from_request();
+                request.get().set_address(address.as_str());
+                let response = request.send().promise.await?;
+                read_address(response.get()?.get_chosen()?)
             })
             .await
     }
