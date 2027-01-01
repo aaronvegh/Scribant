@@ -6,31 +6,86 @@ import SwiftUI
 
 // MARK: Policies
 
-/// Policies (spec 10.2): those of features that exist, as a settings page. One set less
+/// Policies (spec 10.2): the org's name, which an Owner changes, then the policies of features
+/// that exist, as a settings page. One set less
 /// safely than it starts says so, and one that was changed says who changed it and when.
 /// Every change is the server's to allow, and is recorded in the audit log.
 struct PhoneAdminPolicies: View {
     @Environment(AdminModel.self) private var model
+    @State private var renaming = false
+    @State private var name = ""
 
     var body: some View {
         if let policies = model.policies {
-            if model.shown(AdminPolicy.allCases).isEmpty {
+            if model.shown(AdminPolicy.allCases).isEmpty, !model.showsOrgName {
                 ContentUnavailableView.search(text: model.filter)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Brand.paper)
             } else {
                 Form {
+                    if model.showsOrgName { organisation }
                     section("Devices", AdminPolicy.devices, policies)
                     section("Sharing and Mail", AdminPolicy.sharing, policies)
                     section("Keeping and Access", AdminPolicy.keeping, policies)
                 }
                 .scrollContentBackground(.hidden)
                 .background(Brand.paper)
+                .alert("Rename the Organisation", isPresented: $renaming) {
+                    TextField("Name", text: $name)
+                    Button("Rename") {
+                        let name = name
+                        Task { await model.renameOrg(to: name) }
+                    }
+                    .disabled(name.trimmed.isEmpty)
+                    Button("Cancel", role: .cancel) {}
+                } message: {
+                    Text("Everyone sees the new name on their devices within moments. Its address and mail addresses stay as they are.")
+                }
             }
         } else {
             ProgressView()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Brand.paper)
+        }
+    }
+
+    /// The org's name: a row an Owner taps to change it, and for anyone else the name alone.
+    private var organisation: some View {
+        Section("Organisation") {
+            if model.renamesOrg {
+                Button {
+                    name = model.orgName
+                    renaming = true
+                } label: {
+                    HStack(spacing: 8) {
+                        orgName
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(.tertiary)
+                            .accessibilityHidden(true)
+                    }
+                }
+                .foregroundStyle(Brand.text)
+                .accessibilityHint("Renames the organisation")
+            } else {
+                orgName
+            }
+        }
+    }
+
+    private var orgName: some View {
+        HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(verbatim: AdminWords.orgName)
+                Text(verbatim: AdminWords.aboutOrgName)
+                    .font(.system(size: 14))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 8)
+            Text(verbatim: model.orgName)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.trailing)
         }
     }
 

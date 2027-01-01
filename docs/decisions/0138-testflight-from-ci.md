@@ -66,3 +66,12 @@ Step 6 says every merge to `main` uploads a build to TestFlight, as it publishes
 ## Addendum, 2026-12-01: the extension's profile
 
 The app now holds a Notification Service Extension with its own App Store profile ([0144](0144-push-in-the-app.md)). The job needs a fourth secret, `IOS_NSE_PROVISIONING_PROFILE`, set as base64 as the others are. Tauri can sign only the app's own target, so the job imports the identity itself and signs both targets by hand through `scripts/release/sign-ios-project.sh`. `check-ios-app.sh` checks the extension too. The pull request's paths now include the extension's folder, its crate and `ExportOptions.plist`.
+
+## Addendum, 2026-12-31: a release's build goes to the public group
+
+Aaron asked that a release's build reach the public group, External Testers, with nothing done by hand.
+
+- **Releases only.** After a release's tag has uploaded its build, the Release workflow waits for App Store Connect to process it, writes What to Test from the release's notes, adds the build to the group and submits it to Beta App Review. When Apple approves it, TestFlight tells the testers. Builds from `main` and betas stay with the internal testers: Apple takes only a few builds a day for review, and other teams run releases ([0191](0191-releases.md)).
+- **With the App Store Connect API and the key CI already has**, in `scripts/release/testflight.mjs`. No new tool or secret is needed.
+- **It checks the group first.** It stops if the group's public link is not the one the website gives.
+- **It can be run again**, or by hand for a build that is already on TestFlight: `gh workflow run TestFlight -f version=0.8.0 -f build=431`. What is already done is left as it is.

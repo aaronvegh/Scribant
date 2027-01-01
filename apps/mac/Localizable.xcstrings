@@ -2697,6 +2697,12 @@
     "Everyone reads and replies; people you name post." : {
 
     },
+    "Everyone sees the new name on their devices within moments. Its address and mail addresses stay as they are." : {
+
+    },
+    "Everyone sees the new name on their devices within moments. The space named for the organisation takes it too. Its address and mail addresses stay as they are." : {
+
+    },
     "Everyone with access to what it is in can reach it" : {
 
     },
@@ -4735,6 +4741,15 @@
     "Rename the Mailbox" : {
 
     },
+    "Rename the Organisation" : {
+
+    },
+    "Renamed the org" : {
+
+    },
+    "Renames the organisation" : {
+
+    },
     "Rename…" : {
 
     },
@@ -6251,6 +6266,9 @@
 
     },
     "What Mail does by itself with mail as it arrives, in this order." : {
+
+    },
+    "What everyone sees in every app." : {
 
     },
     "What happened, and what you expected…" : {

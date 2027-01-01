@@ -480,6 +480,10 @@ interface Admin {
   sendMailFrom @44 (address :Text) -> (chosen :MailAddress);
   # Chooses an external address as the one its mailbox's mail goes out from (spec 8.3). Its
   # domain must be verified. Audited.
+
+  renameOrg @45 (name :Text) -> ();
+  # Changes the org's name, which everyone sees (spec 10.1), and that of its home's space with
+  # it, unless that was named otherwise. For Owners. Audited.
 }
 
 struct EmergencyRequest {

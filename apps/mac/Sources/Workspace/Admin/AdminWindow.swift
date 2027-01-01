@@ -37,6 +37,7 @@ struct AdminWindow: View {
             case .addAddress(let target): AdminAddAddressSheet(target: target)
             case .newMailbox: AdminNewMailboxSheet()
             case .newSpace: AdminNewSpaceSheet()
+            case .renameOrg: AdminRenameOrgSheet()
             case .addDomain: AdminAddDomainSheet()
             case .requestAccess: AdminRequestSheet()
             case .backups: AdminBackupsSheet()

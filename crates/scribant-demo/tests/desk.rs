@@ -82,11 +82,13 @@ fn script(path: &Path, text: &str) {
     std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o755)).unwrap();
 }
 
-/// A port of whose tens, with each place's number after them, nothing listens on any.
+/// A port of whose tens, with each place's number after them, nothing has any, at any of this
+/// machine's addresses. They are below 32768, from where Linux gives ports to connections
+/// going out: one of another process's could take a port between this and its use.
 fn free_tens(from: u16) -> u16 {
-    (from..from + 500)
+    (from..from + 300)
         .find(|tens| {
-            (0..10).all(|n| std::net::TcpListener::bind(("127.0.0.1", tens * 10 + n)).is_ok())
+            (0..10).all(|n| std::net::TcpListener::bind(("0.0.0.0", tens * 10 + n)).is_ok())
         })
         .unwrap()
 }
@@ -103,7 +105,7 @@ impl Bench {
             std::env::temp_dir().join(format!("scribant-demo-{name}-{}", std::process::id()));
         std::fs::create_dir_all(&root).unwrap();
         let root = root.canonicalize().unwrap();
-        let (base, first) = (free_tens(tens), free_tens(tens + 600));
+        let (base, first) = (free_tens(tens), free_tens(tens + 350));
         script(&root.join("fixture"), FIXTURE);
         script(
             &root.join("server"),
@@ -293,7 +295,7 @@ fn place_of(bench: &Bench, demo: &Value) -> u16 {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn a_visitor_has_a_place_until_they_end_it_and_nothing_of_it_is_left() {
-    let bench = Bench::new("visit", 2000, |_| {}).await;
+    let bench = Bench::new("visit", 1100, |_| {}).await;
     let desk = bench.desk().await;
     let _places = bench.containers();
     ready(&bench, 3).await;
@@ -387,7 +389,7 @@ async fn a_visitor_has_a_place_until_they_end_it_and_nothing_of_it_is_left() {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn the_last_places_are_kept_for_the_review_key_and_one_address_has_only_so_many() {
-    let bench = Bench::new("review", 3300, |settings| {
+    let bench = Bench::new("review", 1800, |settings| {
         settings.places = 4;
         settings.limits.at_once = 2;
     })
@@ -433,7 +435,7 @@ async fn the_last_places_are_kept_for_the_review_key_and_one_address_has_only_so
 
 #[tokio::test(flavor = "multi_thread")]
 async fn a_demo_goes_on_when_the_desk_is_started_again_and_ends_by_its_time_or_its_size() {
-    let bench = Bench::new("again", 4600, |settings| {
+    let bench = Bench::new("again", 2500, |settings| {
         settings.places = 2;
         settings.reserved = 0;
         settings.minutes = 1;

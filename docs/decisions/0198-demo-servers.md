@@ -25,7 +25,7 @@ Apple refused the iOS app for beta testing, because its reviewers had no server 
 
 **The app's first screen offers a demo** to someone with no invitation, by opening the Try page.
 
-**The website's home page gets a "Try it" button** beside "Install", once the demos have run well for a few days.
+**The website's home page gets a "Try it" button** beside "Install", once the demos have run well for a few days. (Added 2026-12-31, to the left of "Install" there and at the top of every page.)
 
 ## Considered
 

@@ -450,6 +450,8 @@ private struct PhoneAdminSheets: ViewModifier {
                 case .addAddress(let target): PhoneAdminAddAddress(target: target)
                 case .newMailbox: PhoneAdminNewMailbox()
                 case .newSpace: PhoneAdminNewSpace()
+                // Policies asks for the name itself.
+                case .renameOrg: EmptyView()
                 case .addDomain: PhoneAdminAddDomain()
                 case .requestAccess: PhoneAdminRequest()
                 case .backups: PhoneAdminBackups()

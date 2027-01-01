@@ -254,7 +254,7 @@ function main() {
   write("help/", page("help/", { title: "Help", description: `Ask a question about installing, running or using ${site.name}.`, current: "help", scripts: [...scripts, "assets/help.js"], body: templates.help({ site, to: from("help/") }) }));
   // The Try page, where someone starts a demo (decision 0198).
   const trying = from("try/");
-  write("try/", page("try/", { title: `Try ${site.name}`, description: `Get a ${site.name} server of your own for a day, with a made-up team in it.`, scripts: ["assets/try.js"], body: templates.demo({ site, to: trying, shot: { ...pictured("ipad-home.png", trying), alt: "Home in the demo, with what needs you today" } }) }));
+  write("try/", page("try/", { title: `Try ${site.name}`, description: `Get a ${site.name} server of your own for a day, with a made-up team in it.`, current: "try", scripts: ["assets/try.js"], body: templates.demo({ site, to: trying, shot: { ...pictured("ipad-home.png", trying), alt: "Home in the demo, with what needs you today" } }) }));
   const pages = readPages(root, site);
   for (const entry of pages) {
     const to = from(entry.path);

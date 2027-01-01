@@ -187,6 +187,8 @@ enum Request {
     AdminHealth { account: String },
     /// The server's version, and the release that waits for it.
     AdminVersion { account: String },
+    /// Changes the org's name.
+    AdminRenameOrg { account: String, name: String },
     /// Has the server upgraded to `version` (decision 0200).
     AdminUpgrade { account: String, version: String },
     /// The instance's backups: their settings, the newest, and what needs someone.
@@ -657,6 +659,9 @@ pub(crate) async fn answer(client: &Client, request: Value) -> Result<Value, Fai
         } => said(&account(&id)?.end_emergency(&request).await?),
         Request::AdminHealth { account: id } => said(&account(&id)?.health().await?),
         Request::AdminVersion { account: id } => said(&account(&id)?.server_version().await?),
+        Request::AdminRenameOrg { account: id, name } => {
+            said(&account(&id)?.rename_org(&name).await?)
+        }
         Request::AdminUpgrade {
             account: id,
             version,

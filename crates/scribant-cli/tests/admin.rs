@@ -301,6 +301,10 @@ async fn an_owner_runs_the_org_from_the_cli() {
         "{table}"
     );
     admin(&ben, &["space", "restore", "Plans"]).refused();
+    // The org's name is an Owner's to change.
+    admin(&ben, &["rename", "Mine"]).refused();
+    admin(&ada, &["rename", "Acme Works"]).ok();
+    admin(&ada, &["rename", "Acme"]).ok();
     admin(&ada, &["space", "restore", "Plans"]).ok();
     let all = admin(&ada, &["spaces", "--all", "--json"]).json();
     assert_eq!(row(&all, "Plans")["archived"], false);

@@ -2294,6 +2294,21 @@ async fn an_owner_runs_the_org_from_the_admin_app_and_a_member_does_not() {
     )
     .await;
 
+    // The org takes a new name, which reaches the device with its directory.
+    ada.done("adminRenameOrg", json!({ "name": "  Scribant " }))
+        .await;
+    let named_now = async {
+        while account.view().await.unwrap().org_name != "Scribant" {
+            tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+        }
+    };
+    tokio::time::timeout(std::time::Duration::from_secs(20), named_now)
+        .await
+        .expect("the device hears of the org's new name");
+    let wrong = ada.ask("adminRenameOrg", json!({ "name": " " })).await;
+    assert!(wrong["error"].is_object(), "{wrong}");
+    ada.done("adminRenameOrg", json!({ "name": "Acme" })).await;
+
     // Policies: set by name, each with who changed it; a value of the wrong kind is refused.
     ada.done(
         "adminSetPolicy",

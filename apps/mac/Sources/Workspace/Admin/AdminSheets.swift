@@ -2,7 +2,7 @@
 import SwiftUI
 
 // Admin's sheets (spec 10.1): inviting someone, a code for someone there is, offboarding, a
-// new space, a mail domain to add, and a request for emergency access. Backup Settings is in
+// new space, the org's name, a mail domain to add, and a request for emergency access. Backup Settings is in
 // AdminBackupsSheet.swift.
 
 /// An invitation, or a code for someone's next device, to give them (spec 10.3, decision
@@ -493,6 +493,44 @@ struct AdminAddDomainSheet: View {
             let added = await model.addDomain(name)
             working = false
             if added { dismiss() }
+        }
+    }
+}
+
+/// The org's name, which an Owner changes (spec 10.1).
+struct AdminRenameOrgSheet: View {
+    @Environment(AdminModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var name = ""
+    @State private var working = false
+
+    var body: some View {
+        AdminSheet(
+            title: String(localized: "Rename the Organisation"),
+            about: String(localized: "Everyone sees the new name on their devices within moments. The space named for the organisation takes it too. Its address and mail addresses stay as they are."),
+            height: 90
+        ) {
+            Section {
+                TextField("Name", text: $name)
+                    .onSubmit(rename)
+            }
+        } buttons: {
+            Button("Cancel", role: .cancel) { dismiss() }
+                .keyboardShortcut(.cancelAction)
+            Button("Rename", action: rename)
+                .keyboardShortcut(.defaultAction)
+                .disabled(name.trimmed.isEmpty || working)
+        }
+        .onAppear { name = model.orgName }
+    }
+
+    private func rename() {
+        guard !name.trimmed.isEmpty, !working else { return }
+        working = true
+        Task {
+            let renamed = await model.renameOrg(to: name)
+            working = false
+            if renamed { dismiss() }
         }
     }
 }

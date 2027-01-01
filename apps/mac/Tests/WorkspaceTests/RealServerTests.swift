@@ -1170,6 +1170,17 @@ struct RealServerTests {
         cy = try personRead(cy.id)
         #expect(cy.active && admin.failure == nil)
 
+        // The org's name: changed, it comes back with the directory, and its home's space has it.
+        let before = admin.orgName
+        let renamed = await admin.renameOrg(to: "\(before) Labs")
+        #expect(renamed && admin.failure == nil)
+        try await eventually("the org's new name") { joined.name == "\(before) Labs" && joined.account.orgName == "\(before) Labs" }
+        await admin.show(.spaces)
+        #expect(admin.spaces?.first(where: \.home)?.name == "\(before) Labs")
+        let renamedBack = await admin.renameOrg(to: before)
+        #expect(renamedBack)
+        try await eventually("the org's name as it was") { joined.name == before }
+
         // Policies: set by name, each with who changed it.
         await admin.set(.trashDays, to: .number(90))
         await admin.set(.maxDevices, to: .number(5))

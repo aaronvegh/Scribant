@@ -235,3 +235,56 @@ async fn the_home_is_kept_and_stays() {
         Err(StoreError::Home)
     ));
 }
+
+/// Spec 10.1: an Owner renames the org, and the home's space follows while it is still named
+/// for the org. An Admin and a member do not.
+#[tokio::test]
+async fn an_owner_renames_the_org_and_its_home_follows() {
+    let w = world().await;
+    let before = w.store.directory(&w.ctx).await.unwrap().org_name;
+    let kept = w.store.reserve_home(&w.ctx).await.unwrap().home;
+    let mut new = NewObject::new(builtin::space(), w.root, json!({ "name": before }));
+    new.id = Some(kept.space);
+    w.store.create(&w.ctx, new).await.unwrap();
+    let mut channel = NewObject::new(
+        builtin::chat_channel(),
+        kept.space,
+        json!({ "name": "home", "kind": "open" }),
+    );
+    channel.id = Some(kept.channel);
+    w.store.create(&chat(&w.ctx), channel).await.unwrap();
+
+    let dee = w.store.create_user(&w.ctx, "Dee").await.unwrap();
+    w.store
+        .assign_org_role(&w.ctx, dee, scribant_authz::OrgRole::Admin)
+        .await
+        .unwrap();
+    let ben = w.store.create_user(&w.ctx, "Ben").await.unwrap();
+    for other in [dee, ben] {
+        assert!(matches!(
+            w.store.rename_org(&w.ctx_as(other), "Mine").await,
+            Err(StoreError::Forbidden { .. })
+        ));
+    }
+    for wrong in ["", "   ", &"x".repeat(201)] {
+        assert!(w.store.rename_org(&w.ctx, wrong).await.is_err());
+    }
+
+    w.store.rename_org(&w.ctx, " Scribant ").await.unwrap();
+    let directory = w.store.directory(&w.ctx_as(ben)).await.unwrap();
+    assert_eq!(directory.org_name, "Scribant");
+    let space = w.store.get(&w.ctx, kept.space).await.unwrap();
+    assert_eq!(space.body["name"], "Scribant");
+
+    // Named otherwise by someone, the space keeps its name.
+    let patch = json!({ "name": "Town square" });
+    w.store
+        .update(&w.ctx, space.id, space.version, patch)
+        .await
+        .unwrap();
+    w.store.rename_org(&w.ctx, "Foundation Inc.").await.unwrap();
+    let directory = w.store.directory(&w.ctx).await.unwrap();
+    assert_eq!(directory.org_name, "Foundation Inc.");
+    let space = w.store.get(&w.ctx, kept.space).await.unwrap();
+    assert_eq!(space.body["name"], "Town square");
+}

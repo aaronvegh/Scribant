@@ -53,8 +53,23 @@ An invitation holds the address, so people who join with a link or a QR code typ
 
 1. Make sure that the DNS record for the name points at this machine.
 2. Make sure that the other web server answers on port 80 for the name.
-3. Read the server's log.
+3. Tell the server to try again. The command shows the reason if it fails.
 
 ```sh
-docker compose logs --tail 100 scribant
+docker compose run --rm scribant retry-certificate
 ```
+
+## If the other web server goes away
+
+{{name}} can then answer the checks of Let's Encrypt itself, on port 80. The apps' address does not change.
+
+1. Stop the other web server. Make sure that port 80 is free.
+2. In `compose.override.yaml`, change `127.0.0.1:8081:8080` to `80:8080`.
+3. Start the server again, and tell it to try.
+
+```sh
+docker compose up -d
+docker compose run --rm scribant retry-certificate
+```
+
+Keep port 80 open: the server renews its certificate through it.

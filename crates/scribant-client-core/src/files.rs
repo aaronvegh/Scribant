@@ -921,6 +921,20 @@ async fn advance(
     }
 }
 
+/// Lets go of a finished upload. The file as the server now has it is held first: until it
+/// came with the next sync, neither the upload nor the file would say what was attached, and
+/// it would be shown as one the reader may not see.
+fn upload_sent(store: &mut LocalStore, upload: &LocalUpload, made: Option<&Object>) -> Result<()> {
+    if let Target::Edit(file) = upload.target {
+        edit_sent(store, file, upload.sha256, made)?;
+    }
+    if let Some(object) = made {
+        store.apply_objects(std::slice::from_ref(object), &[])?;
+    }
+    store.remove_upload(upload.id)?;
+    Ok(())
+}
+
 /// Sends uploads, one at a time, while signed in. Runs until the session ends.
 pub(crate) async fn send_uploads(
     shared: Rc<Shared>,
@@ -944,12 +958,12 @@ pub(crate) async fn send_uploads(
         let recorded = match &step {
             Step::Finished(made) => {
                 tracing::info!(upload = %upload.id, "upload finished");
-                let removed = shared.with_store(|s| {
-                    if let Target::Edit(file) = upload.target {
-                        edit_sent(s, file, upload.sha256, made.as_deref())?;
-                    }
-                    s.remove_upload(upload.id).map(|_| ())
-                });
+                let removed = shared.with_store(|s| upload_sent(s, &upload, made.as_deref()));
+                if made.is_some() {
+                    shared.changed(Change::Objects {
+                        account: shared.id().to_owned(),
+                    });
+                }
                 if let Target::Edit(file) = upload.target {
                     forget_edit(shared.as_ref(), file);
                 }
@@ -2035,6 +2049,46 @@ mod tests {
             )
             .unwrap();
         assert_eq!(next(&store), Some(waits.id));
+    }
+
+    #[test]
+    fn an_attached_file_keeps_its_name_as_its_upload_finishes() {
+        let mut store = LocalStore::open(
+            &crate::store::tests::temp_folder(),
+            &crate::secrets::Secret::random().unwrap(),
+        )
+        .unwrap();
+        let (attachments, file) = (ObjectId::generate(), ObjectId::generate());
+        let upload = LocalUpload {
+            id: Uuid::now_v7(),
+            begun: None,
+            source: PathBuf::from("notes.txt"),
+            source_at: Source { size: 6, mtime: 0 },
+            name: "notes.txt".into(),
+            media_type: "text/plain".into(),
+            sha256: [0; 32],
+            target: Target::Chosen { parent: None, file },
+            sent: 0,
+            status: UploadStatus::Waiting,
+            error: None,
+        };
+        store.add_upload(&upload).unwrap();
+        let shown = |store: &LocalStore| {
+            let mut shown = store.attachments_view(&[file.to_string()]).unwrap();
+            shown.remove(0)
+        };
+        assert_eq!(shown(&store).name.as_deref(), Some("notes.txt"));
+
+        // The server has it, and no sync has brought it yet.
+        let mut made = crate::store::tests::object(file, &[attachments], 1);
+        made.type_ref.name = builtin::file();
+        made.body = serde_json::json!({
+            "name": "notes.txt", "media_type": "text/plain", "size": 6, "file_version": 1,
+        });
+        upload_sent(&mut store, &upload, Some(&made)).unwrap();
+        let after = shown(&store);
+        assert_eq!(after.name.as_deref(), Some("notes.txt"));
+        assert!(!after.restricted && after.upload.is_none());
     }
 
     fn changing_file(dir: &Path) -> (PathBuf, impl Fn(u8)) {

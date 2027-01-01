@@ -1870,6 +1870,28 @@ impl Account {
             .await
     }
 
+    /// Changes the org's name, which everyone sees (spec 10.1). For Owners.
+    ///
+    /// # Errors
+    /// As [`Account::invite`], or if the name is empty or too long.
+    pub async fn rename_org(&self, name: &str) -> Result<()> {
+        let name = name.to_owned();
+        self.handle
+            .call_async(move |shared| async move {
+                let admin = shared
+                    .session_online()?
+                    .admin_request()
+                    .send()
+                    .pipeline
+                    .get_admin();
+                let mut request = admin.rename_org_request();
+                request.get().set_name(name.as_str());
+                request.send().promise.await?;
+                Ok(())
+            })
+            .await
+    }
+
     /// Has the server upgraded to `version`, the release someone read about. For Owners, on a
     /// server whose helper runs (decision 0200). [`Account::server_version`] says how it goes.
     ///

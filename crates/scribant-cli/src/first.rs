@@ -22,7 +22,7 @@ use scribant_client_core::secrets::{MemorySecrets, SecretStore};
 use scribant_client_core::{Client, ClientConfig, KeyVault, SoftwareVault};
 use scribant_model::EnrolmentLink;
 use scribant_server::secrets::{MasterKey, Passphrase};
-use scribant_server::{Config, Tls};
+use scribant_server::{CertificateState, Config, Tls};
 use scribant_store::{Store, StoreError};
 
 /// The file's name, in the settings' directory.
@@ -181,25 +181,16 @@ pub(crate) async fn setup(config_path: &Path) -> anyhow::Result<()> {
         / 60;
     let hours = hours.max(1);
     println!();
-    match waited {
-        Ok(()) => println!("Scribant is running at https://{}", first.address),
-        Err(why) => {
-            println!(
-                "Scribant has started, but does not answer at https://{} yet:",
-                first.address
-            );
-            println!("    {why}");
-            println!(
-                "It keeps trying. `docker compose logs scribant` says what it is doing. The code below works once it answers."
-            );
-        }
-    }
+    say_whether_it_answers(&config, &first, waited);
     println!();
     println!(
-        "Join as {}'s first Owner: scan this with the Scribant app on your iPhone,",
+        "Join as {}'s first Owner. On an iPhone, scan this with the Scribant app. On a Mac,",
         first.org
     );
-    println!("or open the link below on your Mac.");
+    println!(
+        "copy the whole link below, and paste it in Scribant as the address. If the Mac is in"
+    );
+    println!("an org already, choose Go > Add Organisation… first.");
     println!();
     let link = link.to_string();
     if std::io::stdout().is_terminal() {
@@ -285,6 +276,76 @@ async fn wait(config: &Config, first: &FirstOrg, acme: bool) -> Result<(), Strin
     }
 }
 
+/// Says that the server answers, or why not and what to do.
+fn say_whether_it_answers(config: &Config, first: &FirstOrg, waited: Result<(), String>) {
+    match waited {
+        Ok(()) => println!("Scribant is running at https://{}", first.address),
+        Err(why) => {
+            println!(
+                "Scribant has started, but does not answer at https://{} yet:",
+                first.address
+            );
+            println!("    {}", no_certificate(config).unwrap_or(why));
+            println!("The code below works once it answers.");
+            if matches!(config.tls, Tls::Acme(_)) {
+                println!("Put that right, then have it try again:");
+                println!("    docker compose run --rm scribant retry-certificate");
+            } else {
+                println!("`docker compose logs scribant` says what it is doing.");
+            }
+        }
+    }
+}
+
+/// Why the authority gave no certificate, if the last order failed.
+fn no_certificate(config: &Config) -> Option<String> {
+    let Tls::Acme(acme) = &config.tls else {
+        return None;
+    };
+    match scribant_server::certificate_state(acme) {
+        Ok(CertificateState::Failed { reason, .. }) => Some(reason),
+        _ => None,
+    }
+}
+
+/// Has the server ask for its certificate again now, without the rest of its wait after a
+/// failure, and says how that went.
+///
+/// # Errors
+/// If the server does not get its own certificate, or got none: why.
+pub(crate) async fn retry_certificate(config_path: &Path) -> anyhow::Result<()> {
+    let config = Config::load(config_path)?;
+    let Tls::Acme(acme) = &config.tls else {
+        bail!("this server does not get its own certificate: see [tls] in its settings");
+    };
+    scribant_server::retry_now(acme)?;
+    step("Getting the certificate");
+    let deadline = tokio::time::Instant::now() + CERTIFICATE_PATIENCE;
+    loop {
+        match scribant_server::certificate_state(acme)? {
+            CertificateState::Ready(until) => {
+                println!("done");
+                println!(
+                    "It is good until {}, and renewed before that.",
+                    until.date()
+                );
+                return Ok(());
+            }
+            CertificateState::Failed { reason, .. } => {
+                println!("failed");
+                bail!("{reason}");
+            }
+            CertificateState::Waiting if tokio::time::Instant::now() >= deadline => {
+                println!("not yet");
+                bail!(
+                    "the server has not asked for one. Make sure that it runs, with `docker compose ps`; `docker compose logs scribant` says what it is doing."
+                );
+            }
+            CertificateState::Waiting => tokio::time::sleep(Duration::from_secs(1)).await,
+        }
+    }
+}
+
 /// Waits for the server to be listening, as after an upgrade has started a new version.
 ///
 /// # Errors
@@ -357,6 +418,11 @@ impl Drop for TempDir {
 /// A QR code as lines of a terminal, black on white whatever the terminal's colours, two
 /// modules to a character's height, with the quiet margin a camera needs.
 ///
+/// The upper module is the cell's ground and only the lower is drawn over it. A terminal paints
+/// the ground over the whole cell, but a block character only as high as its type: macOS's
+/// Terminal leaves a strip above it, and a code drawn with type alone is cut by a line through
+/// each row, which no camera reads.
+///
 /// # Errors
 /// If `text` is too long for a QR code.
 pub(crate) fn qr_lines(text: &str) -> anyhow::Result<Vec<String>> {
@@ -376,15 +442,20 @@ pub(crate) fn qr_lines(text: &str) -> anyhow::Result<Vec<String>> {
     };
     let mut lines = Vec::with_capacity(size.div_ceil(2));
     for y in (0..size).step_by(2) {
-        // Black type on a white ground: the upper half block draws the upper module.
-        let mut line = String::from("\x1b[30;47m");
+        let mut line = String::new();
+        let mut ground = None;
         for x in 0..size {
-            line.push(match (dark(x, y), dark(x, y + 1)) {
-                (true, true) => '█',
-                (true, false) => '▀',
-                (false, true) => '▄',
-                (false, false) => ' ',
-            });
+            let (upper, lower) = (dark(x, y), dark(x, y + 1));
+            if ground != Some(upper) {
+                // The terminal's own white is often grey: these are black and white themselves.
+                line.push_str(if upper {
+                    "\x1b[38;5;231;48;5;16m"
+                } else {
+                    "\x1b[38;5;16;48;5;231m"
+                });
+                ground = Some(upper);
+            }
+            line.push(if upper == lower { ' ' } else { '▄' });
         }
         line.push_str("\x1b[0m");
         lines.push(line);
@@ -413,29 +484,57 @@ mod tests {
         assert_eq!(FirstOrg::read(&config).unwrap(), Some(first));
     }
 
+    /// The lines as a terminal draws them, in rows of pixels, `true` dark: a cell is 8 wide and
+    /// 16 high with `strip` more above, which a block character does not reach.
+    fn drawn(lines: &[String], strip: usize) -> Vec<Vec<bool>> {
+        let mut picture = Vec::new();
+        for line in lines {
+            let mut cells = Vec::new();
+            let mut dark_ground = false;
+            let mut rest = line.as_str();
+            while let Some(c) = rest.chars().next() {
+                if let Some(code) = rest.strip_prefix("\x1b[") {
+                    let (colours, after) = code.split_once('m').unwrap();
+                    dark_ground = colours.ends_with("48;5;16");
+                    rest = after;
+                    continue;
+                }
+                cells.push((dark_ground, c == '▄'));
+                rest = rest.strip_prefix(c).unwrap();
+            }
+            for y in 0..strip + 16 {
+                picture.push(
+                    cells
+                        .iter()
+                        .flat_map(|(ground, block)| [*ground != (*block && y >= strip + 8); 8])
+                        .collect(),
+                );
+            }
+        }
+        picture
+    }
+
     #[test]
-    fn a_qr_code_is_drawn_two_modules_to_a_line_with_its_margin() {
-        let link = "scribant://enrol?address=scribant.example.org&fingerprint=00&code=7K3QD";
-        let modules = scribant_client_core::devices::qr_modules(link).unwrap();
-        let lines = qr_lines(link).unwrap();
+    fn a_qr_code_is_read_from_a_terminal_whatever_its_line_spacing() {
+        let link = format!(
+            "scribant://enrol?address=scribant.example.org:8443&fingerprint={}&code=7K3QD-7K3QD-7K3QD-7K3QD",
+            "30b547bd".repeat(8)
+        );
+        let modules = scribant_client_core::devices::qr_modules(&link).unwrap();
+        let lines = qr_lines(&link).unwrap();
         assert_eq!(lines.len(), (modules.len() + 4).div_ceil(2));
-        let first = lines.first().unwrap();
-        assert!(first.starts_with("\x1b[30;47m") && first.ends_with("\x1b[0m"));
-        // The margin's first line holds no module.
-        let drawn: String = first
-            .trim_start_matches("\x1b[30;47m")
-            .trim_end_matches("\x1b[0m")
-            .to_owned();
-        assert_eq!(drawn.chars().count(), modules.len() + 4);
-        assert!(drawn.chars().all(|c| c == ' '), "{drawn:?}");
-        // A finder pattern's corner is dark: the third line down begins with its top edge.
-        let second: Vec<char> = lines
-            .get(1)
-            .unwrap()
-            .trim_start_matches("\x1b[30;47m")
-            .chars()
-            .collect();
-        assert_eq!(second.get(2), Some(&'█'), "{second:?}");
+        assert!(lines.iter().all(|l| l.ends_with("\x1b[0m")));
+        for strip in [0, 4, 7] {
+            let picture = drawn(&lines, strip);
+            let width = picture.first().unwrap().len();
+            let mut read =
+                rqrr::PreparedImage::prepare_from_greyscale(width, picture.len(), |x, y| {
+                    if picture[y][x] { 0 } else { 255 }
+                });
+            let grids = read.detect_grids();
+            assert_eq!(grids.len(), 1, "a strip of {strip}");
+            assert_eq!(grids[0].decode().unwrap().1, link, "a strip of {strip}");
+        }
     }
 
     #[test]

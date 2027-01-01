@@ -213,6 +213,17 @@ mod tests {
         assert_eq!(out.html, "<p>Hi</p>");
     }
 
+    /// RUSTSEC-2026-0756: a style nested deeper than the parser goes once made it panic.
+    #[test]
+    fn a_style_nested_without_end_is_only_dropped() {
+        for open in ["(", "[", "{", "a("] {
+            let style = format!("color:{}", open.repeat(5000));
+            let out = clean(&format!(r#"<p style="{style}">Hi</p>"#));
+            assert!(out.html.ends_with(">Hi</p>"), "{}", out.html);
+            assert!(!out.html.contains(&open.repeat(2)), "{}", out.html);
+        }
+    }
+
     #[test]
     fn links_are_kept_to_safe_schemes_and_open_nothing_of_the_senders() {
         let out = clean(

@@ -823,6 +823,44 @@ impl Write {
         self.shown(object).await
     }
 
+    /// Gives an object that only the platform names, the org root or its home's space, a new
+    /// name. The caller has checked that the actor may: no grant reaches the org root
+    /// (decision 0008).
+    pub(crate) async fn rename_as_platform(
+        &mut self,
+        mut object: Object,
+        name: &str,
+    ) -> Result<()> {
+        let decl = decl_of(&self.registry, &object.type_ref)?;
+        let mut patch = Map::new();
+        patch.insert("name".to_owned(), json!(name));
+        let body = validate_body(&decl, &patched(&object.body, &patch))?.body;
+        let changes = diff(&object.body, &body);
+        object.body = body;
+        object.version += 1;
+        object.modified_at = self.now;
+        object.modified_by = self.ctx.actor();
+        sqlx::query("UPDATE objects SET body = $2, version = $3, modified_at = $4, modified_by = $5 WHERE id = $1")
+            .bind(object.id.as_uuid())
+            .bind(&object.body)
+            .bind(version_param(object.version)?)
+            .bind(self.now)
+            .bind(self.ctx.actor().as_uuid())
+            .execute(&mut *self.tx)
+            .await?;
+        write_fields(&mut self.tx, &decl, &object).await?;
+        record_history(&mut self.tx, &decl, &object, "update", changes).await?;
+        self.object_change(
+            "update",
+            &object,
+            crate::journal::Reach::None,
+            vec![body_property("name")],
+            json!({ "fields": ["name"] }),
+        )
+        .await?;
+        Ok(())
+    }
+
     /// Moves an object and its subtree. See [`Store::move_object`].
     pub(crate) async fn move_object(
         &mut self,

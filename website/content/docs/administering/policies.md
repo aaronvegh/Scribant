@@ -12,6 +12,18 @@ The change applies at once. A policy that was changed shows who changed it, and 
 
 ![Policies, in Admin on the iPad: each policy with what it does, and its switch or its choice.](ipad-admin-policies.png "Policies, in Admin on the iPad")
 
+## The name of your organisation
+
+**Policies** starts with the name of your organisation. Everyone sees this name in every app. Only an Owner can change it:
+
+1. Open **Admin**, then **Policies**.
+2. On the Mac, click **Rename…**. On the iPhone or the iPad, tap **Name**.
+3. Enter the new name, then choose **Rename**.
+
+Each device shows the new name in moments. The space that has the name of your organisation gets the new name too, unless someone gave that space a different name. The address of the server and the mail addresses do not change.
+
+On the command line, an Owner can use `scribant admin rename "New name"`.
+
 ## Devices
 
 | Policy | Choices | At the start | What it does |

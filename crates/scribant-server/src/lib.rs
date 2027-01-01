@@ -37,6 +37,7 @@ use scribant_files::{Blobs, Files};
 use scribant_store::Store;
 use tokio::sync::watch;
 
+pub use acme::{CertificateState, certificate_state, retry_now};
 pub use config::{AcmeConfig, Challenge, Config, ConverterConfig, MailConfig, S3Config, Tls};
 
 /// Opens the directory that holds file content, making it if needed, readable only by the

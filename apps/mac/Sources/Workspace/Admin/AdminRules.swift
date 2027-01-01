@@ -189,6 +189,12 @@ enum AdminRules {
         roles.contains("owner")
     }
 
+    /// Whether someone who holds `roles` changes the org's name: only an Owner does (spec 10.1),
+    /// and the server refuses anyone else. Whoever may not is shown the name alone.
+    static func renamesOrg(_ roles: [String]) -> Bool {
+        roles.contains("owner")
+    }
+
     /// The apps the iPad's switcher and its Go menu hold for someone who holds `roles`: the
     /// org's apps, and Admin after them for whoever has any of it. The iPhone's tab bar holds
     /// the org's apps alone, and Admin opens over them.
@@ -463,7 +469,7 @@ enum AdminRules {
     static let auditActions = [
         "user_created", "user_disabled", "user_enabled", "user_offboarded", "org_role_assigned", "org_role_removed",
         "enrolment_code_issued", "enrolment_code_withdrawn", "device_enrolled", "device_approved", "device_refused",
-        "device_revoked", "member_added", "member_removed", "grant", "revoke", "policy_changed",
+        "device_revoked", "member_added", "member_removed", "grant", "revoke", "policy_changed", "org_renamed",
         "emergency_access_requested", "emergency_access", "emergency_access_refused", "emergency_access_ended",
         "trash", "purge", "audit_exported", "backups_changed", "mail_domain_added", "mail_domain_removed",
     ]

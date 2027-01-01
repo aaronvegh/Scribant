@@ -1,7 +1,8 @@
 #if os(macOS)
 import SwiftUI
 
-/// Policies (spec 10.2): those of features that exist, as a settings page. One set less
+/// Policies (spec 10.2): the org's name, which an Owner changes, then the policies of features
+/// that exist, as a settings page. One set less
 /// safely than it starts says so, and one that was changed says who changed it and when.
 /// Every change is the server's to allow, and is recorded in the audit log.
 struct AdminPoliciesPage: View {
@@ -9,12 +10,13 @@ struct AdminPoliciesPage: View {
 
     var body: some View {
         if let policies = model.policies {
-            if model.shown(AdminPolicy.allCases).isEmpty {
+            if model.shown(AdminPolicy.allCases).isEmpty, !model.showsOrgName {
                 ContentUnavailableView.search(text: model.filter)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(Brand.paper.ignoresSafeArea())
             } else {
                 Form {
+                    if model.showsOrgName { organisation }
                     section("Devices", AdminPolicy.devices, policies)
                     section("Sharing and Mail", AdminPolicy.sharing, policies)
                     section("Keeping and Access", AdminPolicy.keeping, policies)
@@ -31,6 +33,32 @@ struct AdminPoliciesPage: View {
             ProgressView()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .background(Brand.paper.ignoresSafeArea())
+        }
+    }
+
+    /// The org's name, with the button that changes it for an Owner.
+    private var organisation: some View {
+        Section("Organisation") {
+            LabeledContent {
+                HStack(spacing: 10) {
+                    Text(verbatim: model.orgName)
+                        .foregroundStyle(Brand.text)
+                        .textSelection(.enabled)
+                    if model.renamesOrg {
+                        Button("Rename…") { model.sheet = .renameOrg }
+                            .controlSize(.small)
+                    }
+                }
+            } label: {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(verbatim: AdminWords.orgName).font(.system(size: 13.5, weight: .medium))
+                    Text(verbatim: AdminWords.aboutOrgName)
+                        .font(.system(size: 12))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.vertical, 2)
+            }
         }
     }
 

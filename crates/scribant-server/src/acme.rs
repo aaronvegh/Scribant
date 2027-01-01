@@ -8,7 +8,9 @@
 //! order is tried again later, while the current certificate keeps being served: a minute
 //! later, then twice as long after each failure, up to six hours. The wait is kept in
 //! `state_dir`, so a restart does not cut it short, and an upgrade of a misconfigured
-//! install does not use up the authority's limit on failed validations.
+//! install does not use up the authority's limit on failed validations. Beside it is why the
+//! last order failed, which setup shows; and removing it has the server order again at once,
+//! as `scribant retry-certificate` does once what was wrong is put right.
 
 use std::collections::HashMap;
 use std::net::SocketAddr;
@@ -23,7 +25,7 @@ use axum::http::StatusCode;
 use axum::routing::get;
 use instant_acme::{
     Account, AccountCredentials, AuthorizationStatus, BodyWrapper, BytesResponse, ChallengeType,
-    HttpClient, Identifier, NewAccount, NewOrder, OrderStatus, RetryPolicy,
+    HttpClient, Identifier, NewAccount, NewOrder, Order, OrderStatus, RetryPolicy,
 };
 use rustls::server::{ClientHello, ResolvesServerCert};
 use rustls::sign::CertifiedKey;
@@ -49,18 +51,23 @@ fn backoff(failures: u32) -> Duration {
     FIRST_RETRY.saturating_mul(1 << doublings).min(MAX_RETRY)
 }
 
-/// Failed orders in a row, and when the next may be made. Kept in `state_dir` while orders
-/// fail, and removed when one succeeds.
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+/// How often a server that waits after a failure looks for having been told to try again.
+const LOOK: Duration = Duration::from_secs(2);
+
+/// Failed orders in a row, when the next may be made, and why the last failed. Kept in
+/// `state_dir` while orders fail, and removed when one succeeds.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 struct Retry {
     failures: u32,
     #[serde(with = "time::serde::rfc3339::option")]
     not_before: Option<OffsetDateTime>,
+    #[serde(default)]
+    reason: String,
 }
 
 impl Retry {
-    /// One more failure at `now`: the next order waits for the back-off.
-    fn failed(self, now: OffsetDateTime) -> (Self, Duration) {
+    /// One more failure at `now`, for `reason`: the next order waits for the back-off.
+    fn failed(&self, now: OffsetDateTime, reason: String) -> (Self, Duration) {
         let failures = self.failures.saturating_add(1);
         let wait = backoff(failures);
         let not_before = time::Duration::try_from(wait).ok().map(|w| now + w);
@@ -68,6 +75,7 @@ impl Retry {
             Self {
                 failures,
                 not_before,
+                reason,
             },
             wait,
         )
@@ -375,14 +383,14 @@ impl Acme {
 
     /// Keeps `retry`, or removes it once there are no failures to remember. A failure here is
     /// logged: the back-off still holds until the server restarts.
-    fn keep_retry(&self, retry: Retry) {
+    fn keep_retry(&self, retry: &Retry) {
         let kept = if retry.failures == 0 {
             match std::fs::remove_file(self.path(RETRY_FILE)) {
                 Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e.into()),
                 _ => Ok(()),
             }
         } else {
-            serde_json::to_string(&retry)
+            serde_json::to_string(retry)
                 .map_err(anyhow::Error::from)
                 .and_then(|json| write_private(&self.config.state_dir, RETRY_FILE, &json))
         };
@@ -496,7 +504,14 @@ impl Acme {
                 challenge.set_ready().await?;
             }
             let status = order.poll_ready(&RetryPolicy::default()).await?;
-            anyhow::ensure!(status == OrderStatus::Ready, "the order is {status:?}");
+            if status != OrderStatus::Ready {
+                anyhow::bail!(
+                    "{}",
+                    refusal(&mut order)
+                        .await
+                        .unwrap_or_else(|| format!("the order is {status:?}"))
+                );
+            }
             let key = order.finalize().await?;
             let chain = order.poll_certificate(&RetryPolicy::default()).await?;
             Ok((chain, key))
@@ -545,21 +560,29 @@ impl Acme {
                         match self.order().await {
                             Ok(()) => {
                                 retry = Retry::default();
-                                self.keep_retry(retry);
+                                self.keep_retry(&retry);
                                 continue;
                             }
                             Err(error) => {
-                                let (next, wait) = retry.failed(OffsetDateTime::now_utc());
+                                let error = format!("{error:#}");
+                                let (next, wait) =
+                                    retry.failed(OffsetDateTime::now_utc(), error.clone());
                                 retry = next;
-                                self.keep_retry(retry);
-                                tracing::error!(error = %format!("{error:#}"), failures = retry.failures, ?wait, "ordering a certificate failed");
+                                self.keep_retry(&retry);
+                                tracing::error!(
+                                    error,
+                                    failures = retry.failures,
+                                    ?wait,
+                                    "ordering a certificate failed"
+                                );
                                 wait
                             }
                         }
                     }
                 }
                 Err(error) => {
-                    let (next, wait) = retry.failed(OffsetDateTime::now_utc());
+                    let (next, wait) =
+                        retry.failed(OffsetDateTime::now_utc(), format!("{error:#}"));
                     retry = next;
                     tracing::error!(%error, ?wait, "reading the stored certificate");
                     wait
@@ -568,8 +591,99 @@ impl Acme {
             tokio::select! {
                 _ = stopping.wait_for(|s| *s) => return,
                 () = tokio::time::sleep(wait) => {}
+                () = self.told_to_retry() => {
+                    tracing::info!("told to order a certificate again");
+                    retry = Retry::default();
+                }
             }
         }
+    }
+
+    /// Returns once the kept failures have been removed, as [`retry_now`] does; never, if there
+    /// are none kept.
+    async fn told_to_retry(&self) {
+        let path = self.path(RETRY_FILE);
+        if !path.exists() {
+            return std::future::pending().await;
+        }
+        while path.exists() {
+            tokio::time::sleep(LOOK).await;
+        }
+    }
+}
+
+/// What the authority said of each name it could not check, such as what answered there instead
+/// of this server.
+async fn refusal(order: &mut Order) -> Option<String> {
+    let mut said = Vec::new();
+    let mut authorizations = order.authorizations();
+    while let Some(Ok(mut authorization)) = authorizations.next().await {
+        let Ok(state) = authorization.refresh().await else {
+            continue;
+        };
+        for problem in state.challenges.iter().filter_map(|c| c.error.as_ref()) {
+            said.push(
+                problem
+                    .detail
+                    .clone()
+                    .unwrap_or_else(|| problem.to_string()),
+            );
+        }
+    }
+    (!said.is_empty()).then(|| said.join("; "))
+}
+
+/// How the certificate stands, by what the server keeps in `state_dir`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum CertificateState {
+    /// There is one for every domain, good until then.
+    Ready(OffsetDateTime),
+    /// The last order failed.
+    Failed {
+        /// Why, as the authority or the connection to it said.
+        reason: String,
+        /// When the server orders again by itself.
+        again: Option<OffsetDateTime>,
+    },
+    /// None yet, and no order has failed: one is being made, or the server does not run.
+    Waiting,
+}
+
+/// How the certificate for `config`'s domains stands. A certificate that could not be renewed
+/// says why, though it may still be good.
+///
+/// # Errors
+/// If a stored certificate cannot be read.
+pub fn certificate_state(config: &AcmeConfig) -> anyhow::Result<CertificateState> {
+    let acme = Acme {
+        config: config.clone(),
+        certs: Arc::default(),
+    };
+    let retry = acme.retry();
+    if retry.failures > 0 {
+        return Ok(CertificateState::Failed {
+            reason: retry.reason,
+            again: retry.not_before,
+        });
+    }
+    Ok(match acme.stored()? {
+        Some((chain, _)) => CertificateState::Ready(leaf(&chain)?.not_after),
+        None => CertificateState::Waiting,
+    })
+}
+
+/// Has a running server order a certificate now, if it is waiting after a failure: the wait is
+/// for a server left alone, and whoever asks has put right what was wrong.
+///
+/// # Errors
+/// If what it keeps of the failures cannot be removed.
+pub fn retry_now(config: &AcmeConfig) -> anyhow::Result<()> {
+    let path = config.state_dir.join(RETRY_FILE);
+    match std::fs::remove_file(&path) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => {
+            Err(e).with_context(|| format!("removing {}", path.display()))
+        }
+        _ => Ok(()),
     }
 }
 
@@ -661,10 +775,11 @@ mod tests {
     #[test]
     fn a_failure_sets_when_the_next_order_may_be_made() {
         let now = OffsetDateTime::from_unix_timestamp(1_800_000_000).unwrap();
-        let (once, wait) = Retry::default().failed(now);
+        let (once, wait) = Retry::default().failed(now, "no route".into());
         assert_eq!((once.failures, wait), (1, FIRST_RETRY));
+        assert_eq!(once.reason, "no route");
         assert_eq!(once.not_before, Some(now + time::Duration::minutes(1)));
-        let (twice, wait) = once.failed(now);
+        let (twice, wait) = once.failed(now, "no route".into());
         assert_eq!((twice.failures, wait), (2, FIRST_RETRY * 2));
     }
 
@@ -705,12 +820,25 @@ mod tests {
         };
         let acme = Acme::new(config.clone(), Arc::new(Certificates::default())).unwrap();
         let now = OffsetDateTime::from_unix_timestamp(1_800_000_000).unwrap();
-        let (retry, _) = Retry::default().failed(now).0.failed(now);
-        acme.keep_retry(retry);
+        let (retry, _) = Retry::default().failed(now, "404 there".into());
+        acme.keep_retry(&retry);
+        assert_eq!(
+            certificate_state(&config).unwrap(),
+            CertificateState::Failed {
+                reason: "404 there".into(),
+                again: Some(now + time::Duration::minutes(1)),
+            }
+        );
 
-        let restarted = Acme::new(config, Arc::new(Certificates::default())).unwrap();
+        let restarted = Acme::new(config.clone(), Arc::new(Certificates::default())).unwrap();
         assert_eq!(restarted.retry(), retry);
-        restarted.keep_retry(Retry::default());
+        retry_now(&config).unwrap();
+        retry_now(&config).unwrap();
+        assert_eq!(
+            certificate_state(&config).unwrap(),
+            CertificateState::Waiting
+        );
+        restarted.keep_retry(&Retry::default());
         assert_eq!(restarted.retry(), Retry::default());
         assert!(!dir.path().join(RETRY_FILE).exists());
     }

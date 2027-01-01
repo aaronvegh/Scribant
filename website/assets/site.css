@@ -123,6 +123,11 @@ body {
   gap: calc(var(--gap) * 0.5) calc(var(--gap) * 1.6);
 }
 
+.site-nav-buttons {
+  display: flex;
+  gap: calc(var(--gap) * 0.6);
+}
+
 .site .site-nav-link {
   color: var(--cream);
   text-decoration: none;
@@ -1571,8 +1576,8 @@ body {
     inset-inline: 22%;
   }
 
-  /* The home page's own button is just below, and the documentation begins with it. */
-  .site .site-nav .site-button {
+  /* The home page's own buttons are just below. */
+  .site-nav-buttons {
     display: none;
   }
 

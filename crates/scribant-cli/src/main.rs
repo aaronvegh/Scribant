@@ -13,6 +13,7 @@
 //!   Owner's enrolment code and the key's fingerprint. `scribant setup --first` creates the org
 //!   the installer was told of, and shows the code as a QR code and a link.
 //! - `scribant owner-code` issues a new code for an Owner, when no Owner can sign in.
+//! - `scribant retry-certificate` has the server ask for its certificate again at once.
 //! - `scribant upgrade` upgrades an install to the newest release its signed feed names, after
 //!   a backup that `scribant backup-check` has checked (decision 0189).
 //! - `scribant backups` is the backup service, which takes the instance's backups on the
@@ -176,6 +177,13 @@ enum Command {
         /// the Owner's code as a QR code and a link.
         #[arg(long, conflicts_with_all = ["host", "org_name", "owner_name"])]
         first: bool,
+    },
+    /// Has the server ask for its certificate again now, and says how that went: for when what
+    /// kept it from getting one has been put right. By itself it waits longer after each failure.
+    RetryCertificate {
+        /// The server's configuration file.
+        #[arg(long, env = "SCRIBANT_CONFIG")]
+        config: PathBuf,
     },
     /// Issues a new enrolment code for an Owner, when no Owner can sign in.
     OwnerCode {
@@ -606,6 +614,12 @@ async fn run_install(command: Command) -> anyhow::Result<Option<Command>> {
         }
         Command::Probe { token } => probe::serve(&token).await?,
         Command::FirstMasterKey { config } => first::master_key(&config).await?,
+        Command::RetryCertificate { config } => first::retry_certificate(&config).await?,
+        Command::InstallAudit { role } => {
+            let url = admin_url()?;
+            scribant_store::install_audit(&url, &role).await?;
+            println!("audit schema installed; {role} may append to it");
+        }
         other => return Ok(Some(other)),
     }
     Ok(None)
@@ -625,7 +639,9 @@ async fn run(command: Command) -> anyhow::Result<()> {
         | Command::ServerAnswers { .. }
         | Command::BackupCheck { .. }
         | Command::Probe { .. }
-        | Command::FirstMasterKey { .. } => {}
+        | Command::FirstMasterKey { .. }
+        | Command::RetryCertificate { .. }
+        | Command::InstallAudit { .. } => {}
         Command::Init(choices) => {
             let made = init::init(&choices)?;
             show_init(&choices, &made);
@@ -639,11 +655,6 @@ async fn run(command: Command) -> anyhow::Result<()> {
             show_init_mail(&choices, &made);
         }
         Command::PrepareDatabase { config } => prepare_database(&config).await?,
-        Command::InstallAudit { role } => {
-            let url = admin_url()?;
-            scribant_store::install_audit(&url, &role).await?;
-            println!("audit schema installed; {role} may append to it");
-        }
         Command::MasterKey(command) => master_key(command)?,
         Command::Setup {
             config,

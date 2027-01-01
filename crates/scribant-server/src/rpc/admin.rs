@@ -848,6 +848,21 @@ impl admin::Server for AdminImpl {
         Ok(())
     }
 
+    async fn rename_org(
+        self: Rc<Self>,
+        params: admin::RenameOrgParams,
+        _results: admin::RenameOrgResults,
+    ) -> Result<(), Error> {
+        let _call = self.conn.begin_call()?;
+        let name = convert::text(params.get()?.get_name()?).map_err(bad)?;
+        self.conn
+            .shared
+            .store
+            .rename_org(&self.ctx, &name)
+            .await
+            .map_err(refused)
+    }
+
     async fn upgrade_server(
         self: Rc<Self>,
         params: admin::UpgradeServerParams,

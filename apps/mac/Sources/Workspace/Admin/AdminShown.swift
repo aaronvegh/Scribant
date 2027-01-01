@@ -260,6 +260,11 @@ extension AdminModel {
         return (shown.filter { AdminRules.isNow($0) }, shown.filter { !AdminRules.isNow($0) })
     }
 
+    /// Whether what was typed finds the org's name, which Policies begins with.
+    var showsOrgName: Bool {
+        AdminRules.matches(filter, AdminWords.orgName, AdminWords.aboutOrgName, orgName)
+    }
+
     /// The policies of a group that what was typed finds.
     func shown(_ policies: [AdminPolicy]) -> [AdminPolicy] {
         policies.filter { AdminRules.matches(filter, AdminWords.title(of: $0), AdminWords.about($0)) }

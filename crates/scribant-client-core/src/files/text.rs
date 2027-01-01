@@ -181,9 +181,6 @@ pub(super) fn edit_sent(
         editing.sha256 = sha256;
         store.set_editing(file, &editing)?;
     }
-    if let Some(object) = made {
-        store.apply_objects(std::slice::from_ref(object), &[])?;
-    }
     Ok(())
 }
 

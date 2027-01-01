@@ -830,6 +830,30 @@ private final class FakeCore: AdminAsking {
         #expect(core.parameters(of: "adminDecideEmergency") == ["request": "e2", "approve": false])
     }
 
+    @Test func anOwnerRenamesTheOrg() async throws {
+        let (model, core) = try await started()
+        #expect(model.renamesOrg && model.orgName == "Northwind")
+        core.forget()
+        let renamed = await model.renameOrg(to: " Northwind Labs ")
+        #expect(renamed && core.ops == ["adminRenameOrg"] && core.parameters(of: "adminRenameOrg") == ["name": "Northwind Labs"])
+        // An empty name is not asked for, nor the one it has.
+        core.forget()
+        let (empty, same) = (await model.renameOrg(to: "  "), await model.renameOrg(to: "Northwind"))
+        #expect(!empty && same && core.ops.isEmpty)
+        // What the server refuses is said, in the sheet, which stays.
+        core.failures["adminRenameOrg"] = Core.Failure(kind: .refused, message: "no")
+        let refused = await model.renameOrg(to: "Other")
+        #expect(!refused && model.failure == "The server refused: no")
+        // What is typed in the sidebar finds it, as it does a policy.
+        model.filter = "northw"
+        #expect(model.showsOrgName && model.shown(AdminPolicy.allCases).isEmpty)
+        model.filter = "trash"
+        #expect(!model.showsOrgName)
+        // An Admin sees the name, and has no button to change it.
+        let (admin, _) = try await started(["admin"])
+        #expect(!admin.renamesOrg && admin.orgName == "Northwind")
+    }
+
     @Test func whatTheServerRefusesIsSaid() async throws {
         let (model, core) = try await started()
         let macbook = try #require(model.devices?.first { $0.id == "d1" })

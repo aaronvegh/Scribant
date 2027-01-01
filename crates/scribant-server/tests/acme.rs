@@ -21,7 +21,9 @@ use std::time::Duration;
 use common::{Mode, world_with};
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
 use rustls::pki_types::{CertificateDer, ServerName, UnixTime};
-use scribant_server::{AcmeConfig, Challenge, Config, Server, Tls};
+use scribant_server::{
+    AcmeConfig, CertificateState, Challenge, Config, Server, Tls, certificate_state, retry_now,
+};
 use testcontainers::core::{Host, IntoContainerPort, WaitFor};
 use testcontainers::runners::AsyncRunner;
 use testcontainers::{ContainerAsync, GenericImage, ImageExt};
@@ -221,6 +223,76 @@ async fn issues_and_keeps(challenge: Challenge) {
         "the stored certificate was not served"
     );
     server.stop().await;
+}
+
+/// Another web server answers the authority's check at first: what it said is kept, and the
+/// server, waiting a minute, orders again as soon as it is told to.
+#[tokio::test]
+async fn a_failed_order_says_why_and_is_tried_again_when_told() {
+    let dir = tempfile::tempdir().unwrap();
+    let (tls_port, http_port, own_port) = (free_port(), free_port(), free_port());
+    let (_container, directory, ca) = pebble(dir.path(), tls_port, http_port).await;
+    let other = tokio::net::TcpListener::bind(("0.0.0.0", http_port))
+        .await
+        .unwrap();
+    // It answers 404 to everything, until it passes the checks on.
+    let passes_on = Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let passing = Arc::clone(&passes_on);
+    tokio::spawn(async move {
+        use tokio::io::{AsyncReadExt as _, AsyncWriteExt as _};
+        while let Ok((mut from, _)) = other.accept().await {
+            if passing.load(std::sync::atomic::Ordering::SeqCst) {
+                let mut to = tokio::net::TcpStream::connect(("127.0.0.1", own_port))
+                    .await
+                    .unwrap();
+                let _ = tokio::io::copy_bidirectional(&mut from, &mut to).await;
+            } else {
+                let _ = from.read(&mut [0; 2048]).await;
+                let _ = from
+                    .write_all(
+                        b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                    )
+                    .await;
+            }
+        }
+    });
+    let acme = AcmeConfig {
+        domains: vec![DOMAIN.into()],
+        contact: Vec::new(),
+        directory,
+        directory_ca: Some(ca),
+        challenge: Challenge::Http01,
+        http_listen: Some(SocketAddr::from(([127, 0, 0, 1], own_port))),
+        state_dir: dir.path().join("acme"),
+    };
+    let w = world_with(Mode::Proxy, |config| {
+        config.listen = SocketAddr::from(([0, 0, 0, 0], tls_port));
+        config.tls = Tls::Acme(acme.clone());
+    })
+    .await;
+    let deadline = tokio::time::Instant::now() + Duration::from_secs(40);
+    let reason = loop {
+        if let CertificateState::Failed { reason, again } = certificate_state(&acme).unwrap() {
+            assert!(again.is_some());
+            break reason;
+        }
+        assert!(tokio::time::Instant::now() < deadline, "no order failed");
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    };
+    assert!(reason.contains("404"), "{reason}");
+
+    passes_on.store(true, std::sync::atomic::Ordering::SeqCst);
+    let told = tokio::time::Instant::now();
+    retry_now(&acme).unwrap();
+    issued(w.addr()).await;
+    assert!(
+        told.elapsed() < Duration::from_secs(40),
+        "it waited for the back-off"
+    );
+    assert!(matches!(
+        certificate_state(&acme).unwrap(),
+        CertificateState::Ready(_)
+    ));
 }
 
 #[tokio::test]

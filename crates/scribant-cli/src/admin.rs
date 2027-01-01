@@ -111,6 +111,12 @@ enum Task {
     /// External addresses on the org's mail domains, for people and role mailboxes.
     #[command(subcommand)]
     Address(AddressTask),
+    /// Changes the org's name, which everyone sees in every app. For Owners. The space named
+    /// for the org, which holds #home, takes the new name too.
+    Rename {
+        /// The new name.
+        name: String,
+    },
     /// The server's version, and the release that waits for it, if its feed names one
     /// (decision 0189), and how the last upgrade asked for from Admin went.
     Version,
@@ -746,6 +752,10 @@ pub(crate) async fn run(device: &Device, admin: &AdminArgs) -> anyhow::Result<()
         Task::Domain(task) => domain(&cx, task).await,
         Task::Address(task) => address(&cx, task).await,
         Task::Version => version(&cx).await,
+        Task::Rename { name } => {
+            cx.account.rename_org(name).await?;
+            cx.done(&format!("the org is now called {}", name.trim()))
+        }
         Task::Upgrade { to } => ask_to_upgrade(&cx, to).await,
         Task::Health => health(&cx).await,
         Task::Audit(task) => audit(&cx, task).await,

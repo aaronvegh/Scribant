@@ -195,6 +195,9 @@ enum AdminWords {
 
     // MARK: Policies
 
+    static var orgName: String { String(localized: "Name") }
+    static var aboutOrgName: String { String(localized: "What everyone sees in every app.") }
+
     static func title(of policy: AdminPolicy) -> String {
         switch policy {
         case .deviceApproval: String(localized: "Approve new devices")
@@ -336,6 +339,7 @@ enum AdminWords {
         case "mail_address_chosen": String(localized: "Chose the address a mailbox sends from")
         case "mail_address_removed": String(localized: "Took a mail address away")
         case "org_created": String(localized: "Made the org")
+        case "org_renamed": String(localized: "Renamed the org")
         default: readable(action)
         }
     }

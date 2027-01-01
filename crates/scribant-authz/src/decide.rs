@@ -60,6 +60,8 @@ pub enum OrgAction {
     ManagePolicies,
     /// Give or take away an org role, or disable an Owner.
     AssignOrgRoles,
+    /// Change the org's name (spec 10.1), which everyone sees in every app.
+    RenameOrg,
     /// Have the server upgraded to a new release from the console (spec 6.9): it interrupts
     /// everyone.
     UpgradeServer,
@@ -574,7 +576,7 @@ pub fn org_can(subject: &Subject, action: OrgAction) -> bool {
         return false;
     }
     match action {
-        OrgAction::AssignOrgRoles | OrgAction::UpgradeServer => {
+        OrgAction::AssignOrgRoles | OrgAction::RenameOrg | OrgAction::UpgradeServer => {
             subject.org_roles.contains(&OrgRole::Owner)
         }
         OrgAction::RegisterTypes

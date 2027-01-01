@@ -41,6 +41,25 @@ The server's name must have an A or AAAA record that points at the machine.
 
 If you use a port of your own, the address in the app must have the port, such as `scribant.example.org:8443`.
 
+## The server gets no certificate
+
+The installer shows why Let's Encrypt gave no certificate. The server's log shows the reason too.
+
+1. Find out what answers on the port that Let's Encrypt uses. That is port 443, or port 80 if you chose **Let's Encrypt, behind another web server**.
+2. Correct the cause: the DNS record, the firewall, or the other web server. See [Behind another web server](/docs/running/behind-a-web-server/).
+3. In the server's directory, tell the server to try again:
+
+```sh
+docker compose run --rm scribant retry-certificate
+```
+
+The command shows if the server got the certificate, and the reason if it did not.
+
+After each failure, the server waits longer before it tries again by itself, up to six hours. A restart does not make this wait shorter.
+
+> [!NOTE]
+> Let's Encrypt permits five failures each hour for one name. Correct the cause before you try again.
+
 ## An invitation does not work
 
 - **The code is too old.** An invitation works for 72 hours. A code for a second device works for ten minutes.

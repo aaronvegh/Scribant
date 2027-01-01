@@ -41,8 +41,10 @@ The installer asks for the last word of the passphrase. This shows that you have
 The installer writes the settings, starts the server, and creates your organisation. Then it shows the first Owner's code, as a QR code and a link. It also shows the organisation's key.
 
 1. [Get the app](/docs/getting-started/getting-the-apps/) on your iPhone or your Mac.
-2. On an iPhone, tap **Scan an Invitation** and scan the QR code. On a Mac, open the link.
+2. On an iPhone, tap **Scan an Invitation** and scan the QR code. On a Mac, copy the whole link, and paste it in the app as the **Address**. If the Mac is in an organisation already, choose **Go**, then **Add Organisation…** first.
 3. Give the device a name, and join.
+
+If the installer shows that the server does not answer yet, the server has no certificate. See [The server gets no certificate](/docs/running/troubleshooting/#the-server-gets-no-certificate). The code works after the server has one.
 
 The code works one time, for the time that the installer shows. As you join, the app compares the organisation's key with the key in the code.
 

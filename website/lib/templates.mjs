@@ -34,7 +34,10 @@ function header(site, to, current) {
     ${link("help", "help/", "Help")}
     <a class="site-nav-link" href="${escape(site.source)}">Source</a>
     <button class="site-round" type="button" data-theme-button aria-pressed="false" aria-label="Night mode" title="Night mode" hidden>${icon("moon", "site-inline-icon site-moon")}${icon("sun", "site-inline-icon site-sun")}</button>
-    <a class="site-button" data-variant="light" href="${to("docs/getting-started/installing/")}">Install</a>
+    <span class="site-nav-buttons">
+      <a class="site-button" data-variant="light" href="${to("try/")}"${current === "try" ? ' aria-current="page"' : ""}>Try it</a>
+      <a class="site-button" data-variant="light" href="${to("docs/getting-started/installing/")}">Install</a>
+    </span>
   </nav>
   </div>
 </header>`;
@@ -151,6 +154,7 @@ export function home({ site, to, words, tour, apps, command }) {
       <h1 class="site-hero-title">${escape(words.title)}</h1>
       <p class="site-hero-lead">${escape(words.lead)}</p>
       <div class="site-actions">
+        <a class="site-button" data-variant="light" href="${to("try/")}">Try it</a>
         <a class="site-button" data-variant="gold" href="${to("docs/getting-started/installing/")}">Install ${escape(site.name)}</a>
         <a class="site-button" data-variant="light" href="${to("docs/")}">Read the guide</a>
       </div>

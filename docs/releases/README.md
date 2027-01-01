@@ -37,7 +37,7 @@ Whatever follows the list is for the website's page alone.
    git push origin v0.5.0
    ```
 
-3. Two workflows run from the tag. **Image** also publishes the release's source to the public repository (decision 0197). **Release** publishes the Mac app to Stable and the iPhone and iPad app to TestFlight. **Image** publishes the server's images as `0.5.0` and `latest`, then adds the release to the feed, signs it and puts it on the site.
+3. Two workflows run from the tag. **Image** also publishes the release's source to the public repository (decision 0197). **Release** publishes the Mac app to Stable and the iPhone and iPad app to TestFlight, then adds that build to the public group and submits it to Apple's Beta App Review, with the notes' line and list as What to Test. Testers get it when Apple approves it. **Image** publishes the server's images as `0.5.0` and `latest`, then adds the release to the feed, signs it and puts it on the site.
 4. `https://scribant.app/releases.json` now lists the release. A release from before the images were renamed leaves the list, because no server can upgrade to it. A server tells its Owners within six hours, and `./upgrade` installs it.
 
 A tag such as `v0.5.0-beta.1` is a beta of the apps alone. No server release is made of it.

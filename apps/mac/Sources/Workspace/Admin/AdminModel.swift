@@ -30,7 +30,7 @@ final class AdminModel {
         /// An address on one of the org's domains, for someone's mailbox or a shared one.
         case addAddress(AdminAddressTarget)
         case newMailbox
-        case newSpace, addDomain, requestAccess, backups
+        case newSpace, renameOrg, addDomain, requestAccess, backups
 
         var id: String {
             switch self {
@@ -40,6 +40,7 @@ final class AdminModel {
             case .addAddress(let target): "address-\(target.id)"
             case .newMailbox: "mailbox"
             case .newSpace: "space"
+            case .renameOrg: "rename-org"
             case .addDomain: "domain"
             case .requestAccess: "request"
             case .backups: "backups"
@@ -350,6 +351,12 @@ final class AdminModel {
     /// Whether the person gives and takes org roles: an Owner alone.
     var givesRoles: Bool { AdminRules.givesRoles(roles) }
 
+    /// Whether the person may change the org's name: an Owner alone.
+    var renamesOrg: Bool { AdminRules.renamesOrg(roles) }
+
+    /// The org's name: the directory's, which follows a rename.
+    var orgName: String { names.orgName.isEmpty ? account?.orgName ?? "" : names.orgName }
+
     /// What the window says under an area's name: how much it holds, and what waits in it.
     var subtitle: String {
         switch area {
@@ -583,6 +590,14 @@ final class AdminModel {
         guard let now = policies?[policy], now != value else { return }
         policies?[policy] = value
         await act([.policies]) { try await send("adminSetPolicy", ["policy": policy.rawValue, "value": value.any]) }
+    }
+
+    /// Changes the org's name, which every device then shows as its directory comes. Whether it
+    /// was changed.
+    func renameOrg(to name: String) async -> Bool {
+        guard !name.trimmed.isEmpty else { return false }
+        guard name.trimmed != orgName else { return true }
+        return await act([]) { try await send("adminRenameOrg", ["name": name.trimmed]) } != nil
     }
 
     /// Hides Getting Started, for everyone who runs the org.

@@ -5,12 +5,14 @@
 
 use scribant_authz::OrgAction;
 use scribant_model::ObjectId;
+use serde_json::json;
 use sqlx::{Postgres, Row, Transaction};
 use uuid::Uuid;
 
 use crate::Store;
 use crate::context::PermissionContext;
 use crate::error::{Result, StoreError};
+use crate::journal::{Change, Reach};
 
 /// The org's home: its space and its #home channel.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -70,6 +72,45 @@ pub(crate) async fn refuse_if_home(tx: &mut Transaction<'_, Postgres>, id: Objec
 }
 
 impl Store {
+    /// Changes the org's name, for an Owner (spec 10.1). Its home's space is named for the org
+    /// (decision 0061), so it takes the new name too, unless someone has named it otherwise.
+    /// Every device is told with its directory. Nothing happens if it has that name already.
+    ///
+    /// # Errors
+    /// If the actor is not an active Owner, or the name is empty or too long.
+    #[tracing::instrument(skip(self, name), fields(org = %ctx.org()))]
+    pub async fn rename_org(&self, ctx: &PermissionContext, name: &str) -> Result<()> {
+        let name = crate::people::check_name(name)?;
+        let mut write = self.write(ctx).await?;
+        write.authz.require_org(OrgAction::RenameOrg)?;
+        let root: Uuid = sqlx::query_scalar("SELECT id FROM objects WHERE parent_id IS NULL")
+            .fetch_one(&mut *write.tx)
+            .await?;
+        let root = crate::objects::fetch(&mut write.tx, ObjectId::from_uuid(root)).await?;
+        let before = root.body.get("name").cloned();
+        if before.as_ref().and_then(|n| n.as_str()) == Some(name) {
+            return Ok(());
+        }
+        write.rename_as_platform(root, name).await?;
+        if let Some(home) = made(&mut write.tx).await? {
+            let space = crate::objects::fetch(&mut write.tx, home.space).await?;
+            if space.body.get("name") == before.as_ref() {
+                write.rename_as_platform(space, name).await?;
+            }
+        }
+        write
+            .record(Change {
+                kind: "org_renamed",
+                object: None,
+                principal: None,
+                reach: Reach::None,
+                properties: None,
+                details: json!({ "name": name, "from": before }),
+            })
+            .await?;
+        write.commit().await
+    }
+
     /// The org's home as it stands: the ids kept for it, or two new ones, kept now, and which
     /// of its space and channel exist. The server makes whichever does not exist yet, with
     /// these ids, so that a start cut short finishes the same home the next time. Needs an

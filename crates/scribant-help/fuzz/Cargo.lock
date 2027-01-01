@@ -25,9 +25,9 @@ checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
 
 [[package]]
 name = "ammonia"
-version = "4.2.7"
+version = "4.2.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "46e8e86c5554732f3adf61fa85d9e5acd628c3399fce7211147b32a724532156"
+checksum = "31d30c5f6bff153d139047bcfc412b8e37a2d1430153f5bcf4d09994889bc143"
 dependencies = [
  "cssparser",
  "html5ever",
@@ -674,7 +674,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -750,164 +750,6 @@ dependencies = [
  "crc32fast",
  "miniz_oxide 0.9.1",
  "zlib-rs",
-]
-
-[[package]]
-name = "scribant-authz"
-version = "0.4.0"
-dependencies = [
- "scribant-model",
- "serde_json",
- "thiserror",
- "time",
-]
-
-[[package]]
-name = "scribant-converter"
-version = "0.4.0"
-dependencies = [
- "anyhow",
- "nix 0.31.4",
- "thiserror",
- "tokio",
- "tracing",
- "tracing-subscriber",
-]
-
-[[package]]
-name = "scribant-docs"
-version = "0.4.0"
-dependencies = [
- "serde_json",
- "thiserror",
- "yrs",
-]
-
-[[package]]
-name = "scribant-files"
-version = "0.4.0"
-dependencies = [
- "bytes",
- "scribant-converter",
- "scribant-docs",
- "scribant-formats",
- "scribant-model",
- "scribant-store",
- "futures",
- "getrandom 0.4.4",
- "image",
- "object_store",
- "ring",
- "serde_json",
- "sha2",
- "thiserror",
- "time",
- "tokio",
- "tracing",
- "uuid",
- "zeroize",
-]
-
-[[package]]
-name = "scribant-formats"
-version = "0.4.0"
-dependencies = [
- "scribant-model",
- "image",
- "pulldown-cmark",
- "quick-xml",
- "serde_json",
- "thiserror",
- "uuid",
- "zip",
-]
-
-[[package]]
-name = "scribant-help"
-version = "0.4.0"
-dependencies = [
- "anyhow",
- "axum",
- "base64",
- "scribant-model",
- "scribant-smtp",
- "ring",
- "rustls",
- "serde",
- "thiserror",
- "tokio",
- "toml",
- "tracing",
- "tracing-subscriber",
- "uuid",
-]
-
-[[package]]
-name = "scribant-help-fuzz"
-version = "0.0.0"
-dependencies = [
- "scribant-help",
- "scribant-model",
- "scribant-smtp",
- "libfuzzer-sys",
-]
-
-[[package]]
-name = "scribant-model"
-version = "0.4.0"
-dependencies = [
- "p256",
- "regex",
- "serde",
- "serde_json",
- "sha2",
- "thiserror",
- "time",
- "toml",
- "unicode-normalization",
- "uuid",
-]
-
-[[package]]
-name = "scribant-smtp"
-version = "0.4.0"
-dependencies = [
- "ammonia",
- "base64",
- "scribant-files",
- "scribant-model",
- "scribant-store",
- "mail-auth",
- "mail-builder",
- "mail-parser",
- "rustls",
- "serde",
- "serde_json",
- "thiserror",
- "tokio",
- "tokio-rustls",
- "tracing",
-]
-
-[[package]]
-name = "scribant-store"
-version = "0.4.0"
-dependencies = [
- "base64",
- "scribant-authz",
- "scribant-docs",
- "scribant-model",
- "jiff",
- "percent-encoding",
- "serde",
- "serde_json",
- "sqlx",
- "thiserror",
- "time",
- "tokio",
- "tracing",
- "url",
- "uuid",
 ]
 
 [[package]]
@@ -2488,7 +2330,7 @@ dependencies = [
  "security-framework",
  "security-framework-sys",
  "webpki-root-certs",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2535,6 +2377,164 @@ name = "scopeguard"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49"
+
+[[package]]
+name = "scribant-authz"
+version = "0.8.0"
+dependencies = [
+ "scribant-model",
+ "serde_json",
+ "thiserror",
+ "time",
+]
+
+[[package]]
+name = "scribant-converter"
+version = "0.8.0"
+dependencies = [
+ "anyhow",
+ "nix 0.31.4",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "scribant-docs"
+version = "0.8.0"
+dependencies = [
+ "serde_json",
+ "thiserror",
+ "yrs",
+]
+
+[[package]]
+name = "scribant-files"
+version = "0.8.0"
+dependencies = [
+ "bytes",
+ "futures",
+ "getrandom 0.4.4",
+ "image",
+ "object_store",
+ "ring",
+ "scribant-converter",
+ "scribant-docs",
+ "scribant-formats",
+ "scribant-model",
+ "scribant-store",
+ "serde_json",
+ "sha2",
+ "thiserror",
+ "time",
+ "tokio",
+ "tracing",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
+name = "scribant-formats"
+version = "0.8.0"
+dependencies = [
+ "image",
+ "pulldown-cmark",
+ "quick-xml",
+ "scribant-model",
+ "serde_json",
+ "thiserror",
+ "uuid",
+ "zip",
+]
+
+[[package]]
+name = "scribant-help"
+version = "0.8.0"
+dependencies = [
+ "anyhow",
+ "axum",
+ "base64",
+ "ring",
+ "rustls",
+ "scribant-model",
+ "scribant-smtp",
+ "serde",
+ "thiserror",
+ "tokio",
+ "toml",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
+]
+
+[[package]]
+name = "scribant-help-fuzz"
+version = "0.0.0"
+dependencies = [
+ "libfuzzer-sys",
+ "scribant-help",
+ "scribant-model",
+ "scribant-smtp",
+]
+
+[[package]]
+name = "scribant-model"
+version = "0.8.0"
+dependencies = [
+ "p256",
+ "regex",
+ "serde",
+ "serde_json",
+ "sha2",
+ "thiserror",
+ "time",
+ "toml",
+ "unicode-normalization",
+ "uuid",
+]
+
+[[package]]
+name = "scribant-smtp"
+version = "0.8.0"
+dependencies = [
+ "ammonia",
+ "base64",
+ "mail-auth",
+ "mail-builder",
+ "mail-parser",
+ "rustls",
+ "scribant-files",
+ "scribant-model",
+ "scribant-store",
+ "serde",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+]
+
+[[package]]
+name = "scribant-store"
+version = "0.8.0"
+dependencies = [
+ "base64",
+ "jiff",
+ "percent-encoding",
+ "scribant-authz",
+ "scribant-docs",
+ "scribant-model",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "thiserror",
+ "time",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+]
 
 [[package]]
 name = "sec1"
@@ -3595,7 +3595,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
